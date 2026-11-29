@@ -234,7 +234,7 @@ dialog::backdrop{background:rgba(20,15,10,.45)}
 .fonti .grp{display:block;margin:12px 0 2px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);border-top:0;padding:0}
 .fonti .grp:first-child{margin-top:0}
 .fonti .fi{flex:none;min-width:34px;display:flex;justify-content:center;padding-top:1px}
-.fonti a{font-weight:600;color:var(--ink)}.fonti small{display:block;color:var(--mute);font-size:12.5px}
+.fonti a{font-weight:600;color:var(--ink)}.fonti .anno{display:inline-block;margin-right:4px;padding:1px 8px;border-radius:999px;font-size:12.5px;font-weight:800;line-height:1.5;letter-spacing:.02em;background:#8a6d1f;color:#fff;vertical-align:1px;font-variant-numeric:tabular-nums}.fonti .anno.nd{background:transparent;color:var(--mute);border:1px dashed var(--line);font-weight:600}.fonti small{display:block;color:var(--mute);font-size:12.5px}
 .fonti small q{display:block;font-style:italic;quotes:none;margin-top:2px;color:var(--ink);opacity:.8}
 .attesa{color:var(--mute);font-size:14px;padding:4px 0}
 .actions{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:14px 0 6px}
