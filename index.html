@@ -126,6 +126,10 @@ h1 em{color:var(--acc);font-style:italic}
 .ms .voci label{display:flex;gap:9px;align-items:center;padding:7px 8px;border-radius:9px;cursor:pointer;font-size:14.5px}
 .ms .voci label:hover{background:var(--sunk)}
 .ms .voci label.zero{opacity:.42}
+/* 29/11/2026: «Mostra N locali» sempre visibile in fondo al menu (computer, iPad, iPhone) */
+.ms .piede{position:sticky;bottom:-6px;margin:6px -6px -6px;padding:8px;background:inherit;border-top:1px solid var(--line)}
+.ms .piede .mostra{width:100%;min-height:44px;border:0;border-radius:12px;background:var(--acc);color:var(--on,#fff);font:700 15px/1.1 var(--sans);cursor:pointer}
+.ms .piede .mostra:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .ms .voci label i{margin-left:auto;font-style:normal;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums;padding-left:12px}
 .ms input[type=checkbox]{accent-color:var(--acc);width:17px;height:17px;flex:none;margin:0}
 .fsec{display:none}
@@ -976,7 +980,7 @@ if(["","classifica","ordina","ristoranti"].includes((location.hash||"").slice(1)
   $("grid").innerHTML=PRIMI.slice(0,12).map(x=>card(x,{q:[]})).join("");
   setTimeout(()=>{if(!L.length&&$("grid").children.length===12)$("grid").insertAdjacentHTML("beforeend",PRIMI.slice(12,40).map(x=>card(x,{q:[]})).join(""));},0);}
 // ---- velocità (velocizza_food.py): manifest sempre fresco, istantanea, anticipo, indice delle parole ----
-const LSK="achfood_man",ISK="achfood_ist_7eace1ad";let TOCCO=null,AUX=null,AUXP=null;
+const LSK="achfood_man",ISK="achfood_ist_3adad995";let TOCCO=null,AUX=null,AUXP=null;
 function lsL(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}}
 function lsS(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function usaMan(m){if(!m||!m.idx)return;IDXF=m.idx;AUXF=m.aux;EXF=m.extra;FILES=m.files;}
@@ -1073,14 +1077,17 @@ const SEL={};
 const FACCE={"f-reg":x=>x.r,"f-prov":x=>x.p,"f-com":x=>x.p+"|"+x.c,"f-cuc":x=>x.cu,"f-sti":x=>x.st,"f-ric":x=>x.fam,"f-fon":x=>x.fo};
 const ETI={"f-prov":v=>D.provn[v]||v,"f-com":v=>v.split("|")[1],/* 24/11: ogni scheda con il nome della sua guida */"f-ric":v=>v==="50 Top (Pizza, Italy, Trattorie)"?(S.v==="piz"?"50 Top Pizza":"50 Top Italy e Trattorie"):v};
 function prepara(m){SEL[m.id]=new Set();
-  m.innerHTML='<button type="button"></button><div class="pan"><div class="testa"><input type="search" placeholder="Filtra…" autocomplete="off"><button type="button" class="tutti">Tutti</button></div><div class="voci"></div></div>';
+  m.innerHTML='<button type="button"></button><div class="pan"><div class="testa"><input type="search" placeholder="Filtra…" autocomplete="off"><button type="button" class="tutti">Tutti</button></div><div class="voci"></div><div class="piede"><button type="button" class="mostra"></button></div></div>';
+  /* 29/11/2026 (Stefano, foto da iPad: «quando scelgo i filtri per regione provincia zona non c'è un mostra risultati ed è molto
+     complicato muoversi»): in fondo a ogni menu «Mostra N locali» chiude il menu e la tastiera e porta ai risultati */
+  m.querySelector(".mostra").onclick=()=>{chiudiMs();if(document.activeElement)document.activeElement.blur();if(document.body.classList.contains("fopen"))$("fok").click();else $("count").scrollIntoView({block:"start",behavior:"smooth"});};
   m.querySelector("button").onclick=()=>{const ap=m.classList.contains("aperto");chiudiMs();if(!ap){m.classList.add("aperto");const i=m.querySelector(".testa input");i.value="";conta(m.id);voci(m);
     m.classList.remove("dx");if(matchMedia("(min-width:700px)").matches){const r=m.querySelector(".pan").getBoundingClientRect();if(r.right>innerWidth-8)m.classList.add("dx");}if(matchMedia("(min-width:700px) and (hover:hover)").matches&&m.querySelector(".testa").style.display!=="none")i.focus();}};
   m.querySelector(".tutti").onclick=()=>{SEL[m.id].clear();m.querySelectorAll(".voci input").forEach(c=>c.checked=false);cambiato(m);};
   const fi=m.querySelector(".testa input");fi.addEventListener("input",()=>filtraVoci(m));
   fi.onkeydown=e=>{if(e.key!=="Enter")return;e.preventDefault();const vis=[...m.querySelectorAll(".voci label")].filter(l=>!l.hidden).map(l=>l.querySelector("input"));
     if(!vis.length||vis.length===m.querySelectorAll(".voci label").length)return;vis.forEach(c=>{c.checked=true;SEL[m.id].add(c.value);});m.classList.remove("aperto");cambiato(m);};
-  m.querySelector(".voci").onchange=e=>{const c=e.target;c.checked?SEL[m.id].add(c.value):SEL[m.id].delete(c.value);cambiato(m);};}
+  m.querySelector(".voci").onchange=e=>{const c=e.target;c.checked?SEL[m.id].add(c.value):SEL[m.id].delete(c.value);if(document.activeElement===fi)fi.blur();cambiato(m);};}
 function chiudiMs(){document.querySelectorAll(".ms.aperto").forEach(x=>x.classList.remove("aperto"));}
 document.addEventListener("click",e=>{if(!e.target.closest(".ms")&&!e.target.closest("#fpan"))chiudiMs();});
 document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$("q").focus();}});
@@ -1172,7 +1179,7 @@ function draw(){if(!L.length)return;if(!NOMIOK&&!["rico","piz"].includes(S.v)){$
   $("more").hidden=r.length<=S.shown;$("more").textContent=`Mostra altri (${fmt(r.length-S.shown)})`;
   attivi();mostraAzzera();const n=nAttivi();$("fazzd").hidden=!n&&!S.q;$("nfil").hidden=!n;$("nfil").textContent=n;$("mfil").classList.toggle("on",n>0);aggiornaPiede();
   document.querySelectorAll(".ms.aperto").forEach(m=>conta(m.id));precarica(r);dopoIst();}
-function aggiornaPiede(){$("fok").textContent=`Mostra ${fmt(ULT.length)} ${ULT.length===1?"locale":"locali"}`;}
+function aggiornaPiede(){$("fok").textContent=`Mostra ${fmt(ULT.length)} ${ULT.length===1?"locale":"locali"}`;document.querySelectorAll(".ms .mostra").forEach(b=>b.textContent=$("fok").textContent);}
 // altri locali: si aggiungono in fondo senza ridisegnare tutto; arrivando in fondo si caricano da soli
 function aggiungi(){const r=ULT;if(S.shown>=r.length)return;const Q=cercaPrep(),a=S.shown;S.shown+=60;
   const nuovi=r.slice(a,S.shown);for(const x of nuovi){x._sel=S.sel&&x.s>0?++S.k:0;}
