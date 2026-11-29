@@ -82,6 +82,10 @@ h1 em{color:var(--acc);font-style:italic}
 .ms .voci label{display:flex;gap:9px;align-items:center;padding:7px 8px;border-radius:9px;cursor:pointer;font-size:14.5px}
 .ms .voci label:hover{background:var(--sunk)}
 .ms .voci label.zero{opacity:.42}
+/* 29/11/2026: «Mostra N locali» sempre visibile in fondo al menu (computer, iPad, iPhone) */
+.ms .piede{position:sticky;bottom:-6px;margin:6px -6px -6px;padding:8px;background:inherit;border-top:1px solid var(--line)}
+.ms .piede .mostra{width:100%;min-height:44px;border:0;border-radius:12px;background:var(--acc);color:var(--on,#fff);font:700 15px/1.1 var(--sans);cursor:pointer}
+.ms .piede .mostra:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .ms .voci label i{margin-left:auto;font-style:normal;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums;padding-left:12px}
 .ms input[type=checkbox]{accent-color:var(--acc);width:17px;height:17px;flex:none;margin:0}
 .fsec{display:none}
