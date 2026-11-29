@@ -278,7 +278,7 @@ dialog::backdrop{background:rgba(20,15,10,.45)}
 .fonti .grp{display:block;margin:12px 0 2px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);border-top:0;padding:0}
 .fonti .grp:first-child{margin-top:0}
 .fonti .fi{flex:none;min-width:34px;display:flex;justify-content:center;padding-top:1px}
-.fonti a{font-weight:600;color:var(--ink)}.fonti small{display:block;color:var(--mute);font-size:12.5px}
+.fonti a{font-weight:600;color:var(--ink)}.fonti .anno{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:12.5px;font-weight:800;line-height:1.5;letter-spacing:.02em;background:#8a6d1f;color:#fff;vertical-align:1px;font-variant-numeric:tabular-nums}.fonti .anno.nd{background:transparent;color:var(--mute);border:1px dashed var(--line);font-weight:600}.fonti small{display:block;color:var(--mute);font-size:12.5px}
 .fonti small q{display:block;font-style:italic;quotes:none;margin-top:2px;color:var(--ink);opacity:.8}
 .attesa{color:var(--mute);font-size:14px;padding:4px 0}
 .actions{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:14px 0 6px}
@@ -976,7 +976,7 @@ if(["","classifica","ordina","ristoranti"].includes((location.hash||"").slice(1)
   $("grid").innerHTML=PRIMI.slice(0,12).map(x=>card(x,{q:[]})).join("");
   setTimeout(()=>{if(!L.length&&$("grid").children.length===12)$("grid").insertAdjacentHTML("beforeend",PRIMI.slice(12,40).map(x=>card(x,{q:[]})).join(""));},0);}
 // ---- velocità (velocizza_food.py): manifest sempre fresco, istantanea, anticipo, indice delle parole ----
-const LSK="achfood_man",ISK="achfood_ist_dfb36c6a";let TOCCO=null,AUX=null,AUXP=null;
+const LSK="achfood_man",ISK="achfood_ist_a647e5c0";let TOCCO=null,AUX=null,AUXP=null;
 function lsL(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}}
 function lsS(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function usaMan(m){if(!m||!m.idx)return;IDXF=m.idx;AUXF=m.aux;EXF=m.extra;FILES=m.files;}
@@ -1224,10 +1224,16 @@ const ordG=c=>-(LEG[c]?.[1]||0);
 function fontiOrd(f){const gr=t=>t[0]==="STORIA"?2:AGG.has(t[0])?1:0,visti=new Set();
   return f.filter(t=>{if(gr(t))return true;const k=t[0]+"|"+String(t[3]).slice(0,4);if(visti.has(k))return false;visti.add(k);return true;})
    .sort((a,b)=>gr(a)-gr(b)||(gr(a)===0?ordG(a[0])-ordG(b[0]):0)||String(b[3]).localeCompare(String(a[3])));}
+/* 29/11/2026 (Stefano: «per gli articoli evidenziamo bene gli anni… anche per le guide dentro le schede mettiamo sempre anno»):
+   l'anno di ogni guida e articolo in un bollino ben visibile accanto al titolo; se la fonte non ha data, lo si dice */
+/* l'edizione scritta nel titolo («Ristoranti d'Italia 2027») vince sulla data di uscita (la guida 2027 esce nel 2026) */
+function annoF(t){if(t[0]==="STORIA")return"";const ed=(String(t[1]).match(/\b(19[5-9]\d|20[0-3]\d)\b/g)||[]).sort().pop();
+  const y=ed||(String(t[3]||"").match(/(19|20)\d\d/)||[])[0];
+  return y?` <span class="anno">${y}</span>`:` <span class="anno nd">${EN?"no date":"senza data"}</span>`;}
 function htmlFonti(f){const GT=["Guide","Stampa e blog","Charme e storia"];let gl=-1;
   return fontiOrd(f).map(t=>{const g=t[0]==="STORIA"?2:AGG.has(t[0])?1:0;const h=g!==gl?`<li class="grp">${GT[g]}</li>`:"";gl=g;
    const ic=t[0]==="CRIT"?gettone("📰",0,"nt","Stampa"):t[0]==="BLOG"?gettone("📝",0,"nt","Blog"):t[0]==="STORIA"?gettone("✨",0,"nt","Charme e storia"):(()=>{const [em,n,f]=TK(t[0]);return gettone(em,n,f,LEG[t[0]]?.[0]||t[0]);})();
-   return h+`<li><span class="fi">${ic}</span><div><a href="${esc(t[2])}" target="_blank" rel="noopener">${esc(t[1])}</a><small>${esc(LEG[t[0]]?.[0]||{CRIT:"Stampa",BLOG:"Blog"}[t[0]]||t[0])}${t[3]?" · "+esc(t[3]):""}${t[4]?`<q>${esc(t[4])}</q>`:""}</small></div></li>`;}).join("");}
+   return h+`<li><span class="fi">${ic}</span><div><a href="${esc(t[2])}" target="_blank" rel="noopener">${esc(t[1])}</a>${annoF(t)}<small>${esc(LEG[t[0]]?.[0]||{CRIT:"Stampa",BLOG:"Blog"}[t[0]]||t[0])}${t[4]?`<q>${esc(t[4])}</q>`:""}</small></div></li>`;}).join("");}
 // collegamenti utili. Ricerche senza virgolette (i nomi nelle anagrafi spesso non coincidono parola per parola con quelli del web),
 // in italiano e dall'Italia; per le foto la vista Immagini di Google (udm=2); per prenotare, la pagina TheFork del locale se esiste.
 const GQ=(q,extra="")=>"https://www.google.com/search?hl="+(EN?"en":"it")+"&gl=it"+extra+"&q="+encodeURIComponent(q);
