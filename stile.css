@@ -939,6 +939,57 @@ html body .conta #count b{letter-spacing:-.03em!important}
  html body .pp-chips .pp-chip.mg-chip{min-width:0!important;width:auto!important;height:auto!important;padding:6px 10px!important;font-size:12.5px!important;border-radius:14px!important;align-self:center!important;flex-direction:column!important;gap:2px!important}
  html body .pp-chips .pp-chip.mg-chip svg{width:22px!important;height:22px!important;padding:3px!important;border-radius:7px!important}
 }
+/* 29/11/2026 22:48 (Stefano, chat Events: «Cambia il colore dei tasti in oro nel colore di tradizione prezzo alta cucina…
+   dai il cuore un pelo più grande senza sfumatura chiara e rendi meno invasivi i tuoi pesi»; «si prendono quel colore»).
+   Solo stile, in anteprima finché non dice «pubblica». 1) il tema scelto non è più pieno d'oro: ha la carta chiara degli
+   altri temi, e si riconosce dal bordo e dalla scritta d'oro; 2) il cuore di «La mia guida» più grande e senza il
+   riquadrino chiaro sfumato dietro; 3) «Crea la tua guida / I tuoi pesi» da bottone d'oro a tutta larghezza a bottone
+   piccolo e discreto, col bordo sottile. */
+html body .pp-chips .pp-chip[aria-pressed="true"],html body .pp-chips .pp-chip[aria-pressed="true"] span{color:var(--ink,#1f1a14)!important}
+html body .pp-chips .pp-chip[aria-pressed="true"]{background:var(--d30-carta)!important;
+ border:2px solid var(--d30-oro2)!important;box-shadow:var(--d30-ombra)!important}
+html body .pp-chips .pp-chip[aria-pressed="true"]:not(.mg-chip) svg{stroke:var(--d30-oro)!important;color:var(--d30-oro)!important}
+html body .pp-regola .pp-ic{background:var(--d30-soft)!important;color:var(--d30-oro)!important}
+html body .pp-chips .pp-chip[aria-pressed="true"] svg{background:linear-gradient(160deg,#f8eccc,#efdcae);
+ box-shadow:inset 0 0 0 1px rgba(122,90,23,.18),0 3px 8px -3px rgba(122,90,23,.45)}
+html body .pp-chip.mg-chip svg,html body .pp-chip.mg-chip[aria-pressed="true"] svg{background:none!important;box-shadow:none!important;padding:5px!important}
+html body .pp-chip.mg-chip:not([aria-pressed="true"]) svg{stroke:#e0262e!important}
+html body .pp-regola{background:transparent!important;color:var(--d30-oro)!important;border:1px solid var(--d30-line)!important;
+ box-shadow:none!important;min-height:34px!important;height:auto!important;font-size:13px!important;font-weight:600!important;padding:0 12px 0 10px!important}
+html body .pp-regola:hover{background:var(--d30-soft)!important;filter:none!important}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body .pp-regola{color:#d9b866!important}
+ html:not([data-theme="light"]) body .pp-chip[aria-pressed="true"]{border-color:#d9b866!important}}
+@media(max-width:759px){
+ html body .pp-chips .pp-chip.mg-chip svg{width:28px!important;height:28px!important;padding:2px!important}
+ html body .pp-regola{height:34px!important;min-height:34px!important;width:auto!important;justify-self:start!important;margin-top:2px!important}
+}
+/* 29/11/2026 22:54 (Stefano: «Voglio tutti i tasti chiari … ed anche regola i tuoi pesi»): nessun bottone pieno d'oro.
+   Tutti con la carta chiara dei temi e la scritta scura; quello scelto (Ristoranti/Pizzerie) si riconosce dal bordo d'oro. */
+html body .tabs a.on:not(.met),html body nav.tabs a[data-v].on{background:var(--d30-carta)!important;color:var(--ink,#1a1815)!important;
+ border:2px solid var(--d30-oro2)!important;box-shadow:var(--d30-ombra)!important}
+html body .tabs a.on .n,html body nav.tabs a[data-v].on .n{color:var(--mute,#7a6f63)!important}
+html body .tabs a.on .ti,html body nav.tabs a[data-v].on .ti,html body .tabs a.on svg{color:var(--d30-oro)!important;stroke:var(--d30-oro)!important}
+html body .tools .row a.tbtn.mapbtn,html body .tools .tbtn.mapbtn,html body .btn.pri,html body .pp-fatto{background:var(--d30-carta)!important;background-image:none!important;
+ color:var(--ink,#1a1815)!important;border:1px solid var(--d30-line)!important;box-shadow:var(--d30-ombra)!important}
+html body .tools .tbtn.mapbtn svg{color:var(--d30-oro)!important;stroke:var(--d30-oro)!important}
+html body .pp-regola{color:var(--ink,#1a1815)!important;background:var(--d30-carta)!important;box-shadow:var(--d30-ombra)!important}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body .pp-regola{color:var(--ink)!important}
+ html:not([data-theme="light"]) body .tabs a.on:not(.met),html:not([data-theme="light"]) body nav.tabs a[data-v].on{border-color:#d9b866!important}
+ html:not([data-theme="light"]) body .tabs a.on .ti,html:not([data-theme="light"]) body .tools .tbtn.mapbtn svg{color:#d9b866!important;stroke:#d9b866!important}}
+/* 29/11/2026 22:59 (Stefano: «Le schede ristorante pizzeria la mia guida i tuoi pesi chiari come i temi tradizione prezzo ecc»):
+   Ristoranti/Pizzerie, «La mia guida» e «Regola i pesi» identici ai temi: stessa carta, stesso bordo sottile, stessa ombra,
+   icona nel quadratino color crema; lo scelto ha solo un bordo d'oro chiaro sottile (niente bordo spesso). */
+html body .tabs a.on:not(.met),html body nav.tabs a[data-v].on,html body .pp-chips .pp-chip[aria-pressed="true"]{
+ border:1.5px solid var(--d30-oro3)!important;box-shadow:var(--d30-ombra)!important}
+html body nav.tabs a[data-v=rico] .ti,html body nav.tabs a[data-v=piz] .ti{box-sizing:border-box;width:30px!important;height:30px!important;padding:6px;border-radius:10px;
+ stroke:var(--d30-oro)!important;color:var(--d30-oro)!important;background:linear-gradient(160deg,#f8eccc,#efdcae);box-shadow:inset 0 0 0 1px rgba(122,90,23,.18)}
+html body .pp-regola{border:1px solid var(--d30-line)!important;border-radius:16px!important;min-height:40px!important;height:auto!important;padding:4px 14px 4px 5px!important;gap:9px!important}
+html body .pp-regola .pp-ic{width:30px!important;height:30px!important;border-radius:10px!important;background:linear-gradient(160deg,#f8eccc,#efdcae)!important;
+ color:var(--d30-oro)!important;box-shadow:inset 0 0 0 1px rgba(122,90,23,.18)}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body .tabs a.on:not(.met),html:not([data-theme="light"]) body nav.tabs a[data-v].on,
+ html:not([data-theme="light"]) body .pp-chips .pp-chip[aria-pressed="true"]{border-color:#b89a52!important}}
+@media(max-width:759px){html body .pp-regola{height:40px!important;min-height:40px!important}
+ html body nav.tabs a[data-v=rico] .ti,html body nav.tabs a[data-v=piz] .ti{width:26px!important;height:26px!important;padding:5px;border-radius:8px}}
 @media (prefers-reduced-motion:reduce){html body #grid .card,html body .pp-chip,html body .ach-guide__btn{transition:none!important}}
 
 /* pagine statiche (scripts/pagine.py): stesso aspetto della guida */
