@@ -886,9 +886,21 @@ html.sopra #map{cursor:auto}
 .mpop .mpt{font:700 14px/1.3 Inter,system-ui,sans-serif;margin-bottom:4px}.mpop .mpt i{font-weight:400;color:#6f655a}
 .mpop button{all:unset;cursor:pointer;padding:7px 2px;border-top:1px solid #eee5d6;font:500 14px/1.3 Inter,system-ui,sans-serif;color:#231d18}
 .mpop button:hover{color:var(--ac,#8a6d1f)}.mpop .mpa{font-weight:700;color:var(--ac,#8a6d1f)}
-@media (max-width:759px){#sopra{top:calc(106px + env(safe-area-inset-top));left:10px;right:10px;transform:none;max-width:none;align-items:stretch;padding:7px 8px}#sopra .st{padding-left:4px}html.sopra #lbtn,html.sopra #zoom{top:calc(186px + env(safe-area-inset-top))!important}}
+@media (max-width:759px){#sopra{left:10px;right:10px;transform:none;max-width:none;align-items:stretch;padding:7px 8px}#sopra .st{padding-left:4px}}
+#sopra .sv{font-size:12.5px;line-height:1.35;color:var(--ink);background:var(--chip);border-radius:12px;padding:7px 10px;max-width:360px}
+@media (max-width:759px){
+ html.sopra #sopra{top:calc(10px + env(safe-area-inset-top))!important}
+ html.sopra #top{left:10px!important;right:10px!important;justify-content:center}
+ html.sopra #crumb{flex:0 1 auto!important;max-width:100%!important}
+ html.sopra #crumb .cap{display:none}
+ html.sopra #zoom{bottom:auto!important}
+ #sbar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:8px;align-items:center;pointer-events:auto;max-width:calc(100% - 20px)}
+ #sbar>*{position:static!important;transform:none!important;margin:0!important;flex:none;white-space:nowrap}
+ #sbar #lbtn .lg2,#sbar #ltxt{display:none}
+ #sbar #lbtn{padding-left:13px;padding-right:13px}
+}
 </style>
-<script>window.SOPRA={titolo:"Ach's Dinners",unita:["locale","locali"],colori:["#e0262e","#f08a24","#3f9a5a","#5b67d6"],
+<script>window.SOPRA={titolo:"Ach's Dinners",altoTel:200,unita:["locale","locali"],colori:["#e0262e","#f08a24","#3f9a5a","#5b67d6"],
  seg:[{l:"Tutti",on:S=>!S.sch&&!S.mia,fai:(S,clic)=>{if(S.mia)clic('[data-mia]');if(S.sch)clic('[data-sch="'+S.sch+'"]');}},
       {l:"🍷 Ristoranti",on:S=>S.sch==='r'&&!S.mia,fai:(S,clic)=>{if(S.mia)clic('[data-mia]');if(S.sch!=='r')clic('[data-sch="r"]');}},
       {l:"🍕 Pizzerie",on:S=>S.sch==='p'&&!S.mia,fai:(S,clic)=>{if(S.mia)clic('[data-mia]');if(S.sch!=='p')clic('[data-sch="p"]');}},
