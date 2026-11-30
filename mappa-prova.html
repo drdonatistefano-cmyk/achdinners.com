@@ -869,7 +869,9 @@ document.addEventListener("click",ev=>{const a=ev.target&&ev.target.closest&&ev.
  upd();})();</script><link rel="stylesheet" href="lib/mappa/leaflet.css"><link rel="stylesheet" href="lib/mappa/MarkerCluster.css">
 <style id="sopra-css">/* prototipo 30/11/2026: carta vera (Leaflet + OpenStreetMap) al posto dell'Italia disegnata, videata come la Mappa di Events */
 #lmap{position:absolute;inset:0;z-index:0;background:#e8e2d6}
-html.sopra #layer,html.sopra #tema,html.sopra #temi,html.sopra #hint{display:none!important}
+/* la vecchia mappa non si vede mai, nemmeno nell'attimo prima che arrivi la carta (Stefano 30/11 12:44) */
+#layer,#tema,#temi,#hint{display:none!important}
+#map{background:#e8e2d6}
 html.sopra #map{cursor:auto}
 #sopra{position:absolute;left:50%;transform:translateX(-50%);top:calc(90px + env(safe-area-inset-top));z-index:5;display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 10px;border-radius:18px;max-width:calc(100% - 28px)}
 #sopra .st{font-size:13px;color:var(--mut)}#sopra .st b{color:var(--ink)}
