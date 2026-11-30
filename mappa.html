@@ -406,7 +406,7 @@ html[data-t=carta] #gsscrim{background:rgba(40,28,12,.35)}
     <div><div class="cap" style="margin-bottom:10px">Ristoranti o pizzerie</div><div id="cats"></div></div>
     <div><div class="cap" style="margin-bottom:10px">Aree tematiche</div><div class="chips" id="quick"></div></div>
     <div id="subw"><div class="cap" style="margin-bottom:10px">Guide</div><div class="chips" id="subs"></div></div>
-    <p class="note">Confini di regioni e province: ISTAT (CC BY), elaborazione openpolis. La mappa è disegnata qui, senza servizi di terzi.</p>
+    <p class="note">Confini di regioni e province: ISTAT (CC BY), elaborazione openpolis. Carta: © OpenStreetMap (il telefono la scarica dai suoi server); la posizione resta sul telefono.</p>
     <div class="fbar"><button class="b1" id="reset">Azzera</button><button class="b2" id="show">Mostra</button></div>
   </aside>
   <div id="veil" class="off"></div>
@@ -628,7 +628,7 @@ let R={cx:S.cx,cy:S.cy,k:S.k},GR=[],LEV=-1,timer=0,GEN=0,LK='',LJ=0;
 function veloce(){const a=vista(R),b=vista(),f=b.z/a.z,tx=(a.x0-b.x0)*b.z,ty=(a.y0-b.y0)*b.z;
   const ox=MG*(1-f);layer.style.transform=`translate3d(${(tx+ox).toFixed(2)}px,${(ty+MG*(1-f)).toFixed(2)}px,0) scale(${f.toFixed(5)})`;}
 function dopo(ms=120){clearTimeout(timer);timer=setTimeout(completo,ms);}
-function completo(){clearTimeout(timer);R={cx:S.cx,cy:S.cy,k:S.k};
+function completo(){clearTimeout(timer);if(window.LSEGNA)setTimeout(LSEGNA,0);R={cx:S.cx,cy:S.cy,k:S.k};
   const v=vista(),m=conti(),z=v.z;
   const lev=S.k<2.6?0:S.k<7.5?1:2;
   const mx=(v.x1-v.x0)*.5,my=(v.y1-v.y0)*.5;
@@ -694,14 +694,14 @@ function lista(m,inV){
 
 /* ---------- animazione della vista ---------- */
 let anim=0;
-function vai(cx,cy,k,dur=560){cancelAnimationFrame(anim);const a={cx:S.cx,cy:S.cy,k:S.k},b={cx,cy,k:clampK(k)},t0=performance.now();
+function vai(cx,cy,k,dur=560){if(window.LVAI){LVAI(cx,cy,k);return;}cancelAnimationFrame(anim);const a={cx:S.cx,cy:S.cy,k:S.k},b={cx,cy,k:clampK(k)},t0=performance.now();
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)dur=0;
   const passo=now=>{const t=dur?Math.min(1,(now-t0)/dur):1,e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
     S.k=Math.exp(Math.log(a.k)+(Math.log(b.k)-Math.log(a.k))*e);S.cx=a.cx+(b.cx-a.cx)*e;S.cy=a.cy+(b.cy-a.cy)*e;
     veloce();if(t<1)anim=requestAnimationFrame(passo);else completo();};anim=requestAnimationFrame(passo);}
 /* 13/11/2026: durante un pizzico non si ridisegna mai (prima bastava fermarsi 120 ms a meta' gesto e partiva il ridisegno, che faceva scattare la mappa); si ridisegna a dita alzate */
 let raf=0;function muovi(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;veloce();});if(!ptr.size)dopo();}
-function zoomAt(f,sx,sy){const v=vista(),k1=clampK(S.k*f),wx=v.x0+sx/v.z,wy=v.y0+sy/v.z,z1=base*k1;S.k=k1;S.cx=wx-(sx-W/2)/z1;S.cy=wy-(sy-H/2)/z1;muovi();}
+function zoomAt(f,sx,sy){if(window.LZOOM){LZOOM(f);return;}const v=vista(),k1=clampK(S.k*f),wx=v.x0+sx/v.z,wy=v.y0+sy/v.z,z1=base*k1;S.k=k1;S.cx=wx-(sx-W/2)/z1;S.cy=wy-(sy-H/2)/z1;muovi();}
 
 /* ---------- gesti con inerzia ---------- */
 const ptr=new Map();let drag=null,trascinato=false,vel=[0,0],lastT=0,inerzia=0;
@@ -841,7 +841,7 @@ function locali(on){vedoLista=on;const b=$('lbtn');b.setAttribute('aria-pressed'
 $('lbtn').onclick=()=>locali(!vedoLista);
 /* su telefono la mappa usa tutto lo schermo quando i locali sono nascosti */
 {let t='carta';try{t=localStorage.getItem('tema2')||'carta';}catch(e){}tema(t);}
-window.__mappa={gr:()=>GR,S,veloce,completo,tema,TEMI};
+window.__mappa={gr:()=>GR,S,veloce,completo,tema,TEMI,P,C,passa,conti,apri,cambia,dim:()=>({W,H,base}),pd:typeof pd!=='undefined'?pd:null};
 misura();{const h=casa();S.cx=h[0];S.cy=h[1];}filtri(desk());disegnaFiltri();sheetTo('low',false);requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('boot')));
 try{document.fonts.ready.then(()=>{if(W)completo();});}catch(e){}
 })();
@@ -865,5 +865,47 @@ document.addEventListener("click",ev=>{const a=ev.target&&ev.target.closest&&ev.
  /* se la mappa cambia livello per mano di chi la usa (dita, zoom, «Tutta l'Italia»), si esce dalle zone */
  new MutationObserver(()=>{if(zona&&Date.now()-mio>1500){zona=false;}upd();}).observe(lv,{subtree:true,attributes:true,attributeFilter:['class'],childList:true});
  ['zin','zout','home','loc'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',()=>{if(zona){zona=false;upd();}});});
- upd();})();</script></body>
+ upd();})();</script><link rel="stylesheet" href="lib/mappa/leaflet.css"><link rel="stylesheet" href="lib/mappa/MarkerCluster.css">
+<style id="sopra-css">/* mappa come Events (30/11/2026): carta vera (Leaflet + OpenStreetMap) al posto dell'Italia disegnata */
+#lmap{position:absolute;inset:0;z-index:0;background:#e8e2d6}
+/* la vecchia mappa non si vede mai, nemmeno nell'attimo prima che arrivi la carta (Stefano 30/11 12:44) */
+#layer,#tema,#temi,#hint{display:none!important}
+#map{background:#e8e2d6}
+html.sopra #map{cursor:auto}
+#sopra{position:absolute;left:50%;transform:translateX(-50%);top:calc(90px + env(safe-area-inset-top));z-index:5;display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 10px;border-radius:18px;max-width:calc(100% - 28px)}
+#sopra .st{font-size:13px;color:var(--mut)}#sopra .st b{color:var(--ink)}
+#sopra .ss{display:flex;gap:6px;overflow-x:auto;max-width:100%;scrollbar-width:none}#sopra .ss::-webkit-scrollbar{display:none}
+#sopra .ss button{flex:none;border:1px solid var(--ln);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 13px;font:600 13px/1 Inter,system-ui,sans-serif;cursor:pointer}
+#sopra .ss button.on{background:var(--ac,#8a6d1f);border-color:var(--ac,#8a6d1f);color:#fff}
+#sopra .sv{font-size:12.5px;line-height:1.35;color:var(--ink);background:var(--chip);border-radius:12px;padding:7px 10px;max-width:360px}#sopra .sv a{color:var(--ac,#8a6d1f);font-weight:700}
+.mpin{background:none;border:0}
+.mpin span{display:grid;place-items:center;min-width:16px;height:16px;padding:0;border-radius:999px;background:var(--pc);color:#1d160f;font:700 12px/1 system-ui,sans-serif;border:2px solid #fff;box-shadow:0 2px 8px -2px rgba(0,0,0,.5);transform:translate(-50%,-50%);width:max-content}
+.mpin span:not(:empty){min-width:26px;height:26px;padding:0 6px}
+.mpin.comune span{border-style:dashed}
+.mgru{background:none;border:0}
+.mgru span{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:var(--ac,#8a6d1f);color:#fff;font:700 13px/1 system-ui,sans-serif;border:3px solid rgba(255,255,255,.85);box-shadow:0 3px 12px -3px rgba(0,0,0,.5);transform:translate(-50%,-50%);width:max-content}
+.mpop{display:flex;flex-direction:column;gap:2px;min-width:200px}
+.mpop .mpt{font:700 14px/1.3 Inter,system-ui,sans-serif;margin-bottom:4px}.mpop .mpt i{font-weight:400;color:#6f655a}
+.mpop button{all:unset;cursor:pointer;padding:7px 2px;border-top:1px solid #eee5d6;font:500 14px/1.3 Inter,system-ui,sans-serif;color:#231d18}
+.mpop button:hover{color:var(--ac,#8a6d1f)}.mpop .mpa{font-weight:700;color:var(--ac,#8a6d1f)}
+@media (max-width:759px){#sopra{left:10px;right:10px;transform:none;max-width:none;align-items:stretch;padding:7px 8px}#sopra .st{padding-left:4px}}
+@media (max-width:759px){
+ html.sopra #sopra{top:calc(10px + env(safe-area-inset-top))!important}
+ html.sopra #top{left:10px!important;right:10px!important;justify-content:center}
+ html.sopra #crumb{flex:0 1 auto!important;max-width:100%!important}
+ html.sopra #crumb .cap{display:none}
+ html.sopra #zoom{bottom:auto!important}
+ #sbar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:8px;align-items:center;pointer-events:auto;max-width:calc(100% - 20px)}
+ #sbar>*{position:static!important;transform:none!important;margin:0!important;flex:none;white-space:nowrap}
+ #sbar #lbtn .lg2,#sbar #ltxt{display:none}
+ #sbar #lbtn{padding-left:13px;padding-right:13px}
+}
+</style>
+<script>window.SOPRA={titolo:"Ach's Dinners",altoTel:200,unita:["locale","locali"],colori:["#e0262e","#f08a24","#3f9a5a","#5b67d6"],
+ seg:[{l:"Tutti",on:S=>!S.sch&&!S.mia,fai:(S,clic)=>{if(S.mia)clic('[data-mia]');if(S.sch)clic('[data-sch="'+S.sch+'"]');}},
+      {l:"🍷 Ristoranti",on:S=>S.sch==='r'&&!S.mia,fai:(S,clic)=>{if(S.mia)clic('[data-mia]');if(S.sch!=='r')clic('[data-sch="r"]');}},
+      {l:"🍕 Pizzerie",on:S=>S.sch==='p'&&!S.mia,fai:(S,clic)=>{if(S.mia)clic('[data-mia]');if(S.sch!=='p')clic('[data-sch="p"]');}},
+      {l:"♥ La mia guida",on:S=>!!S.mia,fai:(S,clic)=>clic('[data-mia]')}]}</script>
+<script src="lib/mappa/leaflet.js"></script><script src="lib/mappa/leaflet.markercluster.js"></script><script src="lib/mappa/sopra.js"></script>
+</body>
 </html>
