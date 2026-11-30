@@ -980,7 +980,7 @@ if(["","classifica","ordina","ristoranti"].includes((location.hash||"").slice(1)
   $("grid").innerHTML=PRIMI.slice(0,12).map(x=>card(x,{q:[]})).join("");
   setTimeout(()=>{if(!L.length&&$("grid").children.length===12)$("grid").insertAdjacentHTML("beforeend",PRIMI.slice(12,40).map(x=>card(x,{q:[]})).join(""));},0);}
 // ---- velocità (velocizza_food.py): manifest sempre fresco, istantanea, anticipo, indice delle parole ----
-const LSK="achfood_man",ISK="achfood_ist_af8b7562";let TOCCO=null,AUX=null,AUXP=null;
+const LSK="achfood_man",ISK="achfood_ist_f510b43a";let TOCCO=null,AUX=null,AUXP=null;
 function lsL(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}}
 function lsS(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function usaMan(m){if(!m||!m.idx)return;IDXF=m.idx;AUXF=m.aux;EXF=m.extra;FILES=m.files;}
@@ -1717,7 +1717,18 @@ function mgCorpo(){const e=$("mg-corpo");
 function mgTab(on){$("mg-pan").querySelectorAll("a,button,input,select,textarea").forEach(e=>{if(on)e.removeAttribute("tabindex");else e.tabIndex=-1;});}
 function mgApri(on){const p=$("mg-pan");p.classList.toggle("on",on);$("mg-velo").classList.toggle("on",on);p.setAttribute("aria-hidden",!on);p.inert=!on;document.body.style.overflow=on?"hidden":"";
   if(on){if(L&&L.length)ppPrepara();mgCorpo();mgTab(true);$("mg-chiudi").focus();}else mgTab(false);}
-mgTab(false);$("mg-chiudi").onclick=()=>mgApri(false);$("mg-velo").onclick=()=>mgApri(false);
+mgTab(false);$("mg-chiudi").onclick=()=>mgApri(false);
+/* 30/11/2026 sera (Stefano 18:33): «La mia guida» della mappa filtra come la guida, con i pesi della guida personale (se
+   salvata, se no quelli in uso): la guida passa alla mappa le guide che NON contano (peso zero), nel link della mappa (vale
+   anche con la memoria divisa fra Safari e l'icona sulla schermata Home) e in memoria. Niente cuori. */
+function mgCodiciMappa(){const pesi=C=>{let w=null;try{w=JSON.parse(localStorage.getItem(C.K+"-mia")||"null");}catch(_){}
+    return w&&typeof w==="object"?Object.assign({...C.UNO},w):C.S.W;};
+  const wr=pesi(RCC),wz=pesi(PZC),fuori=(C,w)=>Object.keys(C.DI).filter(c=>(w[C.DI[c]]??1)<=0);
+  const nomi=(C,w)=>Object.keys(C.R).filter(k=>C.R[k][2].length&&(w[k]??1)<=0).map(k=>String(C.R[k][1]).slice(0,60));
+  return {r:fuori(RCC,wr),z:fuori(PZC,wz),rc:(wr.crit??1)>0?1:0,zc:(wz.crit??1)>0?1:0,nr:nomi(RCC,wr),nz:nomi(PZC,wz)};}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="mappa.html"]');if(!a)return;
+  let o=null;try{o=mgCodiciMappa();}catch(_){}if(!o)return;const j=JSON.stringify(o);try{localStorage.setItem("dinners-mia-codici",j);}catch(_){}
+  a.setAttribute("href","mappa.html#mia="+encodeURIComponent(j));},true);$("mg-velo").onclick=()=>mgApri(false);
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("mg-pan").classList.contains("on"))mgApri(false)});
 /* 26/11/2026 16:13 (Stefano: «La mia guida con il cuore al posto della scelta di Ach»): il primo tema, che era «La scelta
    di Ach», diventa «♥ La mia guida» e parte con gli stessi pesi (PP_PROF[0]: la classifica di partenza non cambia).

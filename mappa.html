@@ -326,7 +326,7 @@ html.boot *,html.boot *::before,html.boot *::after{transition:none!important;ani
   html:has(#filt:not(.off)) #gbtn,html:has(#filt:not(.off)) #fbtn,html:has(#gs:not(.off)) #gbtn,html:has(#gs:not(.off)) #fbtn{display:none!important}
 }
 .salta{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 14px;border-radius:10px;background:#1a1815;color:#f8f3ea;font-weight:600;text-decoration:none}.salta:focus{top:10px}
-#fclose{border:1.5px solid #6b6258!important}html:not([data-t=carta]) #fclose{border-color:color-mix(in srgb,var(--ink) 70%,transparent)!important}/* 24/11/2026 (WebAbility, «pubblica» di Stefano): --tx non esiste: il bordo di «Chiudi» non si vedeva; bordo della ricerca e linguetta dell elenco visibili (contrasto 3:1) */.srch{border-color:color-mix(in srgb,var(--ink) 50%,transparent)!important}html[data-t=carta] .srch{border-color:#857f78!important}@media (max-width:699.98px){.grabz .grab{display:block!important;width:42px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 55%,transparent)}html[data-t=carta] .grabz .grab{background:#7d766f}}#items:focus{outline:none}/* 30/11/2026 (WebAbility, #lbtn senza nome sul telefono): la carta come Events nasconde la scritta del tasto con display:none e il tasto resta muto; la scritta resta per i lettori di schermo, nascosta alla vista */#sbar #ltxt{display:block!important;position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+#fclose{border:1.5px solid #6b6258!important}html:not([data-t=carta]) #fclose{border-color:color-mix(in srgb,var(--ink) 70%,transparent)!important}/* 24/11/2026 (WebAbility, «pubblica» di Stefano): --tx non esiste: il bordo di «Chiudi» non si vedeva; bordo della ricerca e linguetta dell elenco visibili (contrasto 3:1) */.srch{border-color:color-mix(in srgb,var(--ink) 50%,transparent)!important}html[data-t=carta] .srch{border-color:#857f78!important}@media (max-width:699.98px){.grabz .grab{display:block!important;width:42px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 55%,transparent)}html[data-t=carta] .grabz .grab{background:#7d766f}}#items:focus{outline:none}/* 30/11/2026 (WebAbility, #lbtn senza nome sul telefono): la carta come Events nasconde la scritta del tasto con display:none e il tasto resta muto; la scritta resta per i lettori di schermo, nascosta alla vista */#sopra [data-s="3"],#sopraav{display:none!important}/* 30/11/2026 sera (Stefano 18:33): «La mia guida» via dalla riga in alto, resta nel menu dei filtri */#sbar #ltxt{display:block!important;position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 #levels span{cursor:pointer;min-height:30px;-webkit-tap-highlight-color:transparent}#levels span:hover{color:var(--ac)}#levels span:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:4px!important}
 html[data-t=carta] #levels span.on{color:#523e0a!important}
 @media (min-width:700px) and (max-width:1279.98px){#zoom{top:calc(96px + env(safe-area-inset-top))!important;bottom:auto!important}}/* iPad: lo zoom sotto il riquadro, non sopra */
@@ -562,27 +562,24 @@ const tsvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${TICO[k]||''}</svg>`
    guida» (prima restava sulla zona che si stava guardando: preferiti altrove = 0 in vista); (2) se un cuore non trova la
    chiave esatta nome|comune|sigla (cuore messo quando il comune aveva un altro nome), lo cerca per nome e provincia;
    (3) dice quanti cuori ha trovato. MIAX si calcola solo coi nomi caricati (NOMI) e si rifà a ogni lettura. */
-S.mia=false;let MIAF=new Set(),MIAX=null;function miaLeggi(){MIAX=null;try{const s=JSON.parse(localStorage.getItem('dinners-mia')||'null');MIAF=new Set(s&&Array.isArray(s.fav)?s.fav:[]);}catch(_){MIAF=new Set();}}miaLeggi();
-function miaTrova(){if(MIAX)return MIAX;const set=new Set(),ok=new Set();if(!NOMI||!MIAF.size)return {set,trovati:0};
-  for(const p of P){const c=C[p.ci],k=p.n+'|'+c.n+'|'+c.pv;if(MIAF.has(k)){set.add(p);ok.add(k);}}
-  const resto=new Map();for(const k of MIAF)if(!ok.has(k)){const a=k.split('|');if(a.length===3)resto.set(a[0]+'|'+a[2],k);}
-  if(resto.size)for(const p of P){const k=resto.get(p.n+'|'+C[p.ci].pv);if(k){set.add(p);ok.add(k);}}
-  return MIAX={set,trovati:ok.size};}
-const miaOk=p=>miaTrova().set.has(p);
-function miaInquadra(){const m=miaTrova();if(!m.set.size)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
-  for(const p of m.set){const c=C[p.ci];x0=Math.min(x0,c.x);y0=Math.min(y0,c.y);x1=Math.max(x1,c.x);y1=Math.max(y1,c.y);}
-  /* 30/11/2026 (Stefano 17:42 «verifica che la mia guida nella scheda mappa funziona»): con la carta come Events i riquadri
-     sopra la carta sono altri (tasti veloci, «Tutta l'Italia», zoom a destra, barra in basso): lo spazio libero si misura
-     dai riquadri veri, così nessun cuore resta coperto. Senza carta nuova resta il calcolo di prima. */
-  let T=110,B=isPhone()?H*.5:0,Lf=0,Rt=0;
-  if(window.LVAI){const mr=$('map').getBoundingClientRect(),vis=e=>{if(!e)return null;const q=e.getBoundingClientRect(),cs=getComputedStyle(e);
-      return(q.width>0&&q.height>0&&cs.display!='none'&&cs.visibility!='hidden'&&q.right>mr.left&&q.left<mr.right&&q.bottom>mr.top&&q.top<mr.bottom)?q:null;};
-    T=0;B=0;for(const id of['sopra','top','crumb']){const q=vis($(id));if(q&&q.top<mr.top+mr.height/2)T=Math.max(T,q.bottom-mr.top);}
-    for(const id of['sbar','lbtn','list']){const q=vis($(id));if(q&&q.top>mr.top+mr.height/2&&q.right-q.left>40)B=Math.max(B,mr.bottom-q.top);}
-    const z=vis($('zoom'));if(z&&z.left>mr.left+mr.width/2)Rt=mr.right-z.left;}
-  const P=24,Wu=Math.max(120,W-Lf-Rt-2*P),Hu=Math.max(120,H-T-B-2*P),
-    k=Math.max(1,Math.min(12,Wu/(base*(x1-x0+16)),Hu/(base*(y1-y0+16))));
-  S.sel=null;S.pin=null;vai((x0+x1)/2-((Lf+P+Wu/2)-W/2)/(base*k),(y0+y1)/2-((T+P+Hu/2)-H/2)/(base*k),k);}
+S.mia=false;let MIA0={r:new Set(),z:new Set(),rc:true,zc:true,ok:false},MIAX=null;
+/* 30/11/2026 sera (Stefano 18:33: «Non mi far fare quella cosa di metti i cuori … lasciala solo nel menu dei filtri mappa. E quando
+   lo spingo deve filtrare i risultati come fa nella guida»): «La mia guida» della mappa non usa più i cuori ma i pesi della guida
+   personale: restano i locali segnalati da almeno una guida che nella guida di chi guarda conta (peso più di zero); articoli e
+   blog contano se conta «Critica e blog». La guida passa le guide che NON contano nel link della mappa (#mia=…, vale anche con
+   la memoria divisa fra Safari e l'icona sulla schermata Home) e le lascia anche in memoria («dinners-mia-codici»). */
+function miaLeggi(){MIAX=null;let o=null;
+  try{const m=/[#&]mia=([^&]*)/.exec(location.hash);if(m)o=JSON.parse(decodeURIComponent(m[1]));}catch(_){o=null;}
+  if(!o||typeof o!=='object'||Array.isArray(o))try{o=JSON.parse(localStorage.getItem('dinners-mia-codici')||'null');}catch(_){o=null;}
+  if(!o||typeof o!=='object'||Array.isArray(o))o=null;
+  const L=a=>new Set(Array.isArray(a)?a.filter(c=>typeof c==='string'&&c.length<24):[]);
+  const N=a=>Array.isArray(a)?a.filter(t=>typeof t==='string').map(t=>t.slice(0,60)):null;
+  MIA0={r:L(o&&o.r),z:L(o&&o.z),rc:!(o&&o.rc===0),zc:!(o&&o.zc===0),nr:N(o&&o.nr),nz:N(o&&o.nz),ok:!!o};}miaLeggi();
+function miaOk(p){if(p.g>1)return false;const pz=p.g===1;if(p.gc==null)return true;const x=p.gc.split('|'),ex=pz?MIA0.z:MIA0.r;
+  if(x[0]&&x[0].split(',').some(c=>c&&!ex.has(c)))return true;
+  return (pz?MIA0.zc:MIA0.rc)&&((+x[1]||0)+(+x[2]||0))>0;}
+function miaTrova(){return {set:new Set(),trovati:0};}
+function miaInquadra(){}
 function temaOk(p){const t=MTEMI[S.tema];if(!t)return true;if(t.fl&&t.fl.some(f=>p.fl.includes(f)))return true;
   const x=(p.gc==null?'':p.gc).split('|');if(t.st)return (+x[1]||0)+(+x[2]||0)>=t.st;
   if(!t.cs)return false;if(p.gc==null)return p.g<2;return x[0].split(',').some(c=>t.cs.has(c));}
@@ -609,15 +606,16 @@ function disegnaFiltri(){const m=conti();
   const tk=Object.keys(MTEMI).filter(k=>!S.sch||MTEMI[k].s===S.sch);
   const T=(k,on,lab,attr)=>`<button type="button" class="tile${k==='mia'?' mia':''}${on?' on':''}" ${attr} aria-pressed="${on}" title="${lab}">${tsvg(k)}<span>${TBREVE[k]||lab}</span></button>`;
   const riga=s=>`<div class="tiles">${T('mia',S.mia,'La mia guida','data-mia="1"')}${tk.filter(k=>MTEMI[k].s===s).map(k=>T(k,S.tema===k,esc(MTEMI[k].l),`data-tema="${k}"`)).join('')}</div>`;
-  const miaT=S.mia&&NOMI?miaTrova().trovati:-1,miaD=S.mia?(MIAF.size?(MIAF.size===1?'Il tuo locale col cuore nella guida':`I tuoi ${nf.format(MIAF.size)} locali col cuore nella guida`)+(miaT>=0&&miaT<MIAF.size?`: ${nf.format(miaT)} sulla mappa (gli altri non sono più nella guida con lo stesso nome).`:'.'):'Su questo telefono non ci sono ancora cuori. Nella guida apri un locale e tocca «♡ Preferito». I cuori restano nel modo in cui apri il sito: Safari, Chrome e l\'icona sulla schermata Home hanno ognuno i loro. Li hai messi altrove? Lì apri «La mia guida», copia il link e aprilo qui.'):'';
+  const miaFuori=S.mia?[...new Set((MIA0.nr||MIA0.nz)?[...(S.sch==='p'?[]:MIA0.nr||[]),...(S.sch==='r'?[]:MIA0.nz||[])]:[...(S.sch==='p'?[]:MIA0.r),...(S.sch==='r'?[]:MIA0.z)].map(famC))]:[],
+    miaD=S.mia?(MIA0.ok?'I locali delle guide che contano nella tua guida'+(miaFuori.length?` (non contano: ${miaFuori.map(esc).join(', ')}).`:'.'):'I locali segnalati dalle guide: nella guida, «Regola i pesi» decide quali guide contano nella tua guida.'):'';
   $('quick').innerHTML=(S.sch==='p'?`<div class="tiles">${T('mia',S.mia,'La mia guida','data-mia="1"')}${tk.map(k=>T(k,S.tema===k,esc(MTEMI[k].l),`data-tema="${k}"`)).join('')}</div>`
       :S.sch==='r'?riga('r'):'<div class="tcap">Ristoranti</div>'+riga('r')+'<div class="tcap">Pizzerie</div>'+riga('p'))
     +(miaD?`<p class="tdesc">${miaD}</p>`:'')+(S.tema?`<p class="tdesc">${esc(MTEMI[S.tema].d)}</p>`:'');
   $('subs').innerHTML=`<div class="glist">${GUIDE.filter(f=>cg[f]||S.gu.has(f)).map(f=>`<button type="button" class="gbt${S.gu.has(f)?' on':''}" data-gu="${esc(f)}" aria-pressed="${S.gu.has(f)}"><span>${esc(f)}</span><small>${nf.format(cg[f]||0)}</small></button>`).join('')}</div>`;$('subw').hidden=false;
-  const n=nAttivi();$('fbadge').textContent=n;$('fbadge').classList.toggle('on',!!n);$('rbtn').hidden=!n;$('rcount').textContent=n;/* 30/11/2026 (Stefano 18:03, foto: «La mia guida» dà 0): se su questo telefono non ci sono cuori il tasto non dice «Mostra 0 locali» ma porta alla guida, dove si mettono i cuori o si apre il link della propria guida */const miaVuota=S.mia&&!MIAF.size;$('show').textContent=miaVuota?'Metti i cuori nella guida':'Mostra '+nf.format(m.tot)+(m.tot===1?' locale':' locali');$('show').onclick=miaVuota?()=>{location.href='./';}:()=>filtri(false);}
+  const n=nAttivi();$('fbadge').textContent=n;$('fbadge').classList.toggle('on',!!n);$('rbtn').hidden=!n;$('rcount').textContent=n;/* 30/11/2026 (Stefano 18:03, foto: «La mia guida» dà 0): se su questo telefono non ci sono cuori il tasto non dice «Mostra 0 locali» ma porta alla guida, dove si mettono i cuori o si apre il link della propria guida *//* 30/11/2026 sera (Stefano 18:33): «La mia guida» non usa più i cuori, il tasto torna «Mostra N locali» */$('show').textContent='Mostra '+nf.format(m.tot)+(m.tot===1?' locale':' locali');$('show').onclick=()=>filtri(false);}
 $('filt').addEventListener('click',e=>{const b=e.target.closest('[data-sch],[data-solo],[data-gu],[data-tema],[data-mia]');if(!b)return;
   if(b.dataset.sch){S.sch=S.sch===b.dataset.sch?'':b.dataset.sch;if(S.tema&&S.sch&&MTEMI[S.tema].s!==S.sch)S.tema='';}
-  else if(b.dataset.mia){miaLeggi();S.mia=!S.mia;if(S.mia){cambia();miaInquadra();return;}}
+  else if(b.dataset.mia){miaLeggi();S.mia=!S.mia;}
   else if(b.dataset.solo)S.solo=!S.solo;
   else if(b.dataset.gu){const f=b.dataset.gu;S.gu.has(f)?S.gu.delete(f):S.gu.add(f);}
   else{const k=b.dataset.tema;S.tema=S.tema===k?'':k;if(S.tema)S.sch=MTEMI[k].s;}
