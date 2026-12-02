@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""Giro completo del prototipo «Scorri» di Dinners come lo farebbe una persona: tocca tutto e cerca i difetti.
+uso: python3 scripts/prova_scorri_giro.py [cartella-foto]     (Playwright e Chrome; server locale sulla porta 8796)
+
+Su telefono (390×844), iPad (820×1180) e PC (1440×900): le due schede, tutti i temi, i pesi, il foglio dei filtri, il bottone
+della zona, «Vicino a…» da un comune, l'elenco, lo scorrimento (avanti, salva, invia, mappa, chiudi), la pagina del comune,
+le viste Comuni, Mappa (segmenti, la mappa resta ferma), Cerca, La mia guida. Dopo ogni passo:
+- nessun errore JavaScript;
+- nessuna scritta «undefined», «null», «NaN» o «[object» nella pagina;
+- ogni link non vuoto, interno → esiste nel sito, esterno → http/https/tel/mailto;
+- la linguetta della scheda scelta dice quanti sono i locali dell'elenco.
+Con una cartella, salva le foto delle tre versioni (elenco, scorrimento, comune, mappa). Esce con 1 se trova un difetto."""
+import os
+import re
+import subprocess
+import sys
+import time
+
+RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PORTA = 8796
+FOTO = sys.argv[1] if len(sys.argv) > 1 else None
+difetti = []
+ULTIMO = ["inizio"]
+NEL_SITO = set(subprocess.run(["git", "ls-tree", "-r", "--name-only", "HEAD"], cwd=RADICE, capture_output=True, text=True).stdout.split())
+
+
+def esiste(href):
+    h = re.sub(r"^http://localhost:\d+/", "", href.split("#")[0].split("?")[0])
+    h = h.rstrip("/")
+    return h in NEL_SITO or (h + "/index.html") in NEL_SITO or h == "" or os.path.isfile(os.path.join(RADICE, h))
+
+
+def controlla(pg, dove):
+    t = pg.evaluate("document.body.innerText")
+    for brutto in ("undefined", "NaN", "null", "[object"):
+        m = re.search((r"\b" + re.escape(brutto) + r"\b") if brutto[0].isalpha() else re.escape(brutto), t)
+        if m:
+            i = m.start()
+            difetti.append(f"{dove}: scritta «{brutto}»: …{t[max(0, i - 40):i + 20]!r}")
+    for href in pg.evaluate("[...document.querySelectorAll('a:not([hidden])')].map(a=>a.href)"):
+        if not href:
+            difetti.append(f"{dove}: link vuoto")
+        elif href.startswith("http://localhost"):
+            if not esiste(href):
+                difetti.append(f"{dove}: link interno che non porta a niente: {href}")
+        elif not re.match(r"(https?:|mailto:|tel:|blob:)", href):
+            difetti.append(f"{dove}: link strano: {href[:80]}")
+
+
+def giro(b, w, h, nome):
+    ctx = b.new_context(viewport={"width": w, "height": h}, has_touch=w < 1100)
+    pg = ctx.new_page()
+    err = []
+    pg.on("pageerror", lambda e: err.append(str(e)))
+    pg.on("console", lambda m: err.append(m.text) if m.type == "error" and "tile.openstreetmap" not in m.text and "net::" not in m.text and "favicon" not in m.text and "404" not in m.text else None)
+    pg.on("response", lambda r: err.append(f"file che manca: {r.url}") if r.status == 404 and "favicon" not in r.url else None)
+    pg.set_default_timeout(8000)
+    pg.goto(f"http://localhost:{PORTA}/scorri/index.html")
+    pg.wait_for_selector("#carica", state="detached", timeout=90000)
+    pg.wait_for_timeout(500)
+    passo = lambda d: (pg.wait_for_timeout(350), controlla(pg, f"{nome} · {d}"), ULTIMO.__setitem__(0, d))
+    foto = lambda n: FOTO and pg.screenshot(path=os.path.join(FOTO, f"{nome}-{n}.png"))
+    foto("1-elenco")
+    passo("apertura")
+    for sez in ("Pizzerie", "Ristoranti"):
+        pg.locator("#sezioni button", has_text=sez).click()
+        passo(f"scheda {sez}")
+        nt = pg.evaluate("P.ULT.length")
+        lab = pg.locator("#sezioni button.on small").inner_text().replace(".", "")
+        if int(lab) != nt:
+            difetti.append(f"{nome} · {sez}: la linguetta dice {lab}, l'elenco ne ha {nt}")
+        n = pg.locator("#tempo .chip").count()
+        for i in range(1, n - 1):
+            pg.locator("#tempo .chip").nth(i).click()
+            passo(f"{sez} · tema {i}")
+        pg.locator("#tempo .chip").first.click()
+        passo(f"{sez} · La mia guida")
+    # pesi
+    pg.locator("#tempo .chip.pesi").click()
+    pg.wait_for_selector("#pesifoglio:not([hidden])")
+    pg.evaluate("const r=document.querySelector('#pesifoglio input[type=range]');r.value=1.8;r.dispatchEvent(new Event('input'));r.dispatchEvent(new Event('change'))")
+    passo("pesi: un cursore spostato")
+    pg.locator("#pesifoglio .pgv").first.click()
+    pg.locator("#pesifoglio [data-rip]").click()
+    pg.locator("#pesifoglio .fvedi").click()
+    passo("pesi chiusi")
+    # filtri
+    pg.locator(".filtrib").click()
+    pg.wait_for_selector("#filtrifoglio:not([hidden])")
+    passo("foglio filtri")
+    for g in ("reg", "prov", "zona", "com", "cu", "st", "fo"):
+        pg.locator(f'#filtrifoglio .fapri[data-g="{g}"]').click()
+    pg.locator('#filtrifoglio .chip[data-c="reg"]').first.click()
+    passo("filtri: una regione")
+    pg.locator('#filtrifoglio .fcerca[data-c="com"]').fill("bol") if pg.locator('#filtrifoglio .fcerca[data-c="com"]').count() else None
+    passo("filtri: cerca un comune")
+    pg.locator("#filtrifoglio [data-azz]").click()
+    pg.locator("#filtrifoglio .fvedi").click()
+    passo("filtri chiusi")
+    # zona
+    pg.locator("#cittab").click()
+    for liv in ("prov", "zona", "com", "vic", "reg"):
+        pg.locator(f'#zonafoglio [data-liv="{liv}"]').click()
+        passo(f"zona: {liv}")
+    pg.locator('#zonafoglio .fchips .chip').nth(4).click()
+    passo("zona: una regione")
+    pg.locator('#zonafoglio [data-liv="vic"]').click()
+    pg.locator("#zonafoglio [data-vcom]").fill("Bologna (BO)")
+    pg.locator("#zonafoglio [data-vcom]").dispatch_event("change")
+    pg.locator('#zonafoglio [data-vkm="25"]').click()
+    passo("vicino a Bologna, 25 km")
+    pg.locator("#zonafoglio .fvedi").click()
+    passo("elenco vicino a Bologna")
+    if "Vicino a" not in pg.inner_text("#cittab"):
+        difetti.append(f"{nome}: il bottone della zona non dice «Vicino a…»")
+    pg.locator("#cittab").click()
+    pg.locator("#zonafoglio [data-tutta]").click()
+    pg.locator("#zonafoglio .fvedi").click()
+    # elenco e scorrimento
+    if pg.locator("#altri").count():
+        pg.locator("#altri").click()
+        passo("mostra altri")
+    pg.locator(".voce h4").first.click()
+    pg.wait_for_selector("#schermo:not([hidden]) .carta")
+    pg.wait_for_timeout(1200)
+    foto("2-scorri")
+    passo("scorrimento")
+    pg.keyboard.press("ArrowDown")
+    pg.wait_for_timeout(700)
+    pg.locator("#schermo .carta .salva").nth(1).click()
+    pg.locator("#schermo .carta .invia").nth(1).click()
+    pg.wait_for_timeout(400)
+    if not pg.locator("#foglio").is_hidden():
+        pg.mouse.click(5, 5)
+    passo("scorrimento: salva e invia")
+    if pg.evaluate("P.mg().fav.length") < 1:
+        difetti.append(f"{nome}: «Salva» non ha salvato nella mia guida")
+    pg.locator("#schermo .carta .suMappa").nth(1).click()
+    pg.wait_for_timeout(1500)
+    passo("dallo scorrimento alla mappa")
+    pg.locator('nav.basso button[data-v="elenco"]').click()
+    # comune
+    pg.locator(".voce .vl").first.click()
+    pg.wait_for_selector(".lcopertina")
+    foto("3-comune")
+    passo("pagina del comune")
+    pg.locator("#lscorri").click()
+    pg.wait_for_selector("#schermo:not([hidden]) .carta")
+    pg.keyboard.press("Escape")
+    pg.locator("#lind").click()
+    passo("uscita dal comune")
+    # viste
+    pg.locator('nav.basso button[data-v="luoghi"]').click()
+    passo("vista Comuni")
+    pg.locator(".luogo").first.click()
+    passo("comune dalla vista Comuni")
+    pg.locator('nav.basso button[data-v="mappa"]').click()
+    pg.wait_for_timeout(2500)
+    centro = pg.evaluate("P.carta.getCenter().toString()+P.carta.getZoom()")
+    pg.locator('.mtm[data-mt="s"]').click()
+    pg.wait_for_timeout(1200)
+    if pg.evaluate("P.carta.getCenter().toString()+P.carta.getZoom()") != centro:
+        difetti.append(f"{nome}: la mappa si è spostata cambiando segmento")
+    foto("4-mappa")
+    passo("mappa")
+    pg.locator('.mtm[data-mt="h"]').click()
+    pg.locator('.mtm[data-mt=""]').click()
+    passo("mappa: segmenti")
+    pg.locator('nav.basso button[data-v="cerca"]').click()
+    pg.locator("#q").fill("osteria")
+    passo("cerca")
+    pg.locator(".risultato").first.click()
+    pg.wait_for_selector("#schermo:not([hidden]) .carta")
+    pg.keyboard.press("Escape")
+    pg.locator('nav.basso button[data-v="salvati"]').click()
+    passo("la mia guida")
+    if not pg.locator(".voce").count():
+        difetti.append(f"{nome}: La mia guida vuota dopo aver salvato")
+    for e in err:
+        difetti.append(f"{nome}: errore JavaScript: {e}")
+    ctx.close()
+
+
+def main():
+    if FOTO:
+        os.makedirs(FOTO, exist_ok=True)
+    srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORTA)], cwd=RADICE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(1)
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            exe = "/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None
+            b = p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
+            for w, h, n in ((390, 844, "telefono"), (820, 1180, "ipad"), (1440, 900, "pc")):
+                try:
+                    giro(b, w, h, n)
+                except Exception as e:
+                    difetti.append(f"{n}: il giro si è fermato dopo «{ULTIMO[0]}»: {str(e).splitlines()[0][:200]}")
+            b.close()
+    finally:
+        srv.terminate()
+    if difetti:
+        print("DIFETTI:")
+        for d in difetti:
+            print(" -", d)
+        sys.exit(1)
+    print("giro completo su telefono, iPad e PC: nessun difetto")
+
+
+if __name__ == "__main__":
+    main()
