@@ -1,5 +1,6 @@
 name: Pulizia dei rami già pubblicati
-# Toglie da solo i rami claude/... che non hanno più nessun cambiamento fuori da main (tutto già pubblicato):
+# Toglie da solo i rami claude/... che non hanno più nessun cambiamento fuori da main (tutto già pubblicato), passando dal
+# cestino (etichetta cestino/AAAA-MM-GG/<ramo> per 7 giorni, poi cancellata: Stefano 2/12/2026 21:15):
 # Stefano non deve più cancellarli a mano (sì di Stefano 22/11/2026 17:22). Un ramo con anche un solo cambiamento
 # non su main resta; se GitHub non risponde il ramo resta. Lancio a mano con togli=no: elenca soltanto.
 on:
@@ -22,6 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
       - name: Rami claude/ già interi su main
         env:
           GH_TOKEN: ${{ github.token }}
@@ -33,9 +37,21 @@ jobs:
           nomi=$(gh api "repos/$R/branches" --paginate -q '.[].name') || { echo "elenco dei rami non letto: non tolgo niente"; exit 0; }
           for b in $(echo "$nomi" | grep '^claude/' || true); do
             avanti=$(gh api "repos/$R/compare/main...$b" -q '.ahead_by' 2>/dev/null || echo errore)
+            # 2/12/2026: anche i rami superati per decisione di Stefano, scritti in .github/rami-superati.txt
+            # («ramo | motivo con la frase di Stefano»): finiscono nel cestino anche se non sono su main
+            if [ -f .github/rami-superati.txt ] && grep -v '^#' .github/rami-superati.txt | grep -q "^$b *|.*Stefano"; then
+              echo "SUPERATO (deciso da Stefano): $b"; avanti=0
+            fi
             if [ "$avanti" = "0" ]; then
               if [ "$TOGLI" = "si" ]; then
-                gh api -X DELETE "repos/$R/git/refs/heads/$b" >/dev/null && { echo "TOLTO: $b"; tolti=$((tolti+1)); } || echo "non riuscito: $b"
+                # 2/12/2026 (Stefano 21:15 «mettilo in un contenitore per una settimana»): prima l'etichetta del cestino
+                # cestino/AAAA-MM-GG/<ramo> col lavoro del ramo, poi il ramo si toglie; senza etichetta il ramo resta
+                sha=$(gh api "repos/$R/branches/$b" -q '.commit.sha' 2>/dev/null || true)
+                if [ -n "$sha" ] && gh api -X POST "repos/$R/git/refs" -f ref="refs/tags/cestino/$(date -u +%F)/$b" -f sha="$sha" >/dev/null; then
+                  gh api -X DELETE "repos/$R/git/refs/heads/$b" >/dev/null && { echo "NEL CESTINO: $b (cestino/$(date -u +%F)/$b)"; tolti=$((tolti+1)); } || echo "non riuscito: $b"
+                else
+                  echo "RESTA: $b (etichetta del cestino non salvata)"
+                fi
               else
                 echo "DA TOGLIERE (prova, non tolto): $b"
               fi
@@ -44,3 +60,14 @@ jobs:
             fi
           done
           echo "rami tolti: $tolti"
+          # 2/12/2026: dopo una settimana il cestino si svuota davvero (strumenti/cestino.py nel privato, stessa regola)
+          if [ "$TOGLI" = "si" ]; then
+            for ref in $(gh api "repos/$R/git/matching-refs/tags/cestino/" -q '.[].ref' 2>/dev/null || true); do
+              d=$(echo "$ref" | sed -n 's#^refs/tags/cestino/\([0-9-]\{10\}\)/.*#\1#p')
+              [ -n "$d" ] || continue
+              giorni=$(( ( $(date -u +%s) - $(date -u -d "$d" +%s) ) / 86400 ))
+              if [ "$giorni" -ge 7 ]; then
+                gh api -X DELETE "repos/$R/git/${ref#refs/}" >/dev/null && echo "CESTINO SVUOTATO: ${ref#refs/tags/}" || echo "non svuotato: $ref"
+              fi
+            done
+          fi
