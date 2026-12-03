@@ -27,10 +27,16 @@ USCITA = os.path.join(RADICE, "scorri", "index.html")
 # (tinta fra 25° e 58°, non grigio) diventa il corrispondente del tema con la stessa luminosità; bianchi, neri, grigi,
 # il blu della posizione e i colori di Places, Events e Dishes restano come sono.
 import colorsys
-TEMI = {"oliva": (76, 0.62)}   # tinta di arrivo in gradi, quanto si tiene della saturazione
+BLU_SEMPRE = {(0xd8,0xbb,0x78),(0xb9,0x96,0x5a)}   # il riquadro col numero dell'elenco: tutto blu
+ORO_GIOIELLO = {(0xa6,0x7c,0x2a),(0xd9,0xb3,0x5c),(0xc7,0x9a,0x3c),(0xb8,0x89,0x2f)}   # i fondi scuri delle medaglie
+TEMI = {"oliva": (76, 0.62), "blunotte": (216, 0.55)}   # tinta di arrivo in gradi, quanto si tiene della saturazione
+# Blu notte e oro (Stefano 3/12 19:49): superfici e pulsanti blu notte, ma l'oro resta dove fa da gioiello: medaglie, anni,
+# piccoli tocchi chiari (dorati chiari e accesi: luminosità oltre 0,62 e saturazione oltre 0,45)
 def _nuovo(r, g, b, t):
     h, l, sa = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
     if sa < 0.10 or not (25 / 360 <= h <= 58 / 360): return None
+    if t == "blunotte" and l > 0.62 and sa > 0.45 and l < 0.93 and (r, g, b) not in BLU_SEMPRE: return None
+    if t == "blunotte" and (r, g, b) in ORO_GIOIELLO: return None
     tinta, fs = TEMI[t]
     h2 = (tinta + (h * 360 - 40) * 0.35) / 360
     r2, g2, b2 = colorsys.hls_to_rgb(h2, l, sa * fs)
