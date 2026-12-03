@@ -1441,6 +1441,9 @@ function rigaGuida(code,anno,url,sotto,nome){const n=nome||corto(code);
    «Pagina» apre una pagina del locale nuova, chiara e ordinata, con tutte le cose della scheda della guida: Mappa, Foto, Menu,
    Prenota, Sito, Salva, WhatsApp; le guide e gli articoli raggruppati, con l'anno; da vedere qui vicino; Precedente/Successivo. */
 let PAGL=null;
+/* v25 (super verifica, 3/12 19:06): il sito del locale senza codici di tracciamento (utm_…, gclid, fbclid: alcuni arrivano da Google) */
+function urlSito(w){let u=/^https?:\/\//i.test(w)?w:"https://"+w.replace(/^\/+/,"");
+  try{const q=new URL(u);[...q.searchParams.keys()].forEach(function(k){if(/^(utm_|gclid$|fbclid$|gbraid$|wbraid$)/i.test(k))q.searchParams.delete(k)});u=q.toString()}catch(e){}return u}
 /* v23 (Stefano 3/12 18:17: «dov'è il tasto per leggere in modo accurato la descrizione di ogni guida e la sua filosofia?
    Va assolutamente messo, un bottoncino, un tondo»): un tondo «i» apre «Come lavorano le guide» (GF, copiato dalla guida):
    nella riga delle guide in alto, nei riquadri «Guide e articoli», nella scheda del locale e accanto a ogni guida nei pesi */
@@ -1485,7 +1488,7 @@ function apriPagina(x,lista){PAGL={x:x,l:lista||[x]};const P=document.getElement
   P.querySelectorAll(".pgaltro").forEach(function(b){b.onclick=function(){apriPagina(altri[+b.dataset.j],altri)}});
   caricaRiga(x).then(function(d){if(!d||PAGL.x!==x)return;const f=d[0]||[],w=d[1],ind=d[4],mz=d[5]||[];
     if(ind)document.getElementById("pgind").textContent=ind;
-    if(w){const a=P.querySelector(".pgsito");a.href=/^https?:\/\//i.test(w)?w:"https://"+w.replace(/^\/+/,"");a.hidden=false}
+    if(w){const a=P.querySelector(".pgsito");a.href=urlSito(w);a.hidden=false}
     if(/^https?:/i.test(mz[0]||""))P.querySelector(".pgmenu").href=mz[0];
     if(mz[1]){const pl=document.getElementById("pgpill");pl.insertAdjacentHTML("afterbegin","<i>"+esc(mz[1])+"</i>")}
     if(/^https?:/i.test(mz[2]||""))P.querySelector(".pgfoto").href=mz[2];
@@ -1500,7 +1503,7 @@ function corto(g){const n=(LEG[g]&&LEG[g][0])||g;return n.replace(/^Gambero Ross
 function completa(el,x){const d=det(x);if(!d)return;const f=d[0]||[],w=d[1],ind=d[4],mz=d[5];
   if(ind){const s=el.querySelector(".ind");if(s)s.textContent=ind}
   if(mz&&mz[1]){const p=el.querySelector(".fascia");if(p){p.textContent=mz[1];p.title="fascia di prezzo";p.hidden=false}}
-  if(w){const a=el.querySelector(".sito");if(a){a.href=/^https?:\/\//i.test(w)?w:"https://"+w.replace(/^\/+/,"");a.hidden=false}}
+  if(w){const a=el.querySelector(".sito");if(a){a.href=urlSito(w);a.hidden=false}}
   if(mz&&/^(https?:|tel:|mailto:)/i.test(mz[3]||"")){const a=el.querySelector(".prenS");if(a){a.href=mz[3];if(!/^https?:/i.test(mz[3]))a.removeAttribute("target")}}
   const gl=el.querySelector(".glist"),sv=schedaVera(x),fs=fontiOrd(f),visti={};
   if(gl&&fs.length){gl.innerHTML=fs.filter(function(t){const k=nomeFonte(t)+"|"+annoDi(t);if(visti[k])return false;return visti[k]=1}).slice(0,30).map(function(t){
