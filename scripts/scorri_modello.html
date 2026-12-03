@@ -803,6 +803,16 @@ header .filtri .chip.info{min-width:0;background:#fbf6ec!important}header .filtr
 .mtorna{position:absolute;z-index:600;left:12px;top:calc(var(--altoP,118px) + 12px);display:flex;align-items:center;gap:6px;padding:12px 18px;border-radius:999px;
  background:#1f1812;color:#fff;font-size:15.5px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 body.mappagrande .mtorna{top:calc(14px + env(safe-area-inset-top))}
+/* v32 (Stefano 3/12 23:06): con la mappa a tutto schermo, una linguetta piccola in fondo fa ricomparire e sparire i menu */
+.mmenu{display:none}
+body.mappagrande .mmenu{display:flex;position:absolute;z-index:600;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));height:24px;padding:0 11px 0 8px;gap:4px;align-items:center;border:0;border-radius:12px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 1px 3px rgba(0,0,0,.16);color:#4a4540;font:600 11px/1 system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;opacity:.85}
+body.mappagrande .mmenu:hover{opacity:1}
+.mmenu svg{width:13px;height:13px;transition:transform .2s}
+body.mappagrande.menuvisti .mmenu svg{transform:rotate(180deg)}
+body.mappagrande.menuvisti header{display:block!important}
+body.mappagrande.menuvisti nav.basso{display:flex!important;transform:none!important}
+body.mappagrande.menuvisti .mtondi,body.mappagrande.menuvisti .mtorna{top:calc(var(--altoP,118px) + 12px)}
+@media (max-width:1099px){body.mappagrande.menuvisti .mmenu{bottom:calc(var(--basso) + 12px + env(safe-area-inset-bottom))}}
 button.pb{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .sag .conf{stroke-width:1.6px}.sag.grande .conf{stroke-width:3px;fill-opacity:.12}
 /* v31 — icone con tinte tenui per tipo, solo con i temi che lo chiedono (body.ic-colore). Mai sulle etichette scelte né sulle schede scure. */
@@ -1769,17 +1779,18 @@ function vistaMappa(){
   if(carta_&&document.getElementById("carta")&&!fuoco)return disegnaPunti(false);
   if(carta_){try{carta_.remove()}catch(e){}carta_=null}
   stato.mt="";
-  V.innerHTML='<div id="carta"></div><div class="mtondi"><button id="mgrande" aria-label="Mappa a tutto schermo" title="Mappa a tutto schermo">'+IC_GRANDE+'</button><button id="mpiu" aria-label="Avvicina">+</button><button id="mmeno" aria-label="Allontana">−</button><button class="vicino" id="vicino" aria-label="Dove sono" title="Dove sono">'+ico("vicino")+"</button></div>"+(RIT?'<button class="mtorna" id="mtorna">‹ Torna alla scheda</button>':"");
+  V.innerHTML='<div id="carta"></div><button class="mmenu" id="mmenu" aria-label="Mostra i menu" title="Mostra o nascondi i menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>menu</button><div class="mtondi"><button id="mgrande" aria-label="Mappa a tutto schermo" title="Mappa a tutto schermo">'+IC_GRANDE+'</button><button id="mpiu" aria-label="Avvicina">+</button><button id="mmeno" aria-label="Allontana">−</button><button class="vicino" id="vicino" aria-label="Dove sono" title="Dove sono">'+ico("vicino")+"</button></div>"+(RIT?'<button class="mtorna" id="mtorna">‹ Torna alla scheda</button>':"");
   if(!window.L){V.innerHTML='<div class="pagina"><p>La mappa non si è caricata.</p></div>';return}
   carta_=window.L.map("carta",{zoomControl:false,preferCanvas:true}).setView([42.5,12.5],6);
   window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(carta_);
   strato=window.L.markerClusterGroup?window.L.markerClusterGroup({chunkedLoading:true,showCoverageOnHover:false,maxClusterRadius:50}):window.L.layerGroup();strato.addTo(carta_);
   carta_.on("popupopen",function(e){const el=e.popup.getElement();const b=el.querySelector("button[data-com]");if(b)b.onclick=function(){const k=b.dataset.com.split("|");apriComune(k[0],k[1])};
     const s=el.querySelector("button[data-i]");if(s)s.onclick=function(){const x=L[+s.dataset.i];vistaScorri([x],0)}});
-  const mt=document.getElementById("mtorna");if(mt)mt.onclick=function(){const r=RIT;RIT=null;document.body.classList.remove("mappagrande");stato.vista=r.v&&r.v!=="mappa"?r.v:"elenco";tutto();
+  const mt=document.getElementById("mtorna");if(mt)mt.onclick=function(){const r=RIT;RIT=null;document.body.classList.remove("mappagrande","menuvisti");stato.vista=r.v&&r.v!=="mappa"?r.v:"elenco";tutto();
     if(r.s)vistaScorri(r.s.l,r.s.i,r.s.o,r.s.f);if(r.t==="p")apriPagina(r.x,r.l)};
   document.getElementById("mpiu").onclick=function(){carta_.zoomIn()};document.getElementById("mmeno").onclick=function(){carta_.zoomOut()};
-  document.getElementById("mgrande").onclick=function(){const c=carta_.getCenter(),z=carta_.getZoom(),on=document.body.classList.toggle("mappagrande");this.innerHTML=on?IC_PICCOLA:IC_GRANDE;setTimeout(function(){carta_.invalidateSize({pan:false});carta_.setView(c,z,{animate:false})},60)};
+  document.getElementById("mmenu").onclick=function(){const on=document.body.classList.toggle("menuvisti");this.setAttribute("aria-label",on?"Nascondi i menu":"Mostra i menu")};
+  document.getElementById("mgrande").onclick=function(){const c=carta_.getCenter(),z=carta_.getZoom(),on=document.body.classList.toggle("mappagrande");document.body.classList.remove("menuvisti");this.innerHTML=on?IC_PICCOLA:IC_GRANDE;setTimeout(function(){carta_.invalidateSize({pan:false});carta_.setView(c,z,{animate:false})},60)};
   document.getElementById("vicino").onclick=function(){
     if(!navigator.geolocation)return avvisoM("Questo dispositivo non dà la posizione.");
     navigator.geolocation.getCurrentPosition(function(p){const q=[p.coords.latitude,p.coords.longitude];
@@ -1821,7 +1832,7 @@ function vistaCerca(){
 /* ---------- tutto insieme ---------- */
 function segnaBasso(){document.querySelectorAll("nav.basso button").forEach(function(b){b.classList.toggle("on",b.dataset.v===stato.vista||(stato.vista==="luogo"&&b.dataset.v==="luoghi"))})}
 function disegnaTesta(){usaSez();ULT=elenco();document.getElementById("cittab").textContent=etichettaArea()+" ▾";disegnaSezioni();disegnaTemi();disegnaDove();disegnaFiltri();segnaBasso()}
-function tutto(){if(stato.vista!=="mappa"){document.body.classList.remove("mappagrande");RIT=null}
+function tutto(){if(stato.vista!=="mappa"){document.body.classList.remove("mappagrande","menuvisti");RIT=null}
   compatta(false);SC_EL=null;
   disegnaTesta();
   document.body.classList.toggle("inluogo",stato.vista==="luogo");

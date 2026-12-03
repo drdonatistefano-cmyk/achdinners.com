@@ -403,6 +403,25 @@ def giro(b, w, h, nome):
     pg.wait_for_timeout(500)
     if pg.evaluate("document.querySelector('header').offsetHeight") != 0 or pg.evaluate("Math.round(document.getElementById('carta').getBoundingClientRect().top)") > 2:
         difetti.append(f"{nome}: «tutto schermo» non ingrandisce la mappa")
+    # v32 (Stefano 3/12 23:06): a tutto schermo una linguetta piccola in fondo fa ricomparire e sparire i menu
+    lg = pg.evaluate("(function(){const b=document.getElementById('mmenu');if(!b)return null;const r=b.getBoundingClientRect();return [r.width,r.height,Math.round(innerHeight-r.bottom)]})()")
+    if not lg or lg[0] == 0 or lg[1] > 30 or lg[0] > 90 or lg[2] > 60:
+        difetti.append(f"{nome}: a tutto schermo manca la linguetta dei menu in fondo, piccola ({lg})")
+    else:
+        pg.locator("#mmenu").click(); pg.wait_for_timeout(300)
+        if pg.evaluate("document.querySelector('header').offsetHeight") == 0 or not pg.evaluate("document.querySelector('nav.basso').offsetWidth"):
+            difetti.append(f"{nome}: la linguetta non fa ricomparire i menu")
+        if pg.evaluate("Math.round(document.getElementById('carta').getBoundingClientRect().top)") > 2:
+            difetti.append(f"{nome}: con i menu la mappa non resta a tutto schermo")
+        pg.locator("#mmenu").click(); pg.wait_for_timeout(300)
+        if pg.evaluate("document.querySelector('header').offsetHeight") != 0:
+            difetti.append(f"{nome}: la linguetta non fa sparire di nuovo i menu")
+        pg.locator("#mmenu").click(); pg.wait_for_timeout(200)
+    pg.locator("#mgrande").click()
+    pg.wait_for_timeout(200)
+    if pg.evaluate("document.body.classList.contains('menuvisti')") or pg.locator("#mmenu").is_visible():
+        difetti.append(f"{nome}: uscendo dal tutto schermo la linguetta o i menu restano accesi")
+    pg.locator("#mgrande").click()
     pg.locator("#mgrande").click()
     pg.wait_for_timeout(500)
     dopo = pg.evaluate("[P.carta.getCenter().lat,P.carta.getCenter().lng,P.carta.getZoom()]")
