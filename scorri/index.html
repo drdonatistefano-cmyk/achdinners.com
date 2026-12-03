@@ -389,6 +389,8 @@ nav.basso{transition:transform .25s ease}
 @media (min-width:1100px){.tgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.luoghi-pag{padding:20px 28px 60px}.elenco-pag>.tgrid{grid-column:1/-1}}
 .elenco-pag .tgrid,.elenco-pag>.testa,.elenco-pag>.agnota{grid-column:1/-1}
 .aguide{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.aguide a{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:750;color:var(--ink);text-decoration:none;background:rgba(255,255,255,.92);border-radius:999px;padding:3px 11px 3px 3px}.aguide svg{width:24px;height:24px}
+.carta.area .sfondo::after{background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.08) 50%,rgba(0,0,0,.22))!important}
+.carta.area .testo{text-shadow:0 1px 4px rgba(0,0,0,.35)}
 .carta.area .mlist i{font-family:var(--serif);font-weight:800;color:#fff;background:rgba(255,255,255,.2);border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
 /* filtri moderni (Stefano 3/12 10:47: «i filtri con le icone in modo moderno, stile TikTok, chiaro»): pillole piene, senza
    bordi, la scelta in nero; icone a sinistra */
@@ -459,6 +461,25 @@ nav.basso{transition:transform .25s ease}
 .astat{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}.astat span{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 10px}.astat b{font-weight:800}
 .carta .mlist li small{font-weight:600}
 @media (min-width:700px){.pres{font-size:17.5px}}
+/* Stefano 3/12 11:42: filtri attivi in oro, non attivi bianchi */
+.chip{background:#fff!important;border:1px solid var(--line)!important;color:var(--ink)}
+.chip.on,.dove .menu.on,.tempo .chip.on,.filtrib.on{background:var(--terra)!important;border-color:var(--terra)!important;color:#fff!important}
+.chip.on small{color:rgba(255,255,255,.8)!important}
+.tempo .chip{background:none!important;border-color:transparent!important}
+.dove .menu.on .x{background:#fff;color:var(--terra-ink)}
+.filtrib{background:#fff!important;color:var(--ink)!important;border-color:var(--line)!important}.filtrib .nb{background:var(--terra);color:#fff}
+.filtrib.on .nb{background:#fff;color:var(--terra-ink)}
+.sezioni .agg.on{background:var(--terra);border-color:var(--terra)}
+.mrow.on .mck{border-color:var(--terra);background-color:var(--terra)}.mrow.on{background:#fbf3e2}
+.mtab button.on{color:var(--terra-ink);border-bottom-color:var(--terra)}.ltab button.on{color:var(--terra-ink);border-bottom-color:var(--terra)}
+/* riquadri dei luoghi chiari */
+.tile{color:var(--ink)!important;border:1px solid #e6d8bd}
+.tile::after{background:none!important}
+.tic{color:var(--terra)}.tnum{color:var(--terra-ink)}.tnum b{color:var(--terra)}
+.tnome{text-shadow:none!important;color:var(--ink)}.tsub{color:var(--mute);opacity:1!important}.tvis{color:var(--terra-ink)}.tvis svg{fill:var(--terra)!important}
+.hero{color:var(--ink)!important;border:1px solid #e6d8bd;box-shadow:0 2px 10px rgba(60,40,20,.08)!important}
+.hero .archi path{stroke:var(--terra)}.hero .archi{opacity:.12!important}.hero .ltipo{color:var(--terra)}
+.hero .lnum span{background:#fff;border:1px solid var(--line);color:var(--ink)}.hero .lazioni button{background:#fff;color:var(--ink);border:1px solid var(--line)}.hero .lazioni .lpr{background:var(--terra);color:#fff;border-color:var(--terra)}
 /* gruppi della mappa nei colori della guida */
 .marker-cluster{background:rgba(154,100,0,.22);border-radius:50%}
 .marker-cluster div{width:30px;height:30px;margin:5px;border-radius:50%;background:#9a6400;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--sans);box-shadow:0 1px 4px rgba(0,0,0,.3)}
@@ -831,7 +852,10 @@ const LIVI={1:LIV[3],2:LIV[2],3:LIV[1],4:LIV[0],5:[5,"Aree",ico("mondo"),"Area"]
 const PAL=["#8a6d1f","#7a5c17","#957633","#6e5418","#a08436","#5e4a1c","#84693a","#735e2e"];   // solo toni d'oro (Stefano 3/12 11:13)
 function colG(k){let h=7;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;return PAL[Math.abs(h)%PAL.length]}
 function sottoG(o){if(o.lv===4)return AGAREA[o.k]||"";if(o.lv===2)return D.regp[o.k]||"";if(o.lv===3)return regioneZona(o.t).slice(0,2).join(" · ");if(o.lv===1){const p=o.k.split("|")[0];return D.provn[p]||p}return ""}
-function tile(o,i){return '<button class="tile" data-i="'+i+'" style="background:'+sfondo(colG(o.k))+'"><span class="tic">'+LIVI[o.lv][2]+'</span><span class="tnum"><b>'+fmt(o.s)+'</b>segnalati</span>'+
+/* Stefano 3/12 11:42: «nei luoghi toglierei quell'oro molto pesante: qualcosa di più chiaro, molto più sobrio, una sfumatura in più» */
+const PALC=[["#fbf6ec","#efe2c6"],["#f8f1e4","#e8d8b8"],["#fbf5ea","#eadcc3"],["#f7f0e6","#e3d4bb"],["#faf3e6","#ecdcbc"],["#f6efe2","#e6d6b6"]];
+function chiaro(k){let h=7;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;const c=PALC[Math.abs(h)%PALC.length];return "linear-gradient(160deg,"+c[0]+" 0%,"+c[1]+" 100%)"}
+function tile(o,i){return '<button class="tile" data-i="'+i+'" style="background:'+chiaro(o.k)+'"><span class="tic">'+LIVI[o.lv][2]+'</span><span class="tnum"><b>'+fmt(o.s)+'</b>segnalati</span>'+
   '<span class="tbase"><span class="tnome">'+esc(o.lv===1?o.t.replace(/ \(\w\w\)$/,""):o.t)+'</span><span class="tsub">'+esc(sottoG(o))+'</span><span class="tvis"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'+fmt(o.n)+"</span></span></button>"}
 function griglia(V,v,lv,testa,piu){const fino=Math.min(v.length,stato.mostraL||60);
   let h=testa+'<div class="tgrid">'+v.slice(0,fino).map(tile).join("")+"</div>";
@@ -844,7 +868,7 @@ function vistaLuoghi(){
   const V=document.getElementById("vista"),lv=stato.livL||4,v=gruppiLv(lv,ULT),sez=SEZ.find(function(s){return s.k===stato.sez});
   let nseg=0;ULT.forEach(function(x){if(x.s>0)nseg++});
   const area=etichettaArea(),dentro=area!=="Italia";
-  let h='<div class="hero" style="background:'+sfondo("#8a6d1f")+'">'+ARCHI+'<div class="ltipo">'+(dentro?"Sei dentro a":"Si parte da")+'</div><h2>'+esc(dentro?area:"Italia")+"</h2>"+
+  let h='<div class="hero" style="background:linear-gradient(160deg,#fbf6ec 0%,#efe2c6 100%)">'+ARCHI+'<div class="ltipo">'+(dentro?"Sei dentro a":"Si parte da")+'</div><h2>'+esc(dentro?area:"Italia")+"</h2>"+
     '<div class="lnum"><span><b>'+fmt(ULT.length)+"</b> "+sez.nome.toLowerCase()+"</span><span>"+ico("premio")+" <b>"+fmt(nseg)+"</b> segnalati</span></div>"+
     '<div class="lazioni"><button class="lpr" id="hscorri">▶ Scorri i locali</button><button id="haree">▶ Scorri le '+LIVI[lv][1].toLowerCase()+"</button>"+(dentro?'<button id="hitalia">‹ Tutta l\'Italia</button>':"")+"</div></div>";
   h+='<nav class="ltab" role="tablist">'+LIV.map(function(l){const n=l[0]===lv?v.length:null;return '<button role="tab" class="'+(l[0]===lv?"on":"")+'" data-lv="'+l[0]+'"><span>'+l[2]+"</span>"+l[1]+(n!==null?" <small>"+fmt(n)+"</small>":"")+"</button>"}).join("")+"</nav>";
@@ -867,11 +891,13 @@ function testoArea(o,c){const nome=o.lv===1?o.t.replace(/ \(\w\w\)$/,""):o.t,pre
   if(c.fam.length)s+=" Le guide più presenti: "+elencoE(c.fam.map(function(f){return ETIF(f[0])+" ("+fmt(f[1])+")"}))+".";
   if(o.top[0])s+=" In testa per «"+temaCorto()+"» c'è "+o.top[0].n+(o.lv>1?", a "+o.top[0].c:"")+".";
   return s}
+function sfondoArea(k){let h=7;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;const t=["#c2a66c","#b89d68","#c8ad78","#b39762","#bfa574"][Math.abs(h)%5];
+  return "linear-gradient(170deg,"+t+" 0%,#9a8256 40%,#76633f 75%,#5c4d33 100%)"}
 function cartaArea(o){
   const el=document.createElement("section");el.className="carta area";el._o=o;const L4=LIVI[o.lv];
   const top=o.top.slice(0,8),gl=altreGuide(o),sub=sottoG(o),c=contaArea(o);
   const st=[[c.ost,"vino","osterie e trattorie"],[c.alta,"stella","alta cucina"],[c.sto,"colonna","storici"],[c.cha,"scintilla","con charme"],[c.mare,"onda","sul mare"]].filter(function(v){return v[0]>0});
-  el.innerHTML='<div class="sfondo" style="background:'+sfondo(colG(o.k))+'"></div>'+ARCHI+TIMBRO+
+  el.innerHTML='<div class="sfondo" style="background:'+sfondoArea(o.k)+'"></div>'+ARCHI+TIMBRO+
     '<div class="testo"><span class="genere">'+L4[2]+" "+L4[3]+(sub?" · "+esc(sub):"")+"</span><h2>"+esc(o.lv===1?o.t.replace(/ \(\w\w\)$/,""):o.t)+"</h2>"+
     '<p class="pres">'+esc(testoArea(o,c))+"</p>"+
     '<div class="menz"><div class="mpos"><span>segnalati</span><b>'+fmt(o.s)+'</b><span>su '+fmt(o.n)+'</span></div><div class="mdx"><div class="mtit">'+(top.length?"In testa · "+esc(temaCorto()):"Nessun locale segnalato")+"</div>"+
