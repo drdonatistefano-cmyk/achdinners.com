@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Prova del prototipo «Scorri» di Dinners: numeri e classifiche UGUALI alla guida vera (MODELLO-SCORRI 2.7 e 5.4-5.5).
+
+Apre la guida (index.html) e il prototipo (scorri/index.html) uno accanto all'altro, con la memoria del telefono vuota, e
+confronta: i numeri delle schede Ristoranti e Pizzerie; i primi 30 locali di ogni tema (Ristoranti e Pizzerie); il numero dei
+locali con alcuni filtri (solo segnalati, storici, una regione, una provincia, una famiglia di guide, una ricerca).
+Controlla anche che le regole copiate dalla guida siano ancora uguali parola per parola (se la guida cambia, si rilancia
+scripts/scorri_dinners.py) e che ogni link interno porti a un file che esiste.
+
+uso: python3 scripts/prova_scorri.py          (serve Playwright e Chrome; apre un server locale sulla porta 8797)
+Esce con 1 se qualcosa non torna."""
+import os
+import re
+import subprocess
+import sys
+import time
+
+RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PORTA = 8797
+B = f"http://localhost:{PORTA}"
+difetti = []
+
+
+def num(t):
+    m = re.search(r"([\d.]+)", t or "")
+    return int(m.group(1).replace(".", "")) if m else None
+
+
+def nomi_guida(pg, n=30):
+    return pg.evaluate(f"ULT.slice(0,{n}).map(x=>x.n)")
+
+
+def nomi_proto(pg, n=30):
+    return pg.evaluate(f"P.ULT.slice(0,{n}).map(x=>x.n)")
+
+
+def main():
+    # 1) le regole copiate sono ancora uguali alla guida?
+    prima = open(os.path.join(RADICE, "scorri", "index.html"), encoding="utf-8").read()
+    subprocess.run([sys.executable, os.path.join(RADICE, "scripts", "scorri_dinners.py")], check=True, stdout=subprocess.DEVNULL)
+    dopo = open(os.path.join(RADICE, "scorri", "index.html"), encoding="utf-8").read()
+    if prima != dopo:
+        difetti.append("scorri/index.html non era aggiornato alla guida: rifatto adesso, ricontrolla e rifai il commit")
+    srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORTA)], cwd=RADICE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(1)
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            exe = "/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None
+            b = p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
+            cg, cp = b.new_context(viewport={"width": 1280, "height": 900}), b.new_context(viewport={"width": 390, "height": 844})
+            g, s = cg.new_page(), cp.new_page()
+            err = []
+            for pg, nome in ((g, "guida"), (s, "prototipo")):
+                pg.on("pageerror", lambda e, nome=nome: err.append(f"{nome}: {e}"))
+            g.goto(B + "/index.html#ristoranti")
+            g.wait_for_function("typeof NOMIOK!=='undefined'&&NOMIOK&&!!RN&&L.length>40000", timeout=90000)
+            s.goto(B + "/scorri/index.html")
+            s.wait_for_selector("#carica", state="detached", timeout=90000)
+            # 2) numeri delle schede
+            for sez, idg in (("rico", "n-rico"), ("piz", "n-piz")):
+                ng = num(g.inner_text("#" + idg))
+                np_ = s.evaluate(f"P.ordinatiSez('{sez}').length")
+                if ng != np_:
+                    difetti.append(f"{sez}: guida {ng}, prototipo {np_}")
+            # 3) i primi 30 di ogni tema, Ristoranti e Pizzerie
+            for sez, hash_ in (("rico", "#ristoranti"), ("piz", "#pizzerie")):
+                g.evaluate(f"location.hash='{hash_}'")
+                g.wait_for_timeout(1200)
+                s.evaluate(f"P.stato.sez='{sez}';P.stato.f={{}};P.usaSez();P.tutto()")
+                temi = s.evaluate("P.PP_PROF.map(p=>p[0])")
+                for i, t in enumerate(temi):
+                    g.evaluate(f"PP.prof={i};PP.W={{...PP_PROF[{i}][1]}};ppRicalcola();draw()")
+                    s.evaluate(f"P.scegliTema({i});P.tutto()")
+                    a, c = nomi_guida(g), nomi_proto(s)
+                    if a != c:
+                        k = next((j for j in range(min(len(a), len(c))) if a[j] != c[j]), min(len(a), len(c)))
+                        difetti.append(f"{sez} · {t}: classifica diversa dal posto {k + 1} (guida {a[k:k + 2]}, prototipo {c[k:k + 2]})")
+                    ng, np_ = g.evaluate("ULT.length"), s.evaluate("P.ULT.length")
+                    if ng != np_:
+                        difetti.append(f"{sez} · {t}: {ng} locali nella guida, {np_} nel prototipo")
+                g.evaluate("PP.prof=0;PP.W={...PP_PROF[0][1]};ppRicalcola();draw()")
+                s.evaluate("P.scegliTema(0);P.tutto()")
+            # 4) filtri: stessi numeri
+            g.evaluate("location.hash='#ristoranti'")
+            g.wait_for_timeout(1000)
+            s.evaluate("P.stato.sez='rico';P.usaSez();P.tutto()")
+            prove = [
+                ("solo segnalati", "$('c-cit').checked=true", "stato.f.segni=['🏅 Solo segnalati']"),
+                ("storici", "$('c-sto').checked=true", "stato.f.segni=['🏛️ Storici']"),
+                ("con charme e sito", "$('c-cha').checked=true;$('c-sito').checked=true", "stato.f.segni=['✨ Con charme','🔗 Con sito']"),
+                ("Emilia-Romagna", "SEL['f-reg'].add('Emilia-Romagna');cascata()", "stato.f.reg=['Emilia-Romagna']"),
+                ("provincia di Bologna", "SEL['f-prov'].add('BO');cascata()", "stato.f.prov=['Bologna']"),
+                ("Stelle Michelin", "SEL['f-ric'].add('Stelle Michelin')", "stato.f.fam=['Stelle Michelin']"),
+                ("cucina Pesce in Sicilia", "SEL['f-cuc'].add('Pesce');SEL['f-reg'].add('Sicilia');cascata()", "stato.f.cu=['Pesce'];stato.f.reg=['Sicilia']"),
+                ("ricerca «trattoria bologna»", "S.q='trattoria bologna'", "stato.q='trattoria bologna'"),
+            ]
+            for nome, jg, js in prove:
+                g.evaluate("for(const k in SEL)SEL[k].clear();['c-cit','c-inf','c-cha','c-sto','c-sito'].forEach(i=>$(i).checked=false);S.q='';cascata()")
+                g.evaluate(jg + ";draw()")
+                s.evaluate("P.stato.f={};P.stato.q='';" + js.replace("stato.", "P.stato.") + ";P.tutto()")
+                ng, np_ = g.evaluate("ULT.length"), s.evaluate("P.ULT.length")
+                if ng != np_:
+                    difetti.append(f"filtro {nome}: guida {ng}, prototipo {np_}")
+                else:
+                    a, c = nomi_guida(g, 20), nomi_proto(s, 20)
+                    if a != c:
+                        difetti.append(f"filtro {nome}: stessi numeri ({ng}) ma ordine diverso")
+            # aggregatore: stessi gruppi della guida, livello per livello
+            g.evaluate("for(const k in SEL)SEL[k].clear();['c-cit','c-inf','c-cha','c-sto','c-sito'].forEach(i=>$(i).checked=false);S.q='';cascata();draw()")
+            s.evaluate("P.stato.f={};P.stato.q='';P.tutto()")
+            for lv in range(1, 6):
+                ng = g.evaluate(f"AGLV={lv};draw();agDraw();parseInt(document.querySelector('#count b').textContent.replace(/\\./g,''))")
+                np_ = s.evaluate(f"P.stato.ag={lv};P.tutto();P.gruppi().length")
+                if ng != np_:
+                    difetti.append(f"aggregatore livello {lv}: guida {ng} gruppi, prototipo {np_}")
+            g.evaluate("AGLV=0;draw();agDraw()")
+            s.evaluate("P.stato.ag=0;P.tutto()")
+            print(f"confrontati: 2 schede, {len(temi)} temi, {len(prove)} filtri, 5 livelli dell'aggregatore")
+            # 5) link interni del prototipo
+            # (si guarda l'elenco dei file del sito in git: la copia leggera non ha tutte le cartelle)
+            nel_sito = set(subprocess.run(["git", "ls-tree", "-r", "--name-only", "HEAD"], cwd=RADICE, capture_output=True, text=True).stdout.split())
+            s.evaluate("P.stato.f={};P.stato.q='';P.tutto()")
+            for h in s.evaluate("[...document.querySelectorAll('a')].map(a=>a.getAttribute('href'))"):
+                if not h:
+                    difetti.append("link vuoto nel prototipo")
+                elif not re.match(r"(https?:|mailto:|tel:|#)", h):
+                    pth = os.path.relpath(os.path.normpath(os.path.join(RADICE, "scorri", h.split("#")[0])), RADICE).replace(os.sep, "/")
+                    if pth == ".":
+                        pth = "index.html"
+                    if pth not in nel_sito and pth.rstrip("/") + "/index.html" not in nel_sito:
+                        difetti.append(f"link interno che non porta a niente: {h}")
+            difetti.extend(err)
+            b.close()
+    finally:
+        srv.terminate()
+    if difetti:
+        print("DIFETTI:")
+        for d in difetti:
+            print(" -", d)
+        sys.exit(1)
+    print("tutto uguale alla guida")
+
+
+if __name__ == "__main__":
+    main()
