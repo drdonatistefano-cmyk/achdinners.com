@@ -799,6 +799,11 @@ header .filtri .chip.info{min-width:0;background:#fbf6ec!important}header .filtr
 .gfc cite{display:block;font-style:normal;font-size:12px;margin-top:4px;color:var(--mute)}.gfc cite a{color:#8a6d1f}
 .gfc .gfd{margin-top:8px;font-size:13.5px;color:var(--mute)}
 .guidef{z-index:60}
+/* v24: ritorno dalla mappa, ben visibile */
+.mtorna{position:absolute;z-index:600;left:12px;top:calc(var(--altoP,118px) + 12px);display:flex;align-items:center;gap:6px;padding:12px 18px;border-radius:999px;
+ background:#1f1812;color:#fff;font-size:15.5px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+body.mappagrande .mtorna{top:calc(14px + env(safe-area-inset-top))}
+button.pb{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1461,7 +1466,7 @@ function apriPagina(x,lista){PAGL={x:x,l:lista||[x]};const P=document.getElement
    '<div class="pgcorpo"><div class="pghero"><span class="pgtipo">'+emDi(x)+" "+esc(t)+"</span><h1>"+esc(x.n)+segniNome(x)+"</h1>"+
    '<div class="pgdove">'+esc(x.c+" ("+x.p+")")+(x.cu&&x.cu!==t?" · "+esc(x.cu):"")+'</div><div class="pgind" id="pgind"></div>'+
    '<div class="pgmed">'+(x._sel?'<div class="pgmd"><b>'+fmt(x._sel)+"°</b><span>"+esc(temaCorto())+"</span></div>":"")+'<div><b>'+(x.s>0?(femm(x)?"Segnalata":"Segnalato"):ci?(femm(x)?"Citata":"Citato"):x.h?"Locale storico":"In elenco")+"</b><span>"+(ci?"da "+esc(ci):"nelle anagrafi aperte")+'</span><span class="pgpill" id="pgpill">'+(x.h?"<i>"+ico("colonna")+" Storico</i>":"")+(x.nst?"<i>"+ico("scintilla")+" Charme</i>":"")+"</span></div></div></div>"+
-   '<div class="pgaz">'+bott(strada(x),IC_AUTO,"Strada","pgauto")+bott(gm,L1+ICP.pin+L2,"Mappa")+bott(GQ(nomeQ(x),"&udm=2"),L1+'<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>'+L2,"Foto","pgfoto")+
+   '<div class="pgaz">'+bott(strada(x),IC_AUTO,"Strada","pgauto")+'<button class="pb pgmappa" type="button"><span>'+L1+ICP.pin+L2+"</span>Mappa</button>"+bott(GQ(nomeQ(x),"&udm=2"),L1+'<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>'+L2,"Foto","pgfoto")+
      bott(GQ(nomeQ(x)+" menu"),L1+'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/>'+L2,"Menu","pgmenu")+bott(prenotaLink(x),L1+'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/>'+L2,"Prenota","pgpren prim")+
      '<a class="pb pgsito" hidden target="_blank" rel="noopener noreferrer"><span>'+L1+ICP.link+L2+"</span>Sito</a>"+
      '<button class="pb pgsalva'+(eSalvato(x)?" on":"")+'"><span>'+L1+'<path d="M12 20s-7-4.4-9.3-8.8C1.2 8 3 4.5 6.4 4.5c2 0 3.3 1.1 4.1 2.2h3c.8-1.1 2.1-2.2 4.1-2.2 3.4 0 5.2 3.5 3.7 6.7C19 15.6 12 20 12 20z"/>'+L2+"</span>Salva</button>"+
@@ -1473,6 +1478,7 @@ function apriPagina(x,lista){PAGL={x:x,l:lista||[x]};const P=document.getElement
   P.scrollTop=0;
   P.querySelector(".pgx").onclick=chiudiPagina;
   P.querySelectorAll("[data-ginfo]").forEach(function(b){b.onclick=function(){apriGuide()}});
+  P.querySelector(".pgmappa").onclick=function(){mostraSuMappa(x)};
   P.querySelectorAll(".pgnav button").forEach(function(b){b.onclick=function(){const j=i+ +b.dataset.d;if(j>=0&&j<n)apriPagina(PAGL.l[j],PAGL.l)}});
   P.querySelector(".pgsalva").onclick=function(){this.classList.toggle("on",alternaSalvato(x))};
   const altri=ordinatiSez(x.pz?"piz":"rico").filter(function(y){return y.s>0&&y.c===x.c&&y.p===x.p&&y!==x}).slice(0,5);
@@ -1563,11 +1569,13 @@ const osserva=new IntersectionObserver(function(v){v.forEach(function(e){e.targe
    sul computer (schermo largo e mouse) un locale apre la sua scheda; un'area si apre come quando si tocca «Entra». */
 const SUL_PC=window.matchMedia("(min-width:1024px) and (pointer:fine)");
 window.SUL_PC_PROVA=function(){return SUL_PC.matches};
-function vistaScorri(lista,da,orig,fabbrica){fabbrica=fabbrica||carta;
+function vistaScorri(lista,da,orig,fabbrica){fabbrica=fabbrica||carta;document.getElementById("schermo")._lista=lista;document.getElementById("schermo")._fab=fabbrica;
   if(SUL_PC.matches&&!window.__scorriPC&&lista&&lista[da||0]){const x=lista[da||0];if(fabbrica===carta)return apriPagina(x,lista);if(fabbrica===cartaArea&&x.lv)return entraArea(x)}
   const V=document.getElementById("schermo");V.hidden=false;V._da=orig||"altro";
   V.innerHTML='<div id="flusso"></div><button class="chiudi" id="chiudi" aria-label="Torna all\'elenco">✕</button>';
   barraScorri(V);
+  /* v24: chi riapre lo scorrimento a metà (per esempio tornando dalla mappa) trova la barra già ritirata, come l'aveva lasciata */
+  if(da>0){const sb=document.getElementById("sbarra");if(sb&&!sb.classList.contains("chiusa")){sb.classList.add("ritirata");const t=sb.querySelector(".sbtog");if(t)t.innerHTML=IC_FILTRI+"Filtri"+(nFiltri()?" · "+nFiltri():"")}}
   document.getElementById("chiudi").onclick=chiudiScorri;
   if(matchMedia("(min-width:1100px)").matches){
     V.insertAdjacentHTML("beforeend",'<div class="frecce"><button id="su" aria-label="Precedente">↑</button><button id="giu" aria-label="Successivo">↓</button></div><div class="aiuto"><kbd>↑</kbd><kbd>↓</kbd> per scorrere · <kbd>Esc</kbd> per tornare</div>');
@@ -1683,7 +1691,13 @@ function vistaComune(){
 function tipoGruppo(x){return x.st==="Osteria e trattoria"?"Osterie e trattorie":x.st==="Alta cucina"?"Alta cucina":x.st==="Locanda"?"Locande":x.st==="Rifugio"?"Rifugi":x.st==="Sul mare"?"Sul mare":"Ristoranti"}
 /* ---------- Mappa: carta OpenStreetMap; cambiando filtro la mappa resta ferma ---------- */
 let carta_=null,strato=null,fuoco=null;
-function mostraSuMappa(x){chiudiScorri();fuoco=x;stato.vista="mappa";segnaBasso();document.body.classList.remove("inluogo");disegnaTesta();vistaMappa()}
+/* v24 (Stefano 3/12 18:44: «se clicco la mappa sulla scheda del ristorante non riesco a tornare indietro, mettere torna indietro
+   in modo visibile»): chi apre la mappa da una scheda la ritrova con «‹ Torna alla scheda», allo stesso locale */
+let RIT=null;
+function mostraSuMappa(x){const S=document.getElementById("schermo");
+  const sc=!S.hidden&&S._lista?{l:S._lista,i:Math.max(0,S._lista.indexOf(x)),o:S._da,f:S._fab}:null;
+  RIT=PAGL?{t:"p",x:PAGL.x,l:PAGL.l,s:sc,v:stato.vista}:sc?{t:"s",s:sc,v:stato.vista}:null;
+  if(PAGL)chiudiPagina();chiudiScorri();fuoco=x;stato.vista="mappa";segnaBasso();document.body.classList.remove("inluogo");disegnaTesta();vistaMappa()}
 function perMappa(){const l=fuoco?[fuoco]:ULT,n={"":l.length,s:0,h:0};l.forEach(function(x){if(x.s>0)n.s++;if(x.h||x.nst)n.h++});
   return {l:l.filter(function(x){return x.la!=null&&(!stato.mt||(stato.mt==="s"?x.s>0:(x.h||x.nst)))}),n:n}}
 const IC_GRANDE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
@@ -1693,13 +1707,15 @@ function vistaMappa(){
   if(carta_&&document.getElementById("carta")&&!fuoco)return disegnaPunti(false);
   if(carta_){try{carta_.remove()}catch(e){}carta_=null}
   stato.mt="";
-  V.innerHTML='<div id="carta"></div><div class="mtondi"><button id="mgrande" aria-label="Mappa a tutto schermo" title="Mappa a tutto schermo">'+IC_GRANDE+'</button><button id="mpiu" aria-label="Avvicina">+</button><button id="mmeno" aria-label="Allontana">−</button><button class="vicino" id="vicino" aria-label="Dove sono" title="Dove sono">'+ico("vicino")+"</button></div>";
+  V.innerHTML='<div id="carta"></div><div class="mtondi"><button id="mgrande" aria-label="Mappa a tutto schermo" title="Mappa a tutto schermo">'+IC_GRANDE+'</button><button id="mpiu" aria-label="Avvicina">+</button><button id="mmeno" aria-label="Allontana">−</button><button class="vicino" id="vicino" aria-label="Dove sono" title="Dove sono">'+ico("vicino")+"</button></div>"+(RIT?'<button class="mtorna" id="mtorna">‹ Torna alla scheda</button>':"");
   if(!window.L){V.innerHTML='<div class="pagina"><p>La mappa non si è caricata.</p></div>';return}
   carta_=window.L.map("carta",{zoomControl:false,preferCanvas:true}).setView([42.5,12.5],6);
   window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(carta_);
   strato=window.L.markerClusterGroup?window.L.markerClusterGroup({chunkedLoading:true,showCoverageOnHover:false,maxClusterRadius:50}):window.L.layerGroup();strato.addTo(carta_);
   carta_.on("popupopen",function(e){const el=e.popup.getElement();const b=el.querySelector("button[data-com]");if(b)b.onclick=function(){const k=b.dataset.com.split("|");apriComune(k[0],k[1])};
     const s=el.querySelector("button[data-i]");if(s)s.onclick=function(){const x=L[+s.dataset.i];vistaScorri([x],0)}});
+  const mt=document.getElementById("mtorna");if(mt)mt.onclick=function(){const r=RIT;RIT=null;document.body.classList.remove("mappagrande");stato.vista=r.v&&r.v!=="mappa"?r.v:"elenco";tutto();
+    if(r.s)vistaScorri(r.s.l,r.s.i,r.s.o,r.s.f);if(r.t==="p")apriPagina(r.x,r.l)};
   document.getElementById("mpiu").onclick=function(){carta_.zoomIn()};document.getElementById("mmeno").onclick=function(){carta_.zoomOut()};
   document.getElementById("mgrande").onclick=function(){const c=carta_.getCenter(),z=carta_.getZoom(),on=document.body.classList.toggle("mappagrande");this.innerHTML=on?IC_PICCOLA:IC_GRANDE;setTimeout(function(){carta_.invalidateSize({pan:false});carta_.setView(c,z,{animate:false})},60)};
   document.getElementById("vicino").onclick=function(){
@@ -1743,7 +1759,7 @@ function vistaCerca(){
 /* ---------- tutto insieme ---------- */
 function segnaBasso(){document.querySelectorAll("nav.basso button").forEach(function(b){b.classList.toggle("on",b.dataset.v===stato.vista||(stato.vista==="luogo"&&b.dataset.v==="luoghi"))})}
 function disegnaTesta(){usaSez();ULT=elenco();document.getElementById("cittab").textContent=etichettaArea()+" ▾";disegnaSezioni();disegnaTemi();disegnaDove();disegnaFiltri();segnaBasso()}
-function tutto(){if(stato.vista!=="mappa")document.body.classList.remove("mappagrande");
+function tutto(){if(stato.vista!=="mappa"){document.body.classList.remove("mappagrande");RIT=null}
   compatta(false);SC_EL=null;
   disegnaTesta();
   document.body.classList.toggle("inluogo",stato.vista==="luogo");

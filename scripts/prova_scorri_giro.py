@@ -270,7 +270,7 @@ def giro(b, w, h, nome):
     if not pg.locator("#schermo .carta .gtutte").count() and pg.locator("#schermo .carta .gpiu").count():
         difetti.append(f"{nome}: manca «Tutte le fonti» che apre la pagina nuova")
     # la pagina del locale (v15, Stefano 3/12: «questa scheda legata va completamente rivista»)
-    pg.evaluate("document.querySelector('#schermo .carta .az.apag').click()")
+    pg.evaluate("document.querySelectorAll('#schermo .carta .az.apag')[1].click()")  # il locale che si sta guardando (il secondo)
     pg.wait_for_timeout(500)
     if pg.evaluate("document.getElementById('pagloc').hidden"):
         difetti.append(f"{nome}: «Pagina» non apre la pagina del locale")
@@ -280,6 +280,16 @@ def giro(b, w, h, nome):
         lato = pg.evaluate("Math.round(document.querySelector('#pagloc .pgaz .pb span').getBoundingClientRect().width)")
         if lato < 70:
             difetti.append(f"{nome}: i pulsanti della pagina del locale sono piccoli ({lato} px)")
+        nomeP = pg.inner_text("#pagloc .pghero h1")
+        pg.locator("#pagloc .pgmappa").click()
+        pg.wait_for_timeout(1200)
+        if not pg.locator("#mtorna").is_visible():
+            difetti.append(f"{nome}: dalla mappa della scheda del locale non c'è «Torna alla scheda»")
+        else:
+            pg.locator("#mtorna").click()
+            pg.wait_for_timeout(600)
+            if pg.evaluate("document.getElementById('pagloc').hidden") or pg.inner_text("#pagloc .pghero h1") != nomeP:
+                difetti.append(f"{nome}: «Torna alla scheda» non riporta alla scheda del locale")
         pg.locator("#pagloc [data-ginfo]").click()
         pg.wait_for_timeout(300)
         if pg.evaluate("document.getElementById('guidefoglio').hidden") or pg.evaluate("(()=>{const r=document.querySelector('#guidefoglio .gfc').getBoundingClientRect();return !document.getElementById('guidefoglio').contains(document.elementFromPoint(r.left+10,r.top+10))})()"):
@@ -321,6 +331,17 @@ def giro(b, w, h, nome):
     pg.locator("#schermo .carta .suMappa").nth(1).click()
     pg.wait_for_timeout(1500)
     passo("dallo scorrimento alla mappa")
+    # «Torna alla scheda» ben visibile sulla mappa (v24, Stefano 3/12 18:44)
+    if not pg.locator("#mtorna").is_visible():
+        difetti.append(f"{nome}: dalla mappa aperta da una scheda non c'è «Torna alla scheda»")
+    else:
+        pg.locator("#mtorna").click()
+        pg.wait_for_timeout(800)
+        if pg.evaluate("document.getElementById('schermo').hidden&&document.getElementById('pagloc').hidden"):
+            difetti.append(f"{nome}: «Torna alla scheda» non riporta alla scheda")
+        pg.keyboard.press("Escape")
+        pg.wait_for_timeout(300)
+        pg.evaluate("document.getElementById('schermo').hidden||document.getElementById('chiudi').click()")
     pg.locator('nav.basso button[data-v="elenco"]').click()
     # comune
     pg.locator(".voce .vl").first.click()
