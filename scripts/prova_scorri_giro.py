@@ -312,11 +312,15 @@ def giro(b, w, h, nome):
     # le linguette di Luoghi restano ferme in alto con il bordo nero (v20, Stefano 3/12 17:19)
     if pg.evaluate("getComputedStyle(document.querySelector('.luoghi-pag .ltab')).position") != "sticky":
         difetti.append(f"{nome}: le linguette di Luoghi non restano ferme in alto")
-    # Luoghi senza il blocco fisso (v19, Stefano 3/12 16:57): una riga sottile con nome, numeri e due tondi
-    if pg.locator('.hero2').count() or not pg.locator('.lriga #hscorri').count() or not pg.locator('.lriga #haree').count():
-        difetti.append(f"{nome}: Luoghi ha ancora il blocco grande o mancano i tondi della riga")
-    if "italia" not in pg.inner_text(".lriga").lower():
-        difetti.append(f"{nome}: Luoghi non parte dall'Italia")
+    # Luoghi (v22, Stefano 3/12 17:57): niente blocco né riga «Italia», niente aggregatore in testata, il pulsante Scorri c'è
+    if pg.locator('.hero2, .lriga').count():
+        difetti.append(f"{nome}: Luoghi ha ancora la testata o la riga «Italia»")
+    if pg.locator('header .sezioni .agg').count():
+        difetti.append(f"{nome}: in Luoghi c'è ancora l'aggregatore in alto")
+    if not pg.locator('.luoghi-pag ~ #avvia, #vista #avvia').count():
+        difetti.append(f"{nome}: in Luoghi manca il pulsante «Scorri»")
+    if not pg.locator('.ltab button.on[data-lv="4"]').count():
+        difetti.append(f"{nome}: Luoghi non parte dalle regioni d'Italia")
     for lv in ("3", "2", "1", "4"):
         pg.locator(f'.ltab button[data-lv="{lv}"]').click()
         passo(f"Luoghi: livello {lv}")
@@ -329,17 +333,29 @@ def giro(b, w, h, nome):
     passo("scheda a tutto schermo di una regione")
     pg.locator("#schermo .carta.area .aEntra").first.click()
     passo("dalla regione alle sue province")
-    if not pg.locator('.ltab button.on[data-lv="2"]').count() or not pg.locator(".lriga #hitalia").count():
+    if not pg.locator('.ltab button.on[data-lv="2"]').count():
         difetti.append(f"{nome}: entrando nella regione non si vedono le sue province")
-    pg.locator("#hitalia").click()
+    pg.locator("#dove .chip.azz").click()
     passo("di nuovo tutta l'Italia")
     pg.locator('nav.basso button[data-v="mappa"]').click()
     pg.wait_for_timeout(2500)
     centro = pg.evaluate("P.carta.getCenter().toString()+P.carta.getZoom()")
-    pg.locator('.mtm[data-mt="s"]').click()
-    pg.wait_for_timeout(1200)
-    if pg.evaluate("P.carta.getCenter().toString()+P.carta.getZoom()") != centro:
-        difetti.append(f"{nome}: la mappa si è spostata cambiando segmento")
+    # mappa (v22): niente Tutti/Segnalati/Storici; tondi a tutto schermo, +, −, dove sono
+    if pg.locator('.mtm').count():
+        difetti.append(f"{nome}: nella mappa ci sono ancora Tutti/Segnalati/Storici")
+    c0 = pg.evaluate("[P.carta.getCenter().lat,P.carta.getCenter().lng,P.carta.getZoom()]")
+    for t in ("#mgrande", "#mpiu", "#mmeno", "#vicino"):
+        if not pg.locator(t).count():
+            difetti.append(f"{nome}: nella mappa manca il tondo {t}")
+    pg.locator("#mgrande").click()
+    pg.wait_for_timeout(500)
+    if pg.evaluate("document.querySelector('header').offsetHeight") != 0 or pg.evaluate("Math.round(document.getElementById('carta').getBoundingClientRect().top)") > 2:
+        difetti.append(f"{nome}: «tutto schermo» non ingrandisce la mappa")
+    pg.locator("#mgrande").click()
+    pg.wait_for_timeout(500)
+    dopo = pg.evaluate("[P.carta.getCenter().lat,P.carta.getCenter().lng,P.carta.getZoom()]")
+    if abs(dopo[0] - c0[0]) > 0.02 or abs(dopo[1] - c0[1]) > 0.02 or dopo[2] != c0[2]:
+        difetti.append(f"{nome}: la mappa si è spostata ingrandendola ({c0} → {dopo})")
     # cambiando area dalla riga «Dove» la mappa va sull'area scelta (Stefano 3/12 07:37)
     z0 = pg.evaluate("P.carta.getZoom()")
     pg.locator("#dove .menu").nth(1).click()
@@ -354,9 +370,9 @@ def giro(b, w, h, nome):
     pg.wait_for_timeout(1200)
     foto("4-mappa")
     passo("mappa")
-    pg.locator('.mtm[data-mt="h"]').click()
-    pg.locator('.mtm[data-mt=""]').click()
-    passo("mappa: segmenti")
+    pg.locator("#mpiu").click()
+    pg.locator("#mmeno").click()
+    passo("mappa: avvicina e allontana")
     pg.locator('nav.basso button[data-v="cerca"]').click()
     pg.locator("#q").fill("osteria")
     passo("cerca")

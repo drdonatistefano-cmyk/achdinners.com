@@ -765,6 +765,23 @@ body.compatta .luoghi-pag .ltab{top:calc(var(--altoC,60px) - var(--altoP,118px) 
 @media (min-width:700px){.pgaz{gap:20px 18px}.pb{font-size:15px}.pb span{width:min(100%,104px);border-radius:28px}}
 .pgaz .pb span svg{width:36px!important;height:36px!important}
 @media (min-width:700px){.pgaz .pb span svg{width:42px!important;height:42px!important}}
+/* v22 (Stefano 3/12 17:57) */
+header .sezioni{justify-content:center}
+.luoghi-pag .ltab{border:0!important;background:var(--bg)!important;box-shadow:0 -16px 0 8px var(--bg)!important;padding:4px 0!important;margin-top:6px!important}
+.luoghi-pag .ltab button{background:transparent}.luoghi-pag .ltab button.on{background:#1f1812!important}
+header .dove .chip.filtrib{background:#fff!important;color:var(--ink)!important;border-color:#e9dfcc!important}
+header .dove .chip.filtrib svg{stroke:#8a6d1f!important}
+header .dove .chip.filtrib .nb{background:linear-gradient(180deg,#b9903a,#8e6a22)!important;color:#fff!important;border-radius:999px;padding:1px 7px}
+.mtondi{position:absolute;z-index:500;right:12px;top:calc(var(--altoP,118px) + 12px);display:flex;flex-direction:column;gap:10px}
+.mtondi button,.mtondi .vicino{position:static!important;width:46px;height:46px;padding:0!important;border-radius:50%!important;background:#fff!important;color:#3b2a0b!important;
+ font-size:24px;font-weight:600;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.18)!important;border:0}
+.mtondi svg{width:22px;height:22px}.mtondi .vicino svg,.mtondi .vicino .i{stroke:#1a73e8;width:22px;height:22px}
+body.mappagrande header,body.mappagrande nav.basso{display:none!important}
+body.mappagrande #vista{top:0!important;bottom:0!important;left:0!important}
+body.mappagrande #carta{top:0!important;bottom:0!important}
+body.mappagrande .mtondi{top:calc(14px + env(safe-area-inset-top))}
+/* v22: sul telefono il logo grande non taglia niente: il pulsante «Italia ▾» (doppio della riga Dove) si vede da 430 px in su */
+@media (max-width:429px){.riga1 .cittab{display:none}.marchio{font-size:22px!important}}
 </style>
 </head>
 <body>
@@ -942,7 +959,7 @@ let ULT=[];
 function numera(l){let k=0;l.forEach(function(x){x._sel=x.s>0?++k:0})}
 /* ---------- testata ---------- */
 const NSEZ={};
-function disegnaSezioni(){const el=document.getElementById("sezioni");el.innerHTML="";setTimeout(function(){if(stato.vista!=="mappa"&&stato.vista!=="cerca"&&stato.vista!=="salvati")el.appendChild(aggCtl())},0);
+function disegnaSezioni(){const el=document.getElementById("sezioni");el.innerHTML="";setTimeout(function(){if(stato.vista!=="mappa"&&stato.vista!=="cerca"&&stato.vista!=="salvati"&&stato.vista!=="luoghi")el.appendChild(aggCtl())},0);
   SEZ.forEach(function(s){const b=document.createElement("button");b.setAttribute("role","tab");b.className=s.k===stato.sez?"on":"";
     const fk=s.k+JSON.stringify([stato.f,stato.vic,stato.q,ORDF]);if(!NSEZ[fk])NSEZ[fk]=s.k===stato.sez?ULT.length:ordinatiSez(s.k).filter(function(x){return passa(x)}).length;const n=s.k===stato.sez?ULT.length:NSEZ[fk];
     b.innerHTML=s.em+'<span class="sn"><b>'+s.nome+"</b> <small>"+fmt(n)+"</small></span>";
@@ -1023,21 +1040,15 @@ function vistaLuoghi(){
   const V=document.getElementById("vista"),lv=stato.livL||4,v=gruppiLv(lv,ULT),sez=SEZ.find(function(s){return s.k===stato.sez});
   let nseg=0;ULT.forEach(function(x){if(x.s>0)nseg++});
   const area=etichettaArea(),dentro=area!=="Italia";
-  /* v19 (Stefano 3/12 16:57: «tutto quel blocco con Italia… non lo voglio»): al posto del blocco, una riga sottile con il nome
-     del luogo, i numeri e due tondi (scorri i locali, scorri le aree). La presentazione sta nelle schede delle aree. */
-  const art=LIVI[lv][1]==="Comuni"?"i ":"le ",PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
-  let h='<div class="lriga"><div class="lrt"><b>'+esc(dentro?area:"Italia")+"</b><small>"+fmt(ULT.length)+" "+esc(sez.nome.toLowerCase())+" · "+fmt(nseg)+" segnalati</small></div>"+
-    (dentro?'<button class="lrb" id="hitalia" aria-label="Tutta l\'Italia" title="Tutta l\'Italia">'+ico("casa")+"</button>":"")+
-    '<button class="lrb" id="haree" aria-label="Scorri '+art+esc(LIVI[lv][1].toLowerCase())+'" title="Scorri '+art+esc(LIVI[lv][1].toLowerCase())+'">'+ico("griglia")+"</button>"+
-    '<button class="lrb pr" id="hscorri" aria-label="Scorri i locali" title="Scorri i locali">'+PLAY+"</button></div>";
+  /* v22 (Stefano 3/12 17:57: «quella riga Italia non ha assolutamente senso, toglila»): niente testata; le linguette in cima,
+     ferme, e il pulsante «Scorri» che galleggia come nell'elenco (scorre le aree della linguetta scelta) */
+  let h="";
 h+='<nav class="ltab" role="tablist">'+LIV.map(function(l){const n=l[0]===lv?v.length:null;return '<button role="tab" class="'+(l[0]===lv?"on":"")+'" data-lv="'+l[0]+'"><span>'+l[2]+"</span>"+l[1]+(n!==null?" <small>"+fmt(n)+"</small>":"")+"</button>"}).join("")+"</nav>";
   if(lv===3)h+='<p class="agnota">Le zone tradizionali di Ach\'s Dishes e Ach\'s Places, con i comuni che le formano.</p>';
   if(!v.length)h+='<p class="vuoto chiaro">Nessun luogo con questi filtri.</p>';
-  griglia(V,v,lv,h);
+  griglia(V,v,lv,h,'<button class="avvia" id="avvia"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Scorri</button>');
   V.querySelectorAll(".ltab button").forEach(function(b){b.onclick=function(){stato.livL=+b.dataset.lv;stato.mostraL=60;tutto()}});
-  document.getElementById("hscorri").onclick=function(){vistaScorri(ULT,0,"elenco")};
-  document.getElementById("haree").onclick=function(){vistaScorri(v,0,"aree",cartaArea)};
-  const hi=document.getElementById("hitalia");if(hi)hi.onclick=function(){["reg","prov","zona","com"].forEach(function(c){delete stato.f[c]});stato.vic=null;stato.livL=4;dopoFiltri();avviso("✓ Tutta l'Italia")};
+  document.getElementById("avvia").onclick=function(){vistaScorri(v,0,"aree",cartaArea)};
 }
 /* la scheda a tutto schermo di una regione, zona, provincia o comune */
 /* numeri e parole di un'area, dai locali della guida */
@@ -1624,17 +1635,22 @@ let carta_=null,strato=null,fuoco=null;
 function mostraSuMappa(x){chiudiScorri();fuoco=x;stato.vista="mappa";segnaBasso();document.body.classList.remove("inluogo");disegnaTesta();vistaMappa()}
 function perMappa(){const l=fuoco?[fuoco]:ULT,n={"":l.length,s:0,h:0};l.forEach(function(x){if(x.s>0)n.s++;if(x.h||x.nst)n.h++});
   return {l:l.filter(function(x){return x.la!=null&&(!stato.mt||(stato.mt==="s"?x.s>0:(x.h||x.nst)))}),n:n}}
+const IC_GRANDE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+ IC_PICCOLA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
 function vistaMappa(){
   const V=document.getElementById("vista");
   if(carta_&&document.getElementById("carta")&&!fuoco)return disegnaPunti(false);
   if(carta_){try{carta_.remove()}catch(e){}carta_=null}
-  V.innerHTML='<div id="carta"></div><div class="mseg" id="mseg"></div><button class="vicino" id="vicino">'+ico("vicino")+' Vicino a me</button>';
+  stato.mt="";
+  V.innerHTML='<div id="carta"></div><div class="mtondi"><button id="mgrande" aria-label="Mappa a tutto schermo" title="Mappa a tutto schermo">'+IC_GRANDE+'</button><button id="mpiu" aria-label="Avvicina">+</button><button id="mmeno" aria-label="Allontana">−</button><button class="vicino" id="vicino" aria-label="Dove sono" title="Dove sono">'+ico("vicino")+"</button></div>";
   if(!window.L){V.innerHTML='<div class="pagina"><p>La mappa non si è caricata.</p></div>';return}
   carta_=window.L.map("carta",{zoomControl:false,preferCanvas:true}).setView([42.5,12.5],6);
   window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(carta_);
   strato=window.L.markerClusterGroup?window.L.markerClusterGroup({chunkedLoading:true,showCoverageOnHover:false,maxClusterRadius:50}):window.L.layerGroup();strato.addTo(carta_);
   carta_.on("popupopen",function(e){const el=e.popup.getElement();const b=el.querySelector("button[data-com]");if(b)b.onclick=function(){const k=b.dataset.com.split("|");apriComune(k[0],k[1])};
     const s=el.querySelector("button[data-i]");if(s)s.onclick=function(){const x=L[+s.dataset.i];vistaScorri([x],0)}});
+  document.getElementById("mpiu").onclick=function(){carta_.zoomIn()};document.getElementById("mmeno").onclick=function(){carta_.zoomOut()};
+  document.getElementById("mgrande").onclick=function(){const c=carta_.getCenter(),z=carta_.getZoom(),on=document.body.classList.toggle("mappagrande");this.innerHTML=on?IC_PICCOLA:IC_GRANDE;setTimeout(function(){carta_.invalidateSize({pan:false});carta_.setView(c,z,{animate:false})},60)};
   document.getElementById("vicino").onclick=function(){
     if(!navigator.geolocation)return avvisoM("Questo dispositivo non dà la posizione.");
     navigator.geolocation.getCurrentPosition(function(p){const q=[p.coords.latitude,p.coords.longitude];
@@ -1676,7 +1692,7 @@ function vistaCerca(){
 /* ---------- tutto insieme ---------- */
 function segnaBasso(){document.querySelectorAll("nav.basso button").forEach(function(b){b.classList.toggle("on",b.dataset.v===stato.vista||(stato.vista==="luogo"&&b.dataset.v==="luoghi"))})}
 function disegnaTesta(){usaSez();ULT=elenco();document.getElementById("cittab").textContent=etichettaArea()+" ▾";disegnaSezioni();disegnaTemi();disegnaDove();disegnaFiltri();segnaBasso()}
-function tutto(){
+function tutto(){if(stato.vista!=="mappa")document.body.classList.remove("mappagrande");
   compatta(false);SC_EL=null;
   disegnaTesta();
   document.body.classList.toggle("inluogo",stato.vista==="luogo");
