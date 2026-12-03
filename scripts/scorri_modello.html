@@ -707,6 +707,39 @@ a.auto svg path{fill:none!important}a.auto svg circle{fill:currentColor!importan
 .h2az svg{width:21px;height:21px}
 @media (min-width:700px){.hero2{margin:16px auto 8px;max-width:640px}}
 .filtrib .nb{color:#8a6d1f!important;font-weight:800;min-width:18px;text-align:center}
+/* v19 — testata in alto: etichette tutte uguali, regolari (Stefano 3/12 16:57) */
+header .sezioni{display:flex;align-items:center;gap:8px;padding:2px 14px 8px!important}
+header .sezioni>button[role=tab]{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:14px!important;
+ font-size:15.5px!important;font-weight:800;padding:0 8px!important;background:#fff!important;color:var(--ink)!important;border:1px solid #e9dfcc!important;white-space:nowrap}
+header .sezioni>button[role=tab] small{font-size:11.5px;font-weight:700;opacity:.6}
+header .sezioni>button[role=tab].on{background:linear-gradient(180deg,#b9903a,#8e6a22)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 4px 12px rgba(142,106,34,.25)}
+header .sezioni>button[role=tab].on small{opacity:.85}
+header .filtri{display:flex;gap:8px;padding:0 14px 8px!important;overflow-x:auto;scrollbar-width:none}
+header .filtri .chip{flex:0 0 auto;height:40px;min-width:104px;display:inline-flex!important;align-items:center;justify-content:center;gap:7px;
+ border-radius:14px!important;font-size:14px!important;font-weight:750!important;padding:0 14px!important;background:#fff!important;color:var(--ink)!important;border:1px solid #e9dfcc!important;box-shadow:none}
+header .filtri .chip .i,header .filtri .chip svg{width:17px;height:17px}
+header .filtri .chip small{font-size:11.5px;opacity:.6}
+header .filtri .chip.on,header .tempo .chip.on{background:linear-gradient(180deg,#b9903a,#8e6a22)!important;color:#fff!important;border-color:transparent!important}
+header .filtri .chip.on svg{stroke:#fff}
+header .tempo .chip{min-width:124px;height:42px;background:#fbf6ec!important;border:1px solid #eadfc8!important}
+header .tempo .chip .tic{width:24px;height:24px;border-radius:50%;background:#f1e5c9;display:inline-flex;align-items:center;justify-content:center;color:#8a6d1f}
+header .tempo .chip .tic svg{width:14px;height:14px;stroke:currentColor}
+header .tempo .chip.on .tic{background:rgba(255,255,255,.22);color:#fff}
+header .dove .chip.filtrib{background:#2b2118!important;color:#fff!important;border-color:#2b2118!important}
+header .dove .chip.filtrib svg{stroke:#fff}
+/* Luoghi: riga sottile al posto del blocco */
+.lriga{display:flex;align-items:center;gap:10px;margin:12px 14px 4px;padding:10px 10px 10px 16px;border-radius:18px;background:#fff;border:1px solid #ece3d3}
+.lrt{flex:1;min-width:0;display:flex;flex-direction:column}.lrt b{font-family:var(--serif);font-size:21px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrt small{font-size:12.5px;color:var(--mute);font-weight:600}
+.lrb{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f5eee2;color:#8a6d1f}
+.lrb svg{width:19px;height:19px}.lrb.pr{background:linear-gradient(180deg,#b9903a,#8e6a22);color:#fff}.lrb.pr svg{fill:#fff;width:16px;height:16px}
+.gpiu .gtutte{color:#f3d98b;font-weight:700;font-size:12.5px;padding:0}
+header .sezioni>button[role=tab]{height:48px;justify-content:flex-start;padding:0 12px!important;gap:9px}
+header .sezioni>button[role=tab]>svg,header .sezioni>button[role=tab]>.i{width:20px;height:20px;flex:none}
+header .sezioni .sn{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;min-width:0}
+header .sezioni .sn b{font-size:15px;font-weight:800}header .sezioni .sn small{font-size:11px;font-weight:700;opacity:.65}
+header .sezioni .agg{flex:0 0 auto;max-width:118px;height:48px;border-radius:14px!important}
+header .sezioni .agg span{font-size:12px;max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -887,18 +920,23 @@ const NSEZ={};
 function disegnaSezioni(){const el=document.getElementById("sezioni");el.innerHTML="";setTimeout(function(){if(stato.vista!=="mappa"&&stato.vista!=="cerca"&&stato.vista!=="salvati")el.appendChild(aggCtl())},0);
   SEZ.forEach(function(s){const b=document.createElement("button");b.setAttribute("role","tab");b.className=s.k===stato.sez?"on":"";
     const fk=s.k+JSON.stringify([stato.f,stato.vic,stato.q,ORDF]);if(!NSEZ[fk])NSEZ[fk]=s.k===stato.sez?ULT.length:ordinatiSez(s.k).filter(function(x){return passa(x)}).length;const n=s.k===stato.sez?ULT.length:NSEZ[fk];
-    b.innerHTML=s.em+" "+s.nome+" <small>"+fmt(n)+"</small>";
+    b.innerHTML=s.em+'<span class="sn"><b>'+s.nome+"</b> <small>"+fmt(n)+"</small></span>";
     b.onclick=function(){stato.sez=s.k;stato.f={};stato.mostra=60;ricorda();usaSez();if(stato.vista!=="mappa"&&stato.vista!=="luoghi")stato.vista="elenco";tutto()};el.appendChild(b)})}
 function chip(dove,t,on,fn,cls){const b=document.createElement("button");b.className="chip"+(on?" on":"")+(cls?" "+cls:"");b.innerHTML=t;b.onclick=fn;dove.appendChild(b);return b}
+/* v19 (Stefano 3/12 16:57: «etichette grandi uguali, stile TikTok ma più regolari, più moderne»): ogni tema ha la sua icona */
+const IC_CUORE='<svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.3-8.8C1.2 8 3 4.5 6.4 4.5c2 0 3.3 1.1 4.1 2.2h3c.8-1.1 2.1-2.2 4.1-2.2 3.4 0 5.2 3.5 3.7 6.7C19 15.6 12 20 12 20z"/></svg>';
+const IC_EURO='<svg class="i" viewBox="0 0 24 24"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10.5h9M4 13.5h9"/></svg>';
+function icTema(l){return /mia/i.test(l)?IC_CUORE:/Prezz|conto|econom/i.test(l)?IC_EURO:ico(/Tradiz|Osteri/i.test(l)?"vino":/Alta|Stell|Michelin/i.test(l)?"stella":/Stori/i.test(l)?"colonna":/Stampa|Critic/i.test(l)?"giornale":/Blog/i.test(l)?"penna":/Pizz|Napol|Spicch/i.test(l)?"pizza":/Mare|Pesce/i.test(l)?"pesce":/Charme/i.test(l)?"scintilla":"forch")}
 function disegnaTemi(){const T=document.getElementById("tempo");T.innerHTML="";usaSez();
   /* come la guida (26/11 16:13, Stefano: «La mia guida con il cuore al posto della scelta di Ach»): il primo tema è «♥ La mia
      guida», parte con i pesi della Scelta di Ach; toccato quando non è scelto torna ai propri pesi, quando è scelto apre i pesi */
   PP_PROF.forEach(function(p,i){const mia=i===0,on=mia?(PP.prof===0||PP.prof<0):PP.prof===i;
-    chip(T,mia?"♥ La mia guida":esc(PP_BREVE[p[0]]||p[0]),on,function(){
+    const lab=mia?"La mia guida":(PP_BREVE[p[0]]||p[0]);
+    chip(T,'<span class="tic">'+icTema(lab)+"</span>"+esc(lab),on,function(){
       if(mia&&on)return apriPesi();
       if(mia){const m=mano();if(m){PP.prof=-1;PP.W=Object.assign({},PP_UNO,m);ppSalva();ppPrepara(true)}else scegliTema(0)}else scegliTema(i);
       dopoFiltri()})});
-  chip(T,IC_FILTRI+"Regola i pesi",false,apriPesi,"pesi");
+  chip(T,'<span class="tic">'+IC_FILTRI+"</span>Regola i pesi",false,apriPesi,"pesi");
   const on=T.querySelector(".on");if(on)setTimeout(function(){on.scrollIntoView({inline:"center",block:"nearest"})},0)}
 function disegnaFiltri(){const el=document.getElementById("filtri");el.innerHTML="";
   const campo="fam",conta={},B=ordinatiSez(stato.sez);
@@ -960,22 +998,20 @@ function vistaLuoghi(){
   const V=document.getElementById("vista"),lv=stato.livL||4,v=gruppiLv(lv,ULT),sez=SEZ.find(function(s){return s.k===stato.sez});
   let nseg=0;ULT.forEach(function(x){if(x.s>0)nseg++});
   const area=etichettaArea(),dentro=area!=="Italia";
-  /* v18 (Stefano 3/12 16:32: «troppo spoglia: centrare meglio, ordinare meglio i bottoni, più elegante») */
+  /* v19 (Stefano 3/12 16:57: «tutto quel blocco con Italia… non lo voglio»): al posto del blocco, una riga sottile con il nome
+     del luogo, i numeri e due tondi (scorri i locali, scorri le aree). La presentazione sta nelle schede delle aree. */
   const art=LIVI[lv][1]==="Comuni"?"i ":"le ",PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
-  let h='<div class="hero2"><div class="h2luce"></div>'+ARCHI+'<span class="h2em">'+ico(dentro?"pin":"map")+'</span><div class="ltipo">'+(dentro?"Sei dentro a":"Si parte da")+'</div><h2>'+esc(dentro?area:"Italia")+"</h2>"+
-    '<div class="h2num"><div><b>'+fmt(ULT.length)+"</b><span>"+esc(sez.nome.toLowerCase())+'</span></div><div><b>'+fmt(nseg)+'</b><span>segnalati</span></div><div><b>'+fmt(v.length)+"</b><span>"+esc(LIVI[lv][1].toLowerCase())+"</span></div></div>"+
-    '<button class="h2pr" id="hscorri"><span class="c">'+PLAY+"</span>Scorri i locali</button>"+
-    '<div class="h2az"><button id="haree"><span class="c">'+ico("griglia")+"</span>Scorri "+art+esc(LIVI[lv][1].toLowerCase())+'</button><button id="hmappa"><span class="c">'+ico("map")+'</span>Mappa</button><button id="helenco"><span class="c">'+ico("forch")+"</span>Elenco</button>"+
-    (dentro?'<button id="hitalia"><span class="c">'+ico("casa")+"</span>Tutta l'Italia</button>":"")+"</div></div>";
-  h+='<nav class="ltab" role="tablist">'+LIV.map(function(l){const n=l[0]===lv?v.length:null;return '<button role="tab" class="'+(l[0]===lv?"on":"")+'" data-lv="'+l[0]+'"><span>'+l[2]+"</span>"+l[1]+(n!==null?" <small>"+fmt(n)+"</small>":"")+"</button>"}).join("")+"</nav>";
+  let h='<div class="lriga"><div class="lrt"><b>'+esc(dentro?area:"Italia")+"</b><small>"+fmt(ULT.length)+" "+esc(sez.nome.toLowerCase())+" · "+fmt(nseg)+" segnalati</small></div>"+
+    (dentro?'<button class="lrb" id="hitalia" aria-label="Tutta l\'Italia" title="Tutta l\'Italia">'+ico("casa")+"</button>":"")+
+    '<button class="lrb" id="haree" aria-label="Scorri '+art+esc(LIVI[lv][1].toLowerCase())+'" title="Scorri '+art+esc(LIVI[lv][1].toLowerCase())+'">'+ico("griglia")+"</button>"+
+    '<button class="lrb pr" id="hscorri" aria-label="Scorri i locali" title="Scorri i locali">'+PLAY+"</button></div>";
+h+='<nav class="ltab" role="tablist">'+LIV.map(function(l){const n=l[0]===lv?v.length:null;return '<button role="tab" class="'+(l[0]===lv?"on":"")+'" data-lv="'+l[0]+'"><span>'+l[2]+"</span>"+l[1]+(n!==null?" <small>"+fmt(n)+"</small>":"")+"</button>"}).join("")+"</nav>";
   if(lv===3)h+='<p class="agnota">Le zone tradizionali di Ach\'s Dishes e Ach\'s Places, con i comuni che le formano.</p>';
   if(!v.length)h+='<p class="vuoto chiaro">Nessun luogo con questi filtri.</p>';
   griglia(V,v,lv,h);
   V.querySelectorAll(".ltab button").forEach(function(b){b.onclick=function(){stato.livL=+b.dataset.lv;stato.mostraL=60;tutto()}});
   document.getElementById("hscorri").onclick=function(){vistaScorri(ULT,0,"elenco")};
   document.getElementById("haree").onclick=function(){vistaScorri(v,0,"aree",cartaArea)};
-  document.getElementById("hmappa").onclick=function(){stato.vista="mappa";tutto()};
-  document.getElementById("helenco").onclick=function(){stato.vista="elenco";tutto()};
   const hi=document.getElementById("hitalia");if(hi)hi.onclick=function(){["reg","prov","zona","com"].forEach(function(c){delete stato.f[c]});stato.vic=null;stato.livL=4;dopoFiltri();avviso("✓ Tutta l'Italia")};
 }
 /* la scheda a tutto schermo di una regione, zona, provincia o comune */
@@ -1353,7 +1389,7 @@ function apriPagina(x,lista){PAGL={x:x,l:lista||[x]};const P=document.getElement
    '<section class="pgsez"><h2>Guide e articoli</h2><div id="pgfonti">'+(x.g2.length?x.g2.slice().sort(function(a,b){return ((LEG[b]||[])[1]||0)-((LEG[a]||[])[1]||0)}).map(function(g){return '<div class="pgr"><span class="ga vuoto">'+ico("premio")+'</span><span class="gn"><b>'+esc(corto(g))+"</b></span></div>"}).join(""):'<p class="pgvuoto">'+(x.nf>0||x.h?"Carico le fonti…":"Nessuna guida, testata o blog lo cita ancora: è in elenco perché compare nelle anagrafi aperte.")+"</p>")+"</div></section>"+
    (function(){const v=vicini(x);return v.length?'<section class="pgsez"><h2>Da vedere qui vicino</h2>'+v.map(function(t){return '<div class="pgr"><span class="pgmin">'+t[1]+'′</span><span class="gn"><b>'+esc(t[0][0])+"</b><small>"+esc(t[0][2]+" · "+t[0][3])+"</small></span></div>"}).join("")+"</section>":""})()+
    (function(){const a=ordinatiSez(x.pz?"piz":"rico").filter(function(y){return y.s>0&&y.c===x.c&&y.p===x.p&&y!==x}).slice(0,5);return a.length?'<section class="pgsez"><h2>Altri segnalati a '+esc(x.c)+"</h2>"+a.map(function(y,j){return '<button class="pgr pgaltro" data-j="'+j+'"><span class="ga vuoto">'+emDi(y)+'</span><span class="gn"><b>'+esc(y.n)+"</b><small>"+esc(citato(y))+'</small></span><span class="gv">›</span></button>'}).join("")+"</section>":""})()+
-   (schedaVera(x)?'<a class="pgvecchia" href="'+esc(schedaVera(x))+'" target="_blank" rel="noopener">La scheda di questo locale sulla guida attuale ›</a>':"")+"</div>";
+   "</div>";
   P.scrollTop=0;
   P.querySelector(".pgx").onclick=chiudiPagina;
   P.querySelectorAll(".pgnav button").forEach(function(b){b.onclick=function(){const j=i+ +b.dataset.d;if(j>=0&&j<n)apriPagina(PAGL.l[j],PAGL.l)}});
@@ -1382,7 +1418,8 @@ function completa(el,x){const d=det(x);if(!d)return;const f=d[0]||[],w=d[1],ind=
   const gl=el.querySelector(".glist"),sv=schedaVera(x),fs=fontiOrd(f),visti={};
   if(gl&&fs.length){gl.innerHTML=fs.filter(function(t){const k=nomeFonte(t)+"|"+annoDi(t);if(visti[k])return false;return visti[k]=1}).slice(0,30).map(function(t){
       return rigaGuida(t[0],annoDi(t),t[2],[guidaDi(t),sitoDi(t[2])].filter(Boolean).join(" · "),nomeFonte(t))}).join("");
-    const pz=el.querySelector(".gpiu");if(pz)pz.innerHTML=sv?'<a href="'+esc(sv)+'" target="_blank" rel="noopener">Tutte le '+fs.length+" fonti nella scheda ›</a>":'<span data-tot="'+fs.length+'"></span>'}
+    /* v19 (Stefano 3/12 16:57: la scheda vecchia della guida «inguardabile»): si apre la pagina nuova del locale */
+    const pz=el.querySelector(".gpiu");if(pz)pz.innerHTML='<button class="gtutte">Tutte le '+fs.length+" fonti ›</button>"}
   adatta(el)}
 function adatta(el){requestAnimationFrame(function(){const t=el.querySelector(".testo");if(!t||!t.clientHeight)return;let g=0;
   const troppo=function(){return t.scrollHeight>t.clientHeight+1};
@@ -1466,7 +1503,7 @@ function vistaScorri(lista,da,orig,fabbrica){fabbrica=fabbrica||carta;
     if(ev.target.closest(".salva")){ev.target.closest(".salva").classList.toggle("salvato",alternaSalvato(x));return}
     if(ev.target.closest(".invia")){condividi(x,ev.target.closest(".invia"));return}
     if(ev.target.closest(".suMappa")){mostraSuMappa(x);return}
-    if(ev.target.closest(".az.apag")){apriPagina(x,lista);return}
+    if(ev.target.closest(".az.apag")||ev.target.closest(".gtutte")){apriPagina(x,lista);return}
     if(ev.target.closest(".auto"))return;
     if(ev.target.closest(".vaiLuogo")){chiudiScorri();apriComune(x.p,x.c);return}});
   let ultimo=0;

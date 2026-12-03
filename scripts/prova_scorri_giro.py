@@ -112,6 +112,10 @@ def giro(b, w, h, nome):
         if campo != "com":
             pg.locator("#dove .menu.on .x").first.click()
             pg.wait_for_timeout(300)
+    # testata: etichette regolari, tutte della stessa altezza per riga (v19)
+    hs = pg.evaluate("['#tempo .chip','#dove .chip','#filtri .chip'].map(q=>[...new Set([...document.querySelectorAll(q)].map(e=>Math.round(e.getBoundingClientRect().height)))].length)")
+    if any(n > 1 for n in hs):
+        difetti.append(f"{nome}: nella testata ci sono etichette di altezze diverse {hs}")
     # pannello Filtri a riquadri con icona (v16, Stefano 3/12 16:06: «più moderno, iconcine stile TikTok, bello ordinato»)
     pg.locator("#dove .filtrib").click()
     pg.wait_for_timeout(300)
@@ -239,6 +243,11 @@ def giro(b, w, h, nome):
     au = pg.evaluate("(document.querySelector('#schermo .carta .luogoS a.auto')||{}).href||''")
     if "google.com/maps/dir/" not in au or "destination=" not in au:
         difetti.append(f"{nome}: nella scheda manca il tondo con la macchina per le indicazioni")
+    # niente più collegamenti alla scheda vecchia della guida (v19, Stefano 3/12 16:57)
+    if pg.evaluate("[...document.querySelectorAll('#schermo a[href]')].some(a=>/achdinners\\.com\\/locale\\//.test(a.href))"):
+        difetti.append(f"{nome}: la scheda porta ancora alla scheda vecchia della guida")
+    if not pg.locator("#schermo .carta .gtutte").count() and pg.locator("#schermo .carta .gpiu").count():
+        difetti.append(f"{nome}: manca «Tutte le fonti» che apre la pagina nuova")
     # la pagina del locale (v15, Stefano 3/12: «questa scheda legata va completamente rivista»)
     pg.evaluate("document.querySelector('#schermo .carta .az.apag').click()")
     pg.wait_for_timeout(500)
@@ -296,10 +305,10 @@ def giro(b, w, h, nome):
     # Luoghi: si parte dall'Italia, poi regioni, zone, province, comuni in riquadri; dalla regione alle sue province
     pg.locator('nav.basso button[data-v="luoghi"]').click()
     passo("Luoghi: Italia e regioni")
-    # testata di Luoghi rifatta (v18, Stefano 3/12 16:32): tre numeri, un pulsante principale e i tondi in fila
-    if pg.locator('.hero2 .h2num > div').count() != 3 or not pg.locator('.hero2 #hscorri.h2pr').count() or pg.locator('.hero2 .h2az button').count() < 3:
-        difetti.append(f"{nome}: la testata di Luoghi non ha numeri, pulsante principale e tondi")
-    if "italia" not in pg.inner_text(".hero2").lower():
+    # Luoghi senza il blocco fisso (v19, Stefano 3/12 16:57): una riga sottile con nome, numeri e due tondi
+    if pg.locator('.hero2').count() or not pg.locator('.lriga #hscorri').count() or not pg.locator('.lriga #haree').count():
+        difetti.append(f"{nome}: Luoghi ha ancora il blocco grande o mancano i tondi della riga")
+    if "italia" not in pg.inner_text(".lriga").lower():
         difetti.append(f"{nome}: Luoghi non parte dall'Italia")
     for lv in ("3", "2", "1", "4"):
         pg.locator(f'.ltab button[data-lv="{lv}"]').click()
@@ -313,7 +322,7 @@ def giro(b, w, h, nome):
     passo("scheda a tutto schermo di una regione")
     pg.locator("#schermo .carta.area .aEntra").first.click()
     passo("dalla regione alle sue province")
-    if not pg.locator('.ltab button.on[data-lv="2"]').count() or "sei dentro a" not in pg.inner_text(".hero2").lower():
+    if not pg.locator('.ltab button.on[data-lv="2"]').count() or not pg.locator(".lriga #hitalia").count():
         difetti.append(f"{nome}: entrando nella regione non si vedono le sue province")
     pg.locator("#hitalia").click()
     passo("di nuovo tutta l'Italia")
