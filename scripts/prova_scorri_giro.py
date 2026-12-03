@@ -216,6 +216,21 @@ def giro(b, w, h, nome):
         difetti.append(f"{nome}: le fonti scorrono ancora dentro la scheda")
     if pg.evaluate("P.mg().fav.length") < 1:
         difetti.append(f"{nome}: «Salva» non ha salvato nella mia guida")
+    # la pagina del locale (v15, Stefano 3/12: «questa scheda legata va completamente rivista»)
+    pg.evaluate("document.querySelector('#schermo .carta .az.apag').click()")
+    pg.wait_for_timeout(500)
+    if pg.evaluate("document.getElementById('pagloc').hidden"):
+        difetti.append(f"{nome}: «Pagina» non apre la pagina del locale")
+    else:
+        controlla(pg, f"{nome} · pagina del locale")
+        if pg.locator("#pagloc .pgr").count() < 1:
+            difetti.append(f"{nome}: la pagina del locale non elenca guide e articoli")
+        if pg.evaluate("[...document.querySelectorAll('#pagloc .ga')].some(e=>!e.textContent.trim()&&!e.querySelector('svg'))"):
+            difetti.append(f"{nome}: nella pagina del locale c'è un'etichetta dell'anno vuota")
+        pg.keyboard.press("Escape")
+        pg.wait_for_timeout(300)
+        if not pg.evaluate("document.getElementById('pagloc').hidden"):
+            difetti.append(f"{nome}: la pagina del locale non si chiude")
     if not pg.locator("#sbarra").count():
         difetti.append(f"{nome}: nello scorrimento manca la barra dei filtri in basso")
     else:

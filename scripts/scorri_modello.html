@@ -553,6 +553,64 @@ nav.basso{transition:transform .25s ease}
 .carta .sfondo::after{display:none}.carta.sk:not(.area) .archi{display:none}.carta .barra{display:none}
 .carta .testo,.carta h2,.carta .pres{text-shadow:0 1px 2px rgba(0,0,0,.25)!important}
 .medaglia{box-shadow:0 3px 8px rgba(0,0,0,.25),inset 0 0 0 3px rgba(255,255,255,.4)}
+/* scheda più leggera: titolo e medaglia più piccoli, più spazio alle guide */
+.sk h2{font-size:clamp(23px,6.2vw,32px)!important;margin-bottom:4px}
+.medaglia{width:60px!important;height:60px!important}.medaglia b{font-size:21px!important}.medaglia span{font-size:7.5px!important}
+.sk .med{gap:12px;margin-bottom:10px}.mtx2 b{font-size:16px}.mtx2>span{font-size:12.5px}
+.sk .genere{margin-bottom:8px}.sk .sotto{margin-bottom:10px;font-size:14px}
+.riq{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.12)!important}
+.ga{background:linear-gradient(180deg,#ecd9a6,#d6b971)!important}
+@media (min-width:700px){.medaglia{width:72px!important;height:72px!important}.medaglia b{font-size:25px!important}}
+/* la pagina del locale */
+#pagloc{position:fixed;inset:0;z-index:45;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#pagloc[hidden]{display:none}
+#pagloc .ga.vuota{background:none;border:1px solid var(--linea,#e6dcc6);color:#a8821e}#pagloc .ga.vuota svg{width:16px;height:16px}
+.pgtesta{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:rgba(248,243,234,.96);border-bottom:1px solid var(--line)}
+.pgtesta>b{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pgx{width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:22px;font-weight:700;color:var(--ink);line-height:1}
+.pgnav{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);font-weight:700}.pgnav button{width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:17px;font-weight:800;color:var(--terra-ink)}.pgnav button:disabled{opacity:.35}
+.pgcorpo{max-width:640px;margin:0 auto;padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
+.pghero{text-align:center;padding:6px 0 4px}
+.pgtipo{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--terra-ink);background:var(--terra-soft);border-radius:999px;padding:5px 12px}
+.pghero h1{font-family:var(--serif);font-size:clamp(25px,7vw,34px);line-height:1.08;margin:10px 0 6px;text-wrap:balance}
+.pghero .i.seg{stroke:var(--terra)}
+.pgdove{font-size:15px;font-weight:650;color:var(--ink)}.pgind{font-size:13.5px;color:var(--mute);margin-top:3px;min-height:1em}
+.pgmed{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 4px;text-align:left}
+.pgmd{flex:none;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fbeab8 0%,#d9b35c 50%,#a67c2a 100%);color:#3b2a0b;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pgmd b{font-family:var(--serif);font-size:20px;line-height:1}#pagloc .pgmd span{color:#3b2a0b!important;font-size:7.5px!important;letter-spacing:.02em;font-size:7.5px;font-weight:800;text-transform:uppercase;max-width:50px;text-align:center;line-height:1.1}
+.pgmed>div:last-child{display:flex;flex-direction:column;gap:2px}.pgmed b{font-size:16px}.pgmed span{font-size:13px;color:var(--mute)}
+.pgpill{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}.pgpill i{font-style:normal;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--terra-ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 9px}.pgpill .i{width:13px;height:13px}
+.pgaz{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;margin:20px 0 8px}
+.pb{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink);text-decoration:none}
+.pb[hidden]{display:none}
+.pb span{width:52px;height:52px;border-radius:16px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(60,40,20,.06)}
+.pb svg{width:23px;height:23px;stroke:var(--terra-ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pb.prim span{background:var(--terra);border-color:var(--terra)}.pb.prim svg{stroke:#fff}
+.pb.on span{background:#fdecef;border-color:#f3b8c4}.pb.on svg{stroke:#d8405f;fill:#f7c5d0}
+.pgsez{margin-top:22px}.pgsez h2{font-family:var(--serif);font-size:19px;color:var(--ink);margin:0 2px 8px}
+.pgsez h3{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);margin:14px 2px 6px}.pgsez h3 small{color:var(--faint);font-size:11px}
+.pgr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:6px;color:var(--ink);text-decoration:none}
+.pgr .ga{background:linear-gradient(180deg,#f2e1b3,#e2c47c)!important;color:#3b2a0b}
+.pgr .ga.vuoto{background:var(--terra-soft)!important;color:var(--terra)}.pgr .ga.vuoto .i{stroke:var(--terra)}
+.pgr .gn b{font-size:15px;white-space:normal}.pgr .gn small{color:var(--mute)}
+.pgr .gv{background:var(--bg);color:var(--terra-ink)}
+.pgmin{flex:none;min-width:46px;text-align:center;font-size:13px;font-weight:800;color:var(--terra-ink);background:var(--terra-soft);border-radius:8px;padding:4px 0}
+.pgvuoto{font-size:14px;color:var(--mute)}
+.pgvecchia{display:block;text-align:center;margin:24px 0 0;font-size:12.5px;color:var(--mute)}
+body.conpagina #schermo{visibility:hidden}
+/* velocità (Stefano 3/12 15:39 «va tutto a scatti»): la testata scorre sopra il contenuto; quando si ritira non cambia più la
+   misura della pagina (prima il telefono doveva ricalcolare tutte le schede); le schede a tutto schermo lontane non si disegnano */
+#vista{top:0!important;bottom:0!important;transition:none!important}
+#vista .pagina{padding-top:calc(var(--altoP,118px) + 10px)}
+#vista .elenco-pag,#vista .luoghi-pag{padding-bottom:calc(var(--basso) + 40px + env(safe-area-inset-bottom))}
+#carta{top:var(--altoP,118px)!important;bottom:calc(var(--basso) + env(safe-area-inset-bottom))!important}
+.mseg{top:calc(var(--altoP,118px) + 10px)!important}.avviso{top:calc(var(--altoP,118px) + 58px)!important}
+.vicino{bottom:calc(var(--basso) + 20px + env(safe-area-inset-bottom))!important}
+.avvia{bottom:calc(var(--basso) + 14px + env(safe-area-inset-bottom))!important}
+body.compatta .avvia{bottom:calc(14px + env(safe-area-inset-bottom))!important}
+.giorno{top:-10px!important}
+@media (min-width:1100px){#vista{left:var(--lato)!important}#carta{bottom:0!important}.avvia{bottom:28px!important}.vicino{bottom:28px!important}#vista .elenco-pag,#vista .luoghi-pag{padding-bottom:60px}}
+.carta{will-change:auto!important;content-visibility:auto;contain-intrinsic-size:auto 100dvh}
 /* gruppi della mappa nei colori della guida */
 .marker-cluster{background:rgba(154,100,0,.22);border-radius:50%}
 .marker-cluster div{width:30px;height:30px;margin:5px;border-radius:50%;background:#9a6400;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--sans);box-shadow:0 1px 4px rgba(0,0,0,.3)}
@@ -586,6 +644,7 @@ nav.basso{transition:transform .25s ease}
 <div class="foglio zonaf" id="zonafoglio" hidden><div></div></div>
 <div class="foglio pesif" id="pesifoglio" hidden><div></div></div>
 <div class="foglio" id="foglio" hidden><div></div></div>
+<div id="pagloc" hidden></div>
 <script src="../lib/mappa/leaflet.js"></script>
 <script src="../lib/mappa/leaflet.markercluster.js"></script>
 <script>
@@ -631,7 +690,8 @@ function coloreVecchio(x){return x.pz?"#c0614f":SCOL[x.st]||(x.cu==="Pesce"?"#2f
 function mescola(a,b,t){const h=function(x){return [parseInt(x.slice(1,3),16),parseInt(x.slice(3,5),16),parseInt(x.slice(5,7),16)]},A=h(a),B=h(b);
   return "#"+A.map(function(v,i){return Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")}).join("")}
 /* Stefano 3/12 15:14: «il colore del sottofondo della scheda ancora un po' più chiaro» */
-function sfondo(c){return "linear-gradient(170deg,"+mescola(c,"#d9c08a",.5)+" 0%,"+mescola(c,"#a08555",.4)+" 42%,"+mescola(c,"#5f4d32",.3)+" 80%,#4a3c2a 100%)"}
+/* Stefano 3/12 15:39: «rendi meno invasivo l'oro, un effetto sfumato»: fondo bruno-grigio caldo con un alone d'oro leggero in alto */
+function sfondo(c){return "radial-gradient(120% 55% at 50% 0%,"+mescola(c,"#e8cf8e",.35)+"66 0%,transparent 70%),linear-gradient(180deg,#5a5246 0%,#433c33 50%,#2e2924 100%)"}
 function emDi(x){return ico(x.pz?"pizza":x.st==="Osteria e trattoria"?"vino":x.st==="Alta cucina"?"stella":x.st==="Sul mare"||x.cu==="Pesce"?"pesce":x.st==="Rifugio"?"monte":x.st==="Locanda"?"casa":"forch")}
 function emDiVecchia(x){return x.pz?"🍕":x.st==="Osteria e trattoria"?"🍷":x.st==="Alta cucina"?"🍽️":x.st==="Sul mare"||x.cu==="Pesce"?"🐟":x.st==="Rifugio"?"⛰️":x.st==="Locanda"?"🏡":"🍽️"}
 function tipoDi(x){return x.pz?"Pizzeria":x.st||x.cu||"Ristorante"}
@@ -828,8 +888,10 @@ function testoArea(o,c){const nome=o.lv===1?o.t.replace(/ \(\w\w\)$/,""):o.t,pre
   if(c.fam.length)s+=" Le guide più presenti: "+elencoE(c.fam.map(function(f){return ETIF(f[0])+" ("+fmt(f[1])+")"}))+".";
   if(o.top[0])s+=" In testa per «"+temaCorto()+"» c'è "+o.top[0].n+(o.lv>1?", a "+o.top[0].c:"")+".";
   return s}
-function sfondoArea(k){let h=7;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;const t=["#c2a66c","#b89d68","#c8ad78","#b39762","#bfa574"][Math.abs(h)%5];
+function sfondoAreaVecchio(k){let h=7;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;const t=["#c2a66c","#b89d68","#c8ad78","#b39762","#bfa574"][Math.abs(h)%5];
   return "linear-gradient(170deg,"+mescola(t,"#8f7650",.15)+" 0%,#8d774f 40%,#6c5a3a 75%,#54472f 100%)"}
+function sfondoArea(k){let h=7;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;const t=["#d7bc7c","#cdb27a","#dcc28a","#c9ad70","#d3b985"][Math.abs(h)%5];
+  return "radial-gradient(120% 55% at 50% 0%,"+t+"66 0%,transparent 70%),linear-gradient(180deg,#5d5548 0%,#463f35 50%,#302b25 100%)"}
 function cartaArea(o){
   const el=document.createElement("section");el.className="carta area sk";el._o=o;const L4=LIVI[o.lv];
   const top=o.top.slice(0,8),gl=altreGuide(o),sub=sottoG(o),c=contaArea(o),nome=o.lv===1?o.t.replace(/ \(\w\w\)$/,""):o.t;
@@ -1068,7 +1130,7 @@ function voce(x,i){
       '<div class="vl">'+ico("pin")+' <b>'+esc(x.c)+" ("+esc(x.p)+")</b>"+(zonaDi(x)?" · "+esc(zonaDi(x)):"")+(dist(x)?" · "+dist(x):"")+' <span class="entra">il comune ›</span></div>'+
       gettoni(x,8)+
       '<div class="vazioni"><button class="va salva'+(eSalvato(x)?" salvato":"")+'" aria-label="Salva nella mia guida">'+IC.cuore+'</button><button class="va invia" aria-label="Condividi">'+IC.invia+'</button>'+
-      '<button class="va suMappa" aria-label="Mappa">'+IC.mappa+"</button>"+(sv?'<a class="va scheda" href="'+esc(sv)+'" target="_blank" rel="noopener" aria-label="Pagina completa del locale" title="Pagina completa del locale su achdinners.com">'+IC.pagina.replace(/#fff/g,"currentColor")+"</a>":"")+"</div>"+
+      '<button class="va suMappa" aria-label="Mappa">'+IC.mappa+"</button>"+('<button class="va scheda" aria-label="Tutto sul locale" title="Tutto sul locale">'+IC.pagina.replace(/#fff/g,"currentColor")+"</button>")+"</div>"+
     "</div></article>"}
 const PIEDE='<footer class="piede">Ach\'s Dinners riporta solo ciò che si trova online: guide, stampa e blog. Nessuno può pagare per entrare nella guida o per avere una visibilità privilegiata. Prima di andare verifica aperture e orari sul sito del locale.<span class="legale"><a href="../chi-siamo/">Chi siamo</a> · <a href="../privacy/">Privacy</a> · <a href="../collaborano/">Collaborano con noi</a></span></footer>';
 function vistaElenco(lista,salvatiPag){
@@ -1092,6 +1154,7 @@ function vistaElenco(lista,salvatiPag){
     if(ev.target.closest(".salva")){ev.target.closest(".salva").classList.toggle("salvato",alternaSalvato(x));return}
     if(ev.target.closest(".invia")){condividi(x,ev.target.closest(".invia"));return}
     if(ev.target.closest(".suMappa")){mostraSuMappa(x);return}
+    if(ev.target.closest(".scheda")){apriPagina(x,lista);return}
     if(ev.target.closest("a"))return;
     if(ev.target.closest(".vl")){apriComune(x.p,x.c);return}
     vistaScorri(lista,+a.dataset.i,salvatiPag?"salvati":"elenco")});
@@ -1130,7 +1193,7 @@ function carta(x){
    '<button class="az invia" aria-label="Condividi"><span class="c">'+IC.invia+"</span>Invia</button>"+
    '<button class="az suMappa" aria-label="Sulla mappa"><span class="c">'+IC.mappa+"</span>Mappa</button>"+
    /* Stefano 3/12 12:26: «non ho capito che link è quello delle info»: è la pagina completa del locale su achdinners.com */
-   (sv?'<a class="az" href="'+esc(sv)+'" target="_blank" rel="noopener" title="Apri la pagina completa del locale su achdinners.com"><span class="c">'+IC.pagina+"</span>Pagina</a>":"")+
+   '<button class="az apag" title="Tutto sul locale"><span class="c">'+IC.pagina+"</span>Pagina</button>"+
    '<a class="az sito" hidden target="_blank" rel="noopener noreferrer"><span class="c">'+IC.sito+"</span>Sito</a>"+
    /* Stefano 3/12 07:55: «il tasto prenota, piccolo e gradevole, dentro la scheda» */
    '<a class="az prim prenS" href="'+esc(prenotaLink(x))+'" target="_blank" rel="noopener noreferrer"><span class="c">'+IC.prenota+"</span>Prenota</a>"+
@@ -1161,6 +1224,47 @@ function guidaDi(t){if(LEG[t[0]]&&t[0]!=="CRIT"){const f=FAMIGLIA(t[0]);return f
 function rigaGuida(code,anno,url,sotto,nome){const n=nome||corto(code);
   return '<li class="gr">'+(anno?'<span class="ga">'+esc(anno)+"</span>":'<span class="ga vuoto">'+ico(TK(code)[2]==="mi"?"stella":"premio")+"</span>")+'<span class="gn"><b>'+esc(n)+"</b>"+(sotto?"<small>"+esc(sotto)+"</small>":"")+"</span>"+
     (url?'<a class="gv" href="'+esc(url)+'" target="_blank" rel="noopener" aria-label="Apri la fonte">›</a>':"")+"</li>"}
+/* Stefano 3/12 15:39 (foto della scheda della guida): «questa scheda non si può guardare, va completamente rivista». Nel prototipo
+   «Pagina» apre una pagina del locale nuova, chiara e ordinata, con tutte le cose della scheda della guida: Mappa, Foto, Menu,
+   Prenota, Sito, Salva, WhatsApp; le guide e gli articoli raggruppati, con l'anno; da vedere qui vicino; Precedente/Successivo. */
+let PAGL=null;
+function gruppoFonte(t){return LEG[t[0]]&&t[0]!=="CRIT"?"Guide":/BLOG/i.test(t[0])?"Blog":"Stampa e critica"}
+function apriPagina(x,lista){PAGL={x:x,l:lista||[x]};const P=document.getElementById("pagloc");P.hidden=false;document.body.classList.add("conpagina");
+  const i=PAGL.l.indexOf(x),n=PAGL.l.length,ci=citato(x),t=tipoDi(x);
+  const gm="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x.n+", "+x.c+" "+x.p);
+  const bott=function(href,ic,lab,cl,extra){return '<a class="pb'+(cl?" "+cl:"")+'" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer"'+(extra||"")+'><span>'+ic+"</span>"+lab+"</a>"};
+  const L1='<svg viewBox="0 0 24 24">',L2="</svg>";
+  P.innerHTML='<div class="pgtesta"><button class="pgx" aria-label="Chiudi">‹</button><b>'+esc(x.n)+"</b>"+(n>1?'<span class="pgnav"><button data-d="-1"'+(i>0?"":" disabled")+' aria-label="Precedente">‹</button>'+fmt(i+1)+" di "+fmt(n)+'<button data-d="1"'+(i<n-1?"":" disabled")+' aria-label="Successivo">›</button></span>':"")+"</div>"+
+   '<div class="pgcorpo"><div class="pghero"><span class="pgtipo">'+emDi(x)+" "+esc(t)+"</span><h1>"+esc(x.n)+segniNome(x)+"</h1>"+
+   '<div class="pgdove">'+esc(x.c+" ("+x.p+")")+(x.cu&&x.cu!==t?" · "+esc(x.cu):"")+'</div><div class="pgind" id="pgind"></div>'+
+   '<div class="pgmed">'+(x._sel?'<div class="pgmd"><b>'+fmt(x._sel)+"°</b><span>"+esc(temaCorto())+"</span></div>":"")+'<div><b>'+(x.s>0?(femm(x)?"Segnalata":"Segnalato"):ci?(femm(x)?"Citata":"Citato"):x.h?"Locale storico":"In elenco")+"</b><span>"+(ci?"da "+esc(ci):"nelle anagrafi aperte")+'</span><span class="pgpill" id="pgpill">'+(x.h?"<i>"+ico("colonna")+" Storico</i>":"")+(x.nst?"<i>"+ico("scintilla")+" Charme</i>":"")+"</span></div></div></div>"+
+   '<div class="pgaz">'+bott(gm,L1+ICP.pin+L2,"Mappa")+bott(GQ(nomeQ(x),"&udm=2"),L1+'<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>'+L2,"Foto","pgfoto")+
+     bott(GQ(nomeQ(x)+" menu"),L1+'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/>'+L2,"Menu","pgmenu")+bott(prenotaLink(x),L1+'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/>'+L2,"Prenota","pgpren prim")+
+     '<a class="pb pgsito" hidden target="_blank" rel="noopener noreferrer"><span>'+L1+ICP.link+L2+"</span>Sito</a>"+
+     '<button class="pb pgsalva'+(eSalvato(x)?" on":"")+'"><span>'+L1+'<path d="M12 20s-7-4.4-9.3-8.8C1.2 8 3 4.5 6.4 4.5c2 0 3.3 1.1 4.1 2.2h3c.8-1.1 2.1-2.2 4.1-2.2 3.4 0 5.2 3.5 3.7 6.7C19 15.6 12 20 12 20z"/>'+L2+"</span>Salva</button>"+
+     bott("https://wa.me/?text="+encodeURIComponent(x.n+" · "+x.c+" ("+x.p+") — su Ach's Dinners "+(schedaVera(x)||"https://achdinners.com/")),L1+'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/>'+L2,"WhatsApp")+"</div>"+
+   '<section class="pgsez"><h2>Guide e articoli</h2><div id="pgfonti">'+(x.g2.length?x.g2.slice().sort(function(a,b){return ((LEG[b]||[])[1]||0)-((LEG[a]||[])[1]||0)}).map(function(g){return '<div class="pgr"><span class="ga vuoto">'+ico("premio")+'</span><span class="gn"><b>'+esc(corto(g))+"</b></span></div>"}).join(""):'<p class="pgvuoto">'+(x.nf>0||x.h?"Carico le fonti…":"Nessuna guida, testata o blog lo cita ancora: è in elenco perché compare nelle anagrafi aperte.")+"</p>")+"</div></section>"+
+   (function(){const v=vicini(x);return v.length?'<section class="pgsez"><h2>Da vedere qui vicino</h2>'+v.map(function(t){return '<div class="pgr"><span class="pgmin">'+t[1]+'′</span><span class="gn"><b>'+esc(t[0][0])+"</b><small>"+esc(t[0][2]+" · "+t[0][3])+"</small></span></div>"}).join("")+"</section>":""})()+
+   (function(){const a=ordinatiSez(x.pz?"piz":"rico").filter(function(y){return y.s>0&&y.c===x.c&&y.p===x.p&&y!==x}).slice(0,5);return a.length?'<section class="pgsez"><h2>Altri segnalati a '+esc(x.c)+"</h2>"+a.map(function(y,j){return '<button class="pgr pgaltro" data-j="'+j+'"><span class="ga vuoto">'+emDi(y)+'</span><span class="gn"><b>'+esc(y.n)+"</b><small>"+esc(citato(y))+'</small></span><span class="gv">›</span></button>'}).join("")+"</section>":""})()+
+   (schedaVera(x)?'<a class="pgvecchia" href="'+esc(schedaVera(x))+'" target="_blank" rel="noopener">La scheda di questo locale sulla guida attuale ›</a>':"")+"</div>";
+  P.scrollTop=0;
+  P.querySelector(".pgx").onclick=chiudiPagina;
+  P.querySelectorAll(".pgnav button").forEach(function(b){b.onclick=function(){const j=i+ +b.dataset.d;if(j>=0&&j<n)apriPagina(PAGL.l[j],PAGL.l)}});
+  P.querySelector(".pgsalva").onclick=function(){this.classList.toggle("on",alternaSalvato(x))};
+  const altri=ordinatiSez(x.pz?"piz":"rico").filter(function(y){return y.s>0&&y.c===x.c&&y.p===x.p&&y!==x}).slice(0,5);
+  P.querySelectorAll(".pgaltro").forEach(function(b){b.onclick=function(){apriPagina(altri[+b.dataset.j],altri)}});
+  caricaRiga(x).then(function(d){if(!d||PAGL.x!==x)return;const f=d[0]||[],w=d[1],ind=d[4],mz=d[5]||[];
+    if(ind)document.getElementById("pgind").textContent=ind;
+    if(w){const a=P.querySelector(".pgsito");a.href=/^https?:\/\//i.test(w)?w:"https://"+w.replace(/^\/+/,"");a.hidden=false}
+    if(/^https?:/i.test(mz[0]||""))P.querySelector(".pgmenu").href=mz[0];
+    if(mz[1]){const pl=document.getElementById("pgpill");pl.insertAdjacentHTML("afterbegin","<i>"+esc(mz[1])+"</i>")}
+    if(/^https?:/i.test(mz[2]||""))P.querySelector(".pgfoto").href=mz[2];
+    if(/^(https?:|tel:|mailto:)/i.test(mz[3]||""))P.querySelector(".pgpren").href=mz[3];
+    const fs=fontiOrd(f),gr={};fs.forEach(function(t){(gr[gruppoFonte(t)]=gr[gruppoFonte(t)]||[]).push(t)});
+    if(fs.length)document.getElementById("pgfonti").innerHTML=["Guide","Stampa e critica","Blog"].filter(function(k){return gr[k]}).map(function(k){
+      return '<h3>'+k+" <small>"+gr[k].length+"</small></h3>"+gr[k].map(function(t){return '<a class="pgr" href="'+esc(t[2])+'" target="_blank" rel="noopener">'+(annoDi(t)?'<span class="ga">'+esc(annoDi(t))+'</span>':'<span class="ga vuota">'+ico("forch")+'</span>')+'<span class="gn"><b>'+esc(nomeFonte(t))+"</b><small>"+esc([guidaDi(t),sitoDi(t[2])].filter(Boolean).join(" · "))+'</small></span><span class="gv">›</span></a>'}).join("")}).join("")},function(){})}
+function chiudiPagina(){const P=document.getElementById("pagloc");P.hidden=true;P.innerHTML="";document.body.classList.remove("conpagina");PAGL=null}
+function vicini(x){if(x.la==null||!EX)return[];return EX.luoghi.map(function(l){return [l,minu(kmd(x.la,x.lo,l[4],l[5]))]}).filter(function(t){return t[1]<=15}).sort(function(a,b){return a[1]-b[1]}).slice(0,6)}
 function corto(g){const n=(LEG[g]&&LEG[g][0])||g;return n.replace(/^Gambero Rosso /,"").replace(/^Guide de L'Espresso – /,"Espresso ").replace(/^Slow Food Osterie d'Italia – /,"Slow Food ").replace(/ Restaurant Guide Italia$/,"").replace(/^Touring Club – /,"Touring ").replace(/^il Golosario Ristoranti 2027 – /,"Golosario ")}
 /* dalla scheda della provincia (stesso file della guida): indirizzo, sito, fascia di prezzo, link del locale, fonti con l'anno */
 function completa(el,x){const d=det(x);if(!d)return;const f=d[0]||[],w=d[1],ind=d[4],mz=d[5];
@@ -1251,6 +1355,7 @@ function vistaScorri(lista,da,orig,fabbrica){fabbrica=fabbrica||carta;
     if(ev.target.closest(".salva")){ev.target.closest(".salva").classList.toggle("salvato",alternaSalvato(x));return}
     if(ev.target.closest(".invia")){condividi(x,ev.target.closest(".invia"));return}
     if(ev.target.closest(".suMappa")){mostraSuMappa(x);return}
+    if(ev.target.closest(".az.apag")){apriPagina(x,lista);return}
     if(ev.target.closest(".vaiLuogo")){chiudiScorri();apriComune(x.p,x.c);return}});
   let ultimo=0;
   F.addEventListener("pointerup",function(ev){const c=ev.target.closest(".carta");if(!c||!c._x||ev.target.closest(".tasto,.az,a,button,.descrS,.glist"))return;
@@ -1410,7 +1515,7 @@ function tutto(){
   vistaElenco(ULT)}
 document.querySelectorAll("nav.basso button").forEach(function(b){b.onclick=function(){chiudiScorri();stato.vista=b.dataset.v;if(b.dataset.v!=="cerca"&&b.dataset.v!=="elenco")stato.q="";stato.mostra=60;tutto()}});
 document.getElementById("cittab").onclick=function(){apriMenu("zona")};
-document.addEventListener("keydown",function(e){if(e.key==="Escape")chiudiScorri()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(PAGL)return chiudiPagina();chiudiScorri()}});
 document.addEventListener("keydown",function(e){const F=document.getElementById("flusso");if(!F)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();F.scrollBy({top:(e.key==="ArrowDown"?1:-1)*F.clientHeight,behavior:"smooth"})}});
 let SC_Y=0,SC_EL=null;
 let SC_F=0;
@@ -1419,9 +1524,10 @@ document.getElementById("vista").addEventListener("scroll",function(e){const el=
   if(y<60){compatta(false);SC_Y=y;return}
   if(d>40){compatta(true);SC_Y=y}else if(d<-40){compatta(false);SC_Y=y}})},{capture:true,passive:true});
 function compatta(on){if(document.body.classList.contains("compatta")===on)return;document.body.classList.toggle("compatta",on)}
-function altezzaTestata(){document.documentElement.style.setProperty("--alto",document.querySelector("header").offsetHeight+"px")}
+let ALTO_U=-1;
+function altezzaTestata(){if(document.body.classList.contains("compatta"))return;const h=document.querySelector("header").offsetHeight;if(h===ALTO_U||h<40)return;ALTO_U=h;const r=document.documentElement.style;r.setProperty("--altoP",h+"px");r.setProperty("--alto",h+"px")}
 window.addEventListener("resize",altezzaTestata);
-new ResizeObserver(altezzaTestata).observe(document.querySelector("header"));
+let ALTO_T=0;new ResizeObserver(function(){clearTimeout(ALTO_T);ALTO_T=setTimeout(altezzaTestata,260)}).observe(document.querySelector("header"));
 contaSalvati();
 carica().then(function(){usaSez();tutto();altezzaTestata();document.getElementById("carica").remove()}).catch(function(e){document.getElementById("caricaT").textContent="Non riesco a caricare la guida: "+e.message});
 /* per le prove (scripts/prova_scorri*.py) */
