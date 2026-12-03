@@ -88,12 +88,10 @@ def giro(b, w, h, nome):
     pg.locator(".filtrib").click()
     pg.wait_for_selector("#filtrifoglio:not([hidden])")
     passo("foglio filtri")
-    for g in ("reg", "prov", "zona", "com", "cu", "st", "fo"):
+    for g in ("segni", "cu", "st", "fo"):
         pg.locator(f'#filtrifoglio .fapri[data-g="{g}"]').click()
-    pg.locator('#filtrifoglio .chip[data-c="reg"]').first.click()
-    passo("filtri: una regione")
-    pg.locator('#filtrifoglio .fcerca[data-c="com"]').fill("bol") if pg.locator('#filtrifoglio .fcerca[data-c="com"]').count() else None
-    passo("filtri: cerca un comune")
+    pg.locator('#filtrifoglio .chip[data-c="cu"]').first.click()
+    passo("filtri: una cucina")
     pg.locator("#filtrifoglio [data-azz]").click()
     pg.locator("#filtrifoglio .fvedi").click()
     passo("filtri chiusi")
@@ -198,6 +196,12 @@ def giro(b, w, h, nome):
     if not pg.locator("#foglio").is_hidden():
         pg.mouse.click(5, 5)
     passo("scorrimento: salva e invia")
+    if pg.locator("#schermo .carta .tasto.pren, .voce .va.link").count():
+        difetti.append(f"{nome}: il bottone grande «Prenota» c'è ancora")
+    if not pg.locator("#schermo .carta .prenS").count():
+        difetti.append(f"{nome}: nella scheda a scorrimento manca il piccolo «Prenota»")
+    if pg.evaluate("[...document.querySelectorAll('#schermo .descrS')].some(e=>e.scrollHeight>e.clientHeight+2&&getComputedStyle(e).overflowY!=='hidden')"):
+        difetti.append(f"{nome}: le fonti scorrono ancora dentro la scheda")
     if pg.evaluate("P.mg().fav.length") < 1:
         difetti.append(f"{nome}: «Salva» non ha salvato nella mia guida")
     if not pg.locator("#sbarra").count():
