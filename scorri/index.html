@@ -615,6 +615,61 @@ body.compatta .avvia{bottom:calc(14px + env(safe-area-inset-bottom))!important}
 .marker-cluster{background:rgba(154,100,0,.22);border-radius:50%}
 .marker-cluster div{width:30px;height:30px;margin:5px;border-radius:50%;background:#9a6400;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--sans);box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .marker-cluster span{line-height:1}
+/* v16 — pannelli in stile app (Stefano 3/12 16:06) */
+.foglio{background:rgba(30,24,18,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.foglio>div{border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.18);position:relative}
+.foglio>div::before{content:"";position:absolute;top:7px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:4px;background:#ddd2bf}
+.ftesta{border-bottom:0;padding:20px 18px 6px}
+.ftesta h4{font-family:var(--sans,inherit);font-weight:800;font-size:19px;color:var(--ink);letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.ftesta .fx{width:34px;height:34px;border-radius:50%;background:#f1eadf;display:flex;align-items:center;justify-content:center;font-size:14px;margin-left:auto}
+.fdove{display:flex!important;align-items:center;gap:8px;width:calc(100% - 32px);margin:6px 16px 4px;padding:12px 14px;border-radius:16px;background:#f7efdd;font-weight:750}
+.fdove span{color:var(--terra-ink);font-weight:650}
+.filtrif .fgr{padding:14px 16px 6px;border-top:1px solid #f0e9dd}
+.filtrif .fgr h5{font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:800;gap:10px;margin-bottom:12px}
+.fgi{width:30px;height:30px;border-radius:10px;background:#f3ead8;color:var(--terra-ink);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.fgi svg{width:17px;height:17px}
+.fgr h5 .fsel{margin-left:auto;font-size:12px;font-weight:650;color:var(--mute);max-width:45%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fgr h5 .fcaret{margin-left:8px;width:24px;height:24px;border-radius:50%;background:#f4efe6;display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:var(--mute);transition:transform .2s}
+.fgr.aperto h5 .fcaret{transform:rotate(180deg)}
+.filtrif .ftiles{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.filtrif .chip.ftile{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:12px 6px 10px!important;border-radius:18px!important;background:#fff!important;border:1px solid #ece3d3!important;white-space:normal;text-align:center;min-height:106px;position:relative;font-size:12px!important;transition:transform .12s,border-color .15s}
+.filtrif .chip.ftile:active{transform:scale(.96)}
+.fti{width:42px;height:42px;border-radius:50%;background:#f5eee2;color:var(--terra-ink);display:flex;align-items:center;justify-content:center;flex:none}
+.fti svg{width:21px;height:21px;margin:0!important}
+.ftn{font-weight:750;line-height:1.2;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ftile small{font-size:10.5px;font-weight:650;color:var(--mute)}
+.filtrif .chip.ftile.on{border-color:#d4ad55!important;background:linear-gradient(180deg,#fff9ea,#fbf0d4)!important;box-shadow:0 0 0 1px #d4ad55 inset}
+.ftile.on .fti{background:linear-gradient(145deg,#e9c97a,#c79a3c);color:#fff}
+.ftile.on::after{content:"✓";position:absolute;top:6px;right:7px;width:18px;height:18px;border-radius:50%;background:#c79a3c;color:#fff;font-size:11px;font-weight:900;line-height:18px}
+.filtrif .fz{grid-column:1/-1;justify-self:start;font-size:12.5px;font-weight:750;color:var(--terra-ink);padding:6px 2px;text-decoration:underline}
+.filtrif .fcerca{width:100%;margin:0 0 10px;padding:11px 14px;border-radius:14px;border:0;background:#f3ede3;font-size:14px}
+.fpiede{border-top:0;box-shadow:0 -8px 20px rgba(0,0,0,.05)}
+.fpiede button{border-radius:16px;padding:14px}
+.fpiede .fvedi{background:linear-gradient(180deg,#b38a35,#8e6a22);border:0;box-shadow:0 4px 14px rgba(142,106,34,.3)}
+/* «Vicino a»: riquadri uguali in fila */
+.zonaf .fchips{display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px}
+.zonaf .fchips .chip{justify-content:center;border-radius:14px!important;padding:11px 4px!important;font-weight:750}
+.zonaf .fchips .chip.on{background:linear-gradient(180deg,#fff9ea,#fbf0d4)!important;border-color:#d4ad55!important;color:var(--terra-ink)}
+.zonaf .vic .chip{border-radius:14px!important;padding:10px 14px!important}
+.zonaf .vic input{border-radius:14px}
+.mcerca{border-radius:14px;background:#f3ede3}
+.mrow{border-radius:14px;margin:2px 8px;width:calc(100% - 16px)}.mrow+.mrow{border-top:0}
+.mrow.on{background:linear-gradient(180deg,#fff9ea,#fbf0d4)}
+/* pesi: righe con icona tonda */
+.pesif .pg{display:flex;gap:12px;align-items:flex-start;border-bottom:0;padding:12px;margin:6px 0;border-radius:18px;background:#fff;border:1px solid #ece3d3}
+.pesif .pg.mod{border-color:#e6d2a2}
+.pgi{width:40px;height:40px;border-radius:50%;background:#f5eee2;color:var(--terra-ink);display:flex;align-items:center;justify-content:center;flex:none}
+.pgi svg{width:20px;height:20px}
+.pgb{flex:1;min-width:0}
+.pesif .psez{font-family:inherit;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--terra-ink);margin:18px 2px 4px}
+.pesif .pg input[type=range]{margin-top:8px;height:24px}
+.filtrif .chip.ftile.on small{color:#8a6d1f}.filtrif .chip.ftile.on .ftn{color:var(--ink)}
+.mrow .mic{background:#f3ead8!important;color:var(--terra-ink)!important;font-size:12px}
+.mrow .mic svg{width:18px;height:18px}
+.mrow.on .mic{background:linear-gradient(145deg,#e9c97a,#c79a3c)!important;color:#fff!important}
+.zonaf .vic{padding-top:14px}
+.zonaf .fsotto{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--terra-ink);margin-top:16px}
+.ppodio{margin:4px 16px 2px;border-radius:14px;border-bottom:0;background:#f7efdd}
 </style>
 </head>
 <body>
@@ -852,7 +907,7 @@ function mescola(a,b,t){const h=function(x){return [parseInt(x.slice(1,3),16),pa
   return "#"+A.map(function(v,i){return Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")}).join("")}
 /* Stefano 3/12 15:14: «il colore del sottofondo della scheda ancora un po' più chiaro» */
 /* Stefano 3/12 15:39: «rendi meno invasivo l'oro, un effetto sfumato»: fondo bruno-grigio caldo con un alone d'oro leggero in alto */
-function sfondo(c){return "radial-gradient(120% 55% at 50% 0%,"+mescola(c,"#e8cf8e",.35)+"66 0%,transparent 70%),linear-gradient(180deg,#5a5246 0%,#433c33 50%,#2e2924 100%)"}
+function sfondo(c){return "radial-gradient(85% 45% at 12% 0%,"+mescola(c,"#f2dfae",.45)+"80 0%,transparent 72%),radial-gradient(70% 40% at 100% 30%,rgba(236,214,160,.22) 0%,transparent 70%),radial-gradient(90% 40% at 50% 100%,rgba(30,24,18,.55) 0%,transparent 75%),linear-gradient(170deg,#9a8a70 0%,#7f705b 30%,#625646 62%,#463d33 100%)"}
 function emDi(x){return ico(x.pz?"pizza":x.st==="Osteria e trattoria"?"vino":x.st==="Alta cucina"?"stella":x.st==="Sul mare"||x.cu==="Pesce"?"pesce":x.st==="Rifugio"?"monte":x.st==="Locanda"?"casa":"forch")}
 function emDiVecchia(x){return x.pz?"🍕":x.st==="Osteria e trattoria"?"🍷":x.st==="Alta cucina"?"🍽️":x.st==="Sul mare"||x.cu==="Pesce"?"🐟":x.st==="Rifugio"?"⛰️":x.st==="Locanda"?"🏡":"🍽️"}
 function tipoDi(x){return x.pz?"Pizzeria":x.st||x.cu||"Ristorante"}
@@ -923,6 +978,7 @@ function scegliTema(i){usaSez();PP.prof=i;PP.W=Object.assign({},PP_PROF[i][1]);p
 /* ---------- filtri: gli stessi della guida, in gruppi a fisarmonica ---------- */
 const SEGNI={"🏅 Solo segnalati":function(x){return x.s>0},"🏛️ Storici":function(x){return !!x.h},"✨ Con charme":function(x){return !!x.nst},"🔗 Con sito":function(x){return !!x.w}};
 const ETIF=function(v){return v==="50 Top (Pizza, Italy, Trattorie)"?(stato.sez==="piz"?"50 Top Pizza":"50 Top Italy e Trattorie"):v};
+const GR_IC={fam:"premio",segni:"scintilla",cu:"forch",st:"casa",fo:"giornale"};
 const GRUPPI=[["fam","Guide"],["segni","Segni"],["cu","Cucina"],["st","Tipo di locale"],["fo","Altre fonti"]];   // dove e «vicino a» sono nei menu della riga «Dove»
 const VC={};
 function valori(x,c){if(c==="segni")return valori0(x,c);const a=VC[c]||(VC[c]=[]);return a[x.i]||(a[x.i]=valori0(x,c))}
@@ -1110,9 +1166,9 @@ function apriFiltri(){
       const aperto=gi<1||sel.length||apertiF[c],lungo=ks.length>40,q=cercaF[c]||"",tot=ks.length;
       if(q){const qq=pul(q);ks=ks.filter(function(v){return (" "+pul(v)).indexOf(" "+qq)>=0})}
       const mostra=lungo?sel.concat(ks.filter(function(v){return sel.indexOf(v)<0})).slice(0,60):ks;
-      h+='<section class="fgr'+(aperto?" aperto":"")+'" data-g="'+c+'"><h5 class="fapri" data-g="'+c+'">'+esc(g[1])+'<span class="fsel">'+(sel.length?esc(sel.map(etiV).join(", ")):fmt(tot)+" scelte")+'</span><span class="fcaret">▾</span></h5>'+
+      h+='<section class="fgr'+(aperto?" aperto":"")+'" data-g="'+c+'"><h5 class="fapri" data-g="'+c+'"><span class="fgi">'+ico(GR_IC[c]||"premio")+"</span>"+esc(g[1])+'<span class="fsel">'+(sel.length?esc(sel.map(etiV).join(", ")):fmt(tot)+" scelte")+'</span><span class="fcaret">▾</span></h5>'+
         (lungo?'<input class="fcerca" data-c="'+c+'" type="search" placeholder="Scrivi per cercare fra '+fmt(tot)+'…" value="'+esc(q)+'" autocomplete="off">':"")+
-        '<div class="fchips">'+mostra.map(function(v){const ic=icVal(c,v);return '<button class="chip'+(sel.indexOf(v)>=0?" on":"")+'" data-c="'+c+'" data-v="'+esc(v)+'">'+ic+esc(etiV(v))+' <small>'+fmt(conta[v])+"</small></button>"}).join("")+
+        '<div class="fchips ftiles">'+mostra.map(function(v){const ic=icVal(c,v);return '<button class="chip ftile'+(sel.indexOf(v)>=0?" on":"")+'" data-c="'+c+'" data-v="'+esc(v)+'"><span class="fti">'+ic+'</span><span class="ftn">'+esc(etiV(v))+'</span><small>'+fmt(conta[v])+"</small></button>"}).join("")+
         (sel.length?'<button class="fz" data-c="'+c+'">azzera</button>':"")+"</div>"+(lungo&&ks.length>60?'<div class="fpiu">Altre '+fmt(ks.length-60)+" voci: scrivi nella casella.</div>":"")+"</section>"});
     const n=B.filter(function(x){return passa(x)}).length;
     h+='</div><div class="fpiede"><button data-azz>Azzera tutto</button><button class="fvedi" data-chiudi>Mostra '+fmt(n)+"</button></div>";
@@ -1232,6 +1288,7 @@ function disegnaDove(){const el=document.getElementById("dove");el.innerHTML="";
     chip(el,MENU_IC[c]+esc(lab)+(s.length?' <b class="x" data-x="'+c+'" aria-label="Togli">×</b>':' <span class="giu">▾</span>'),s.length>0,function(e){if(e.target.closest("[data-x]"))return togliFiltro(c);apriMenu(c)},"menu")});
   if(stato.q)chip(el,ico("forch").replace(ICP.forch,'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>')+"«"+esc(stato.q)+'» <b class="x">×</b>',true,function(){stato.q="";dopoFiltri();avviso("✓ Ricerca tolta")},"menu")}
 /* ---------- pesi: «Regola i pesi» della guida, stesse guide, stessi nomi, stessa memoria del telefono ---------- */
+function icPeso(k,n){return k==="crit"?"giornale":k==="sto"?"colonna":k==="cha"?"scintilla":k==="conf"?"bussola":/Michelin/i.test(n)?"stella":/Slow|Chiocciola|Osterie/i.test(n)?"foglia":/Pizz|Spicchi/i.test(n)?"pizza":/World|50 Best|Top/i.test(n)?"mondo":/Blog/i.test(n)?"penna":"premio"}
 function apriPesi(){usaSez();const F=document.getElementById("pesifoglio");F.hidden=false;
   function podio(){const r=ordinatiSez(stato.sez).filter(function(x){return x.s>0&&passa(x)});return "In testa ora: "+(r.slice(0,3).map(function(x,j){return "<b>"+(j+1)+". "+esc(x.n)+"</b>"}).join(" · ")||"nessun locale con questi filtri")}
   function disegna(){const B=ordinatiSez(stato.sez);
@@ -1239,7 +1296,7 @@ function apriPesi(){usaSez();const F=document.getElementById("pesifoglio");F.hid
     const d=PP.prof>=0?PP_DESC[(PP_CTX===PZC?"p":"r")+PP.prof]:null;h+='<p class="pdesc">'+esc(d?d[0]:"La tua guida: i pesi scelti da te.")+"</p>";
     PP_GUIDE.forEach(function(sz){h+='<div class="psez">'+esc(sz[0])+"</div>";sz[1].forEach(function(r){const k=r[0],v=PP.W[k];
       const q=k==="conf"?null:B.filter(function(x){return x.s>0&&(x.g2.some(function(c){return PP_DI[c]==k})||(k=="crit"&&(x.ns||x.nb))||(k=="sto"&&x.h)||(k=="cha"&&x.nst))}).length;
-      h+='<div class="pg'+(Math.abs(v-1)>.04?" mod":"")+'"><div class="pgt"><label for="pr-'+k+'">'+esc(r[1])+'</label><button class="pgv" data-k="'+k+'">'+ppParola(v)+'</button></div><div class="pgd">'+esc(r[3])+(q!==null?" · "+(q?fmt(q)+" locali":"nessun locale qui"):"")+'</div><input type="range" id="pr-'+k+'" data-k="'+k+'" min="0" max="2" step="0.05" value="'+v+'"></div>'})});
+      h+='<div class="pg'+(Math.abs(v-1)>.04?" mod":"")+'"><span class="pgi">'+ico(icPeso(k,r[1]))+'</span><div class="pgb"><div class="pgt"><label for="pr-'+k+'">'+esc(r[1])+'</label><button class="pgv" data-k="'+k+'">'+ppParola(v)+'</button></div><div class="pgd">'+esc(r[3])+(q!==null?" · "+(q?fmt(q)+" locali":"nessun locale qui"):"")+'</div><input type="range" id="pr-'+k+'" data-k="'+k+'" min="0" max="2" step="0.05" value="'+v+'"></div></div>'})});
     h+='<p class="pdesc">Il nome accanto a ogni guida torna a «come oggi» con un tocco. Le scelte restano su questo telefono.</p></div><div class="fpiede"><button data-rip>Ripristina</button><button class="fvedi" data-chiudi>Fatto</button></div>';
     F.firstElementChild.innerHTML=h;
     F.querySelectorAll("input[type=range]").forEach(function(r){let a=0;r.oninput=function(){const k=r.dataset.k,v=+r.value;PP.W[k]=v;PP.prof=-1;const g=r.closest(".pg");g.querySelector(".pgv").textContent=ppParola(v);g.classList.toggle("mod",Math.abs(v-1)>.04);

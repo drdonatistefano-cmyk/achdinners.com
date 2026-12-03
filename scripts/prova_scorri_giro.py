@@ -112,6 +112,15 @@ def giro(b, w, h, nome):
         if campo != "com":
             pg.locator("#dove .menu.on .x").first.click()
             pg.wait_for_timeout(300)
+    # pannello Filtri a riquadri con icona (v16, Stefano 3/12 16:06: «più moderno, iconcine stile TikTok, bello ordinato»)
+    pg.locator("#dove .filtrib").click()
+    pg.wait_for_timeout(300)
+    if pg.locator("#filtrifoglio .ftile .fti svg").count() < 3:
+        difetti.append(f"{nome}: il pannello Filtri non ha i riquadri con l'icona")
+    if pg.locator("#filtrifoglio .fgr h5 .fgi svg").count() < 1:
+        difetti.append(f"{nome}: i gruppi del pannello Filtri non hanno l'icona")
+    pg.locator("#filtrifoglio .fx").click()
+    pg.wait_for_timeout(300)
     pg.locator("#dove .menu").first.click()
     pg.locator("#zonafoglio .mrow").first.click()
     pg.locator("#zonafoglio .fvedi").click()
