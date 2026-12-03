@@ -608,7 +608,9 @@ body.conpagina #schermo{visibility:hidden}
 .vicino{bottom:calc(var(--basso) + 20px + env(safe-area-inset-bottom))!important}
 .avvia{bottom:calc(var(--basso) + 14px + env(safe-area-inset-bottom))!important}
 body.compatta .avvia{bottom:calc(14px + env(safe-area-inset-bottom))!important}
-.giorno{top:-10px!important}
+/* v18 (Stefano 3/12 16:30, foto: «la barra va a coprire l'elenco»): i titoli dei gruppi non restano più agganciati in alto,
+   scorrono con l'elenco e non coprono mai le schede */
+.giorno{position:static!important;top:auto!important}
 @media (min-width:1100px){#vista{left:var(--lato)!important}#carta{bottom:0!important}.avvia{bottom:28px!important}.vicino{bottom:28px!important}#vista .elenco-pag,#vista .luoghi-pag{padding-bottom:60px}}
 .carta{will-change:auto!important;content-visibility:auto;contain-intrinsic-size:auto 100dvh}
 /* gruppi della mappa nei colori della guida */
@@ -683,6 +685,28 @@ a.auto svg path{fill:none!important}a.auto svg circle{fill:currentColor!importan
 .carta.area .mlist.topl{gap:9px}.carta.area .mlist.topl li{font-size:16.5px;gap:11px}
 .carta.area .mlist.topl i{width:26px;height:26px;font-size:13px}.carta.area .mlist.topl small{font-size:13.5px}
 @media (min-width:700px){.carta.area .mlist.topl li{font-size:18px}}
+/* v18 — testata di Luoghi più elegante */
+.hero2{position:relative;overflow:hidden;margin:12px 14px 6px;padding:26px 18px 18px;border-radius:26px;text-align:center;
+ background:radial-gradient(80% 60% at 50% 0%,#fff9ea 0%,transparent 70%),linear-gradient(170deg,#f7eedb 0%,#ecdcb8 55%,#e2cb9b 100%);
+ border:1px solid #e6d5ae;box-shadow:0 10px 30px rgba(120,90,30,.12)}
+.hero2 .archi{position:absolute;left:50%;bottom:-6px;width:120%;transform:translateX(-50%);opacity:.12}.hero2 .archi path{stroke:#8a6d1f}
+.hero2>*{position:relative}
+.h2em{display:inline-flex;width:46px;height:46px;border-radius:50%;align-items:center;justify-content:center;background:linear-gradient(145deg,#e9c97a,#b8892f);color:#fff;box-shadow:0 4px 12px rgba(150,110,30,.3)}
+.h2em svg{width:22px;height:22px;stroke:#fff}
+.hero2 .ltipo{margin-top:10px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#9a7426}
+.hero2 h2{font-family:var(--serif);font-size:38px;line-height:1.05;margin:4px 0 14px;color:#2b2118}
+.h2num{display:grid;grid-template-columns:repeat(3,1fr);margin:0 auto 16px;max-width:420px;background:rgba(255,255,255,.65);border-radius:18px;padding:10px 4px}
+.h2num>div{display:flex;flex-direction:column;align-items:center;gap:1px}.h2num>div+div{border-left:1px solid #e8dbbf}
+.h2num b{font-family:var(--serif);font-size:21px;color:#2b2118}.h2num span{font-size:11.5px;font-weight:650;color:#7d6a4a}
+.h2pr{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;margin:0 auto;padding:13px 16px;border-radius:999px;font-size:16px;font-weight:800;color:#fff;
+ background:linear-gradient(180deg,#b9903a,#8e6a22);box-shadow:0 6px 16px rgba(142,106,34,.3)}
+.h2pr .c{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center}.h2pr svg{width:14px;height:14px;fill:#fff}
+.h2az{display:flex;justify-content:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.h2az button{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;font-weight:750;color:#5b4a30;width:76px}
+.h2az .c{width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid #e6d5ae;display:flex;align-items:center;justify-content:center;color:#8a6d1f}
+.h2az svg{width:21px;height:21px}
+@media (min-width:700px){.hero2{margin:16px auto 8px;max-width:640px}}
+.filtrib .nb{color:#8a6d1f!important;font-weight:800;min-width:18px;text-align:center}
 </style>
 </head>
 <body>
@@ -936,9 +960,13 @@ function vistaLuoghi(){
   const V=document.getElementById("vista"),lv=stato.livL||4,v=gruppiLv(lv,ULT),sez=SEZ.find(function(s){return s.k===stato.sez});
   let nseg=0;ULT.forEach(function(x){if(x.s>0)nseg++});
   const area=etichettaArea(),dentro=area!=="Italia";
-  let h='<div class="hero" style="background:linear-gradient(160deg,#fbf6ec 0%,#efe2c6 100%)">'+ARCHI+'<div class="ltipo">'+(dentro?"Sei dentro a":"Si parte da")+'</div><h2>'+esc(dentro?area:"Italia")+"</h2>"+
-    '<div class="lnum"><span><b>'+fmt(ULT.length)+"</b> "+sez.nome.toLowerCase()+"</span><span>"+ico("premio")+" <b>"+fmt(nseg)+"</b> segnalati</span></div>"+
-    '<div class="lazioni"><button class="lpr" id="hscorri">▶ Scorri i locali</button><button id="haree">▶ Scorri le '+LIVI[lv][1].toLowerCase()+"</button>"+(dentro?'<button id="hitalia">‹ Tutta l\'Italia</button>':"")+"</div></div>";
+  /* v18 (Stefano 3/12 16:32: «troppo spoglia: centrare meglio, ordinare meglio i bottoni, più elegante») */
+  const art=LIVI[lv][1]==="Comuni"?"i ":"le ",PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+  let h='<div class="hero2"><div class="h2luce"></div>'+ARCHI+'<span class="h2em">'+ico(dentro?"pin":"map")+'</span><div class="ltipo">'+(dentro?"Sei dentro a":"Si parte da")+'</div><h2>'+esc(dentro?area:"Italia")+"</h2>"+
+    '<div class="h2num"><div><b>'+fmt(ULT.length)+"</b><span>"+esc(sez.nome.toLowerCase())+'</span></div><div><b>'+fmt(nseg)+'</b><span>segnalati</span></div><div><b>'+fmt(v.length)+"</b><span>"+esc(LIVI[lv][1].toLowerCase())+"</span></div></div>"+
+    '<button class="h2pr" id="hscorri"><span class="c">'+PLAY+"</span>Scorri i locali</button>"+
+    '<div class="h2az"><button id="haree"><span class="c">'+ico("griglia")+"</span>Scorri "+art+esc(LIVI[lv][1].toLowerCase())+'</button><button id="hmappa"><span class="c">'+ico("map")+'</span>Mappa</button><button id="helenco"><span class="c">'+ico("forch")+"</span>Elenco</button>"+
+    (dentro?'<button id="hitalia"><span class="c">'+ico("casa")+"</span>Tutta l'Italia</button>":"")+"</div></div>";
   h+='<nav class="ltab" role="tablist">'+LIV.map(function(l){const n=l[0]===lv?v.length:null;return '<button role="tab" class="'+(l[0]===lv?"on":"")+'" data-lv="'+l[0]+'"><span>'+l[2]+"</span>"+l[1]+(n!==null?" <small>"+fmt(n)+"</small>":"")+"</button>"}).join("")+"</nav>";
   if(lv===3)h+='<p class="agnota">Le zone tradizionali di Ach\'s Dishes e Ach\'s Places, con i comuni che le formano.</p>';
   if(!v.length)h+='<p class="vuoto chiaro">Nessun luogo con questi filtri.</p>';
@@ -946,6 +974,8 @@ function vistaLuoghi(){
   V.querySelectorAll(".ltab button").forEach(function(b){b.onclick=function(){stato.livL=+b.dataset.lv;stato.mostraL=60;tutto()}});
   document.getElementById("hscorri").onclick=function(){vistaScorri(ULT,0,"elenco")};
   document.getElementById("haree").onclick=function(){vistaScorri(v,0,"aree",cartaArea)};
+  document.getElementById("hmappa").onclick=function(){stato.vista="mappa";tutto()};
+  document.getElementById("helenco").onclick=function(){stato.vista="elenco";tutto()};
   const hi=document.getElementById("hitalia");if(hi)hi.onclick=function(){["reg","prov","zona","com"].forEach(function(c){delete stato.f[c]});stato.vic=null;stato.livL=4;dopoFiltri();avviso("✓ Tutta l'Italia")};
 }
 /* la scheda a tutto schermo di una regione, zona, provincia o comune */

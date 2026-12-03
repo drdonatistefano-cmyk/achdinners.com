@@ -192,6 +192,11 @@ def giro(b, w, h, nome):
     pg.wait_for_timeout(500)
     if not pg.evaluate("document.body.classList.contains('compatta')"):
         difetti.append(f"{nome}: scorrendo l'elenco la testata non si ritira")
+    # i titoli dei gruppi non coprono le schede (v18, Stefano 3/12 16:30)
+    cop = pg.evaluate("""(()=>{const g=[...document.querySelectorAll('#vista .giorno')].map(e=>e.getBoundingClientRect()),v=[...document.querySelectorAll('#vista .voce')].map(e=>e.getBoundingClientRect());
+      return g.some(a=>a.height>0&&v.some(b=>a.top<b.bottom-2&&a.bottom>b.top+2&&a.left<b.right&&a.right>b.left))})()""")
+    if cop:
+        difetti.append(f"{nome}: un titolo dell'elenco copre le schede")
     elif not pg.locator("#dove").is_visible() or not pg.locator("#sezioni").is_visible():
         difetti.append(f"{nome}: testata ritirata senza schede o riga «Dove»")
     foto("1b-elenco-ritirato")
@@ -291,7 +296,10 @@ def giro(b, w, h, nome):
     # Luoghi: si parte dall'Italia, poi regioni, zone, province, comuni in riquadri; dalla regione alle sue province
     pg.locator('nav.basso button[data-v="luoghi"]').click()
     passo("Luoghi: Italia e regioni")
-    if "italia" not in pg.inner_text(".hero").lower():
+    # testata di Luoghi rifatta (v18, Stefano 3/12 16:32): tre numeri, un pulsante principale e i tondi in fila
+    if pg.locator('.hero2 .h2num > div').count() != 3 or not pg.locator('.hero2 #hscorri.h2pr').count() or pg.locator('.hero2 .h2az button').count() < 3:
+        difetti.append(f"{nome}: la testata di Luoghi non ha numeri, pulsante principale e tondi")
+    if "italia" not in pg.inner_text(".hero2").lower():
         difetti.append(f"{nome}: Luoghi non parte dall'Italia")
     for lv in ("3", "2", "1", "4"):
         pg.locator(f'.ltab button[data-lv="{lv}"]').click()
@@ -305,7 +313,7 @@ def giro(b, w, h, nome):
     passo("scheda a tutto schermo di una regione")
     pg.locator("#schermo .carta.area .aEntra").first.click()
     passo("dalla regione alle sue province")
-    if not pg.locator('.ltab button.on[data-lv="2"]').count() or "sei dentro a" not in pg.inner_text(".hero").lower():
+    if not pg.locator('.ltab button.on[data-lv="2"]').count() or "sei dentro a" not in pg.inner_text(".hero2").lower():
         difetti.append(f"{nome}: entrando nella regione non si vedono le sue province")
     pg.locator("#hitalia").click()
     passo("di nuovo tutta l'Italia")
