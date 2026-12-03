@@ -255,6 +255,10 @@ def giro(b, w, h, nome):
         difetti.append(f"{nome}: «Pagina» non apre la pagina del locale")
     else:
         controlla(pg, f"{nome} · pagina del locale")
+        # pulsanti della pagina grandi (v21, Stefano 3/12 17:36): almeno 70 px sul telefono
+        lato = pg.evaluate("Math.round(document.querySelector('#pagloc .pgaz .pb span').getBoundingClientRect().width)")
+        if lato < 70:
+            difetti.append(f"{nome}: i pulsanti della pagina del locale sono piccoli ({lato} px)")
         if pg.locator("#pagloc .pgr").count() < 1:
             difetti.append(f"{nome}: la pagina del locale non elenca guide e articoli")
         if pg.evaluate("[...document.querySelectorAll('#pagloc .ga')].some(e=>!e.textContent.trim()&&!e.querySelector('svg'))"):
