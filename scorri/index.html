@@ -453,6 +453,12 @@ nav.basso{transition:transform .25s ease}
 .sezioni .agg.on{background:var(--ink);border-color:var(--ink);color:#fff}.sezioni .agg.on button{color:#fff}.sezioni .agg.on button:disabled{color:rgba(255,255,255,.35)}
 .sezioni .agg button{width:24px;height:24px;font-size:15px;color:var(--ink)}.sezioni .agg span{display:inline-flex;align-items:center;padding:0 3px;text-transform:capitalize}.sezioni .agg .i{width:15px;height:15px}
 @media (max-width:420px){.sezioni{gap:2px;padding-right:6px}.sezioni button small{font-size:10px}.sezioni>button{padding:6px 7px;font-size:13.5px}.sezioni .agg span{font-size:11.5px;max-width:70px;overflow:hidden}.sezioni .agg button{width:22px}}
+/* testi delle schede */
+.pres{font-size:16px;line-height:1.45;color:rgba(255,255,255,.92);margin:2px 0 4px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.lS3{display:block;font-size:13px;color:#f3d98b;margin-top:3px;font-weight:650}
+.astat{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}.astat span{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 10px}.astat b{font-weight:800}
+.carta .mlist li small{font-weight:600}
+@media (min-width:700px){.pres{font-size:17.5px}}
 /* gruppi della mappa nei colori della guida */
 .marker-cluster{background:rgba(154,100,0,.22);border-radius:50%}
 .marker-cluster div{width:30px;height:30px;margin:5px;border-radius:50%;background:#9a6400;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--sans);box-shadow:0 1px 4px rgba(0,0,0,.3)}
@@ -810,7 +816,7 @@ function aggCtl(scuro){const d=document.createElement("div");d.className="agg"+(
   d.onclick=function(e){const b=e.target.closest("[data-ag]");if(!b||b.disabled)return;stato.ag=Math.max(0,Math.min(5,stato.ag+ +b.dataset.ag));
     avviso(stato.ag?"Aggregatore: "+AGLAB[stato.ag].toLowerCase():"Aggregatore spento: i locali uno per uno");chiudiScorri();if(stato.vista!=="elenco"&&stato.vista!=="luogo")stato.vista="elenco";if(stato.vista==="luogo")stato.vista="elenco";stato.mostraG=60;tutto()};return d}
 const AG_NOMI=["","comuni","province","zone","regioni","aree"];
-function gruppiLv(lv,lista){const G=new Map();for(const x of lista)for(const kt of agKeys(x,lv)){const k=kt[0];if(!k)continue;let o=G.get(k);if(!o)G.set(k,o={k:k,t:kt[1],n:0,s:0,top:[],m:[],lv:lv});o.n++;if(x.s>0)o.s++;if(o.top.length<4&&x.s>0)o.top.push(x);o.m.push(x)}
+function gruppiLv(lv,lista){const G=new Map();for(const x of lista)for(const kt of agKeys(x,lv)){const k=kt[0];if(!k)continue;let o=G.get(k);if(!o)G.set(k,o={k:k,t:kt[1],n:0,s:0,top:[],m:[],lv:lv});o.n++;if(x.s>0)o.s++;if(o.top.length<8&&x.s>0)o.top.push(x);o.m.push(x)}
   return Array.from(G.values()).sort(function(p,q){return q.s-p.s||q.n-p.n})}
 function gruppi(){return gruppiLv(stato.ag,ULT)}
 /* le altre guide per il gruppo (scheda.json della guida: livello 1 comune, 2 provincia, 3 zona, 4 regione, 5 area) */
@@ -851,20 +857,34 @@ function vistaLuoghi(){
   const hi=document.getElementById("hitalia");if(hi)hi.onclick=function(){["reg","prov","zona","com"].forEach(function(c){delete stato.f[c]});stato.vic=null;stato.livL=4;dopoFiltri();avviso("✓ Tutta l'Italia")};
 }
 /* la scheda a tutto schermo di una regione, zona, provincia o comune */
+/* numeri e parole di un'area, dai locali della guida */
+function contaArea(o){const c={ost:0,alta:0,sto:0,cha:0,piz:0,mare:0},fam={};
+  for(const x of o.m){if(x.st==="Osteria e trattoria")c.ost++;if(x.st==="Alta cucina")c.alta++;if(x.h)c.sto++;if(x.nst)c.cha++;if(x.pz)c.piz++;if(x.st==="Sul mare")c.mare++;
+    if(x.s>0)x.fam.forEach(function(f){if(f!=="Altre guide")fam[f]=(fam[f]||0)+1})}
+  c.fam=Object.keys(fam).sort(function(a,b){return fam[b]-fam[a]}).slice(0,3).map(function(f){return [f,fam[f]]});return c}
+function testoArea(o,c){const nome=o.lv===1?o.t.replace(/ \(\w\w\)$/,""):o.t,prep=o.lv===1?"A ":o.lv===2?"In provincia di ":"In ",cosa=stato.sez==="piz"?"pizzerie":"ristoranti";
+  let s=prep+nome+" la guida conta "+fmt(o.n)+" "+cosa+": "+(o.s?fmt(o.s)+(o.s===1?" è segnalato":" sono segnalati")+" da guide, stampa o blog":"nessuno è ancora segnalato")+".";
+  if(c.fam.length)s+=" Le guide più presenti: "+elencoE(c.fam.map(function(f){return ETIF(f[0])+" ("+fmt(f[1])+")"}))+".";
+  if(o.top[0])s+=" In testa per «"+temaCorto()+"» c'è "+o.top[0].n+(o.lv>1?", a "+o.top[0].c:"")+".";
+  return s}
 function cartaArea(o){
   const el=document.createElement("section");el.className="carta area";el._o=o;const L4=LIVI[o.lv];
-  const top=o.top.slice(0,4),gl=altreGuide(o),sub=sottoG(o);
+  const top=o.top.slice(0,8),gl=altreGuide(o),sub=sottoG(o),c=contaArea(o);
+  const st=[[c.ost,"vino","osterie e trattorie"],[c.alta,"stella","alta cucina"],[c.sto,"colonna","storici"],[c.cha,"scintilla","con charme"],[c.mare,"onda","sul mare"]].filter(function(v){return v[0]>0});
   el.innerHTML='<div class="sfondo" style="background:'+sfondo(colG(o.k))+'"></div>'+ARCHI+TIMBRO+
-    '<div class="testo"><span class="genere">'+L4[2]+" "+L4[3]+"</span><h2>"+esc(o.lv===1?o.t.replace(/ \(\w\w\)$/,""):o.t)+"</h2>"+(sub?'<div class="chiS">'+esc(sub)+"</div>":"")+
+    '<div class="testo"><span class="genere">'+L4[2]+" "+L4[3]+(sub?" · "+esc(sub):"")+"</span><h2>"+esc(o.lv===1?o.t.replace(/ \(\w\w\)$/,""):o.t)+"</h2>"+
+    '<p class="pres">'+esc(testoArea(o,c))+"</p>"+
     '<div class="menz"><div class="mpos"><span>segnalati</span><b>'+fmt(o.s)+'</b><span>su '+fmt(o.n)+'</span></div><div class="mdx"><div class="mtit">'+(top.length?"In testa · "+esc(temaCorto()):"Nessun locale segnalato")+"</div>"+
     (top.length?'<ul class="mlist">'+top.map(function(x,j){return "<li><i>"+(j+1)+"</i>"+esc(x.n)+(o.lv>1?' <small style="opacity:.75">· '+esc(x.c)+"</small>":"")+"</li>"}).join("")+"</ul>":"")+"</div></div>"+
-    (gl?'<div class="aguide">'+gl+"</div>":"")+"</div>"+
+    (st.length?'<div class="astat">'+st.map(function(v){return "<span>"+ico(v[1])+" <b>"+fmt(v[0])+"</b> "+v[2]+"</span>"}).join("")+"</div>":"")+
+    (gl?'<div class="stit">Nelle altre guide</div><div class="aguide">'+gl+"</div>":"")+"</div>"+
     '<div class="rotaia">'+
     '<button class="tasto aScorri"><span class="icona"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span>Scorri</span></button>'+
     '<button class="tasto aVedi"><span class="icona"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span><span>Elenco</span></button>'+
     '<button class="tasto aEntra"><span class="icona ii">›</span><span>'+(o.lv===1?"Entra":o.lv===4?"Province":"Comuni")+"</span></button>"+
     '<button class="tasto aMappa"><span class="icona">'+IC.mappa+"</span><span>Mappa</span></button>"+
     '<button class="tasto aInvia"><span class="icona">'+IC.invia+"</span><span>Invia</span></button></div>";
+  setTimeout(function(){adatta(el)},0);
   el.querySelector(".aScorri").onclick=function(){numera(o.m);vistaScorri(o.m,0,"gruppo")};
   el.querySelector(".aVedi").onclick=function(){chiudiScorri();vediGruppoLv(o);stato.vista="elenco";tutto()};
   el.querySelector(".aEntra").onclick=function(){chiudiScorri();if(o.lv===1){const k=o.k.split("|");return apriComune(k[0],k[1])}
@@ -1120,22 +1140,23 @@ function carta(x){
   const el=document.createElement("section");el.className="carta";el._x=x;
   const c=colore(x),ci=citato(x),sv=schedaVera(x),t=tipoDi(x);
   const chi=[x.cu&&x.cu!==t?x.cu:"",x.st&&x.st!==t?x.st:""].filter(Boolean).join(" · ");
-  const top=x.g2.slice().sort(function(a,b){return ((LEG[b]||[])[1]||0)-((LEG[a]||[])[1]||0)}).slice(0,4);
+  const top=x.g2.slice().sort(function(a,b){return ((LEG[b]||[])[1]||0)-((LEG[a]||[])[1]||0)}).slice(0,6);
   /* Stefano 3/12 07:54: «la sottoscheda con le varie menzioni è mobile, messa male»: un riquadro unico e fermo, il posto in
      classifica a sinistra e al massimo quattro menzioni in colonna, una per riga, senza andare a capo */
   const blocco='<div class="menz"><div class="mpos">'+(x._sel?'<span>n°</span><b>'+fmt(x._sel)+'</b><span>'+esc(temaCorto())+"</span>":'<b class="memo">'+emDi(x)+"</b>")+'</div><div class="mdx">'+
     '<div class="mtit">'+(x.s>0?"Segnalato da "+esc(ci):ci?"Citato da "+esc(ci):x.h?"Locale storico":"In elenco")+"</div>"+
-    (top.length?'<ul class="mlist">'+top.map(function(g){const k=TK(g);return '<li title="'+esc(LEG[g]&&LEG[g][0]||g)+'"><i>'+ico(/^MIC|STELL/.test(g)||k[2]==="mi"?"stella":"premio")+"</i>"+esc(corto(g))+(k[1]>1?' <small class="mliv">'+k[1]+"</small>":"")+"</li>"}).join("")+(x.g2.length>4?'<li class="mpiu">e altre '+(x.g2.length-4)+"</li>":"")+"</ul>":'<div class="mvuoto">'+(x.s>0?"":"Nessuna guida lo cita ancora")+"</div>")+
+    (top.length?'<ul class="mlist">'+top.map(function(g){const k=TK(g);return '<li title="'+esc(LEG[g]&&LEG[g][0]||g)+'"><i>'+ico(/^MIC|STELL/.test(g)||k[2]==="mi"?"stella":"premio")+"</i>"+esc(corto(g))+(k[1]>1?' <small class="mliv">'+k[1]+"</small>":"")+"</li>"}).join("")+(x.g2.length>6?'<li class="mpiu">e altre '+(x.g2.length-6)+"</li>":"")+"</ul>":'<div class="mvuoto">'+(x.s>0?"":"Nessuna guida lo cita ancora")+"</div>")+
     "</div></div>";
   el.innerHTML='<div class="sfondo" style="background:'+sfondo(c)+'"></div>'+ARCHI+TIMBRO+
    '<div class="testo">'+
      '<span class="genere">'+emDi(x)+" "+esc(t)+"</span>"+
-     "<h2>"+esc(x.n)+segniNome(x)+"</h2>"+(chi?'<div class="chiS">'+esc(chi)+"</div>":"")+
+     "<h2>"+esc(x.n)+segniNome(x)+"</h2>"+
+     '<p class="pres">'+esc(presentazione(x))+"</p>"+
      blocco+
      /* Stefano 3/12 11:13: «sposta più in alto la descrizione, le guide e le menzioni; ordina meglio l'interno della scheda» */
      '<div class="stit">Le fonti</div>'+
      '<div class="descrS fonti">'+(x.nf>0||x.h?"…":"Per ora nessuna guida, testata o blog lo cita: è in elenco perché esiste nelle anagrafi aperte.")+"</div>"+
-     '<button class="luogoS vaiLuogo"><span class="lIc">'+ico("pin")+'</span><span class="lT"><span class="lS1">'+esc(x.c)+" ("+esc(x.p)+')</span><span class="lS2 ind">'+esc([zonaDi(x),D.provn[x.p],dist(x)].filter(Boolean).join(" · "))+'</span></span><span class="lEntra">Entra ›</span></button>'+
+     '<button class="luogoS vaiLuogo"><span class="lIc">'+ico("pin")+'</span><span class="lT"><span class="lS1">'+esc(x.c)+" ("+esc(x.p)+')</span><span class="lS2 ind">'+esc([zonaDi(x),D.provn[x.p],dist(x)].filter(Boolean).join(" · "))+'</span>'+(function(){const n=altriQui(x);return n?'<span class="lS3">e altri '+n+(n===1?" segnalato":" segnalati")+" in questo comune</span>":""})()+'</span><span class="lEntra">Entra ›</span></button>'+
      '<div class="pilS">'+
      /* Stefano 3/12 07:55: «il tasto prenota, molto più piccolo, più gradevole, dentro la scheda di scorrimento» */
      '<a class="prenS" href="'+esc(prenotaLink(x))+'" target="_blank" rel="noopener noreferrer">Prenota ›</a>'+
@@ -1149,8 +1170,24 @@ function carta(x){
    (sv?'<a class="tasto" href="'+esc(sv)+'" target="_blank" rel="noopener"><span class="icona ii">i</span><span>Scheda</span></a>':"")+
    '<a class="tasto sito" hidden target="_blank" rel="noopener noreferrer"><span class="icona">'+IC.sito+'</span><span>Sito</span></a>'+
    '</div><div class="barra"><i></i></div>';
+  setTimeout(function(){adatta(el)},0);
   caricaProv(x.p).then(function(){completa(el,x)},function(){const f=el.querySelector(".fonti");if(f&&(x.nf>0||x.h))f.textContent="Non riesco a caricare le fonti ora."});
   return el}
+/* Stefano 3/12 11:27: «scrivi meglio le schede, riempi». Presentazioni scritte dai dati della guida, senza inventare nulla. */
+const FEMM=/^(Osteria|Trattoria|Pizzeria|Locanda|Enoteca|Hostaria|Taverna)/i;
+function femm(x){return x.pz||FEMM.test(x.st)||FEMM.test(x.n)}
+function elencoE(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" e "+a[a.length-1]}
+function altriQui(x){let n=0;for(const y of ordinatiSez(x.pz?"piz":"rico")){if(y.s>0&&y.c===x.c&&y.p===x.p&&y!==x)n++}return n}
+function presentazione(x){const f=femm(x),t=tipoDi(x),dove=" a "+x.c+" ("+x.p+")";
+  let s=(x.pz?"Pizzeria":t==="Osteria e trattoria"?"Osteria e trattoria":t.charAt(0).toUpperCase()+t.slice(1))+dove+(x.cu&&x.cu!==t&&x.cu!=="Pizzeria"?", cucina "+x.cu.toLowerCase():"")+".";
+  const ci=citato(x);
+  if(x.s>0){const nomi=x.g2.slice().sort(function(a,b){return ((LEG[b]||[])[1]||0)-((LEG[a]||[])[1]||0)}).slice(0,2).map(corto);
+    s+=" "+(f?"Segnalata":"Segnalato")+" da "+ci+(nomi.length?", fra cui "+elencoE(nomi):"")+"."}
+  else if(ci)s+=" "+(f?"Citata":"Citato")+" da "+ci+"."
+  else s+=" Per ora nessuna guida, testata o blog ne parla: è in elenco perché compare nelle anagrafi aperte.";
+  if(x._sel)s+=" È "+(x._sel===1?"prima":x._sel+"ª")+" nella classifica «"+temaCorto()+"»"+(etichettaArea()==="Italia"?" in tutta Italia":" di "+etichettaArea())+".";
+  if(x.h)s+=" È un locale storico.";else if(x.nst)s+=" È segnalato per charme e storia.";
+  return s}
 function corto(g){const n=(LEG[g]&&LEG[g][0])||g;return n.replace(/^Gambero Rosso /,"").replace(/^Guide de L'Espresso – /,"Espresso ").replace(/^Slow Food Osterie d'Italia – /,"Slow Food ").replace(/ Restaurant Guide Italia$/,"").replace(/^Touring Club – /,"Touring ").replace(/^il Golosario Ristoranti 2027 – /,"Golosario ")}
 /* dalla scheda della provincia (stesso file della guida): indirizzo, sito, fascia di prezzo, link del locale, fonti con l'anno */
 function completa(el,x){const d=det(x);if(!d)return;const f=d[0]||[],w=d[1],ind=d[4],mz=d[5];
@@ -1159,8 +1196,16 @@ function completa(el,x){const d=det(x);if(!d)return;const f=d[0]||[],w=d[1],ind=
   if(w){const a=el.querySelector(".sito");if(a){a.href=/^https?:\/\//i.test(w)?w:"https://"+w.replace(/^\/+/,"");a.hidden=false}}
   if(mz&&/^(https?:|tel:|mailto:)/i.test(mz[3]||"")){const a=el.querySelector(".prenS");if(a){a.href=mz[3];if(!/^https?:/i.test(mz[3]))a.removeAttribute("target")}}
   const fo=el.querySelector(".fonti"),sv=schedaVera(x),fs=fontiOrd(f);
-  if(fo&&fs.length)fo.innerHTML="<ul>"+fs.slice(0,3).map(function(t){return "<li>"+annoF(t)+'<a href="'+esc(t[2])+'" target="_blank" rel="noopener">'+esc(t[1])+"</a></li>"}).join("")+"</ul>"+
-    (fs.length>3?(sv?'<a class="fpiu2" href="'+esc(sv)+'" target="_blank" rel="noopener">tutte le '+fs.length+" fonti nella scheda ›</a>":'<span class="fpiu2">e altre '+(fs.length-3)+" fonti</span>"):"")}
+  if(fo&&fs.length)fo.innerHTML="<ul>"+fs.slice(0,8).map(function(t){return "<li>"+annoF(t)+'<a href="'+esc(t[2])+'" target="_blank" rel="noopener">'+esc(t[1])+"</a></li>"}).join("")+"</ul>"+
+    (fs.length>1?(sv?'<a class="fpiu2" href="'+esc(sv)+'" target="_blank" rel="noopener">tutte le '+fs.length+" fonti nella scheda ›</a>":'<span class="fpiu2" data-tot="'+fs.length+'"></span>'):"");
+  adatta(el)}
+function adatta(el){requestAnimationFrame(function(){const t=el.querySelector(".testo");if(!t||!t.clientHeight)return;let g=0;
+  const troppo=function(){return t.scrollHeight>t.clientHeight+1};
+  while(troppo()&&g++<30){const f=el.querySelectorAll(".fonti li");if(f.length>2){f[f.length-1].remove();continue}
+    const m=el.querySelectorAll(".mlist li:not(.mpiu)");if(m.length>3){m[m.length-1].remove();continue}
+    const st=el.querySelector(".astat");if(st&&st.children.length>2){st.lastElementChild.remove();continue}
+    const fl=el.querySelectorAll(".fonti li");if(fl.length>1){fl[fl.length-1].remove();continue}break}
+  const r=el.querySelector(".fpiu2[data-tot]");if(r){const n=+r.dataset.tot-el.querySelectorAll(".fonti li").length;r.textContent=n>0?"e altre "+n+" fonti":""}})}
 const osserva=new IntersectionObserver(function(v){v.forEach(function(e){e.target.classList.toggle("viva",e.isIntersecting&&e.intersectionRatio>.6)})},{threshold:[.6]});
 function vistaScorri(lista,da,orig,fabbrica){fabbrica=fabbrica||carta;
   const V=document.getElementById("schermo");V.hidden=false;V._da=orig||"altro";
