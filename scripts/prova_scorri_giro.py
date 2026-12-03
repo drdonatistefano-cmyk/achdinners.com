@@ -62,6 +62,24 @@ def giro(b, w, h, nome):
     foto = lambda n: FOTO and pg.screenshot(path=os.path.join(FOTO, f"{nome}-{n}.png"))
     foto("1-elenco")
     passo("apertura")
+    # sul PC un locale apre subito la sua scheda, senza lo scorrimento (v23, Stefano 3/12 18:17)
+    if pg.evaluate("SUL_PC_PROVA()"):
+        pg.locator("#avvia").click()
+        pg.wait_for_timeout(500)
+        if pg.evaluate("document.getElementById('pagloc').hidden") or not pg.evaluate("document.getElementById('schermo').hidden"):
+            difetti.append(f"{nome}: sul PC il locale non apre direttamente la scheda")
+        pg.keyboard.press("Escape")
+        pg.wait_for_timeout(300)
+        pg.evaluate("window.__scorriPC=true")  # da qui il giro prova anche lo scorrimento, che resta nel codice
+    # la filosofia delle guide: il tondo «i» nella riga delle guide apre «Come lavorano le guide» (v23)
+    pg.locator("#filtri .chip.info").click()
+    pg.wait_for_timeout(300)
+    if pg.locator("#guidefoglio:not([hidden]) .gfc").count() < 10:
+        difetti.append(f"{nome}: il tondo «i» non apre la filosofia delle guide")
+    else:
+        controlla(pg, f"{nome} · come lavorano le guide")
+    pg.locator("#guidefoglio .fx").click()
+    pg.wait_for_timeout(200)
     for sez in ("Pizzerie", "Ristoranti"):
         pg.locator("#sezioni button", has_text=sez).click()
         passo(f"scheda {sez}")
@@ -161,6 +179,9 @@ def giro(b, w, h, nome):
     pg.locator(".tile").first.click()
     pg.wait_for_selector("#schermo:not([hidden]) .carta.area")
     passo("scheda a tutto schermo di una provincia")
+    # i numeri dell'area («9 alta cucina») si toccano (v23)
+    if not pg.locator("#schermo .carta.area .astat button.ast[data-f]").count():
+        difetti.append(f"{nome}: nella scheda dell'area i numeri (alta cucina, osterie…) non si toccano")
     # la classifica dell'area resta di 6-7 locali (v17, Stefano 3/12 16:21), anche sullo schermo piccolo
     pg.wait_for_timeout(400)
     nt = pg.evaluate("Math.max(0,...[...document.querySelectorAll('#schermo .carta.area')].filter(c=>c.querySelector('.topl')&&c.getBoundingClientRect().top>=-5&&c.getBoundingClientRect().top<50).map(c=>c.querySelectorAll('.topl li').length))")
@@ -259,6 +280,12 @@ def giro(b, w, h, nome):
         lato = pg.evaluate("Math.round(document.querySelector('#pagloc .pgaz .pb span').getBoundingClientRect().width)")
         if lato < 70:
             difetti.append(f"{nome}: i pulsanti della pagina del locale sono piccoli ({lato} px)")
+        pg.locator("#pagloc [data-ginfo]").click()
+        pg.wait_for_timeout(300)
+        if pg.evaluate("document.getElementById('guidefoglio').hidden") or pg.evaluate("(()=>{const r=document.querySelector('#guidefoglio .gfc').getBoundingClientRect();return !document.getElementById('guidefoglio').contains(document.elementFromPoint(r.left+10,r.top+10))})()"):
+            difetti.append(f"{nome}: nella scheda il tondo «i» non mostra la filosofia delle guide")
+        pg.keyboard.press("Escape")
+        pg.wait_for_timeout(200)
         if pg.locator("#pagloc .pgr").count() < 1:
             difetti.append(f"{nome}: la pagina del locale non elenca guide e articoli")
         if pg.evaluate("[...document.querySelectorAll('#pagloc .ga')].some(e=>!e.textContent.trim()&&!e.querySelector('svg'))"):
@@ -373,6 +400,15 @@ def giro(b, w, h, nome):
     pg.locator("#mpiu").click()
     pg.locator("#mmeno").click()
     passo("mappa: avvicina e allontana")
+    pg.locator('nav.basso button[data-v="luoghi"]').click()
+    pg.locator(".tile").first.click()
+    pg.wait_for_selector("#schermo:not([hidden]) .carta.area .ast")
+    pg.locator("#schermo .carta.area .ast").first.click()
+    pg.wait_for_timeout(500)
+    if pg.evaluate("P.stato.vista") != "elenco" or not pg.evaluate("(P.stato.f.st||[]).length+(P.stato.f.segni||[]).length"):
+        difetti.append(f"{nome}: toccando «alta cucina» nell'area non si apre l'elenco filtrato")
+    passo("elenco dell'area per tipo")
+    pg.locator("#dove .chip.azz").click()
     pg.locator('nav.basso button[data-v="cerca"]').click()
     pg.locator("#q").fill("osteria")
     passo("cerca")

@@ -782,6 +782,23 @@ body.mappagrande #carta{top:0!important;bottom:0!important}
 body.mappagrande .mtondi{top:calc(14px + env(safe-area-inset-top))}
 /* v22: sul telefono il logo grande non taglia niente: il pulsante «Italia ▾» (doppio della riga Dove) si vede da 430 px in su */
 @media (max-width:429px){.riga1 .cittab{display:none}.marchio{font-size:22px!important}}
+/* v23 */
+.astat .ast{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 11px;cursor:pointer}
+.astat .ast:hover{background:rgba(255,255,255,.24)}.astat .ast b{font-weight:800}
+.ginfo{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:8px;border-radius:50%;background:rgba(243,217,139,.25);color:#f8e7b5;
+ font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:13px;vertical-align:middle;border:1px solid rgba(243,217,139,.5);cursor:pointer;text-transform:none;letter-spacing:0}
+.ginfo.chiaro{background:#f5eee2;color:#8a6d1f;border-color:#e6d5ae;width:26px;height:26px;font-size:15px}
+.pgsez h2 .ginfo{width:30px;height:30px;font-size:17px}
+header .filtri .chip.info{min-width:0;background:#fbf6ec!important}header .filtri .chip.info svg{stroke:#8a6d1f}
+.guidef>div{display:flex;flex-direction:column;max-height:88vh;overflow:hidden}.guidef .fcorpo{overflow-y:auto;padding:4px 16px 20px;flex:1;min-height:0}
+.gfint{font-size:14px;color:var(--mute);margin:6px 0 10px;line-height:1.45}
+.gfc{background:#fff;border:1px solid #ece3d3;border-radius:18px;padding:14px 16px;margin:10px 0}
+.gfc.su{border-color:#d4ad55;box-shadow:0 0 0 2px #f1dfae}
+.gfc h3{font-size:16.5px;font-weight:800;margin:0 0 6px;color:#2b2118}.gfc p{font-size:14.5px;line-height:1.5;margin:0}
+.gfc blockquote{margin:10px 0 0;padding:8px 12px;border-left:3px solid #d4ad55;background:#fbf6ec;border-radius:0 12px 12px 0;font-size:14px;line-height:1.45;font-style:italic}
+.gfc cite{display:block;font-style:normal;font-size:12px;margin-top:4px;color:var(--mute)}.gfc cite a{color:#8a6d1f}
+.gfc .gfd{margin-top:8px;font-size:13.5px;color:var(--mute)}
+.guidef{z-index:60}
 </style>
 </head>
 <body>
@@ -811,6 +828,7 @@ body.mappagrande .mtondi{top:calc(14px + env(safe-area-inset-top))}
 <div class="foglio zonaf" id="zonafoglio" hidden><div></div></div>
 <div class="foglio pesif" id="pesifoglio" hidden><div></div></div>
 <div class="foglio" id="foglio" hidden><div></div></div>
+<div class="foglio guidef" id="guidefoglio" hidden><div></div></div>
 <div id="pagloc" hidden></div>
 <script src="../lib/mappa/leaflet.js"></script>
 <script src="../lib/mappa/leaflet.markercluster.js"></script>
@@ -979,6 +997,49 @@ const AGZC=new Map();for(const z of AGZONE)for(const k of z.c){const a=AGZC.get(
 /* ===== dalla guida (index.html), parola per parola: aggregatore: le chiavi dei gruppi ===== */
 function agKeys(x,l){if(l===1)return[[x.p+"|"+x.c,x.c+" ("+x.p+")"]];if(l===2)return[[x.p,D.provn[x.p]||x.p]];if(l===4)return[[x.r,x.r]];if(l===5)return[[AGAREA[x.r]||"",AGAREA[x.r]||""]];
  return AGZC.get(x.p+"|"+x.c)||[];}
+/* ===== dalla guida (index.html), parola per parola: come lavorano le guide: la filosofia di ogni guida ===== */
+const GF=[
+ ["Michelin · Stelle",["stelle"],"Le stelle guardano solo il piatto, non la sala né l'arredamento. Gli ispettori sono anonimi, pagano il conto e tornano più volte.",
+  "la qualità degli ingredienti, l'armonia dei sapori, la padronanza delle tecniche","Guida Michelin, «Cos'è una Stella Michelin»","https://guide.michelin.com/it/it/notizia/features/cos-e-una-stella-michelin",
+  "Agli altri due criteri, la personalità dello chef e la costanza nel tempo, la guida dà lo stesso peso."],
+ ["Michelin · Bib Gourmand",["bib"],"Il riconoscimento per chi offre un pasto completo e curato a un prezzo contenuto: spesso cucina regionale, ambiente semplice.",
+  "il buon cibo non deve necessariamente avere un prezzo elevato","Guida Michelin, «Bib Gourmand: cos'è?»","https://guide.michelin.com/ch/it/notizia/features/bib-gourmand-michelin-cos-e",""],
+ ["Michelin · Selezionati",["sel"],"I locali in guida senza stella né Bib: per Michelin la cucina è buona e affidabile, ma non ancora da distinzione.",
+  "in base alla qualità della cucina offerta in un determinato momento","Guida Michelin, aiuto dell'app","https://intercom.help/michelin-guide-apps/it/articles/8618608-quali-sono-i-riconoscimenti-della-guida-michelin",""],
+ ["Gambero Rosso · Forchette",["forch"],"Al contrario di Michelin, il Gambero Rosso giudica l'esperienza intera: oltre al piatto contano la cantina e il servizio. Tre Forchette sopra i 90 centesimi.",
+  "il voto complessivo in centesimi, che prende in esame cucina, cantina e servizio","Il Sole 24 Ore sulla guida 2027","https://en.ilsole24ore.com/art/gambero-rosso-reale-niko-romito-conquista-guida-ristoranti-d-italia-2027-AJvdqauB",""],
+ ["Gambero Rosso · Gamberi",["gamb"],"I Gamberi sono il simbolo delle trattorie: da uno a tre, premiano la cucina di tradizione fatta bene.",
+  "premia anche i locali più rappresentativi delle tradizioni","Gambero Rosso, Tre Gamberi 2026","https://www.gamberorosso.it/?p=322061",""],
+ ["Gambero Rosso · Spicchi",["spic"],"La guida alle pizzerie, con voti in centesimi. Guarda prima di tutto l'impasto.",
+  "attenzione a farine, prodotti, impasti e lievitazioni","Gambero Rosso, Pizzerie d'Italia","https://www.gamberorosso.it/guide/pizzerie-ditalia/",""],
+ ["Gambero Rosso · Bottiglie e premi",["bott","grp"],"Le Bottiglie segnano i locali dove il vino è protagonista (wine bar ed enoteche con cucina); i premi speciali sono i riconoscimenti dell'anno.",
+  "ristoranti, trattorie, wine bar e locali etnici","Gambero Rosso, Ristoranti d'Italia","https://www.gamberorosso.it/guide/ristoranti-ditalia",
+  "Ogni tipo di locale ha il suo simbolo: forchette, gamberi, bottiglie, mappamondi."],
+ ["Slow Food · Osterie d'Italia",["sf"],"La guida delle osterie e trattorie: territorio, prodotti del posto, accoglienza e conto giusto. La Chiocciola è il riconoscimento più alto.",
+  "in sintonia con i valori del buono, pulito e giusto di Slow Food","FIRSTonline sulla Chiocciola","https://www.firstonline.info/?p=414348",
+  "Gli altri locali segnalati da Slow Food, senza Chiocciola, valgono come conferma."],
+ ["L'Espresso · Cappelli",["esp"],"Da uno a cinque cappelli, con voto in ventesimi. Guarda solo la cucina, con un occhio ai giovani talenti.",
+  "legato esclusivamente alla cucina, come da tradizione della guida","Affaritaliani sulla guida de L'Espresso","https://www.affaritaliani.it/food/ristoranti-italia-2017-de-espresso-vizzari-la-rivoluzione-dei-cappelli-446671.html",""],
+ ["Identità Golose",["idg"],"La guida del congresso di cucina d'autore: racconta i locali scelti, senza punteggi. Esserci è già il riconoscimento.",
+  "una guida gratuita, online, che non dà voti","il Giornale sulla guida 2026","https://www.ilgiornale.it/news/cucina/piatti-pizze-e-cocktail-i-consigli-identit-golose-2576584.html",""],
+ ["World's 50 Best Restaurants",["w50"],"Non ha ispettori: è una classifica fatta con i voti di un'accademia di esperti del settore, anonimi, che devono aver mangiato nei locali votati.",
+  "opinions and experiences of 1,080 international restaurant industry experts","The World's 50 Best, «How the voting works»","https://www.theworlds50best.com/how-the-voting-works",
+  "Cioè: le opinioni e le esperienze di 1.080 esperti internazionali della ristorazione."],
+ ["50 Top Italy · Trattorie",["t50tr"],"Classifica online con ispettori, curata da Barbara Guerra, Luciano Pignataro e Albert Sapere: le 50 migliori trattorie e bistrò.",
+  "Le trattorie sono la spina dorsale della ristorazione italiana","Sky TG24 sulla classifica 2025","https://tg24.sky.it/lifestyle/2024/10/01/migliori-trattorie-italia",""],
+ ["50 Top Italy · Grandi ristoranti",["t50gr"],"Dagli stessi curatori, la classifica dell'alta cucina italiana. Qui non riportiamo una loro frase: non ne abbiamo trovata una sui criteri.",
+  "","","",""],
+ ["50 Top Pizza",["t50pz"],"Dagli stessi curatori, la classifica delle pizzerie. Ispettori anonimi che pagano il conto: prima di tutto la pizza deve essere buona e digeribile, in qualunque stile; poi contano ingredienti, servizio, carta di vini e birre, ambiente. La pizza al taglio ha una lista a parte.",
+  "senza alcuna preferenza o discriminazione di stile","50 Top Pizza, «I nostri principi»","https://50toppizza.it/i-nostri-principi",""],
+ ["Il Golosario",["gol"],"La guida di Paolo Massobrio e Marco Gatti: cerca la tradizione in ogni genere di locale e mette sullo stesso piano, ognuno nel suo ambito, ristorante gourmet, agriturismo, trattoria e pizzeria. Il riconoscimento più alto è la Corona Radiosa.",
+  "un riguardo preferenziale per trattorie e locande che onorano la tradizione","Il Giorno sul Golosario","https://www.ilgiorno.it/monza-brianza/cronaca/il-golosario-premia-il-territorio-aggiudicate-12-corone-radiose-9fa2a6f5",
+  "In Dinners il Golosario conta come conferma finché non leggiamo l'edizione in corso: l'elenco delle Corone Radiose che abbiamo è quello del 2025."],
+ ["Falstaff",["fal"],"Guida di origine austriaca, con un punteggio su 100 che tiene insieme cucina, vino e servizio: da 95 a 100 punti le Quattro Forchette (Quattro Margherite per le pizzerie).",
+  "classificati più in alto sulla scala di 100 punti di Falstaff","Falstaff, migliori ristoranti fascia media","https://www.falstaff.com/it/listings/i-10-migliori-ristoranti-fascia-media-in-italia",
+  "In Dinners contano le Quattro Forchette e le Quattro Margherite 2027, lette per intero: 85 punti, come una stella."],
+ ["Guide regionali",["reg"],"Per esempio Emilia-Romagna a Tavola: chi conosce una regione da vicino sceglie i suoi locali migliori.",
+  "guida alla scoperta dei migliori 150 ristoranti del territorio regionale","il Resto del Carlino su Emilia-Romagna a Tavola 2026","https://www.ilrestodelcarlino.it/cesena/cronaca/tre-ristoranti-di-bagno-tra-0523d062",""],
+ ["Critica, articoli e blog",["crit"],"Recensioni di giornalisti e critici su testate e blog con un autore. Non sono una guida: in Dinners valgono come conferma.","","","",""]];
 const INL={"legenda":{"MICH_3":["Michelin ★★★",100,"⭐⭐⭐"],"MICH_2":["Michelin ★★",97,"⭐⭐"],"MICH_1":["Michelin ★",85,"⭐"],"MICH_BIB":["Michelin Bib Gourmand",70,"😋"],"MICH_SEL":["Michelin selezionato",40,"🍽️"],"GR_3F":["Gambero Rosso Tre Forchette",95,"🍴🍴🍴"],"GR_3G":["Gambero Rosso Tre Gamberi",90,"🦐🦐🦐"],"GR_3S":["Gambero Rosso Tre Spicchi",90,"🍕🍕🍕"],"GR_3B":["Gambero Rosso Tre Bottiglie",75,"🍷🍷🍷"],"GR_PREMIO":["Gambero Rosso premio speciale",70,"🏆"],"GR_PIZZA_ANNO":["Gambero Rosso Pizza dell'anno",80,"🏆🍕"],"GR_GUIDA":["Gambero Rosso – presente in guida",50,"🦐"],"SF_CH":["Slow Food Osterie d'Italia – Chiocciola",80,"🐌"],"TOP50PIZZA":["50 Top Pizza Italia",90,"🏅50"],"IDG":["Identità Golose",60,"✳️"],"GR_2F":["Gambero Rosso Due Forchette",75,"🍴🍴"],"GR_1F":["Gambero Rosso Una Forchetta",60,"🍴"],"GR_2G":["Gambero Rosso Due Gamberi",70,"🦐🦐"],"GR_1G":["Gambero Rosso Un Gambero",55,"🦐"],"GR_2S":["Gambero Rosso Due Spicchi",70,"🍕🍕"],"GR_1S":["Gambero Rosso Uno Spicchio",55,"🍕"],"GR_2B":["Gambero Rosso Due Bottiglie",60,"🍷🍷"],"GR_1B":["Gambero Rosso Una Bottiglia",50,"🍷"],"SF_SEG":["Slow Food Osterie d'Italia – segnalata",60,"📗"],"ESP":["Guide de L'Espresso",55,"🎩"],"ERT":["Emilia-Romagna a Tavola",50,"📘"],"TOP50TR":["50 Top Italy – Trattorie",85,"🏅50"],"CRIT":["Critica e stampa",40,"✍️"],"BLOG":["Blog e food writer",30,"📝"],"SOCIAL":["Social di critici e food writer",25,"📱"],"ESP_5":["Guide de L'Espresso – 5 cappelli",95,"🎩"],"TOP50GR":["50 Top Italy – Grandi ristoranti",90,"🏅50"],"W50":["World's 50 Best – Best of the Best",100,"🌍"],"ESP_4":["Guide de L'Espresso – 4 cappelli",85,"🎩"],"ESP_3":["Guide de L'Espresso – 3 cappelli",75,"🎩"],"ESP_PZ":["L'Espresso Pizzerie – Tre Tranci",85,"🍕🎩"],"TCI_3":["Touring Club – Olimpo (Tre Medaglie)",90,"🎖️"],"FAL":["Falstaff Restaurant Guide Italia",85,"🍴"],"GOL_R":["il Golosario Ristoranti",0,"😊"],"GOL_CR":["il Golosario Ristoranti 2027 – Corona radiosa",70,"👑"],"STORIA":["Charme e storia",0,"✨"]},"solo":["ERT","ESP","GR_1G","GR_2G","SF_SEG"],"pzt":[],"n_rico":3017,"n_piz":301,"n_tot":49299,"n_rt":32346,"n_pt":16953,"n_cit":3318};
 let LEG=INL.legenda;
 const SCHF="scheda.6f8b6ebc23.json";
@@ -1120,17 +1181,23 @@ let ULT=[];
 function numera(l){let k=0;l.forEach(function(x){x._sel=x.s>0?++k:0})}
 /* ---------- testata ---------- */
 const NSEZ={};
-function disegnaSezioni(){const el=document.getElementById("sezioni");el.innerHTML="";setTimeout(function(){if(stato.vista!=="mappa"&&stato.vista!=="cerca"&&stato.vista!=="salvati"&&stato.vista!=="luoghi")el.appendChild(aggCtl())},0);
+/* v23 (Stefano 3/12 18:17: «lentissimo, flash di banner che compaiono e scompaiono»): l'aggregatore entra subito (prima entrava
+   un attimo dopo e le etichette saltavano); il numero dell'altra sezione si conta quando il telefono è libero */
+let NSEZ_U={};
+function disegnaSezioni(){const el=document.getElementById("sezioni");el.innerHTML="";const conAgg=stato.vista!=="mappa"&&stato.vista!=="cerca"&&stato.vista!=="salvati"&&stato.vista!=="luoghi";
   SEZ.forEach(function(s){const b=document.createElement("button");b.setAttribute("role","tab");b.className=s.k===stato.sez?"on":"";
-    const fk=s.k+JSON.stringify([stato.f,stato.vic,stato.q,ORDF]);if(!NSEZ[fk])NSEZ[fk]=s.k===stato.sez?ULT.length:ordinatiSez(s.k).filter(function(x){return passa(x)}).length;const n=s.k===stato.sez?ULT.length:NSEZ[fk];
-    b.innerHTML=s.em+'<span class="sn"><b>'+s.nome+"</b> <small>"+fmt(n)+"</small></span>";
-    b.onclick=function(){stato.sez=s.k;stato.f={};stato.mostra=60;ricorda();usaSez();if(stato.vista!=="mappa"&&stato.vista!=="luoghi")stato.vista="elenco";tutto()};el.appendChild(b)})}
+    const fk=s.k+JSON.stringify([stato.f,stato.vic,stato.q]);
+    if(s.k!==stato.sez&&NSEZ[fk]===undefined){const sk=s.k;(window.requestIdleCallback||function(f){return setTimeout(f,200)})(function(){if(NSEZ[fk]===undefined)NSEZ[fk]=ordinatiSez(sk).filter(function(x){return passa(x)}).length;NSEZ_U[sk]=NSEZ[fk];
+      const sm=document.querySelector('#sezioni button[data-k="'+sk+'"] small');if(sm)sm.textContent=fmt(NSEZ[fk])})}
+    const n=s.k===stato.sez?ULT.length:(NSEZ[fk]!==undefined?NSEZ[fk]:NSEZ_U[s.k]);if(s.k===stato.sez)NSEZ_U[s.k]=n;b.dataset.k=s.k;
+    b.innerHTML=s.em+'<span class="sn"><b>'+s.nome+"</b> <small>"+(n!==undefined?fmt(n):"…")+"</small></span>";
+    b.onclick=function(){stato.sez=s.k;stato.f={};stato.mostra=60;ricorda();usaSez();if(stato.vista!=="mappa"&&stato.vista!=="luoghi")stato.vista="elenco";tutto()};el.appendChild(b)});if(conAgg)el.appendChild(aggCtl())}
 function chip(dove,t,on,fn,cls){const b=document.createElement("button");b.className="chip"+(on?" on":"")+(cls?" "+cls:"");b.innerHTML=t;b.onclick=fn;dove.appendChild(b);return b}
 /* v19 (Stefano 3/12 16:57: «etichette grandi uguali, stile TikTok ma più regolari, più moderne»): ogni tema ha la sua icona */
 const IC_CUORE='<svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.3-8.8C1.2 8 3 4.5 6.4 4.5c2 0 3.3 1.1 4.1 2.2h3c.8-1.1 2.1-2.2 4.1-2.2 3.4 0 5.2 3.5 3.7 6.7C19 15.6 12 20 12 20z"/></svg>';
 const IC_EURO='<svg class="i" viewBox="0 0 24 24"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10.5h9M4 13.5h9"/></svg>';
 function icTema(l){return /mia/i.test(l)?IC_CUORE:/Prezz|conto|econom/i.test(l)?IC_EURO:ico(/Tradiz|Osteri/i.test(l)?"vino":/Alta|Stell|Michelin/i.test(l)?"stella":/Stori/i.test(l)?"colonna":/Stampa|Critic/i.test(l)?"giornale":/Blog/i.test(l)?"penna":/Pizz|Napol|Spicch/i.test(l)?"pizza":/Mare|Pesce/i.test(l)?"pesce":/Charme/i.test(l)?"scintilla":"forch")}
-function disegnaTemi(){const T=document.getElementById("tempo");T.innerHTML="";usaSez();
+function disegnaTemi(){const T=document.getElementById("tempo");const sx=T.scrollLeft;T.innerHTML="";usaSez();
   /* come la guida (26/11 16:13, Stefano: «La mia guida con il cuore al posto della scelta di Ach»): il primo tema è «♥ La mia
      guida», parte con i pesi della Scelta di Ach; toccato quando non è scelto torna ai propri pesi, quando è scelto apre i pesi */
   PP_PROF.forEach(function(p,i){const mia=i===0,on=mia?(PP.prof===0||PP.prof<0):PP.prof===i;
@@ -1140,15 +1207,19 @@ function disegnaTemi(){const T=document.getElementById("tempo");T.innerHTML="";u
       if(mia){const m=mano();if(m){PP.prof=-1;PP.W=Object.assign({},PP_UNO,m);ppSalva();ppPrepara(true)}else scegliTema(0)}else scegliTema(i);
       dopoFiltri()})});
   chip(T,'<span class="tic">'+IC_FILTRI+"</span>Regola i pesi",false,apriPesi,"pesi");
-  const on=T.querySelector(".on");if(on)setTimeout(function(){on.scrollIntoView({inline:"center",block:"nearest"})},0)}
-function disegnaFiltri(){const el=document.getElementById("filtri");el.innerHTML="";
-  const campo="fam",conta={},B=ordinatiSez(stato.sez);
-  B.forEach(function(x){if(passa(x,campo))valori(x,campo).forEach(function(v){conta[v]=(conta[v]||0)+1})});
+  T.scrollLeft=sx;const on=T.querySelector(".on");if(on){const r=on.getBoundingClientRect(),rt=T.getBoundingClientRect();if(r.left<rt.left||r.right>rt.right)T.scrollTo({left:T.scrollLeft+r.left-rt.left-(rt.width-r.width)/2,behavior:"smooth"})}}
+let CFAM={};
+function disegnaFiltri(){const el=document.getElementById("filtri");const sx=el.scrollLeft;el.innerHTML="";
+  chip(el,IC_INFO+"Le guide",false,function(){apriGuide()},"info");
+  /* v23: i conteggi delle guide non dipendono dal tema; si rifanno solo se cambiano sezione, filtri o ricerca */
+  const campo="fam",ck=stato.sez+JSON.stringify([stato.f,stato.vic,stato.q]);
+  if(CFAM.k!==ck){const c0={};ordinatiSez(stato.sez).forEach(function(x){if(passa(x,campo))valori(x,campo).forEach(function(v){c0[v]=(c0[v]||0)+1})});CFAM={k:ck,c:c0}}
+  const conta=Object.assign({},CFAM.c);
   const sel=stato.f[campo]||[];sel.forEach(function(v){if(!(v in conta))conta[v]=0});
   chip(el,"Tutte le guide",!sel.length,function(){if(sel.length){stato.f[campo]=[];dopoFiltri();avviso("✓ Guide: filtro tolto")}});
   Object.keys(conta).sort(function(a,b){return (a==="Altre guide")-(b==="Altre guide")||conta[b]-conta[a]}).forEach(function(g){
     chip(el,icVal("fam",g)+esc(ETIF(g))+" <small>"+fmt(conta[g])+"</small>",sel.indexOf(g)>=0,function(){alterna(campo,g);dopoFiltri()})});
-}
+  el.scrollLeft=sx}
 /* ---------- l'aggregatore della guida (Stefano 3/12 07:47: «manca l'aggregatore, trova un modo discreto per metterlo in fondo
    al menu a scomparsa»): una pillola «− Per provincia +» fissa a destra nell'ultima riga della testata e nella barra dello
    scorrimento. «+ aggrega, − disaggrega» (deciso il 23-24/11), livelli e chiavi della guida (AGLAB, agKeys). ---------- */
@@ -1230,14 +1301,14 @@ function sfondoArea(k){let h=7;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i
 function cartaArea(o){
   const el=document.createElement("section");el.className="carta area sk";el._o=o;const L4=LIVI[o.lv];
   const top=o.top.slice(0,7),gl=altreGuide(o),sub=sottoG(o),c=contaArea(o),nome=o.lv===1?o.t.replace(/ \(\w\w\)$/,""):o.t;
-  const st=[[c.ost,"vino","osterie e trattorie"],[c.alta,"stella","alta cucina"],[c.sto,"colonna","storici"],[c.cha,"scintilla","con charme"],[c.mare,"onda","sul mare"]].filter(function(v){return v[0]>0});
+  const st=[[c.ost,"vino","osterie e trattorie","st|Osteria e trattoria"],[c.alta,"stella","alta cucina","st|Alta cucina"],[c.sto,"colonna","storici","segni|🏛️ Storici"],[c.cha,"scintilla","con charme","segni|✨ Con charme"],[c.mare,"onda","sul mare","st|Sul mare"]].filter(function(v){return v[0]>0});
   el.innerHTML='<div class="sfondo" style="background:'+sfondoArea(o.k)+'"></div>'+sagoma(o,1500,"#fff3cf").replace('class="sag"','class="sag grande"')+TIMBRO+
     '<div class="testo"><span class="genere">'+L4[2]+" "+L4[3]+"</span><h2>"+esc(nome)+"</h2>"+(sub?'<div class="sotto">'+esc(sub)+"</div>":"")+
     '<div class="med"><div class="medaglia"><b>'+fmt(o.s)+'</b><span>segnalati</span></div><div class="mtx2"><b>su '+fmt(o.n)+" "+(stato.sez==="piz"?"pizzerie":"ristoranti")+"</b><span>"+
       (c.fam.length?"più presenti: "+esc(c.fam.slice(0,2).map(function(f){return ETIF(f[0])}).join(", ")):"nessuna guida ancora")+"</span></div></div>"+
     '<p class="pres">'+esc(testoArea(o,c))+"</p>"+
     (top.length?'<div class="riq"><h5>In testa · '+esc(temaCorto())+'</h5><ol class="mlist topl">'+top.map(function(x,j){return "<li><i>"+(j+1)+"</i><span>"+esc(x.n)+(o.lv>1?" <small>"+esc(x.c)+"</small>":"")+"</span></li>"}).join("")+"</ol></div>":"")+
-    (st.length?'<div class="astat">'+st.map(function(v){return "<span>"+ico(v[1])+" <b>"+fmt(v[0])+"</b> "+v[2]+"</span>"}).join("")+"</div>":"")+
+    (st.length?'<div class="astat">'+st.map(function(v){return '<button class="ast" data-f="'+v[3]+'">'+ico(v[1])+" <b>"+fmt(v[0])+"</b> "+v[2]+" ›</button>"}).join("")+"</div>":"")+
     (gl?'<div class="riq guideB"><h5>Nelle altre guide</h5><div class="aguide">'+gl+"</div></div>":"")+"</div>"+
     '<div class="azioni">'+
     '<button class="az prim aScorri"><span class="c"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>Scorri</button>'+
@@ -1247,8 +1318,9 @@ function cartaArea(o){
     '<button class="az aInvia"><span class="c">'+IC.invia+"</span>Invia</button></div>";
   el.querySelector(".aScorri").onclick=function(){numera(o.m);vistaScorri(o.m,0,"gruppo")};
   el.querySelector(".aVedi").onclick=function(){chiudiScorri();vediGruppoLv(o);stato.vista="elenco";tutto()};
-  el.querySelector(".aEntra").onclick=function(){chiudiScorri();if(o.lv===1){const k=o.k.split("|");return apriComune(k[0],k[1])}
-    vediGruppoLv(o);stato.livL=o.lv===4?2:1;stato.vista="luoghi";stato.mostraL=60;tutto()};
+  /* v23 (Stefano 3/12 18:17: «renderei cliccabile la stelletta con 9 alta cucina»): elenco dell'area con quel tipo */
+  el.querySelectorAll(".ast").forEach(function(b){b.onclick=function(){const f=b.dataset.f.split("|");chiudiScorri();vediGruppoLv(o);stato.f[f[0]]=[f[1]];stato.vista="elenco";dopoFiltri();avviso(b.textContent.replace(" ›",""))}});
+  el.querySelector(".aEntra").onclick=function(){chiudiScorri();entraArea(o)};
   el.querySelector(".aMappa").onclick=function(){chiudiScorri();vediGruppoLv(o);stato.vista="mappa";tutto()};
   el.querySelector(".aInvia").onclick=function(){const t=(o.lv===1?"Dove mangiare a ":"Dove mangiare in ")+nome+" su Ach's Dinners";
     if(navigator.share)navigator.share({title:nome,text:t,url:"https://achdinners.com/"}).catch(function(){});else copia(t+" https://achdinners.com/",this)};
@@ -1260,6 +1332,8 @@ function vistaGruppi(){const V=document.getElementById("vista"),v=gruppi(),sez=S
   griglia(V,v,stato.ag,h,'<button class="avvia" id="avvia"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Scorri</button>');
   document.getElementById("avvia").onclick=function(){vistaScorri(v,0,"aree",cartaArea)}}
 /* «Vedi i locali»: il gruppo diventa UN filtro (una zona resta «Romagna ×», come nella guida dal 27/11) e si torna ai locali */
+function entraArea(o){if(o.lv===1){const k=o.k.split("|");return apriComune(k[0],k[1])}
+  vediGruppoLv(o);stato.livL=o.lv===4?2:1;stato.vista="luoghi";stato.mostraL=60;tutto()}
 function vediGruppoLv(o){["reg","prov","zona","com"].forEach(function(c){delete stato.f[c]});
   if(o.lv===1)stato.f.com=[o.t];else if(o.lv===2)stato.f.prov=[o.t];else if(o.lv===3)stato.f.zona=[o.t];else if(o.lv===4)stato.f.reg=[o.k];
   else if(o.lv===5)stato.f.reg=Object.keys(AGAREA).filter(function(r){return AGAREA[r]===o.k});
@@ -1397,14 +1471,15 @@ const SG_IC={"🏅 Solo segnalati":"premio","🏛️ Storici":"colonna","✨ Con
 function icVal(c,v){return ico(c==="fam"?(/Michelin/.test(v)?"stella":/Altre/.test(v)?"libro":"premio"):c==="cu"?(CU_IC[v]||"forch"):c==="st"?(ST_IC[v]||"forch"):SG_IC[v]||"premio")}
 /* i valori con l'emoji davanti (segni, altre fonti) si mostrano senza: l'icona è a linea */
 function etiV(v){return ETIF(v).replace(/^[^\p{L}\p{N}]+\s/u,"")}
-function disegnaDove(){const el=document.getElementById("dove");el.innerHTML="";const n=nFiltri()+(stato.q?1:0);
+function disegnaDove(){const el=document.getElementById("dove");const sx=el.scrollLeft;el.innerHTML="";const n=nFiltri()+(stato.q?1:0);
   chip(el,IC_FILTRI+"Filtri"+(n?' <small class="nb">'+n+"</small>":""),n>0,apriFiltri,"filtrib");
   if(n)chip(el,"✕ Azzera tutto",false,azzeraTutto,"azz");
   Object.keys(MENU_T).forEach(function(c){
     const s=c==="vic"?(stato.vic&&(stato.vic.km||stato.vic.min)?["Vicino a "+stato.vic.nome+" · "+(stato.vic.km?stato.vic.km+" km":stato.vic.min+" min")]:[]):(stato.f[c]||[]);
     const lab=(s.length?(s.length>1?s[0]+" +"+(s.length-1):s[0]):(c==="vic"?"Vicino a…":MENU_T[c]));
     chip(el,MENU_IC[c]+esc(lab)+(s.length?' <b class="x" data-x="'+c+'" aria-label="Togli">×</b>':' <span class="giu">▾</span>'),s.length>0,function(e){if(e.target.closest("[data-x]"))return togliFiltro(c);apriMenu(c)},"menu")});
-  if(stato.q)chip(el,ico("forch").replace(ICP.forch,'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>')+"«"+esc(stato.q)+'» <b class="x">×</b>',true,function(){stato.q="";dopoFiltri();avviso("✓ Ricerca tolta")},"menu")}
+  if(stato.q)chip(el,ico("forch").replace(ICP.forch,'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>')+"«"+esc(stato.q)+'» <b class="x">×</b>',true,function(){stato.q="";dopoFiltri();avviso("✓ Ricerca tolta")},"menu");
+  el.scrollLeft=sx}
 /* ---------- pesi: «Regola i pesi» della guida, stesse guide, stessi nomi, stessa memoria del telefono ---------- */
 function icPeso(k,n){return k==="crit"?"giornale":k==="sto"?"colonna":k==="cha"?"scintilla":k==="conf"?"bussola":/Michelin/i.test(n)?"stella":/Slow|Chiocciola|Osterie/i.test(n)?"foglia":/Pizz|Spicchi/i.test(n)?"pizza":/World|50 Best|Top/i.test(n)?"mondo":/Blog/i.test(n)?"penna":"premio"}
 function apriPesi(){usaSez();const F=document.getElementById("pesifoglio");F.hidden=false;
@@ -1414,13 +1489,14 @@ function apriPesi(){usaSez();const F=document.getElementById("pesifoglio");F.hid
     const d=PP.prof>=0?PP_DESC[(PP_CTX===PZC?"p":"r")+PP.prof]:null;h+='<p class="pdesc">'+esc(d?d[0]:"La tua guida: i pesi scelti da te.")+"</p>";
     PP_GUIDE.forEach(function(sz){h+='<div class="psez">'+esc(sz[0])+"</div>";sz[1].forEach(function(r){const k=r[0],v=PP.W[k];
       const q=k==="conf"?null:B.filter(function(x){return x.s>0&&(x.g2.some(function(c){return PP_DI[c]==k})||(k=="crit"&&(x.ns||x.nb))||(k=="sto"&&x.h)||(k=="cha"&&x.nst))}).length;
-      h+='<div class="pg'+(Math.abs(v-1)>.04?" mod":"")+'"><span class="pgi">'+ico(icPeso(k,r[1]))+'</span><div class="pgb"><div class="pgt"><label for="pr-'+k+'">'+esc(r[1])+'</label><button class="pgv" data-k="'+k+'">'+ppParola(v)+'</button></div><div class="pgd">'+esc(r[3])+(q!==null?" · "+(q?fmt(q)+" locali":"nessun locale qui"):"")+'</div><input type="range" id="pr-'+k+'" data-k="'+k+'" min="0" max="2" step="0.05" value="'+v+'"></div></div>'})});
+      h+='<div class="pg'+(Math.abs(v-1)>.04?" mod":"")+'"><span class="pgi">'+ico(icPeso(k,r[1]))+'</span><div class="pgb"><div class="pgt"><label for="pr-'+k+'">'+esc(r[1])+'</label>'+(gfDi(k)?'<button class="ginfo chiaro" data-gk="'+k+'" aria-label="Come lavora '+esc(r[1])+'">i</button>':"")+'<button class="pgv" data-k="'+k+'">'+ppParola(v)+'</button></div><div class="pgd">'+esc(r[3])+(q!==null?" · "+(q?fmt(q)+" locali":"nessun locale qui"):"")+'</div><input type="range" id="pr-'+k+'" data-k="'+k+'" min="0" max="2" step="0.05" value="'+v+'"></div></div>'})});
     h+='<p class="pdesc">Il nome accanto a ogni guida torna a «come oggi» con un tocco. Le scelte restano su questo telefono.</p></div><div class="fpiede"><button data-rip>Ripristina</button><button class="fvedi" data-chiudi>Fatto</button></div>';
     F.firstElementChild.innerHTML=h;
     F.querySelectorAll("input[type=range]").forEach(function(r){let a=0;r.oninput=function(){const k=r.dataset.k,v=+r.value;PP.W[k]=v;PP.prof=-1;const g=r.closest(".pg");g.querySelector(".pgv").textContent=ppParola(v);g.classList.toggle("mod",Math.abs(v-1)>.04);
       if(!a)a=requestAnimationFrame(function(){a=0;ppPrepara(true);document.getElementById("ppodio").innerHTML=podio()})};r.onchange=function(){ppSalva();salvaMano()}})}
   F.onclick=function(e){if(e.target===F||e.target.closest("[data-chiudi]")){F.hidden=true;dopoFiltri();return}
     const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.gk){apriGuide(b.dataset.gk);return}
     if(b.dataset.rip!==undefined){scegliTema(0);disegna();return}
     if(b.dataset.k){PP.W[b.dataset.k]=1;PP.prof=-1;ppSalva();salvaMano();ppPrepara(true);disegna()}};
   disegna()}
@@ -1519,7 +1595,7 @@ function carta(x){
      /* Stefano 3/12 12:08: «la scheda dentro la scheda in chiave moderna, con le guide ordinate, scritte bene, con gli anni».
         Un solo riquadro: una riga per guida o articolo, l'anno in evidenza, il nome pulito, sotto la guida e il sito; in ordine di
         importanza (fontiOrd della guida). Prima che arrivino le fonti si vedono le guide dal codice. */
-     (x.nf>0||x.h?'<div class="riq guideL"><h5>'+(x.g2.length?"Guide e articoli":"Articoli")+'</h5><ul class="glist">'+x.g2.slice().sort(function(a,b){return ((LEG[b]||[])[1]||0)-((LEG[a]||[])[1]||0)}).map(function(g){return rigaGuida(g,"","","")}).join("")+"</ul>"+
+     (x.nf>0||x.h?'<div class="riq guideL"><h5>'+(x.g2.length?"Guide e articoli":"Articoli")+'<button class="ginfo" aria-label="Come lavorano le guide" title="Come lavorano le guide">i</button></h5><ul class="glist">'+x.g2.slice().sort(function(a,b){return ((LEG[b]||[])[1]||0)-((LEG[a]||[])[1]||0)}).map(function(g){return rigaGuida(g,"","","")}).join("")+"</ul>"+
        '<div class="gpiu"></div></div>':"")+
      '<div class="riq luogoS vaiLuogo" role="button" tabindex="0">'+ico("pin")+'<span class="lT"><span class="lS1">'+esc(x.c)+" ("+esc(x.p)+')</span><span class="lS2 ind">'+esc([zonaDi(x),D.provn[x.p],dist(x)].filter(Boolean).join(" · "))+"</span>"+
        (function(){const n=altriQui(x);return n?'<span class="lS3">e altri '+n+(n===1?" segnalato":" segnalati")+" in questo comune</span>":""})()+'</span>'+autoBtn(x)+'<span class="lEntra">Entra ›</span></div>'+
@@ -1529,7 +1605,7 @@ function carta(x){
    '<button class="az invia" aria-label="Condividi"><span class="c">'+IC.invia+"</span>Invia</button>"+
    '<button class="az suMappa" aria-label="Sulla mappa"><span class="c">'+IC.mappa+"</span>Mappa</button>"+
    /* Stefano 3/12 12:26: «non ho capito che link è quello delle info»: è la pagina completa del locale su achdinners.com */
-   '<button class="az apag" title="Tutto sul locale"><span class="c">'+IC.pagina+"</span>Pagina</button>"+
+   '<button class="az apag" title="La scheda del locale"><span class="c">'+IC.pagina+"</span>Scheda</button>"+
    '<a class="az sito" hidden target="_blank" rel="noopener noreferrer"><span class="c">'+IC.sito+"</span>Sito</a>"+
    /* Stefano 3/12 07:55: «il tasto prenota, piccolo e gradevole, dentro la scheda» */
    '<a class="az prim prenS" href="'+esc(prenotaLink(x))+'" target="_blank" rel="noopener noreferrer"><span class="c">'+IC.prenota+"</span>Prenota</a>"+
@@ -1564,6 +1640,17 @@ function rigaGuida(code,anno,url,sotto,nome){const n=nome||corto(code);
    «Pagina» apre una pagina del locale nuova, chiara e ordinata, con tutte le cose della scheda della guida: Mappa, Foto, Menu,
    Prenota, Sito, Salva, WhatsApp; le guide e gli articoli raggruppati, con l'anno; da vedere qui vicino; Precedente/Successivo. */
 let PAGL=null;
+/* v23 (Stefano 3/12 18:17: «dov'è il tasto per leggere in modo accurato la descrizione di ogni guida e la sua filosofia?
+   Va assolutamente messo, un bottoncino, un tondo»): un tondo «i» apre «Come lavorano le guide» (GF, copiato dalla guida):
+   nella riga delle guide in alto, nei riquadri «Guide e articoli», nella scheda del locale e accanto a ogni guida nei pesi */
+const IC_INFO='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>';
+function gfDi(k){return GF.find(function(g){return g[1].indexOf(k)>=0})}
+function apriGuide(k){const F=document.getElementById("guidefoglio");F.hidden=false;
+  F.firstElementChild.innerHTML='<div class="ftesta"><h4>'+IC_INFO+' Come lavorano le guide</h4><button class="fx" data-chiudi>✕</button></div><div class="fcorpo">'+
+    '<p class="gfint">Ogni guida premia cose diverse. Per ognuna: che cosa guarda e una sua frase breve, con la fonte.</p>'+
+    GF.map(function(g){return '<article class="gfc'+(k&&g[1].indexOf(k)>=0?" su":"")+'"><h3>'+esc(g[0])+"</h3><p>"+g[2]+"</p>"+(g[3]?'<blockquote>«'+esc(g[3])+'»<cite>— <a href="'+esc(g[5])+'" target="_blank" rel="noopener">'+esc(g[4])+"</a></cite></blockquote>":"")+(g[6]?'<p class="gfd">'+g[6]+"</p>":"")+"</article>"}).join("")+"</div>";
+  const su=F.querySelector(".gfc.su");if(su)setTimeout(function(){su.scrollIntoView({block:"start"})},30);
+  F.onclick=function(e){if(e.target===F||e.target.closest("[data-chiudi]"))F.hidden=true}}
 const IC_AUTO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><path d="M5 12h14"/><circle cx="8" cy="15" r="1.2" fill="currentColor"/><circle cx="16" cy="15" r="1.2" fill="currentColor"/><path d="M6 17v2M18 17v2"/></svg>';
 /* le indicazioni stradali di Google Maps verso il locale: è solo un link, nessun dato di Google sulla pagina */
 function strada(x){return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(x.n+", "+x.c+" "+x.p)}
@@ -1583,12 +1670,13 @@ function apriPagina(x,lista){PAGL={x:x,l:lista||[x]};const P=document.getElement
      '<a class="pb pgsito" hidden target="_blank" rel="noopener noreferrer"><span>'+L1+ICP.link+L2+"</span>Sito</a>"+
      '<button class="pb pgsalva'+(eSalvato(x)?" on":"")+'"><span>'+L1+'<path d="M12 20s-7-4.4-9.3-8.8C1.2 8 3 4.5 6.4 4.5c2 0 3.3 1.1 4.1 2.2h3c.8-1.1 2.1-2.2 4.1-2.2 3.4 0 5.2 3.5 3.7 6.7C19 15.6 12 20 12 20z"/>'+L2+"</span>Salva</button>"+
      bott("https://wa.me/?text="+encodeURIComponent(x.n+" · "+x.c+" ("+x.p+") — su Ach's Dinners "+(schedaVera(x)||"https://achdinners.com/")),L1+'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/>'+L2,"WhatsApp")+"</div>"+
-   '<section class="pgsez"><h2>Guide e articoli</h2><div id="pgfonti">'+(x.g2.length?x.g2.slice().sort(function(a,b){return ((LEG[b]||[])[1]||0)-((LEG[a]||[])[1]||0)}).map(function(g){return '<div class="pgr"><span class="ga vuoto">'+ico("premio")+'</span><span class="gn"><b>'+esc(corto(g))+"</b></span></div>"}).join(""):'<p class="pgvuoto">'+(x.nf>0||x.h?"Carico le fonti…":"Nessuna guida, testata o blog lo cita ancora: è in elenco perché compare nelle anagrafi aperte.")+"</p>")+"</div></section>"+
+   '<section class="pgsez"><h2>Guide e articoli<button class="ginfo chiaro" data-ginfo aria-label="Come lavorano le guide" title="Come lavorano le guide">i</button></h2><div id="pgfonti">'+(x.g2.length?x.g2.slice().sort(function(a,b){return ((LEG[b]||[])[1]||0)-((LEG[a]||[])[1]||0)}).map(function(g){return '<div class="pgr"><span class="ga vuoto">'+ico("premio")+'</span><span class="gn"><b>'+esc(corto(g))+"</b></span></div>"}).join(""):'<p class="pgvuoto">'+(x.nf>0||x.h?"Carico le fonti…":"Nessuna guida, testata o blog lo cita ancora: è in elenco perché compare nelle anagrafi aperte.")+"</p>")+"</div></section>"+
    (function(){const v=vicini(x);return v.length?'<section class="pgsez"><h2>Da vedere qui vicino</h2>'+v.map(function(t){return '<div class="pgr"><span class="pgmin">'+t[1]+'′</span><span class="gn"><b>'+esc(t[0][0])+"</b><small>"+esc(t[0][2]+" · "+t[0][3])+"</small></span></div>"}).join("")+"</section>":""})()+
    (function(){const a=ordinatiSez(x.pz?"piz":"rico").filter(function(y){return y.s>0&&y.c===x.c&&y.p===x.p&&y!==x}).slice(0,5);return a.length?'<section class="pgsez"><h2>Altri segnalati a '+esc(x.c)+"</h2>"+a.map(function(y,j){return '<button class="pgr pgaltro" data-j="'+j+'"><span class="ga vuoto">'+emDi(y)+'</span><span class="gn"><b>'+esc(y.n)+"</b><small>"+esc(citato(y))+'</small></span><span class="gv">›</span></button>'}).join("")+"</section>":""})()+
    "</div>";
   P.scrollTop=0;
   P.querySelector(".pgx").onclick=chiudiPagina;
+  P.querySelectorAll("[data-ginfo]").forEach(function(b){b.onclick=function(){apriGuide()}});
   P.querySelectorAll(".pgnav button").forEach(function(b){b.onclick=function(){const j=i+ +b.dataset.d;if(j>=0&&j<n)apriPagina(PAGL.l[j],PAGL.l)}});
   P.querySelector(".pgsalva").onclick=function(){this.classList.toggle("on",alternaSalvato(x))};
   const altri=ordinatiSez(x.pz?"piz":"rico").filter(function(y){return y.s>0&&y.c===x.c&&y.p===x.p&&y!==x}).slice(0,5);
@@ -1675,7 +1763,12 @@ window.addEventListener("resize",function(){clearTimeout(window._adt);window._ad
 const vicinaO=new IntersectionObserver(function(v){v.forEach(function(e){if(!e.isIntersecting)return;const c=e.target;vicinaO.unobserve(c);
   if(c._prepara)c._prepara();else adatta(c)})},{rootMargin:"150% 0px"});   /* una sola sistemazione per scheda, a dati arrivati */
 const osserva=new IntersectionObserver(function(v){v.forEach(function(e){e.target.classList.toggle("viva",e.isIntersecting&&e.intersectionRatio>.6)})},{threshold:[.6]});
+/* v23 (Stefano 3/12 18:17: «sul PC salterei il passaggio della slide modello TikTok e andrei direttamente alla scheda»):
+   sul computer (schermo largo e mouse) un locale apre la sua scheda; un'area si apre come quando si tocca «Entra». */
+const SUL_PC=window.matchMedia("(min-width:1024px) and (pointer:fine)");
+window.SUL_PC_PROVA=function(){return SUL_PC.matches};
 function vistaScorri(lista,da,orig,fabbrica){fabbrica=fabbrica||carta;
+  if(SUL_PC.matches&&!window.__scorriPC&&lista&&lista[da||0]){const x=lista[da||0];if(fabbrica===carta)return apriPagina(x,lista);if(fabbrica===cartaArea&&x.lv)return entraArea(x)}
   const V=document.getElementById("schermo");V.hidden=false;V._da=orig||"altro";
   V.innerHTML='<div id="flusso"></div><button class="chiudi" id="chiudi" aria-label="Torna all\'elenco">✕</button>';
   barraScorri(V);
@@ -1700,6 +1793,7 @@ function vistaScorri(lista,da,orig,fabbrica){fabbrica=fabbrica||carta;
     if(ev.target.closest(".salva")){ev.target.closest(".salva").classList.toggle("salvato",alternaSalvato(x));return}
     if(ev.target.closest(".invia")){condividi(x,ev.target.closest(".invia"));return}
     if(ev.target.closest(".suMappa")){mostraSuMappa(x);return}
+    if(ev.target.closest(".ginfo")){apriGuide();return}
     if(ev.target.closest(".az.apag")||ev.target.closest(".gtutte")){apriPagina(x,lista);return}
     if(ev.target.closest(".auto"))return;
     if(ev.target.closest(".vaiLuogo")){chiudiScorri();apriComune(x.p,x.c);return}});
@@ -1866,7 +1960,7 @@ function tutto(){if(stato.vista!=="mappa")document.body.classList.remove("mappag
   vistaElenco(ULT)}
 document.querySelectorAll("nav.basso button").forEach(function(b){b.onclick=function(){chiudiScorri();stato.vista=b.dataset.v;if(b.dataset.v!=="cerca"&&b.dataset.v!=="elenco")stato.q="";stato.mostra=60;tutto()}});
 document.getElementById("cittab").onclick=function(){apriMenu("zona")};
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(PAGL)return chiudiPagina();chiudiScorri()}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){const gf=document.getElementById("guidefoglio");if(!gf.hidden){gf.hidden=true;return}if(PAGL)return chiudiPagina();chiudiScorri()}});
 document.addEventListener("keydown",function(e){const F=document.getElementById("flusso");if(!F)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();F.scrollBy({top:(e.key==="ArrowDown"?1:-1)*F.clientHeight,behavior:"smooth"})}});
 let SC_Y=0,SC_EL=null;
 let SC_F=0;

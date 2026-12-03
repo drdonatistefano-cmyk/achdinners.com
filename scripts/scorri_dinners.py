@@ -62,6 +62,7 @@ def main():
         ("ricerche e indirizzi", "\n".join(taglia(g, k, riga=True) for k in ("const GQ=", "const nomeQ=", "const slugT=", "const slugL="))),
         ("zone e aree", "\n".join(taglia(g, k, riga=True) for k in ("const AGZONE=", "const AGLAB=", "const AGAREA=", "const AGZC="))),
         ("aggregatore: le chiavi dei gruppi", taglia(g, "function agKeys(", "function agDraw")),
+        ("come lavorano le guide: la filosofia di ogni guida", taglia(g, "const GF=[", "function guidePag(")),
     ]
     schf = re.search(r"const SCHF='([^']+)'", g)
     blocchi = []
