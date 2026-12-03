@@ -740,6 +740,23 @@ header .sezioni .sn{display:flex;flex-direction:column;align-items:flex-start;li
 header .sezioni .sn b{font-size:15px;font-weight:800}header .sezioni .sn small{font-size:11px;font-weight:700;opacity:.65}
 header .sezioni .agg{flex:0 0 auto;max-width:118px;height:48px;border-radius:14px!important}
 header .sezioni .agg span{font-size:12px;max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* v20 (Stefano 3/12 17:19) — linguette di Luoghi ben visibili, con bordo nero, ferme in alto sotto i filtri */
+.luoghi-pag .ltab{position:sticky;top:-4px;z-index:6;background:#fff;border:1.5px solid #1f1812;border-radius:16px;padding:4px;margin:10px 0 8px;gap:4px;box-shadow:0 6px 16px rgba(30,20,10,.10)}
+body.compatta .luoghi-pag .ltab{top:calc(var(--altoC,60px) - var(--altoP,118px) - 4px)}
+.luoghi-pag .ltab button{border-bottom:0!important;border-radius:12px;padding:9px 6px;color:#3a3026!important;font-size:14.5px}
+.luoghi-pag .ltab button.on{background:#1f1812;color:#fff!important}
+.luoghi-pag .ltab button.on small{color:#e9d9b0}.luoghi-pag .ltab button.on svg{stroke:#fff}
+/* il logo più grande, dovunque appaia */
+.marchio{font-size:23px!important;gap:9px}.marchio .sig{width:44px!important;height:44px!important}
+.timbro{font-size:27px}.timbro .sig{width:54px;height:54px}
+.carica{gap:22px;font-size:16px}.carica .sig{width:min(46vw,200px);height:min(46vw,200px);filter:drop-shadow(0 8px 24px rgba(120,90,30,.25))}
+@media (max-width:379px){.marchio span{font-size:19px!important}.marchio .sig{width:38px!important;height:38px!important}}
+@media (min-width:700px){
+ .marchio{font-size:28px!important}.marchio .sig{width:54px!important;height:54px!important}
+ header .sezioni>button[role=tab]{flex:0 0 230px}
+ .luoghi-pag .ltab{max-width:720px;margin-left:auto;margin-right:auto;width:100%}
+}
+.luoghi-pag .ltab{box-shadow:0 -16px 0 8px var(--bg),0 6px 16px rgba(30,20,10,.10)}
 </style>
 </head>
 <body>
@@ -1833,7 +1850,10 @@ document.getElementById("vista").addEventListener("scroll",function(e){const el=
   SC_F=requestAnimationFrame(function(){SC_F=0;if(el!==SC_EL){SC_EL=el;SC_Y=el.scrollTop;return}const y=el.scrollTop,d=y-SC_Y;
   if(y<60){compatta(false);SC_Y=y;return}
   if(d>40){compatta(true);SC_Y=y}else if(d<-40){compatta(false);SC_Y=y}})},{capture:true,passive:true});
-function compatta(on){if(document.body.classList.contains("compatta")===on)return;document.body.classList.toggle("compatta",on)}
+let ALTO_C=0;
+function compatta(on){if(document.body.classList.contains("compatta")===on)return;document.body.classList.toggle("compatta",on);
+  /* v20: quanto resta visibile della testata ritirata, per le linguette di Luoghi ferme subito sotto (una misura sola, dopo l'animazione) */
+  if(on){clearTimeout(ALTO_C);ALTO_C=setTimeout(function(){document.documentElement.style.setProperty("--altoC",Math.max(0,Math.round(document.querySelector("header").getBoundingClientRect().bottom))+"px")},330)}}
 let ALTO_U=-1;
 function altezzaTestata(){if(document.body.classList.contains("compatta"))return;const h=document.querySelector("header").offsetHeight;if(h===ALTO_U||h<40)return;ALTO_U=h;const r=document.documentElement.style;r.setProperty("--altoP",h+"px");r.setProperty("--alto",h+"px")}
 window.addEventListener("resize",altezzaTestata);

@@ -305,6 +305,9 @@ def giro(b, w, h, nome):
     # Luoghi: si parte dall'Italia, poi regioni, zone, province, comuni in riquadri; dalla regione alle sue province
     pg.locator('nav.basso button[data-v="luoghi"]').click()
     passo("Luoghi: Italia e regioni")
+    # le linguette di Luoghi restano ferme in alto con il bordo nero (v20, Stefano 3/12 17:19)
+    if pg.evaluate("getComputedStyle(document.querySelector('.luoghi-pag .ltab')).position") != "sticky":
+        difetti.append(f"{nome}: le linguette di Luoghi non restano ferme in alto")
     # Luoghi senza il blocco fisso (v19, Stefano 3/12 16:57): una riga sottile con nome, numeri e due tondi
     if pg.locator('.hero2').count() or not pg.locator('.lriga #hscorri').count() or not pg.locator('.lriga #haree').count():
         difetti.append(f"{nome}: Luoghi ha ancora il blocco grande o mancano i tondi della riga")
