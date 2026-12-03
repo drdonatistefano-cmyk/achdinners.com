@@ -29,7 +29,7 @@ USCITA = os.path.join(RADICE, "scorri", "index.html")
 import colorsys
 BLU_SEMPRE = {(0xd8,0xbb,0x78),(0xb9,0x96,0x5a)}   # il riquadro col numero dell'elenco: tutto blu
 ORO_GIOIELLO = {(0xa6,0x7c,0x2a),(0xd9,0xb3,0x5c),(0xc7,0x9a,0x3c),(0xb8,0x89,0x2f)}   # i fondi scuri delle medaglie
-TEMI = {"oliva": (76, 0.62), "blunotte": (216, 0.55)}   # tinta di arrivo in gradi, quanto si tiene della saturazione
+TEMI = {"oliva": (76, 0.62), "blunotte": (216, 0.55), "grafite": (36, 0.07)}   # grafite (Stefano 3/12 19:59: «la modalità grigia»): grigi caldi, quasi senza colore   # tinta di arrivo in gradi, quanto si tiene della saturazione
 # Blu notte e oro (Stefano 3/12 19:49): superfici e pulsanti blu notte, ma l'oro resta dove fa da gioiello: medaglie, anni,
 # piccoli tocchi chiari (dorati chiari e accesi: luminosità oltre 0,62 e saturazione oltre 0,45)
 def _nuovo(r, g, b, t):
@@ -39,7 +39,8 @@ def _nuovo(r, g, b, t):
     if t == "blunotte" and (r, g, b) in ORO_GIOIELLO: return None
     tinta, fs = TEMI[t]
     h2 = (tinta + (h * 360 - 40) * 0.35) / 360
-    r2, g2, b2 = colorsys.hls_to_rgb(h2, l, sa * fs)
+    l2 = l * 0.82 if t == "grafite" and l < 0.6 else l   # nel grigio i pulsanti scelti un po' più scuri, perché si vedano
+    r2, g2, b2 = colorsys.hls_to_rgb(h2, l2, sa * fs)
     return round(r2 * 255), round(g2 * 255), round(b2 * 255)
 def tema(out):
     try: t = open(os.path.join(os.path.dirname(__file__), "scorri_tema.txt")).read().strip() or "oro"
