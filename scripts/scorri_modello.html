@@ -805,6 +805,53 @@ header .filtri .chip.info{min-width:0;background:#fbf6ec!important}header .filtr
 body.mappagrande .mtorna{top:calc(14px + env(safe-area-inset-top))}
 button.pb{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .sag .conf{stroke-width:1.6px}.sag.grande .conf{stroke-width:3px;fill-opacity:.12}
+/* v31 — icone con tinte tenui per tipo, solo con i temi che lo chiedono (body.ic-colore). Mai sulle etichette scelte né sulle schede scure. */
+.ic-colore{--ic-stella:#b08a3c;--ic-premio:#7b6aa3;--ic-vino:#9a5163;--ic-forch:#5d6b7c;--ic-pizza:#bc6d43;--ic-pesce:#3f7f8b;--ic-foglia:#5f8a4e;--ic-colonna:#8a6f55;
+ --ic-scintilla:#b38a30;--ic-giornale:#4f6d8f;--ic-penna:#6c6090;--ic-link:#3b6aa0;--ic-mondo:#3f7f8b;--ic-bacchette:#a3573f;--ic-carne:#9a503f;--ic-onda:#3a7d9e;
+ --ic-monte:#677a58;--ic-casa:#7d6b5a;--ic-map:#56708c;--ic-city:#5d6b7c;--ic-bussola:#3b6aa0;--ic-pin:#b5573f;--ic-vicino:#1a73e8;--ic-cuore:#bf5670;--ic-euro:#3f8a6c;--ic-libro:#7d623f}
+.ic-colore :is(header .chip:not(.on),.ftile:not(.on) .fti,.fgi,.mrow:not(.on) .mic,.tile .tic,.ltab button:not(.on),.pgsez,.pghero .pgtipo,.gfc,#sezioni button:not(.on)) svg.i[data-ic]{stroke:var(--c)}
+.ic-colore svg.i[data-ic="stella"]{--c:var(--ic-stella)}.ic-colore svg.i[data-ic="premio"]{--c:var(--ic-premio)}.ic-colore svg.i[data-ic="vino"]{--c:var(--ic-vino)}
+.ic-colore svg.i[data-ic="forch"]{--c:var(--ic-forch)}.ic-colore svg.i[data-ic="pizza"]{--c:var(--ic-pizza)}.ic-colore svg.i[data-ic="pesce"]{--c:var(--ic-pesce)}
+.ic-colore svg.i[data-ic="foglia"]{--c:var(--ic-foglia)}.ic-colore svg.i[data-ic="colonna"]{--c:var(--ic-colonna)}.ic-colore svg.i[data-ic="scintilla"]{--c:var(--ic-scintilla)}
+.ic-colore svg.i[data-ic="giornale"]{--c:var(--ic-giornale)}.ic-colore svg.i[data-ic="penna"]{--c:var(--ic-penna)}.ic-colore svg.i[data-ic="link"]{--c:var(--ic-link)}
+.ic-colore svg.i[data-ic="mondo"]{--c:var(--ic-mondo)}.ic-colore svg.i[data-ic="bacchette"]{--c:var(--ic-bacchette)}.ic-colore svg.i[data-ic="carne"]{--c:var(--ic-carne)}
+.ic-colore svg.i[data-ic="onda"]{--c:var(--ic-onda)}.ic-colore svg.i[data-ic="monte"]{--c:var(--ic-monte)}.ic-colore svg.i[data-ic="casa"]{--c:var(--ic-casa)}
+.ic-colore svg.i[data-ic="map"]{--c:var(--ic-map)}.ic-colore svg.i[data-ic="city"]{--c:var(--ic-city)}.ic-colore svg.i[data-ic="bussola"]{--c:var(--ic-bussola)}
+.ic-colore svg.i[data-ic="pin"]{--c:var(--ic-pin)}.ic-colore svg.i[data-ic="vicino"]{--c:var(--ic-vicino)}.ic-colore svg.i[data-ic="cuore"]{--c:var(--ic-cuore)}
+.ic-colore svg.i[data-ic="euro"]{--c:var(--ic-euro)}.ic-colore svg.i[data-ic="libro"]{--c:var(--ic-libro)}
+/* tondi delle icone (temi, filtri): un velo dello stesso colore invece del grigio */
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="stella"]){background:color-mix(in srgb,var(--ic-stella) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="premio"]){background:color-mix(in srgb,var(--ic-premio) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="vino"]){background:color-mix(in srgb,var(--ic-vino) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="forch"]){background:color-mix(in srgb,var(--ic-forch) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="pizza"]){background:color-mix(in srgb,var(--ic-pizza) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="pesce"]){background:color-mix(in srgb,var(--ic-pesce) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="foglia"]){background:color-mix(in srgb,var(--ic-foglia) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="colonna"]){background:color-mix(in srgb,var(--ic-colonna) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="scintilla"]){background:color-mix(in srgb,var(--ic-scintilla) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="giornale"]){background:color-mix(in srgb,var(--ic-giornale) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="penna"]){background:color-mix(in srgb,var(--ic-penna) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="link"]){background:color-mix(in srgb,var(--ic-link) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="mondo"]){background:color-mix(in srgb,var(--ic-mondo) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="bacchette"]){background:color-mix(in srgb,var(--ic-bacchette) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="carne"]){background:color-mix(in srgb,var(--ic-carne) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="onda"]){background:color-mix(in srgb,var(--ic-onda) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="monte"]){background:color-mix(in srgb,var(--ic-monte) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="casa"]){background:color-mix(in srgb,var(--ic-casa) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="map"]){background:color-mix(in srgb,var(--ic-map) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="city"]){background:color-mix(in srgb,var(--ic-city) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="bussola"]){background:color-mix(in srgb,var(--ic-bussola) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="pin"]){background:color-mix(in srgb,var(--ic-pin) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="vicino"]){background:color-mix(in srgb,var(--ic-vicino) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="cuore"]){background:color-mix(in srgb,var(--ic-cuore) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="euro"]){background:color-mix(in srgb,var(--ic-euro) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="libro"]){background:color-mix(in srgb,var(--ic-libro) 13%,#fff)}
+/* i pulsanti della scheda del locale: ognuno col suo colore tenue, Prenota resta il pulsante pieno */
+.ic-colore .pb.pgauto svg{stroke:var(--ic-link)}.ic-colore .pb.pgmappa svg{stroke:var(--ic-pin)}.ic-colore .pb.pgfoto svg{stroke:var(--ic-premio)}
+.ic-colore .pb.pgmenu svg{stroke:var(--ic-colonna)}.ic-colore .pb.pgsito svg{stroke:var(--ic-bussola)}.ic-colore .pb.pgsalva svg{stroke:var(--ic-cuore)}
+.ic-colore .pgaz>.pb:last-child svg{stroke:var(--ic-euro)}
+/* i tondi delle azioni nell'elenco */
+.ic-colore .vazioni .va.salva svg{fill:var(--ic-cuore)}.ic-colore .vazioni .va.suMappa svg{fill:var(--ic-pin)}.ic-colore .vazioni a.auto{color:var(--ic-link)}
 </style>
 </head>
 <body>
@@ -872,7 +919,7 @@ const ICP={griglia:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x
  mondo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z"/>',
  bacchette:'<path d="M5 21 17 3M9 21 19 5"/>',
  carne:'<path d="M15 4a5 5 0 0 1 5 5c0 5-6 9-11 9H5v-4c0-5 4-10 10-10z"/><circle cx="14" cy="10" r="1.5"/>'};
-function ico(n,cl){return '<svg class="i'+(cl?" "+cl:"")+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICP[n]||ICP.forch)+"</svg>"}
+function ico(n,cl){return '<svg class="i'+(cl?" "+cl:"")+'" data-ic="'+(ICP[n]?n:"forch")+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICP[n]||ICP.forch)+"</svg>"}
 const SEZ=[{k:"rico",nome:"Ristoranti",em:ico("forch")},{k:"piz",nome:"Pizzerie",em:ico("pizza")}];
 /* colori della copertina per tipo di locale, nei toni della guida */
 const SCOL={"Osteria e trattoria":"#a3402f","Ristorante":"#8a6d1f","Alta cucina":"#4f3f7a","Sul mare":"#2f6f8f","Rifugio":"#3f7a4c","Locanda":"#8a5a00"};
@@ -996,8 +1043,8 @@ function disegnaSezioni(){const el=document.getElementById("sezioni");el.innerHT
     b.onclick=function(){stato.sez=s.k;stato.f={};stato.mostra=60;ricorda();usaSez();if(stato.vista!=="mappa"&&stato.vista!=="luoghi")stato.vista="elenco";tutto()};el.appendChild(b)});if(conAgg)el.appendChild(aggCtl())}
 function chip(dove,t,on,fn,cls){const b=document.createElement("button");b.className="chip"+(on?" on":"")+(cls?" "+cls:"");b.innerHTML=t;b.onclick=fn;dove.appendChild(b);return b}
 /* v19 (Stefano 3/12 16:57: «etichette grandi uguali, stile TikTok ma più regolari, più moderne»): ogni tema ha la sua icona */
-const IC_CUORE='<svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.3-8.8C1.2 8 3 4.5 6.4 4.5c2 0 3.3 1.1 4.1 2.2h3c.8-1.1 2.1-2.2 4.1-2.2 3.4 0 5.2 3.5 3.7 6.7C19 15.6 12 20 12 20z"/></svg>';
-const IC_EURO='<svg class="i" viewBox="0 0 24 24"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10.5h9M4 13.5h9"/></svg>';
+const IC_CUORE='<svg class="i" data-ic="cuore" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.3-8.8C1.2 8 3 4.5 6.4 4.5c2 0 3.3 1.1 4.1 2.2h3c.8-1.1 2.1-2.2 4.1-2.2 3.4 0 5.2 3.5 3.7 6.7C19 15.6 12 20 12 20z"/></svg>';
+const IC_EURO='<svg class="i" data-ic="euro" viewBox="0 0 24 24"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10.5h9M4 13.5h9"/></svg>';
 function icTema(l){return /mia/i.test(l)?IC_CUORE:/Prezz|conto|econom/i.test(l)?IC_EURO:ico(/Tradiz|Osteri/i.test(l)?"vino":/Alta|Stell|Michelin/i.test(l)?"stella":/Stori/i.test(l)?"colonna":/Stampa|Critic/i.test(l)?"giornale":/Blog/i.test(l)?"penna":/Pizz|Napol|Spicch/i.test(l)?"pizza":/Mare|Pesce/i.test(l)?"pesce":/Charme/i.test(l)?"scintilla":"forch")}
 function disegnaTemi(){const T=document.getElementById("tempo");const sx=T.scrollLeft;T.innerHTML="";usaSez();
   /* come la guida (26/11 16:13, Stefano: «La mia guida con il cuore al posto della scelta di Ach»): il primo tema è «♥ La mia
