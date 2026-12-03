@@ -139,6 +139,22 @@ def giro(b, w, h, nome):
         difetti.append(f"{nome}: la riga Dove non dice «Vicino a…»")
     pg.locator("#dove .chip.azz").click()
     # elenco e scorrimento
+    # scendendo nell'elenco la testata si ritira e restano schede e «Dove»; risalendo torna
+    pg.evaluate("document.querySelector('.pagina').scrollBy(0,400)")
+    pg.wait_for_timeout(150)
+    pg.evaluate("document.querySelector('.pagina').scrollBy(0,400)")
+    pg.wait_for_timeout(500)
+    if not pg.evaluate("document.body.classList.contains('compatta')"):
+        difetti.append(f"{nome}: scorrendo l'elenco la testata non si ritira")
+    elif not pg.locator("#dove").is_visible() or not pg.locator("#sezioni").is_visible():
+        difetti.append(f"{nome}: testata ritirata senza schede o riga «Dove»")
+    foto("1b-elenco-ritirato")
+    pg.evaluate("document.querySelector('.pagina').scrollBy(0,-200)")
+    pg.wait_for_timeout(500)
+    if pg.evaluate("document.body.classList.contains('compatta')"):
+        difetti.append(f"{nome}: risalendo la testata non torna")
+    pg.evaluate("document.querySelector('.pagina').scrollTo(0,0)")
+    pg.wait_for_timeout(300)
     if pg.locator("#altri").count():
         pg.locator("#altri").click()
         passo("mostra altri")
@@ -160,6 +176,10 @@ def giro(b, w, h, nome):
     if not pg.locator("#sbarra").count():
         difetti.append(f"{nome}: nello scorrimento manca la barra dei filtri in basso")
     else:
+        if "ritirata" not in (pg.get_attribute("#sbarra", "class") or ""):
+            difetti.append(f"{nome}: dopo la prima scheda la barra in basso non si ritira")
+        else:
+            pg.locator('#sbarra [data-s="tog"]').click()
         pg.locator('#sbarra [data-s="t2"]').click()
         pg.wait_for_timeout(600)
         passo("scorrimento: tema cambiato dalla barra in basso")
@@ -203,6 +223,18 @@ def giro(b, w, h, nome):
     pg.wait_for_timeout(1200)
     if pg.evaluate("P.carta.getCenter().toString()+P.carta.getZoom()") != centro:
         difetti.append(f"{nome}: la mappa si è spostata cambiando segmento")
+    # cambiando area dalla riga «Dove» la mappa va sull'area scelta (Stefano 3/12 07:37)
+    z0 = pg.evaluate("P.carta.getZoom()")
+    pg.locator("#dove .menu").nth(1).click()
+    pg.locator('#zonafoglio .chip[data-v="Bologna"]').click()
+    pg.locator("#zonafoglio .fvedi").click()
+    pg.wait_for_timeout(1500)
+    c = pg.evaluate("[P.carta.getCenter().lat,P.carta.getCenter().lng,P.carta.getZoom()]")
+    if not (44.0 < c[0] < 44.9 and 10.8 < c[1] < 11.9 and c[2] > z0):
+        difetti.append(f"{nome}: scelta la provincia di Bologna, la mappa non ci va (centro {c[0]:.2f},{c[1]:.2f}, zoom {c[2]})")
+    passo("mappa sulla provincia di Bologna")
+    pg.locator("#dove .chip.azz").click()
+    pg.wait_for_timeout(1200)
     foto("4-mappa")
     passo("mappa")
     pg.locator('.mtm[data-mt="h"]').click()

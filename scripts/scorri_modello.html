@@ -317,10 +317,22 @@ nav.basso small{font-size:10px;background:var(--terra);color:#fff;border-radius:
 .sb.on{background:#fff;color:var(--ink)}.sb.azz{background:#ffe3dc;color:#a3402f;border-color:#ffe3dc}
 .sbtog{padding:7px 11px}
 .sbarra.chiusa{background:none;left:auto;right:auto}.sbarra.chiusa .sbriga{display:none}
-.sbarra:not(.chiusa)~#flusso .testo,#schermo:has(.sbarra:not(.chiusa)) .testo{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
-#schermo:has(.sbarra:not(.chiusa)) .rotaia{bottom:calc(74px + env(safe-area-inset-bottom))}
+#schermo:has(.sbarra:not(.chiusa):not(.ritirata)) .testo{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+#schermo:has(.sbarra:not(.chiusa):not(.ritirata)) .rotaia{bottom:calc(74px + env(safe-area-inset-bottom))}
 .avvisoA.alto{bottom:calc(84px + env(safe-area-inset-bottom))}
-@media (min-width:1100px){.sbarra{left:50%;transform:translateX(-50%);width:min(calc((100dvh - 40px) * .62),640px);bottom:20px;border-radius:0 0 18px 18px}.sbarra.chiusa{width:auto;transform:none;left:calc(50% - min(calc((100dvh - 40px) * .31),320px) + 10px)}}
+@media (min-width:1100px){.sbarra{left:50%;transform:translateX(-50%);width:min(calc((100dvh - 40px) * .62),640px);bottom:20px;border-radius:0 0 18px 18px}.sbarra.chiusa,.sbarra.ritirata{width:auto;transform:none;left:calc(50% - min(calc((100dvh - 40px) * .31),320px) + 10px)}}
+/* mentre si scorre (Stefano 3/12 07:37: «più a scomparsa, meno sopra, meno sotto, fissi le cose più importanti»):
+   scendendo restano solo le schede e la riga «Dove»; risalendo torna tutto. La barra in basso scende via. */
+.riga1,#tempo,#filtri{transition:max-height .25s ease,opacity .2s ease,padding .25s ease;max-height:80px;overflow:hidden}
+#tempo,#filtri{overflow-x:auto}
+body.compatta .riga1,body.compatta #tempo,body.compatta #filtri{max-height:0;opacity:0;padding-top:0;padding-bottom:0;pointer-events:none}
+body.compatta header{box-shadow:0 2px 10px rgba(60,40,20,.12)}
+body.compatta .sezioni{padding-top:calc(6px + env(safe-area-inset-top))}
+nav.basso{transition:transform .25s ease}
+#vista{transition:bottom .25s ease}
+@media (max-width:1099px){body.compatta nav.basso{transform:translateY(100%)}body.compatta #vista{bottom:env(safe-area-inset-bottom)}}
+/* nello scorrimento la barra dei filtri si ritira da sola dopo la prima scheda; resta il bottone per riaprirla */
+.sbarra.ritirata .sbriga{display:none}.sbarra.ritirata{background:none;left:auto;right:auto}
 /* gruppi della mappa nei colori della guida */
 .marker-cluster{background:rgba(154,100,0,.22);border-radius:50%}
 .marker-cluster div{width:30px;height:30px;margin:5px;border-radius:50%;background:#9a6400;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--sans);box-shadow:0 1px 4px rgba(0,0,0,.3)}
@@ -729,7 +741,8 @@ function vistaScorri(lista,da,orig){
     F.appendChild(fr);if(fatti>=lista.length){const f=document.createElement("div");f.className="vuoto";f.innerHTML="Hai visto tutto 🎉<br>"+fmt(lista.length)+" locali";F.appendChild(f)}}
   altri(Math.max(8,da+4));
   if(da){const cc=F.querySelectorAll(".carta")[da];if(cc)F.scrollTop=cc.offsetTop}
-  F.onscroll=function(){if(fatti<lista.length&&F.scrollTop+F.clientHeight*3>F.scrollHeight)altri(8);const s=document.querySelector(".sugg");if(s)s.remove()};
+  F.onscroll=function(){if(fatti<lista.length&&F.scrollTop+F.clientHeight*3>F.scrollHeight)altri(8);const s=document.querySelector(".sugg");if(s)s.remove();
+    const sb=document.getElementById("sbarra");if(sb&&!sb.classList.contains("chiusa")&&!sb.classList.contains("ritirata")&&F.scrollTop>F.clientHeight*.6){sb.classList.add("ritirata");const t=sb.querySelector(".sbtog");if(t)t.textContent="☰ Filtri"+(nFiltri()?" · "+nFiltri():"")}};
   if(!sessionStorage.getItem("ach-sugg-d")){const s=document.createElement("div");s.className="sugg";s.textContent="Scorri in su ↑";V.appendChild(s);
     try{sessionStorage.setItem("ach-sugg-d","1")}catch(e){}setTimeout(function(){s.remove()},3500)}
   F.addEventListener("click",function(ev){const c=ev.target.closest(".carta");if(!c)return;const x=c._x;
@@ -754,6 +767,7 @@ function barraScorri(V){if(V._da!=="elenco")return;const n=nFiltri()+(stato.q?1:
     PP_PROF.map(function(p,i){const on=i===0?(PP.prof===0||PP.prof<0):PP.prof===i;return '<button class="sb'+(on?" on":"")+'" data-s="t'+i+'">'+(i===0?"♥ La mia guida":esc(PP_BREVE[p[0]]||p[0]))+"</button>"}).join("")+
     SEZ.map(function(z){return '<button class="sb'+(z.k===stato.sez?" on":"")+'" data-s="z'+z.k+'">'+z.em+" "+z.nome+"</button>"}).join("")+"</div>";
   b.onclick=function(e){const t=e.target.closest("[data-s]");if(!t)return;const k=t.dataset.s;
+    if(k==="tog"&&b.classList.contains("ritirata")){b.classList.remove("ritirata");t.textContent="⌄";return}
     if(k==="tog"){try{sessionStorage.setItem("ach-sbarra",b.classList.contains("chiusa")?"1":"0")}catch(_){}b.classList.toggle("chiusa");t.textContent=b.classList.contains("chiusa")?"☰ Filtri"+(n?" · "+n:""):"⌄";return}
     if(k==="f")return apriFiltri();if(k==="dove")return apriMenu("zona");if(k==="az")return azzeraTutto();
     if(k[0]==="t"){const i=+k.slice(1);if(i===0){const m=mano();if(m){PP.prof=-1;PP.W=Object.assign({},PP_UNO,m);ppSalva();ppPrepara(true)}else scegliTema(0)}else scegliTema(i);avviso("Ordine: "+temaCorto());return dopoFiltri()}
@@ -857,8 +871,14 @@ function vistaMappa(){
       window.L.circleMarker(q,{radius:8,color:"#fff",weight:3,fillColor:"#1a73e8",fillOpacity:1}).addTo(carta_);carta_.setView(q,14)},
       function(){avvisoM("Posizione non disponibile.")},{enableHighAccuracy:true,timeout:8000})};
   disegnaPunti(true)}
+/* Stefano 3/12 07:37: «quando scegli una provincia o un comune con i filtri, la mappa deve zoomare sull'area di interesse».
+   Cambiando area (regione, provincia, zona, comune, vicino a) la mappa va sull'area; cambiando tema, guide o segni resta ferma. */
+let AREA_M=null;
+function areaChiave(){const f=stato.f,v=stato.vic&&(stato.vic.km||stato.vic.min)?[stato.vic.la,stato.vic.lo,stato.vic.km,stato.vic.min]:null;
+  return JSON.stringify([f.reg||[],f.prov||[],f.zona||[],f.com||[],v])}
 function disegnaPunti(centra){
   if(!carta_||!strato)return;const PM=perMappa(),f=fuoco;fuoco=null;
+  const ak=areaChiave(),nuovaArea=AREA_M!==null&&ak!==AREA_M;AREA_M=ak;
   const S=document.getElementById("mseg");
   if(S){S.innerHTML=[["","Tutti"],["s","🏅 Segnalati"],["h","🏛️ Storici e charme"]].map(function(b){return '<button class="mtm'+(stato.mt===b[0]?" on":"")+'" data-mt="'+b[0]+'">'+b[1]+" <small>"+fmt(PM.n[b[0]])+"</small></button>"}).join("");
     S.querySelectorAll("button").forEach(function(b){b.onclick=function(){stato.mt=b.dataset.mt;disegnaPunti(false)}})}
@@ -866,7 +886,10 @@ function disegnaPunti(centra){
   const m=PM.l.map(function(x){const mk=window.L.circleMarker([x.la,x.lo],{radius:x.s>0?8:5,weight:x.s>0?2:1,color:"#fff",fillColor:colore(x),fillOpacity:.95});
     mk.bindPopup(function(){return "<b>"+esc(x.n)+"</b><br>"+esc(x.c)+" ("+esc(x.p)+")"+(citato(x)?"<br>Citato da "+esc(citato(x)):"")+'<br><button data-i="'+x.i+'">▶ Scorri</button><button data-com="'+esc(x.p+"|"+x.c)+'">Entra nel comune ›</button>'});return mk});
   if(strato.addLayers)strato.addLayers(m);else m.forEach(function(k){k.addTo(strato)});
-  if((centra||f)&&PM.l.length){if(f)carta_.setView([f.la,f.lo],16);else carta_.fitBounds(PM.l.map(function(x){return [x.la,x.lo]}),{padding:[40,40],maxZoom:14})}
+  const tutta=ak===JSON.stringify([[],[],[],[],null]);
+  if(f)carta_.setView([f.la,f.lo],16);
+  else if((centra||nuovaArea)&&tutta)carta_.setView([42.3,12.6],matchMedia("(min-width:700px)").matches?6:5);
+  else if((centra||nuovaArea)&&PM.l.length)carta_.fitBounds(PM.l.map(function(x){return [x.la,x.lo]}),{padding:[50,50],maxZoom:(stato.f.com||[]).length?15:13,animate:!centra});
   if(f&&m[0])setTimeout(function(){if(strato.zoomToShowLayer)strato.zoomToShowLayer(m[0],function(){m[0].openPopup()});else m[0].openPopup()},350);
   if(!PM.l.length)avvisoM("Nessun locale sulla mappa con questi filtri.")}
 function avvisoM(t){const V=document.getElementById("vista"),a=document.createElement("div");a.className="avviso";a.textContent=t;V.appendChild(a);setTimeout(function(){a.remove()},3500)}
@@ -884,6 +907,7 @@ function vistaCerca(){
 function segnaBasso(){document.querySelectorAll("nav.basso button").forEach(function(b){b.classList.toggle("on",b.dataset.v===stato.vista||(stato.vista==="luogo"&&b.dataset.v==="luoghi"))})}
 function disegnaTesta(){usaSez();ULT=elenco();document.getElementById("cittab").textContent=etichettaArea()+" ▾";disegnaSezioni();disegnaTemi();disegnaDove();disegnaFiltri();segnaBasso()}
 function tutto(){
+  compatta(false);SC_EL=null;
   disegnaTesta();
   document.body.classList.toggle("inluogo",stato.vista==="luogo");
   if(stato.vista==="luogo")return vistaComune();
@@ -896,6 +920,12 @@ document.querySelectorAll("nav.basso button").forEach(function(b){b.onclick=func
 document.getElementById("cittab").onclick=function(){apriMenu("zona")};
 document.addEventListener("keydown",function(e){if(e.key==="Escape")chiudiScorri()});
 document.addEventListener("keydown",function(e){const F=document.getElementById("flusso");if(!F)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();F.scrollBy({top:(e.key==="ArrowDown"?1:-1)*F.clientHeight,behavior:"smooth"})}});
+let SC_Y=0,SC_EL=null;
+document.getElementById("vista").addEventListener("scroll",function(e){const el=e.target;if(!el.classList||!el.classList.contains("pagina"))return;
+  if(el!==SC_EL){SC_EL=el;SC_Y=el.scrollTop;return}const y=el.scrollTop,d=y-SC_Y;
+  if(y<60){compatta(false);SC_Y=y;return}
+  if(d>28){compatta(true);SC_Y=y}else if(d<-28){compatta(false);SC_Y=y}},true);
+function compatta(on){if(document.body.classList.contains("compatta")===on)return;document.body.classList.toggle("compatta",on)}
 function altezzaTestata(){document.documentElement.style.setProperty("--alto",document.querySelector("header").offsetHeight+"px")}
 window.addEventListener("resize",altezzaTestata);
 new ResizeObserver(altezzaTestata).observe(document.querySelector("header"));
