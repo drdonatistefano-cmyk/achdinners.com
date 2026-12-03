@@ -1850,10 +1850,19 @@ let ALTO_U=-1;
 function altezzaTestata(){if(document.body.classList.contains("compatta"))return;const h=document.querySelector("header").offsetHeight;if(h===ALTO_U||h<40)return;ALTO_U=h;const r=document.documentElement.style;r.setProperty("--altoP",h+"px");r.setProperty("--alto",h+"px")}
 window.addEventListener("resize",altezzaTestata);
 let ALTO_T=0;new ResizeObserver(function(){clearTimeout(ALTO_T);ALTO_T=setTimeout(altezzaTestata,260)}).observe(document.querySelector("header"));
+/* v32 (Stefano 3/12 21:34: Scorri pagina principale di achdinners.com): i vecchi indirizzi della guida si aprono qui.
+   «#cerca=Nome» (Invia, WhatsApp, lettere) apre la ricerca con quel nome; «#pizzerie» e «#ristoranti» la sezione.
+   Gli altri (#metodo, #guide, …) li manda alla guida classica radice.py, prima che la pagina parta. */
+function daIndirizzo(){const h=decodeURIComponent((location.hash||"").slice(1));
+  if(/^cerca=/.test(h)){stato.q=h.slice(6).trim();if(stato.q)stato.vista="cerca"}
+  else if(h==="pizzerie"&&SEZ.some(function(z){return z.k==="piz"}))stato.sez="piz";
+  else if(h==="ristoranti")stato.sez="rico"}
+/* il contatore delle visite della guida (GoatCounter «achdinners»), come nella guida: solo sul sito vero */
+if(/(^|\.)achdinners\.com$/.test(location.hostname)){try{const s=document.createElement("script");s.async=true;s.dataset.goatcounter="https://achdinners.goatcounter.com/count";s.src="https://gc.zgo.at/count.js";document.body.appendChild(s)}catch(_){}}
 contaSalvati();
-carica().then(function(){usaSez();tutto();altezzaTestata();document.getElementById("carica").remove()}).catch(function(e){document.getElementById("caricaT").textContent="Non riesco a caricare la guida: "+e.message});
+carica().then(function(){daIndirizzo();usaSez();tutto();altezzaTestata();document.getElementById("carica").remove()}).catch(function(e){document.getElementById("caricaT").textContent="Non riesco a caricare la guida: "+e.message});
 /* per le prove (scripts/prova_scorri*.py) */
-window.P={stato:stato,gruppi:gruppi,ordinatiSez:ordinatiSez,usaSez:usaSez,scegliTema:scegliTema,tutto:tutto,mg:mg,get ULT(){return ULT},get PP_PROF(){return PP_PROF},get carta(){return carta_}};
+window.P={apriPagina:apriPagina,gruppiLv:gruppiLv,valori:valori,L:function(){return L},stato:stato,gruppi:gruppi,ordinatiSez:ordinatiSez,usaSez:usaSez,scegliTema:scegliTema,tutto:tutto,mg:mg,get ULT(){return ULT},get PP_PROF(){return PP_PROF},get carta(){return carta_}};
 })();
 </script>
 </body>
