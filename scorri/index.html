@@ -66,14 +66,14 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--bg);borde
 #vista{position:fixed;left:0;right:0;top:var(--alto);bottom:calc(var(--basso) + env(safe-area-inset-bottom))}
 #flusso{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;background:#111}
 #flusso::-webkit-scrollbar{display:none}
-.carta{position:relative;height:100%;contain:strict;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;align-items:flex-start;color:#fff}
+.carta{position:relative;height:100%;contain:strict;will-change:transform;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;align-items:flex-start;color:#fff}
 .sfondo{position:absolute;inset:0}
 .sfondo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,.1) 45%,rgba(0,0,0,.25) 75%,rgba(0,0,0,.82) 100%)}
 .archi{position:absolute;right:-12%;top:6%;width:70%;opacity:.13;pointer-events:none}
 .testo{position:relative;z-index:2;padding:calc(78px + env(safe-area-inset-top)) 76px 20px 16px;width:100%;max-height:100%;overflow:hidden}
 .genere{display:inline-flex;gap:5px;align-items:center;font-size:14px;font-weight:700;letter-spacing:.03em;background:rgba(255,255,255,.2);padding:5px 10px;border-radius:999px;margin-bottom:9px}
 .chiS{font-size:16px;font-weight:600;color:rgba(255,255,255,.9);margin-bottom:4px;line-height:1.3}
-.carta h2{font-family:var(--serif);font-size:clamp(28px,8vw,40px);line-height:1.06;font-weight:700;margin-bottom:7px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.carta h2{font-family:var(--serif);font-size:clamp(28px,8vw,40px);line-height:1.06;font-weight:700;margin-bottom:7px;text-shadow:0 1px 3px rgba(0,0,0,.3)}
 .carta h2 .segni{font-size:.7em;margin-left:6px}
 .prezzoS{display:inline-block;font-size:15px;font-weight:800;background:rgba(255,255,255,.92);color:var(--ink);padding:5px 12px;border-radius:999px;margin:0 6px 10px 0}
 .prezzoS[hidden]{display:none}
@@ -390,7 +390,7 @@ nav.basso{transition:transform .25s ease}
 .elenco-pag .tgrid,.elenco-pag>.testa,.elenco-pag>.agnota{grid-column:1/-1}
 .aguide{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.aguide a{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:750;color:var(--ink);text-decoration:none;background:rgba(255,255,255,.92);border-radius:999px;padding:3px 11px 3px 3px}.aguide svg{width:24px;height:24px}
 .carta.area .sfondo::after{background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.08) 50%,rgba(0,0,0,.22))!important}
-.carta.area .testo{text-shadow:0 1px 4px rgba(0,0,0,.35)}
+.carta.area .testo{text-shadow:0 1px 2px rgba(0,0,0,.3)}
 .carta.area .mlist i{font-family:var(--serif);font-weight:800;color:#fff;background:rgba(255,255,255,.2);border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
 /* filtri moderni (Stefano 3/12 10:47: «i filtri con le icone in modo moderno, stile TikTok, chiaro»): pillole piene, senza
    bordi, la scelta in nero; icone a sinistra */
@@ -501,6 +501,8 @@ nav.basso{transition:transform .25s ease}
 .sk .pilS{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}.sk .pil{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24)}.sk .pil[hidden]{display:none}.sk .pil .i{width:13px;height:13px}
 .sk .pres{font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.92);max-width:470px;margin:0 0 14px;text-shadow:none}
 .sk .pres.corta{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sk .pres.corta2{-webkit-line-clamp:2}
+.sk .luogoS{padding:10px 14px}
 .riq{width:100%;text-align:left;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:11px 14px 12px;margin:0 0 10px;color:#fff}
 .riq h5{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#f3d98b;margin:0 0 8px}
 .sk .mlist.ric{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px}
@@ -528,17 +530,17 @@ nav.basso{transition:transform .25s ease}
 /* guide e articoli: righe moderne, carattere lineare */
 .guideL{font-family:var(--sans)}
 .glist{list-style:none;display:flex;flex-direction:column}
-.gr{display:flex;align-items:center;gap:11px;padding:7px 0}.gr+.gr{border-top:1px solid rgba(255,255,255,.1)}
-.ga{flex:none;min-width:46px;text-align:center;font-size:13px;font-weight:800;letter-spacing:.02em;color:#3b2a0b;background:#e9cd85;border-radius:8px;padding:4px 0}
+.gr{display:flex;align-items:center;gap:12px;padding:9px 0}.gr+.gr{border-top:1px solid rgba(255,255,255,.1)}
+.ga{flex:none;min-width:50px;text-align:center;font-size:14px;font-weight:800;letter-spacing:.02em;color:#3b2a0b;background:#e9cd85;border-radius:8px;padding:4px 0}
 .ga.vuoto{background:rgba(243,217,139,.16);color:#f3d98b;display:flex;justify-content:center}.ga.vuoto .i{width:15px;height:15px}
 .gn{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.gn b{font-size:14.5px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gn b{font-size:15.5px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gn small{font-size:12px;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gv{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700}
 .gpiu{font-size:12.5px;margin-top:4px}.gpiu a{color:#f3d98b;text-decoration:none;font-weight:650}.gpiu span{color:rgba(255,255,255,.6)}
 @media (min-width:700px){.gn b{font-size:15.5px}.ga{min-width:52px;font-size:14px}}
 .glist{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(243,217,139,.5) transparent}
-.glist.scorre{padding-right:4px;-webkit-mask-image:linear-gradient(180deg,#000 85%,transparent);mask-image:linear-gradient(180deg,#000 85%,transparent)}
+.glist.scorre{padding-right:4px;border-bottom:1px solid rgba(243,217,139,.35)}
 .gconta{font-weight:700;letter-spacing:.04em;color:rgba(243,217,139,.75)}
 .va.scheda svg{width:17px;height:17px}
 /* sagoma del territorio */
@@ -546,6 +548,11 @@ nav.basso{transition:transform .25s ease}
 .tseg{display:flex;align-items:baseline;gap:4px;white-space:nowrap;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--terra-ink)}.tseg b{font-family:var(--serif);font-size:19px;letter-spacing:0;color:var(--terra);text-transform:none}
 .tile .sag{height:58%!important}.tile .tnum b{text-shadow:0 1px 0 rgba(255,255,255,.8)}
 .carta .sag.grande{position:absolute;z-index:1;left:4%;right:4%;top:12%;width:92%;height:70%;opacity:.22;pointer-events:none}
+/* velocità (Stefano 3/12 15:22, «va a scatti»): niente velatura sopra lo sfondo (è già nel colore), niente archi dietro ai
+   locali, niente barretta animata, ombre del testo minime */
+.carta .sfondo::after{display:none}.carta.sk:not(.area) .archi{display:none}.carta .barra{display:none}
+.carta .testo,.carta h2,.carta .pres{text-shadow:0 1px 2px rgba(0,0,0,.25)!important}
+.medaglia{box-shadow:0 3px 8px rgba(0,0,0,.25),inset 0 0 0 3px rgba(255,255,255,.4)}
 /* gruppi della mappa nei colori della guida */
 .marker-cluster{background:rgba(154,100,0,.22);border-radius:50%}
 .marker-cluster div{width:30px;height:30px;margin:5px;border-radius:50%;background:#9a6400;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--sans);box-shadow:0 1px 4px rgba(0,0,0,.3)}
@@ -785,7 +792,7 @@ function coloreVecchio(x){return x.pz?"#c0614f":SCOL[x.st]||(x.cu==="Pesce"?"#2f
 function mescola(a,b,t){const h=function(x){return [parseInt(x.slice(1,3),16),parseInt(x.slice(3,5),16),parseInt(x.slice(5,7),16)]},A=h(a),B=h(b);
   return "#"+A.map(function(v,i){return Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")}).join("")}
 /* Stefano 3/12 15:14: «il colore del sottofondo della scheda ancora un po' più chiaro» */
-function sfondo(c){return "linear-gradient(170deg,"+mescola(c,"#e9d3a0",.55)+" 0%,"+mescola(c,"#b39663",.4)+" 42%,"+mescola(c,"#6a5638",.3)+" 80%,#544430 100%)"}
+function sfondo(c){return "linear-gradient(170deg,"+mescola(c,"#d9c08a",.5)+" 0%,"+mescola(c,"#a08555",.4)+" 42%,"+mescola(c,"#5f4d32",.3)+" 80%,#4a3c2a 100%)"}
 function emDi(x){return ico(x.pz?"pizza":x.st==="Osteria e trattoria"?"vino":x.st==="Alta cucina"?"stella":x.st==="Sul mare"||x.cu==="Pesce"?"pesce":x.st==="Rifugio"?"monte":x.st==="Locanda"?"casa":"forch")}
 function emDiVecchia(x){return x.pz?"🍕":x.st==="Osteria e trattoria"?"🍷":x.st==="Alta cucina"?"🍽️":x.st==="Sul mare"||x.cu==="Pesce"?"🐟":x.st==="Rifugio"?"⛰️":x.st==="Locanda"?"🏡":"🍽️"}
 function tipoDi(x){return x.pz?"Pizzeria":x.st||x.cu||"Ristorante"}
@@ -827,9 +834,21 @@ function carica(){
   });
 }
 const FAM_IC={"Altre guide":"📗"};
+/* I file delle province (180-360 KB) si leggono in un lavoratore in background: lo scorrimento non si ferma mai e alla pagina
+   arriva solo la riga del locale che serve. Se il telefono non ha i lavoratori, si legge come prima. */
+const DETX={};let LAV=null,LAVN=0;const LAVA={};
+try{LAV=new Worker(URL.createObjectURL(new Blob(['const D={},I={};function carica(u){if(D[u])return Promise.resolve(D[u]);if(I[u])return I[u];return I[u]=fetch(u).then(r=>r.json()).then(v=>(D[u]=v)).catch(e=>{delete I[u];throw e})}'+
+  'onmessage=function(e){const m=e.data;carica(m.u).then(v=>{if(m.id)postMessage({id:m.id,r:v[m.k]||null})},()=>{if(m.id)postMessage({id:m.id,r:null,err:1})})}'],{type:"text/javascript"})));
+  LAV.onmessage=function(e){const f=LAVA[e.data.id];if(f){delete LAVA[e.data.id];f(e.data)}}}catch(e){LAV=null}
+const BASEU=new URL("../",location.href).href;
+function caricaRiga(x){const k=x.p+"|"+x.k;if(k in DETX)return Promise.resolve(DETX[k]);if(!FILES[x.p])return Promise.reject(new Error("niente"));
+  if(!LAV)return caricaProv(x.p).then(function(v){return DETX[k]=v&&v[x.k]||null});
+  return new Promise(function(ok,no){const id=++LAVN;LAVA[id]=function(d){if(d.err)return no(new Error("rete"));ok(DETX[k]=d.r)};LAV.postMessage({id:id,u:BASEU+FILES[x.p],k:x.k})})}
+function preleva(lista,da){const f=function(){const fatte={};for(let k=da;k<Math.min(lista.length,da+6);k++){const x=lista[k];if(x&&x.p&&FILES[x.p]&&!fatte[x.p]){fatte[x.p]=1;
+  if(LAV)LAV.postMessage({u:BASEU+FILES[x.p]});else if(!DET[x.p]&&!INC[x.p])caricaProv(x.p).catch(function(){})}}};(window.requestIdleCallback||setTimeout)(f)}
 function caricaProv(p){if(DET[p])return Promise.resolve(DET[p]);if(INC[p])return INC[p];if(!FILES[p])return Promise.reject(new Error("niente"));
   return INC[p]=json("../"+FILES[p]).then(function(v){DET[p]=v;return v}).catch(function(e){delete INC[p];throw e})}
-function det(x){const v=DET[x.p];return v&&v[x.k]||null}
+function det(x){const k=x.p+"|"+x.k;if(k in DETX)return DETX[k];const v=DET[x.p];return v&&v[x.k]||null}
 /* ---------- l'ordine della guida: prima i citati per il tema scelto, poi gli altri ---------- */
 let ORDC={},ORDF="";
 function ordinatiSez(s){const f=JSON.stringify([RCC.S.W,PZC.S.W]);if(f!==ORDF){ORDC={};ORDF=f}if(ORDC[s])return ORDC[s];
@@ -971,7 +990,7 @@ function testoArea(o,c){const nome=o.lv===1?o.t.replace(/ \(\w\w\)$/,""):o.t,pre
   if(o.top[0])s+=" In testa per «"+temaCorto()+"» c'è "+o.top[0].n+(o.lv>1?", a "+o.top[0].c:"")+".";
   return s}
 function sfondoArea(k){let h=7;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;const t=["#c2a66c","#b89d68","#c8ad78","#b39762","#bfa574"][Math.abs(h)%5];
-  return "linear-gradient(170deg,"+t+" 0%,#9a8256 40%,#76633f 75%,#5c4d33 100%)"}
+  return "linear-gradient(170deg,"+mescola(t,"#8f7650",.15)+" 0%,#8d774f 40%,#6c5a3a 75%,#54472f 100%)"}
 function cartaArea(o){
   const el=document.createElement("section");el.className="carta area sk";el._o=o;const L4=LIVI[o.lv];
   const top=o.top.slice(0,8),gl=altreGuide(o),sub=sottoG(o),c=contaArea(o),nome=o.lv===1?o.t.replace(/ \(\w\w\)$/,""):o.t;
@@ -990,7 +1009,6 @@ function cartaArea(o){
     '<button class="az aEntra"><span class="c ii">›</span>'+(o.lv===1?"Entra":o.lv===4?"Province":"Comuni")+"</button>"+
     '<button class="az aMappa"><span class="c">'+IC.mappa+"</span>Mappa</button>"+
     '<button class="az aInvia"><span class="c">'+IC.invia+"</span>Invia</button></div>";
-  setTimeout(function(){adatta(el)},0);
   el.querySelector(".aScorri").onclick=function(){numera(o.m);vistaScorri(o.m,0,"gruppo")};
   el.querySelector(".aVedi").onclick=function(){chiudiScorri();vediGruppoLv(o);stato.vista="elenco";tutto()};
   el.querySelector(".aEntra").onclick=function(){chiudiScorri();if(o.lv===1){const k=o.k.split("|");return apriComune(k[0],k[1])}
@@ -1278,14 +1296,15 @@ function carta(x){
    /* Stefano 3/12 07:55: «il tasto prenota, piccolo e gradevole, dentro la scheda» */
    '<a class="az prim prenS" href="'+esc(prenotaLink(x))+'" target="_blank" rel="noopener noreferrer"><span class="c">'+IC.prenota+"</span>Prenota</a>"+
    '</div><div class="barra"><i></i></div>';
-  setTimeout(function(){adatta(el)},0);
-  caricaProv(x.p).then(function(){completa(el,x)},function(){});
+  el._prepara=function(){el._prepara=null;caricaRiga(x).then(function(){completa(el,x)},function(){adatta(el)})};
   return el}
 /* Stefano 3/12 11:27: «scrivi meglio le schede, riempi». Presentazioni scritte dai dati della guida, senza inventare nulla. */
 const FEMM=/^(Osteria|Trattoria|Pizzeria|Locanda|Enoteca|Hostaria|Taverna)/i;
 function femm(x){return x.pz||FEMM.test(x.st)||FEMM.test(x.n)}
 function elencoE(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" e "+a[a.length-1]}
-function altriQui(x){let n=0;for(const y of ordinatiSez(x.pz?"piz":"rico")){if(y.s>0&&y.c===x.c&&y.p===x.p&&y!==x)n++}return n}
+/* Stefano 3/12 15:22: «lentissimo, va a scatti»: prima si contavano 32.000 locali per ogni scheda; ora un conteggio solo */
+let CQ=null;function altriQui(x){if(!CQ){CQ={};for(const y of L)if(y.s>0){const k=(y.pz?"p":"r")+y.p+"|"+y.c;CQ[k]=(CQ[k]||0)+1}}
+  const n=CQ[(x.pz?"p":"r")+x.p+"|"+x.c]||0;return x.s>0?n-1:n}
 function presentazione(x){const f=femm(x),t=tipoDi(x),dove=" a "+x.c+" ("+x.p+")";
   let s=(x.pz?"Pizzeria":t==="Osteria e trattoria"?"Osteria e trattoria":t.charAt(0).toUpperCase()+t.slice(1))+dove+(x.cu&&x.cu!==t&&x.cu!=="Pizzeria"?", cucina "+x.cu.toLowerCase():"")+".";
   const ci=citato(x);
@@ -1320,23 +1339,53 @@ function adatta(el){requestAnimationFrame(function(){const t=el.querySelector(".
   /* si toglie prima ciò che conta meno: fonti oltre la seconda, poi la presentazione a tre righe, poi le righe in più */
   /* Stefano 3/12 12:26: «fai stare più riconoscimenti e nel caso rendili scorrevoli»: le righe delle guide non si tolgono più;
      se la scheda non ci sta, il riquadro delle guide si accorcia (almeno tre righe) e scorre al suo interno */
-  const gl=el.querySelector(".glist");if(gl)gl.style.maxHeight="";
-  const ps0=el.querySelector(".pres");if(troppo()&&ps0)ps0.classList.add("corta");
-  if(troppo()&&gl){const r=gl.querySelector(".gr"),hr=r?r.offsetHeight:40,eccesso=t.scrollHeight-t.clientHeight,h=Math.max(hr*3.2,gl.offsetHeight-eccesso-2);
-    gl.style.maxHeight=Math.round(h)+"px";gl.classList.toggle("scorre",gl.scrollHeight>gl.clientHeight+2)}
-  while(troppo()&&g++<40){
-    const ps=el.querySelector(".pres");if(ps&&!ps.classList.contains("corta")){ps.classList.add("corta");continue}
-    const m=el.querySelectorAll(".mlist li:not(.mpiu)");if(m.length>4){m[m.length-1].remove();continue}
-    const st=el.querySelector(".astat");if(st&&st.children.length>2){st.lastElementChild.remove();continue}
-    const gb=el.querySelector(".guideB");if(gb){gb.remove();continue}
-    const m2=el.querySelectorAll(".mlist li:not(.mpiu)");if(m2.length>2){m2[m2.length-1].remove();continue}
-    const st2=el.querySelector(".astat");if(st2){st2.remove();continue}
-    if(gl){const r=gl.querySelector(".gr"),hr=r?r.offsetHeight:40,eccesso=t.scrollHeight-t.clientHeight,h=Math.max(hr*1.6,gl.offsetHeight-eccesso-2);
-      if(h<gl.offsetHeight-1){gl.style.maxHeight=Math.round(h)+"px";gl.classList.add("scorre");continue}}
-    break}
+  /* Stefano 3/12 15:22 (foto dall'iPhone): «in fondo la scheda si sovrappone alle icone, fare ordine; più spazio alla lista
+     delle menzioni con gli anni». Le guide con gli anni hanno la precedenza: prima si tolgono le cose secondarie, solo alla
+     fine si accorcia la lista, che allora scorre al suo interno. Nulla resta sotto i bottoni. */
+  const gl=el.querySelector(".glist");if(gl){gl.style.maxHeight="";gl.classList.remove("scorre")}
+  const via=function(sel){const e=el.querySelector(sel);if(e){e.remove();return true}return false};
+  const classe=function(sel,c){const e=el.querySelector(sel);if(e&&!e.classList.contains(c)){e.classList.add(c);return true}return false};
+  const accorcia=function(righe){if(!gl)return false;const r=gl.querySelector(".gr"),hr=r?r.offsetHeight:46,eccesso=t.scrollHeight-t.clientHeight,
+      h=Math.max(hr*righe,gl.offsetHeight-eccesso-2);if(h>=gl.offsetHeight-1)return false;gl.style.maxHeight=Math.round(h)+"px";gl.classList.add("scorre");return true};
+  const passi=[function(){return classe(".pres","corta")},
+    function(){const m=el.querySelectorAll(".mlist li:not(.mpiu)");if(m.length>4){m[m.length-1].remove();return true}return false},
+    function(){const st=el.querySelector(".astat");if(st&&st.children.length>2){st.lastElementChild.remove();return true}return false},
+    function(){return via(".lS3")},
+    function(){return classe(".pres","corta2")},
+    function(){return accorcia(4.2)},
+    function(){return via(".guideB")},
+    function(){return via(".pres")},
+    function(){return via(".lS2")},
+    function(){return accorcia(3.2)},
+    function(){return via(".sk .pilS")},
+    function(){return via(".sk .sotto")},
+    function(){const m=el.querySelectorAll(".mlist li:not(.mpiu)");if(m.length>2){m[m.length-1].remove();return true}return false},
+    function(){return via(".astat")},
+    function(){return accorcia(2.2)},
+    function(){return via(".luogoS")}];
+  /* via veloce per i locali: una misura sola, poi tutte le modifiche insieme (prima: una misura per ogni passo, a scatti) */
+  if(el._x&&troppo()){let E=t.scrollHeight-t.clientHeight+2;const az=[];const hh=function(sel){const e=el.querySelector(sel);return e?e.offsetHeight:0};
+    const ps=el.querySelector(".pres"),lh=ps?parseFloat(getComputedStyle(ps).lineHeight)||22:22,hp=ps?ps.offsetHeight:0,h3=hh(".lS3"),h2=hh(".lS2"),hs=hh(".sk .sotto");
+    const r1=gl&&gl.querySelector(".gr"),hr=r1?r1.offsetHeight:46,hg=gl?gl.offsetHeight:0;let g2=hg,pres=hp;
+    const prova=function(cond,taglio,azione){if(E<=0||!cond)return;const v=Math.max(0,taglio);if(v>0){E-=v;az.push(azione)}};
+    prova(ps,hp-lh*3,function(){ps.classList.add("corta")});pres=Math.min(hp,lh*3);
+    prova(h3,h3,function(){via(".lS3")});
+    prova(ps,pres-lh*2,function(){ps.classList.add("corta","corta2")});pres=Math.min(pres,lh*2);
+    const acc=function(n){if(!gl||E<=0)return;const nuovo=Math.max(hr*n,g2-E);if(nuovo<g2-1){E-=g2-nuovo;g2=nuovo;const h=Math.round(nuovo);az.push(function(){gl.style.maxHeight=h+"px";gl.classList.add("scorre")})}};
+    acc(4.2);
+    prova(ps,pres+14,function(){via(".pres")});
+    prova(h2,h2,function(){via(".lS2")});
+    acc(3.2);
+    prova(hs,hs+14,function(){via(".sk .sotto")});
+    acc(2.2);
+    az.forEach(function(f){f()})}
+  for(let k=0;k<passi.length&&troppo();k++){if(passi[k]())k--}
   const tot=el.querySelector(".gpiu [data-tot]");if(tot){const n=+tot.dataset.tot-el.querySelectorAll(".glist li").length;tot.textContent=n>0?"e altre "+n+" fonti":""}
   const h5=el.querySelector(".guideL h5");if(h5){const v=h5.querySelector(".gconta");if(v)v.remove();if(gl&&gl.classList.contains("scorre"))h5.insertAdjacentHTML("beforeend",' <span class="gconta">· '+gl.children.length+" · scorri ↓</span>")}
   const r=el.querySelector(".fpiu2[data-tot]");if(r){const n=+r.dataset.tot-el.querySelectorAll(".fonti li").length;r.textContent=n>0?"e altre "+n+" fonti":""}})}
+window.addEventListener("resize",function(){clearTimeout(window._adt);window._adt=setTimeout(function(){document.querySelectorAll("#schermo .carta").forEach(function(c){if(c._x&&!c._rifatta){}adatta(c)})},200)});
+const vicinaO=new IntersectionObserver(function(v){v.forEach(function(e){if(!e.isIntersecting)return;const c=e.target;vicinaO.unobserve(c);
+  if(c._prepara)c._prepara();else adatta(c)})},{rootMargin:"150% 0px"});   /* una sola sistemazione per scheda, a dati arrivati */
 const osserva=new IntersectionObserver(function(v){v.forEach(function(e){e.target.classList.toggle("viva",e.isIntersecting&&e.intersectionRatio>.6)})},{threshold:[.6]});
 function vistaScorri(lista,da,orig,fabbrica){fabbrica=fabbrica||carta;
   const V=document.getElementById("schermo");V.hidden=false;V._da=orig||"altro";
@@ -1350,12 +1399,13 @@ function vistaScorri(lista,da,orig,fabbrica){fabbrica=fabbrica||carta;
   const F=document.getElementById("flusso");da=da||0;
   if(!lista.length){F.innerHTML='<div class="vuoto">Nessun locale con questi filtri.</div>';return}
   let fatti=0;
-  function altri(n){const fr=document.createDocumentFragment();for(let k=0;k<n&&fatti<lista.length;k++,fatti++){const c=fabbrica(lista[fatti],fatti);fr.appendChild(c);osserva.observe(c)}
+  function altri(n){const fr=document.createDocumentFragment();for(let k=0;k<n&&fatti<lista.length;k++,fatti++){const c=fabbrica(lista[fatti],fatti);fr.appendChild(c);osserva.observe(c);vicinaO.observe(c)}
     F.appendChild(fr);if(fatti>=lista.length){const f=document.createElement("div");f.className="vuoto";f.innerHTML="Hai visto tutto<br>"+fmt(lista.length)+(fabbrica===carta?" locali":" schede");F.appendChild(f)}}
-  altri(Math.max(8,da+4));
+  altri(Math.max(5,da+3));if(fabbrica===carta)preleva(lista,da+1);
   if(da){const cc=F.querySelectorAll(".carta")[da];if(cc)F.scrollTop=cc.offsetTop}
-  F.onscroll=function(){if(fatti<lista.length&&F.scrollTop+F.clientHeight*3>F.scrollHeight)altri(8);const s=document.querySelector(".sugg");if(s)s.remove();
-    const sb=document.getElementById("sbarra");if(sb&&!sb.classList.contains("chiusa")&&!sb.classList.contains("ritirata")&&F.scrollTop>F.clientHeight*.6){sb.classList.add("ritirata");const t=sb.querySelector(".sbtog");if(t)t.innerHTML=IC_FILTRI+"Filtri"+(nFiltri()?" · "+nFiltri():"")}};
+  let sF=0,hF=0;F.onscroll=function(){if(sF)return;sF=requestAnimationFrame(function(){sF=0;hF=hF||F.clientHeight||1;const qui=Math.round(F.scrollTop/hF);if(fatti<lista.length&&fatti-qui<4)altri(4);   /* senza misurare tutta la colonna: costringeva il telefono a ricalcolarla */
+    if(fabbrica===carta)preleva(lista,qui+1);const s=document.querySelector(".sugg");if(s)s.remove();
+    const sb=document.getElementById("sbarra");if(sb&&!sb.classList.contains("chiusa")&&!sb.classList.contains("ritirata")&&F.scrollTop>F.clientHeight*.6){sb.classList.add("ritirata");const t=sb.querySelector(".sbtog");if(t)t.innerHTML=IC_FILTRI+"Filtri"+(nFiltri()?" · "+nFiltri():"")}})};
   if(!sessionStorage.getItem("ach-sugg-d")){const s=document.createElement("div");s.className="sugg";s.textContent="Scorri in su ↑";V.appendChild(s);
     try{sessionStorage.setItem("ach-sugg-d","1")}catch(e){}setTimeout(function(){s.remove()},3500)}
   F.addEventListener("click",function(ev){const c=ev.target.closest(".carta");if(!c||!c._x)return;const x=c._x;

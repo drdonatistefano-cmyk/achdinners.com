@@ -203,6 +203,11 @@ def giro(b, w, h, nome):
     if not pg.locator("#foglio").is_hidden():
         pg.mouse.click(5, 5)
     passo("scorrimento: salva e invia")
+    # nessuna scheda sotto i bottoni (Stefano 3/12 15:22, foto dall'iPhone)
+    sotto = pg.evaluate("""[...document.querySelectorAll('#schermo .carta.sk')].slice(0,3).filter(c=>c.getBoundingClientRect().top<innerHeight).map(c=>{const t=c.querySelector('.testo'),a=c.querySelector('.azioni');
+        const u=[...t.children].filter(e=>e.offsetParent).pop();return u&&a?Math.round(u.getBoundingClientRect().bottom-a.getBoundingClientRect().top):-1})""")
+    if any(v > 0 for v in sotto):
+        difetti.append(f"{nome}: il contenuto della scheda va sotto i bottoni ({sotto})")
     if pg.locator("#schermo .carta .tasto.pren, .voce .va.link").count():
         difetti.append(f"{nome}: il bottone grande «Prenota» c'è ancora")
     if not pg.locator("#schermo .carta .prenS").count():
@@ -320,7 +325,7 @@ def main():
         with sync_playwright() as p:
             exe = "/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None
             b = p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
-            for w, h, n in ((390, 844, "telefono"), (820, 1180, "ipad"), (1440, 900, "pc")):
+            for w, h, n in ((390, 844, "telefono"), (390, 664, "iphone-safari"), (820, 1180, "ipad"), (1440, 900, "pc")):
                 try:
                     giro(b, w, h, n)
                 except Exception as e:
