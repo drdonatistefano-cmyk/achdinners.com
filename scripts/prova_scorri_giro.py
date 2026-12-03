@@ -138,6 +138,33 @@ def giro(b, w, h, nome):
     if "Vicino a" not in pg.inner_text("#dove"):
         difetti.append(f"{nome}: la riga Dove non dice «Vicino a…»")
     pg.locator("#dove .chip.azz").click()
+    # aggregatore: + fino all'area, − fino a spento; «Vedi i locali» e lo scorrimento di un gruppo
+    for lv in range(1, 6):
+        pg.locator('#filtri .agg [data-ag="1"]').click()
+        passo(f"aggregatore livello {lv}")
+        if not pg.locator(".grp").count():
+            difetti.append(f"{nome}: aggregatore livello {lv} senza gruppi")
+    pg.locator('#filtri .agg [data-ag="-1"]').click()
+    pg.locator('#filtri .agg [data-ag="-1"]').click()
+    pg.locator('#filtri .agg [data-ag="-1"]').click()
+    passo("aggregatore per provincia")
+    pg.locator(".grp .gvedi").first.click()
+    passo("aggregatore: vedi i locali della prima provincia")
+    if not pg.locator("#dove .menu.on").count():
+        difetti.append(f"{nome}: «Vedi i locali» non ha messo il filtro della provincia")
+    pg.locator("#dove .chip.azz").click()
+    pg.locator('#filtri .agg [data-ag="1"]').click()
+    pg.locator(".grp .gscorri").first.click()
+    pg.wait_for_selector("#schermo:not([hidden]) .carta")
+    passo("aggregatore: scorri un comune")
+    pg.keyboard.press("Escape")
+    pg.locator(".grp .gentra").first.click()
+    pg.wait_for_selector(".lcopertina")
+    passo("aggregatore: entra nel comune")
+    pg.locator("#lind").click()
+    if pg.locator('#filtri .agg [data-ag="-1"]').is_enabled():
+        pg.locator('#filtri .agg [data-ag="-1"]').click()
+    passo("aggregatore spento")
     # elenco e scorrimento
     # scendendo nell'elenco la testata si ritira e restano schede e «Dove»; risalendo torna
     pg.evaluate("document.querySelector('.pagina').scrollBy(0,400)")

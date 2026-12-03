@@ -60,7 +60,8 @@ def main():
         ("gettoni delle guide", taglia(g, "function TK(c){", "function citatoDa")),
         ("fonti e anni", taglia(g, "const ordG=", "function htmlFonti")),
         ("ricerche e indirizzi", "\n".join(taglia(g, k, riga=True) for k in ("const GQ=", "const nomeQ=", "const slugT=", "const slugL="))),
-        ("zone e aree", "\n".join(taglia(g, k, riga=True) for k in ("const AGZONE=", "const AGAREA=", "const AGZC="))),
+        ("zone e aree", "\n".join(taglia(g, k, riga=True) for k in ("const AGZONE=", "const AGLAB=", "const AGAREA=", "const AGZC="))),
+        ("aggregatore: le chiavi dei gruppi", taglia(g, "function agKeys(", "function agDraw")),
     ]
     schf = re.search(r"const SCHF='([^']+)'", g)
     blocchi = []

@@ -106,7 +106,17 @@ def main():
                     a, c = nomi_guida(g, 20), nomi_proto(s, 20)
                     if a != c:
                         difetti.append(f"filtro {nome}: stessi numeri ({ng}) ma ordine diverso")
-            print(f"confrontati: 2 schede, {len(temi)} temi, {len(prove)} filtri")
+            # aggregatore: stessi gruppi della guida, livello per livello
+            g.evaluate("for(const k in SEL)SEL[k].clear();['c-cit','c-inf','c-cha','c-sto','c-sito'].forEach(i=>$(i).checked=false);S.q='';cascata();draw()")
+            s.evaluate("P.stato.f={};P.stato.q='';P.tutto()")
+            for lv in range(1, 6):
+                ng = g.evaluate(f"AGLV={lv};draw();agDraw();parseInt(document.querySelector('#count b').textContent.replace(/\\./g,''))")
+                np_ = s.evaluate(f"P.stato.ag={lv};P.tutto();P.gruppi().length")
+                if ng != np_:
+                    difetti.append(f"aggregatore livello {lv}: guida {ng} gruppi, prototipo {np_}")
+            g.evaluate("AGLV=0;draw();agDraw()")
+            s.evaluate("P.stato.ag=0;P.tutto()")
+            print(f"confrontati: 2 schede, {len(temi)} temi, {len(prove)} filtri, 5 livelli dell'aggregatore")
             # 5) link interni del prototipo
             # (si guarda l'elenco dei file del sito in git: la copia leggera non ha tutte le cartelle)
             nel_sito = set(subprocess.run(["git", "ls-tree", "-r", "--name-only", "HEAD"], cwd=RADICE, capture_output=True, text=True).stdout.split())

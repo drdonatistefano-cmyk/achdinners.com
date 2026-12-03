@@ -333,6 +333,17 @@ nav.basso{transition:transform .25s ease}
 @media (max-width:1099px){body.compatta nav.basso{transform:translateY(100%)}body.compatta #vista{bottom:env(safe-area-inset-bottom)}}
 /* nello scorrimento la barra dei filtri si ritira da sola dopo la prima scheda; resta il bottone per riaprirla */
 .sbarra.ritirata .sbriga{display:none}.sbarra.ritirata{background:none;left:auto;right:auto}
+/* aggregatore: pillola discreta fissa a destra */
+.agg{position:sticky;right:0;flex:none;display:inline-flex;align-items:center;gap:2px;margin-left:auto;padding:2px 3px;border-radius:999px;background:var(--bg);border:1px solid var(--line);box-shadow:-10px 0 12px var(--bg);font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
+.agg button{width:26px;height:26px;border-radius:50%;font-size:16px;font-weight:800;color:var(--terra);line-height:1}
+.agg button:disabled{color:var(--line);cursor:default}
+.agg span{padding:0 2px}.agg.on{background:var(--terra-soft);border-color:var(--terra);color:var(--terra-ink)}
+.agg.scuro{position:static;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.25);box-shadow:none;color:#fff}.agg.scuro button{color:#fff}.agg.scuro button:disabled{color:rgba(255,255,255,.3)}
+.grp{display:flex;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px;margin-top:10px;box-shadow:0 1px 2px rgba(60,40,20,.06),0 4px 14px rgba(60,40,20,.06);cursor:pointer}
+.grp .cop{flex-basis:84px}.grp h4{font-family:var(--serif);font-size:19px;line-height:1.15;margin-bottom:3px}
+.gtop{margin:6px 0 0 18px;font-size:13px;line-height:1.45}.gtop small{color:var(--mute)}
+.gguide{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.gguide a{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--ink);text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 9px 2px 2px}.gguide svg{width:22px;height:22px}
+.va.gscorri svg{fill:var(--terra)}.agnota{font-size:12.5px;color:var(--mute);margin:6px 4px 0;grid-column:1/-1}
 /* gruppi della mappa nei colori della guida */
 .marker-cluster{background:rgba(154,100,0,.22);border-radius:50%}
 .marker-cluster div{width:30px;height:30px;margin:5px;border-radius:50%;background:#9a6400;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--sans);box-shadow:0 1px 4px rgba(0,0,0,.3)}
@@ -384,7 +395,7 @@ function colore(x){return x.pz?"#c0614f":SCOL[x.st]||(x.cu==="Pesce"?"#2f6f8f":x
 function sfondo(c){return "radial-gradient(110% 70% at 15% 10%,"+c+" 0%,transparent 70%),linear-gradient(165deg,"+c+" 0%,#1d1a17 115%)"}
 function emDi(x){return x.pz?"🍕":x.st==="Osteria e trattoria"?"🍷":x.st==="Alta cucina"?"🍽️":x.st==="Sul mare"||x.cu==="Pesce"?"🐟":x.st==="Rifugio"?"⛰️":x.st==="Locanda"?"🏡":"🍽️"}
 function tipoDi(x){return x.pz?"Pizzeria":x.st||x.cu||"Ristorante"}
-const stato={sez:"rico",f:{},vista:"elenco",q:"",mt:"",vic:null,mostra:60};
+const stato={sez:"rico",f:{},vista:"elenco",q:"",mt:"",vic:null,mostra:60,ag:0};
 try{const m=JSON.parse(localStorage.getItem("ach-scorri-dinners")||"{}");if(m.sez==="piz")stato.sez="piz"}catch(e){}
 function ricorda(){try{localStorage.setItem("ach-scorri-dinners",JSON.stringify({sez:stato.sez}))}catch(e){}}
 function json(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u+" "+r.status);return r.json()})}
@@ -476,7 +487,41 @@ function disegnaFiltri(){const el=document.getElementById("filtri");el.innerHTML
   chip(el,"Tutte le guide",!sel.length,function(){if(sel.length){stato.f[campo]=[];dopoFiltri();avviso("✓ Guide: filtro tolto")}});
   Object.keys(conta).sort(function(a,b){return (a==="Altre guide")-(b==="Altre guide")||conta[b]-conta[a]}).forEach(function(g){
     chip(el,esc(ETIF(g))+" <small>"+fmt(conta[g])+"</small>",sel.indexOf(g)>=0,function(){alterna(campo,g);dopoFiltri()})});
-}
+  el.appendChild(aggCtl())}
+/* ---------- l'aggregatore della guida (Stefano 3/12 07:47: «manca l'aggregatore, trova un modo discreto per metterlo in fondo
+   al menu a scomparsa»): una pillola «− Per provincia +» fissa a destra nell'ultima riga della testata e nella barra dello
+   scorrimento. «+ aggrega, − disaggrega» (deciso il 23-24/11), livelli e chiavi della guida (AGLAB, agKeys). ---------- */
+function aggCtl(scuro){const d=document.createElement("div");d.className="agg"+(stato.ag?" on":"")+(scuro?" scuro":"");
+  d.innerHTML='<button data-ag="-1" aria-label="Disaggrega"'+(stato.ag?"":" disabled")+'>−</button><span>'+esc(AGLAB[stato.ag])+'</span><button data-ag="1" aria-label="Aggrega"'+(stato.ag>=5?" disabled":"")+'>+</button>';
+  d.onclick=function(e){const b=e.target.closest("[data-ag]");if(!b||b.disabled)return;stato.ag=Math.max(0,Math.min(5,stato.ag+ +b.dataset.ag));
+    avviso(stato.ag?"Aggregatore: "+AGLAB[stato.ag].toLowerCase():"Aggregatore spento: i locali uno per uno");chiudiScorri();if(stato.vista!=="elenco"&&stato.vista!=="luogo")stato.vista="elenco";if(stato.vista==="luogo")stato.vista="elenco";stato.mostraG=60;tutto()};return d}
+const AG_NOMI=["","comuni","province","zone","regioni","aree"];
+function gruppi(){const G=new Map();for(const x of ULT)for(const kt of agKeys(x,stato.ag)){const k=kt[0];if(!k)continue;let o=G.get(k);if(!o)G.set(k,o={k:k,t:kt[1],n:0,s:0,top:[],m:[]});o.n++;if(x.s>0)o.s++;if(o.top.length<3&&x.s>0)o.top.push(x);o.m.push(x)}
+  return Array.from(G.values()).sort(function(p,q){return q.s-p.s||q.n-p.n})}
+/* le altre guide per il gruppo (scheda.json della guida: livello 1 comune, 2 provincia, 3 zona, 4 regione, 5 area) */
+function schedaGruppo(o){const l=SCH&&SCH[String(stato.ag)];return l&&l[o.k]||null}
+function vistaGruppi(){const V=document.getElementById("vista"),v=gruppi(),sez=SEZ.find(function(s){return s.k===stato.sez}),fino=Math.min(v.length,stato.mostraG||60);
+  let h='<div class="pagina elenco-pag"><div class="testa"><b>'+fmt(v.length)+"</b> "+AG_NOMI[stato.ag]+" · "+fmt(ULT.length)+" "+sez.nome.toLowerCase()+" · "+esc(temaCorto())+"</div>";
+  if(stato.ag===3)h+='<p class="agnota">Le zone tradizionali di Ach\'s Dishes e Ach\'s Places, con i comuni che le formano.</p>';
+  for(let i=0;i<fino;i++){const o=v[i],sc=schedaGruppo(o),ln=sc&&sc[5]||{},num=sc||[];
+    const gl=[];if(ln.p&&num[0])gl.push(["p",num[0],"luoghi","places"]);if(ln.r&&num[1])gl.push(["r",num[1],"ricette","dishes"]);if(ln.d&&num[2])gl.push(["d",num[2],"prodotti","dishes"]);if(ln.e&&num[3])gl.push(["e",num[3],"eventi","events"]);
+    h+='<article class="grp" data-i="'+i+'"><div class="cop" style="background:'+sfondo("#8a6d1f")+'"><span class="gg">'+esc(AGLAB[stato.ag].replace("Per ",""))+'</span><span class="nn'+(o.s>999?" lungo":"")+'">'+fmt(o.s)+'</span><span class="mm">segnalati</span></div><div class="corpo">'+
+      '<h4>'+esc(o.t)+'</h4><div class="vm">'+fmt(o.s)+(o.s===1?" segnalato":" segnalati")+(o.n>o.s?" su "+fmt(o.n)+" locali":"")+"</div>"+
+      (o.top.length?'<ol class="gtop">'+o.top.map(function(x){return "<li>"+esc(x.n)+segniNome(x)+" <small>"+esc(x.c)+"</small></li>"}).join("")+"</ol>":"")+
+      (gl.length?'<div class="gguide">'+gl.map(function(g){const sv=document.querySelector('.tondo[href*="ach'+g[3]+'"] svg');return '<a href="'+esc(ln[g[0]])+'" target="_blank" rel="noopener">'+(sv?sv.outerHTML:"")+fmt(g[1])+" "+g[2]+"</a>"}).join("")+"</div>":"")+
+      '<div class="vazioni"><button class="va gscorri" aria-label="Scorri i locali"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>'+(stato.ag===1?'<button class="va link gentra">Entra ›</button>':'<button class="va link gvedi">Vedi i locali ›</button>')+"</div></div></article>"}
+  if(v.length>fino)h+='<button class="altri" id="galtri">Mostra altri '+fmt(Math.min(60,v.length-fino))+" (ne restano "+fmt(v.length-fino)+")</button>";
+  V.innerHTML=h+PIEDE+"</div>";
+  V.querySelector(".pagina").addEventListener("click",function(ev){if(ev.target.id==="galtri"){stato.mostraG=(stato.mostraG||60)+60;return vistaGruppi()}
+    const a=ev.target.closest(".grp");if(!a||ev.target.closest("a"))return;const o=v[+a.dataset.i];
+    if(ev.target.closest(".gscorri")){numera(o.m);return vistaScorri(o.m,0,"gruppo")}
+    if(stato.ag===1){const x=o.m[0];stato.ag=0;return apriComune(x.p,x.c)}
+    vediGruppo(o)})}
+/* «Vedi i locali»: il gruppo diventa UN filtro (una zona resta «Romagna ×», come nella guida dal 27/11) e si torna ai locali */
+function vediGruppo(o){["reg","prov","zona","com"].forEach(function(c){delete stato.f[c]});
+  if(stato.ag===2)stato.f.prov=[o.t];else if(stato.ag===3)stato.f.zona=[o.t];else if(stato.ag===4)stato.f.reg=[o.k];
+  else if(stato.ag===5)stato.f.reg=Object.keys(AGAREA).filter(function(r){return AGAREA[r]===o.k});
+  stato.ag=0;dopoFiltri();avviso(o.t+": "+fmt(ULT.length)+" locali")}
 function alterna(c,v){const a=stato.f[c]=stato.f[c]||[],i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v)}
 function etichettaArea(){const f=stato.f,parti=[];["com","zona","prov","reg"].forEach(function(c){(f[c]||[]).forEach(function(v){parti.push(v)})});
   if(stato.vic&&(stato.vic.km||stato.vic.min))parti.unshift("Vicino a "+stato.vic.nome);
@@ -766,6 +811,7 @@ function barraScorri(V){if(V._da!=="elenco")return;const n=nFiltri()+(stato.q?1:
     '<button class="sb" data-s="dove">📍 '+esc(etichettaArea())+" ▾</button>"+
     PP_PROF.map(function(p,i){const on=i===0?(PP.prof===0||PP.prof<0):PP.prof===i;return '<button class="sb'+(on?" on":"")+'" data-s="t'+i+'">'+(i===0?"♥ La mia guida":esc(PP_BREVE[p[0]]||p[0]))+"</button>"}).join("")+
     SEZ.map(function(z){return '<button class="sb'+(z.k===stato.sez?" on":"")+'" data-s="z'+z.k+'">'+z.em+" "+z.nome+"</button>"}).join("")+"</div>";
+  b.querySelector(".sbriga").appendChild(aggCtl(true));
   b.onclick=function(e){const t=e.target.closest("[data-s]");if(!t)return;const k=t.dataset.s;
     if(k==="tog"&&b.classList.contains("ritirata")){b.classList.remove("ritirata");t.textContent="⌄";return}
     if(k==="tog"){try{sessionStorage.setItem("ach-sbarra",b.classList.contains("chiusa")?"1":"0")}catch(_){}b.classList.toggle("chiusa");t.textContent=b.classList.contains("chiusa")?"☰ Filtri"+(n?" · "+n:""):"⌄";return}
@@ -915,6 +961,7 @@ function tutto(){
   if(stato.vista==="mappa")return vistaMappa();
   if(stato.vista==="cerca")return vistaCerca();
   if(stato.vista==="salvati")return vistaElenco(salvatiLista(),true);
+  if(stato.ag)return vistaGruppi();
   vistaElenco(ULT)}
 document.querySelectorAll("nav.basso button").forEach(function(b){b.onclick=function(){chiudiScorri();stato.vista=b.dataset.v;if(b.dataset.v!=="cerca"&&b.dataset.v!=="elenco")stato.q="";stato.mostra=60;tutto()}});
 document.getElementById("cittab").onclick=function(){apriMenu("zona")};
@@ -932,7 +979,7 @@ new ResizeObserver(altezzaTestata).observe(document.querySelector("header"));
 contaSalvati();
 carica().then(function(){usaSez();tutto();altezzaTestata();document.getElementById("carica").remove()}).catch(function(e){document.getElementById("caricaT").textContent="Non riesco a caricare la guida: "+e.message});
 /* per le prove (scripts/prova_scorri*.py) */
-window.P={stato:stato,ordinatiSez:ordinatiSez,usaSez:usaSez,scegliTema:scegliTema,tutto:tutto,mg:mg,get ULT(){return ULT},get PP_PROF(){return PP_PROF},get carta(){return carta_}};
+window.P={stato:stato,gruppi:gruppi,ordinatiSez:ordinatiSez,usaSez:usaSez,scegliTema:scegliTema,tutto:tutto,mg:mg,get ULT(){return ULT},get PP_PROF(){return PP_PROF},get carta(){return carta_}};
 })();
 </script>
 </body>
