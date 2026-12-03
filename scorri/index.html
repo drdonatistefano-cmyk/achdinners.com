@@ -670,6 +670,19 @@ body.compatta .avvia{bottom:calc(14px + env(safe-area-inset-bottom))!important}
 .zonaf .vic{padding-top:14px}
 .zonaf .fsotto{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--terra-ink);margin-top:16px}
 .ppodio{margin:4px 16px 2px;border-radius:14px;border-bottom:0;background:#f7efdd}
+/* v17 — il tondo con la macchina (indicazioni) */
+a.auto{flex:none;width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#3b2a0b;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+a.auto svg{width:22px;height:22px}
+.sk .luogoS{cursor:pointer}.sk .luogoS a.auto{margin-left:auto}.sk .luogoS .lEntra{margin-left:0}
+a.auto.va{width:36px;height:36px;box-shadow:none;background:#f5eee2;color:var(--terra-ink)}a.auto.va svg{width:19px;height:19px}
+.cop::after{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(40,28,14,.28))!important}
+.cop .nn,.cop .gg,.cop .mm{text-shadow:0 1px 6px rgba(60,40,10,.35)}
+.cop{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+a.auto svg path{fill:none!important}a.auto svg circle{fill:currentColor!important;stroke:none}
+/* v17: classifica dell'area più lunga e più leggibile */
+.carta.area .mlist.topl{gap:9px}.carta.area .mlist.topl li{font-size:16.5px;gap:11px}
+.carta.area .mlist.topl i{width:26px;height:26px;font-size:13px}.carta.area .mlist.topl small{font-size:13.5px}
+@media (min-width:700px){.carta.area .mlist.topl li{font-size:18px}}
 </style>
 </head>
 <body>
@@ -907,6 +920,8 @@ function mescola(a,b,t){const h=function(x){return [parseInt(x.slice(1,3),16),pa
   return "#"+A.map(function(v,i){return Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")}).join("")}
 /* Stefano 3/12 15:14: «il colore del sottofondo della scheda ancora un po' più chiaro» */
 /* Stefano 3/12 15:39: «rendi meno invasivo l'oro, un effetto sfumato»: fondo bruno-grigio caldo con un alone d'oro leggero in alto */
+/* v17 (Stefano 3/12 16:20: «quel marrone dei numeri… a sfumature un po' più belle»): oro caldo che scende al bronzo */
+function sfondoCop(c){return "radial-gradient(90% 55% at 20% 8%,rgba(255,240,200,.55) 0%,transparent 65%),radial-gradient(80% 50% at 100% 100%,"+mescola(c,"#5a4426",.6)+"cc 0%,transparent 70%),linear-gradient(160deg,#d8bb78 0%,#b9965a 38%,#94744a 70%,#6f583c 100%)"}
 function sfondo(c){return "radial-gradient(85% 45% at 12% 0%,"+mescola(c,"#f2dfae",.45)+"80 0%,transparent 72%),radial-gradient(70% 40% at 100% 30%,rgba(236,214,160,.22) 0%,transparent 70%),radial-gradient(90% 40% at 50% 100%,rgba(30,24,18,.55) 0%,transparent 75%),linear-gradient(170deg,#9a8a70 0%,#7f705b 30%,#625646 62%,#463d33 100%)"}
 function emDi(x){return ico(x.pz?"pizza":x.st==="Osteria e trattoria"?"vino":x.st==="Alta cucina"?"stella":x.st==="Sul mare"||x.cu==="Pesce"?"pesce":x.st==="Rifugio"?"monte":x.st==="Locanda"?"casa":"forch")}
 function emDiVecchia(x){return x.pz?"🍕":x.st==="Osteria e trattoria"?"🍷":x.st==="Alta cucina"?"🍽️":x.st==="Sul mare"||x.cu==="Pesce"?"🐟":x.st==="Rifugio"?"⛰️":x.st==="Locanda"?"🏡":"🍽️"}
@@ -1108,10 +1123,11 @@ function testoArea(o,c){const nome=o.lv===1?o.t.replace(/ \(\w\w\)$/,""):o.t,pre
 function sfondoAreaVecchio(k){let h=7;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;const t=["#c2a66c","#b89d68","#c8ad78","#b39762","#bfa574"][Math.abs(h)%5];
   return "linear-gradient(170deg,"+mescola(t,"#8f7650",.15)+" 0%,#8d774f 40%,#6c5a3a 75%,#54472f 100%)"}
 function sfondoArea(k){let h=7;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;const t=["#d7bc7c","#cdb27a","#dcc28a","#c9ad70","#d3b985"][Math.abs(h)%5];
-  return "radial-gradient(120% 55% at 50% 0%,"+t+"66 0%,transparent 70%),linear-gradient(180deg,#5d5548 0%,#463f35 50%,#302b25 100%)"}
+  /* v17 (Stefano 3/12 16:21: «anche questa più chiara, sfumata»): come la scheda dei locali, con la tinta dell'area */
+  return "radial-gradient(85% 45% at 15% 0%,"+t+"99 0%,transparent 72%),radial-gradient(70% 40% at 100% 35%,rgba(236,214,160,.22) 0%,transparent 70%),radial-gradient(90% 40% at 50% 100%,rgba(30,24,18,.5) 0%,transparent 75%),linear-gradient(170deg,#9d8d72 0%,#81725c 30%,#645847 62%,#473e34 100%)"}
 function cartaArea(o){
   const el=document.createElement("section");el.className="carta area sk";el._o=o;const L4=LIVI[o.lv];
-  const top=o.top.slice(0,8),gl=altreGuide(o),sub=sottoG(o),c=contaArea(o),nome=o.lv===1?o.t.replace(/ \(\w\w\)$/,""):o.t;
+  const top=o.top.slice(0,7),gl=altreGuide(o),sub=sottoG(o),c=contaArea(o),nome=o.lv===1?o.t.replace(/ \(\w\w\)$/,""):o.t;
   const st=[[c.ost,"vino","osterie e trattorie"],[c.alta,"stella","alta cucina"],[c.sto,"colonna","storici"],[c.cha,"scintilla","con charme"],[c.mare,"onda","sul mare"]].filter(function(v){return v[0]>0});
   el.innerHTML='<div class="sfondo" style="background:'+sfondoArea(o.k)+'"></div>'+sagoma(o,1500,"#fff3cf").replace('class="sag"','class="sag grande"')+TIMBRO+
     '<div class="testo"><span class="genere">'+L4[2]+" "+L4[3]+"</span><h2>"+esc(nome)+"</h2>"+(sub?'<div class="sotto">'+esc(sub)+"</div>":"")+
@@ -1337,7 +1353,7 @@ function prenotaLink(x){return GQ(nomeQ(x)+" TheFork prenota")}
 function dist(x){return x._d==null||!stato.vic?"":(x._d<10?x._d.toLocaleString("it-IT",{maximumFractionDigits:1}):Math.round(x._d))+" km · ~"+Math.max(5,Math.round(x._t/5)*5)+" min"}
 /* copertina: la posizione nella classifica del tema scelto (al posto del giorno di Events) */
 function copertina(x){const c=colore(x);
-  return '<div class="cop" style="background:'+sfondo(c)+'"><span class="em">'+emDi(x)+"</span>"+(x._sel?'<span class="gg">n°</span><span class="nn'+(x._sel>999?" lungo":"")+'">'+fmt(x._sel)+'</span><span class="mm">'+esc(temaCorto())+"</span>":'<span class="grosso">'+emDi(x)+'</span><span class="mm">in elenco</span>')+
+  return '<div class="cop" style="background:'+sfondoCop(c)+'"><span class="em">'+emDi(x)+"</span>"+(x._sel?'<span class="gg">n°</span><span class="nn'+(x._sel>999?" lungo":"")+'">'+fmt(x._sel)+'</span><span class="mm">'+esc(temaCorto())+"</span>":'<span class="grosso">'+emDi(x)+'</span><span class="mm">in elenco</span>')+
     '<span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>'}
 function zonaDi(x){const z=AGZC.get(x.p+"|"+x.c);return z&&z.length?z[0][0]:""}
 function voce(x,i){
@@ -1348,7 +1364,7 @@ function voce(x,i){
       '<div class="vl">'+ico("pin")+' <b>'+esc(x.c)+" ("+esc(x.p)+")</b>"+(zonaDi(x)?" · "+esc(zonaDi(x)):"")+(dist(x)?" · "+dist(x):"")+' <span class="entra">il comune ›</span></div>'+
       gettoni(x,8)+
       '<div class="vazioni"><button class="va salva'+(eSalvato(x)?" salvato":"")+'" aria-label="Salva nella mia guida">'+IC.cuore+'</button><button class="va invia" aria-label="Condividi">'+IC.invia+'</button>'+
-      '<button class="va suMappa" aria-label="Mappa">'+IC.mappa+"</button>"+('<button class="va scheda" aria-label="Tutto sul locale" title="Tutto sul locale">'+IC.pagina.replace(/#fff/g,"currentColor")+"</button>")+"</div>"+
+      autoBtn(x,"va")+'<button class="va suMappa" aria-label="Mappa">'+IC.mappa+"</button>"+('<button class="va scheda" aria-label="Tutto sul locale" title="Tutto sul locale">'+IC.pagina.replace(/#fff/g,"currentColor")+"</button>")+"</div>"+
     "</div></article>"}
 const PIEDE='<footer class="piede">Ach\'s Dinners riporta solo ciò che si trova online: guide, stampa e blog. Nessuno può pagare per entrare nella guida o per avere una visibilità privilegiata. Prima di andare verifica aperture e orari sul sito del locale.<span class="legale"><a href="../chi-siamo/">Chi siamo</a> · <a href="../privacy/">Privacy</a> · <a href="../collaborano/">Collaborano con noi</a></span></footer>';
 function vistaElenco(lista,salvatiPag){
@@ -1403,8 +1419,8 @@ function carta(x){
         importanza (fontiOrd della guida). Prima che arrivino le fonti si vedono le guide dal codice. */
      (x.nf>0||x.h?'<div class="riq guideL"><h5>'+(x.g2.length?"Guide e articoli":"Articoli")+'</h5><ul class="glist">'+x.g2.slice().sort(function(a,b){return ((LEG[b]||[])[1]||0)-((LEG[a]||[])[1]||0)}).map(function(g){return rigaGuida(g,"","","")}).join("")+"</ul>"+
        '<div class="gpiu"></div></div>':"")+
-     '<button class="riq luogoS vaiLuogo">'+ico("pin")+'<span class="lT"><span class="lS1">'+esc(x.c)+" ("+esc(x.p)+')</span><span class="lS2 ind">'+esc([zonaDi(x),D.provn[x.p],dist(x)].filter(Boolean).join(" · "))+"</span>"+
-       (function(){const n=altriQui(x);return n?'<span class="lS3">e altri '+n+(n===1?" segnalato":" segnalati")+" in questo comune</span>":""})()+'</span><span class="lEntra">Entra ›</span></button>'+
+     '<div class="riq luogoS vaiLuogo" role="button" tabindex="0">'+ico("pin")+'<span class="lT"><span class="lS1">'+esc(x.c)+" ("+esc(x.p)+')</span><span class="lS2 ind">'+esc([zonaDi(x),D.provn[x.p],dist(x)].filter(Boolean).join(" · "))+"</span>"+
+       (function(){const n=altriQui(x);return n?'<span class="lS3">e altri '+n+(n===1?" segnalato":" segnalati")+" in questo comune</span>":""})()+'</span>'+autoBtn(x)+'<span class="lEntra">Entra ›</span></div>'+
    "</div>"+
    '<div class="azioni">'+
    '<button class="az salva'+(eSalvato(x)?" salvato":"")+'" aria-label="Salva"><span class="c">'+IC.cuore+"</span>Salva</button>"+
@@ -1446,6 +1462,10 @@ function rigaGuida(code,anno,url,sotto,nome){const n=nome||corto(code);
    «Pagina» apre una pagina del locale nuova, chiara e ordinata, con tutte le cose della scheda della guida: Mappa, Foto, Menu,
    Prenota, Sito, Salva, WhatsApp; le guide e gli articoli raggruppati, con l'anno; da vedere qui vicino; Precedente/Successivo. */
 let PAGL=null;
+const IC_AUTO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><path d="M5 12h14"/><circle cx="8" cy="15" r="1.2" fill="currentColor"/><circle cx="16" cy="15" r="1.2" fill="currentColor"/><path d="M6 17v2M18 17v2"/></svg>';
+/* le indicazioni stradali di Google Maps verso il locale: è solo un link, nessun dato di Google sulla pagina */
+function strada(x){return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(x.n+", "+x.c+" "+x.p)}
+function autoBtn(x,cl){return '<a class="auto'+(cl?" "+cl:"")+'" href="'+esc(strada(x))+'" target="_blank" rel="noopener noreferrer" aria-label="Indicazioni stradali" title="Come arrivare">'+IC_AUTO+"</a>"}
 function gruppoFonte(t){return LEG[t[0]]&&t[0]!=="CRIT"?"Guide":/BLOG/i.test(t[0])?"Blog":"Stampa e critica"}
 function apriPagina(x,lista){PAGL={x:x,l:lista||[x]};const P=document.getElementById("pagloc");P.hidden=false;document.body.classList.add("conpagina");
   const i=PAGL.l.indexOf(x),n=PAGL.l.length,ci=citato(x),t=tipoDi(x);
@@ -1456,7 +1476,7 @@ function apriPagina(x,lista){PAGL={x:x,l:lista||[x]};const P=document.getElement
    '<div class="pgcorpo"><div class="pghero"><span class="pgtipo">'+emDi(x)+" "+esc(t)+"</span><h1>"+esc(x.n)+segniNome(x)+"</h1>"+
    '<div class="pgdove">'+esc(x.c+" ("+x.p+")")+(x.cu&&x.cu!==t?" · "+esc(x.cu):"")+'</div><div class="pgind" id="pgind"></div>'+
    '<div class="pgmed">'+(x._sel?'<div class="pgmd"><b>'+fmt(x._sel)+"°</b><span>"+esc(temaCorto())+"</span></div>":"")+'<div><b>'+(x.s>0?(femm(x)?"Segnalata":"Segnalato"):ci?(femm(x)?"Citata":"Citato"):x.h?"Locale storico":"In elenco")+"</b><span>"+(ci?"da "+esc(ci):"nelle anagrafi aperte")+'</span><span class="pgpill" id="pgpill">'+(x.h?"<i>"+ico("colonna")+" Storico</i>":"")+(x.nst?"<i>"+ico("scintilla")+" Charme</i>":"")+"</span></div></div></div>"+
-   '<div class="pgaz">'+bott(gm,L1+ICP.pin+L2,"Mappa")+bott(GQ(nomeQ(x),"&udm=2"),L1+'<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>'+L2,"Foto","pgfoto")+
+   '<div class="pgaz">'+bott(strada(x),IC_AUTO,"Strada","pgauto")+bott(gm,L1+ICP.pin+L2,"Mappa")+bott(GQ(nomeQ(x),"&udm=2"),L1+'<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>'+L2,"Foto","pgfoto")+
      bott(GQ(nomeQ(x)+" menu"),L1+'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/>'+L2,"Menu","pgmenu")+bott(prenotaLink(x),L1+'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/>'+L2,"Prenota","pgpren prim")+
      '<a class="pb pgsito" hidden target="_blank" rel="noopener noreferrer"><span>'+L1+ICP.link+L2+"</span>Sito</a>"+
      '<button class="pb pgsalva'+(eSalvato(x)?" on":"")+'"><span>'+L1+'<path d="M12 20s-7-4.4-9.3-8.8C1.2 8 3 4.5 6.4 4.5c2 0 3.3 1.1 4.1 2.2h3c.8-1.1 2.1-2.2 4.1-2.2 3.4 0 5.2 3.5 3.7 6.7C19 15.6 12 20 12 20z"/>'+L2+"</span>Salva</button>"+
@@ -1509,7 +1529,11 @@ function adatta(el){requestAnimationFrame(function(){const t=el.querySelector(".
   const accorcia=function(righe){if(!gl)return false;const r=gl.querySelector(".gr"),hr=r?r.offsetHeight:46,eccesso=t.scrollHeight-t.clientHeight,
       h=Math.max(hr*righe,gl.offsetHeight-eccesso-2);if(h>=gl.offsetHeight-1)return false;gl.style.maxHeight=Math.round(h)+"px";gl.classList.add("scorre");return true};
   const passi=[function(){return classe(".pres","corta")},
-    function(){const m=el.querySelectorAll(".mlist li:not(.mpiu)");if(m.length>4){m[m.length-1].remove();return true}return false},
+    function(){const m=el.querySelectorAll(".mlist li:not(.mpiu)");if(m.length>(el.classList.contains("area")?7:4)){m[m.length-1].remove();return true}return false},
+    /* scheda dell'area: la classifica resta di 6-7 locali (Stefano 3/12 16:21); prima si toglie il testo descrittivo */
+    function(){return el.classList.contains("area")&&classe(".pres","corta2")},
+    function(){return el.classList.contains("area")&&via(".pres")},
+    function(){const m=el.querySelectorAll(".mlist li:not(.mpiu)");if(el.classList.contains("area")&&m.length>6){m[m.length-1].remove();return true}return false},
     function(){const st=el.querySelector(".astat");if(st&&st.children.length>2){st.lastElementChild.remove();return true}return false},
     function(){return via(".lS3")},
     function(){return classe(".pres","corta2")},
@@ -1574,6 +1598,7 @@ function vistaScorri(lista,da,orig,fabbrica){fabbrica=fabbrica||carta;
     if(ev.target.closest(".invia")){condividi(x,ev.target.closest(".invia"));return}
     if(ev.target.closest(".suMappa")){mostraSuMappa(x);return}
     if(ev.target.closest(".az.apag")){apriPagina(x,lista);return}
+    if(ev.target.closest(".auto"))return;
     if(ev.target.closest(".vaiLuogo")){chiudiScorri();apriComune(x.p,x.c);return}});
   let ultimo=0;
   F.addEventListener("pointerup",function(ev){const c=ev.target.closest(".carta");if(!c||!c._x||ev.target.closest(".tasto,.az,a,button,.descrS,.glist"))return;

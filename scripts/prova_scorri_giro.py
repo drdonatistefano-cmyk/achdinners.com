@@ -157,6 +157,11 @@ def giro(b, w, h, nome):
     pg.locator(".tile").first.click()
     pg.wait_for_selector("#schermo:not([hidden]) .carta.area")
     passo("scheda a tutto schermo di una provincia")
+    # la classifica dell'area resta di 6-7 locali (v17, Stefano 3/12 16:21), anche sullo schermo piccolo
+    pg.wait_for_timeout(400)
+    nt = pg.evaluate("Math.max(0,...[...document.querySelectorAll('#schermo .carta.area')].filter(c=>c.querySelector('.topl')&&c.getBoundingClientRect().top>=-5&&c.getBoundingClientRect().top<50).map(c=>c.querySelectorAll('.topl li').length))")
+    if nt and nt < 6:
+        difetti.append(f"{nome}: la classifica della scheda dell'area ha solo {nt} locali")
     pg.keyboard.press("ArrowDown")
     pg.wait_for_timeout(500)
     pg.locator("#schermo .carta.area .aVedi").first.click()
@@ -225,6 +230,10 @@ def giro(b, w, h, nome):
         difetti.append(f"{nome}: le fonti scorrono ancora dentro la scheda")
     if pg.evaluate("P.mg().fav.length") < 1:
         difetti.append(f"{nome}: «Salva» non ha salvato nella mia guida")
+    # il tondo con la macchina: indicazioni stradali verso il locale (v17, Stefano 3/12 16:20)
+    au = pg.evaluate("(document.querySelector('#schermo .carta .luogoS a.auto')||{}).href||''")
+    if "google.com/maps/dir/" not in au or "destination=" not in au:
+        difetti.append(f"{nome}: nella scheda manca il tondo con la macchina per le indicazioni")
     # la pagina del locale (v15, Stefano 3/12: «questa scheda legata va completamente rivista»)
     pg.evaluate("document.querySelector('#schermo .carta .az.apag').click()")
     pg.wait_for_timeout(500)
