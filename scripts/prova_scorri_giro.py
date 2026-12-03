@@ -374,6 +374,10 @@ def giro(b, w, h, nome):
         passo(f"Luoghi: livello {lv}")
         if not pg.locator(".tile").count():
             difetti.append(f"{nome}: Luoghi livello {lv} senza riquadri")
+    # i contorni di regioni, zone, province e comuni sopra i puntini (v29, Stefano 3/12 19:59)
+    pg.wait_for_timeout(1500)
+    if not pg.locator(".tile .sag .conf").count():
+        difetti.append(f"{nome}: nei riquadri di Luoghi mancano i contorni")
     foto("5-luoghi")
     pg.locator(".tile").first.click()
     pg.wait_for_selector("#schermo:not([hidden]) .carta.area")

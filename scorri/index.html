@@ -804,6 +804,7 @@ header .filtri .chip.info{min-width:0;background:#fbf6ec!important}header .filtr
  background:#1f1812;color:#fff;font-size:15.5px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 body.mappagrande .mtorna{top:calc(14px + env(safe-area-inset-top))}
 button.pb{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.sag .conf{stroke-width:1.6px}.sag.grande .conf{stroke-width:3px;fill-opacity:.12}
 </style>
 </head>
 <body>
@@ -1257,14 +1258,25 @@ function chiaro(k){let h=7;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0
 /* Stefano 3/12 15:14: «nei luoghi, per regioni, comuni, province, un'immagine stilizzata della regione, del comune, della provincia».
    La sagoma si disegna con le coordinate dei locali della guida: niente foto da fuori, nessun peso in più da scaricare. */
 const SAG={};
-function sagoma(o,max,col){const k=o.lv+"|"+o.k+"|"+max;if(SAG[k])return SAG[k];
-  const p=o.m.filter(function(x){return x.la!=null});if(p.length<3)return SAG[k]="";
-  let a=1e9,b=-1e9,c=1e9,d=-1e9;p.forEach(function(x){if(x.la<a)a=x.la;if(x.la>b)b=x.la;if(x.lo<c)c=x.lo;if(x.lo>d)d=x.lo});
+/* v29 (Stefano 3/12 19:59: «prova a disegnare i contorni delle zone, delle regioni, delle province, dei comuni; ci sono solo
+   puntini adesso»): i confini ISTAT (openpolis, CC BY 4.0) fatti da scripts/contorni.py; il file di un livello si scarica solo
+   quando serve. Con il contorno, i puntini si mettono nella stessa cornice del confine. */
+const CONT={},CONT_F={1:"c",2:"p",3:"z",4:"r"},CONT_C={};
+function caricaContorni(lv){const f=CONT_F[lv];if(!f||CONT_C[f])return;CONT_C[f]=1;
+  fetch("contorni/"+f+".json").then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;CONT[lv]=j;
+    for(const k in SAG)if(k.indexOf(lv+"|")===0)delete SAG[k];
+    document.querySelectorAll('.tile[data-lv="'+lv+'"]').forEach(function(t){const o=TILE_O[+t.dataset.i];if(!o)return;const v=t.querySelector(".sag"),n=sagoma(o,500);if(v&&n)v.outerHTML=n;else if(n)t.insertAdjacentHTML("afterbegin",n)});
+    document.querySelectorAll('#schermo .carta.area[data-lv="'+lv+'"]').forEach(function(c){const o=c._o;if(!o)return;const v=c.querySelector(".sag"),n=sagoma(o,1500,"#fff3cf").replace('class="sag"','class="sag grande"');if(v&&n)v.outerHTML=n})}).catch(function(){})}
+function sagoma(o,max,col){const ct=CONT[o.lv]&&CONT[o.lv][o.k],k=o.lv+"|"+o.k+"|"+max+(ct?"|c":"");if(SAG[k])return SAG[k];
+  const p=o.m.filter(function(x){return x.la!=null});if(p.length<3&&!ct)return SAG[k]="";
+  let a=1e9,b=-1e9,c=1e9,d=-1e9;if(ct){a=ct[0];b=ct[1];c=ct[2];d=ct[3]}else p.forEach(function(x){if(x.la<a)a=x.la;if(x.la>b)b=x.la;if(x.lo<c)c=x.lo;if(x.lo>d)d=x.lo});
   const cl=Math.cos((a+b)/2*Math.PI/180),w=Math.max((d-c)*cl,.005),h=Math.max(b-a,.005),sc=88/Math.max(w,h),ox=(100-w*sc)/2,oy=(100-h*sc)/2;
   const passo=Math.max(1,Math.floor(p.length/max)),r=p.length>800?1.3:p.length>200?1.6:2.2;let dd="",seg=0;
   for(let i=0;i<p.length;i+=passo){const x=p[i],X=(ox+(x.lo-c)*cl*sc).toFixed(1),Y=(oy+(b-x.la)*sc).toFixed(1);dd+="M"+X+" "+Y+"h"+r+"v"+r+"h-"+r+"z";seg++}
-  return SAG[k]='<svg class="sag" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="'+dd+'" fill="'+(col||"#9a6400")+'"/></svg>'}
-function tile(o,i){return '<button class="tile" data-i="'+i+'" style="background:'+chiaro(o.k)+'">'+sagoma(o,500)+'<span class="tic">'+LIVI[o.lv][2]+'</span>'+
+  const cc=col||"#9a6400",lin=ct?'<path class="conf" d="'+ct[4]+'" fill="'+cc+'" fill-opacity=".07" stroke="'+cc+'" stroke-width="'+(max>1000?.55:.9)+'" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>':"";
+  return SAG[k]='<svg class="sag" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+lin+'<path d="'+dd+'" fill="'+cc+'"/></svg>'}
+let TILE_O=[];
+function tile(o,i){TILE_O[i]=o;return '<button class="tile" data-i="'+i+'" data-lv="'+o.lv+'" style="background:'+chiaro(o.k)+'">'+sagoma(o,500)+'<span class="tic">'+LIVI[o.lv][2]+'</span>'+
   '<span class="tbase"><span class="tseg"><b>'+fmt(o.s)+'</b> segnalati</span><span class="tnome">'+esc(o.lv===1?o.t.replace(/ \(\w\w\)$/,""):o.t)+'</span><span class="tsub">'+esc(sottoG(o))+'</span><span class="tvis"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'+fmt(o.n)+"</span></span></button>"}
 function griglia(V,v,lv,testa,piu){const fino=Math.min(v.length,stato.mostraL||60);
   let h=testa+'<div class="tgrid">'+v.slice(0,fino).map(tile).join("")+"</div>";
@@ -1273,7 +1285,7 @@ function griglia(V,v,lv,testa,piu){const fino=Math.min(v.length,stato.mostraL||6
   const pg=V.querySelector(".pagina");
   pg.addEventListener("click",function(e){const t=e.target.closest(".tile");if(t)return vistaScorri(v,+t.dataset.i,"aree",cartaArea);
     if(e.target.id==="laltri"){const y=pg.scrollTop;stato.mostraL=(stato.mostraL||60)+60;tutto();V.querySelector(".pagina").scrollTop=y}})}
-function vistaLuoghi(){
+function vistaLuoghi(){caricaContorni(stato.livL||4);
   const V=document.getElementById("vista"),lv=stato.livL||4,v=gruppiLv(lv,ULT),sez=SEZ.find(function(s){return s.k===stato.sez});
   let nseg=0;ULT.forEach(function(x){if(x.s>0)nseg++});
   const area=etichettaArea(),dentro=area!=="Italia";
@@ -1303,8 +1315,8 @@ function sfondoAreaVecchio(k){let h=7;for(let i=0;i<k.length;i++)h=(h*31+k.charC
 function sfondoArea(k){let h=7;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;const t=["#d7bc7c","#cdb27a","#dcc28a","#c9ad70","#d3b985"][Math.abs(h)%5];
   /* v17 (Stefano 3/12 16:21: «anche questa più chiara, sfumata»): come la scheda dei locali, con la tinta dell'area */
   return "radial-gradient(85% 45% at 15% 0%,"+t+"99 0%,transparent 72%),radial-gradient(70% 40% at 100% 35%,rgba(236,214,160,.22) 0%,transparent 70%),radial-gradient(90% 40% at 50% 100%,rgba(30,24,18,.5) 0%,transparent 75%),linear-gradient(170deg,#9d8d72 0%,#81725c 30%,#645847 62%,#473e34 100%)"}
-function cartaArea(o){
-  const el=document.createElement("section");el.className="carta area sk";el._o=o;const L4=LIVI[o.lv];
+function cartaArea(o){caricaContorni(o.lv);
+  const el=document.createElement("section");el.className="carta area sk";el._o=o;el.dataset.lv=o.lv;const L4=LIVI[o.lv];
   const top=o.top.slice(0,7),gl=altreGuide(o),sub=sottoG(o),c=contaArea(o),nome=o.lv===1?o.t.replace(/ \(\w\w\)$/,""):o.t;
   const st=[[c.ost,"vino","osterie e trattorie","st|Osteria e trattoria"],[c.alta,"stella","alta cucina","st|Alta cucina"],[c.sto,"colonna","storici","segni|🏛️ Storici"],[c.cha,"scintilla","con charme","segni|✨ Con charme"],[c.mare,"onda","sul mare","st|Sul mare"]].filter(function(v){return v[0]>0});
   el.innerHTML='<div class="sfondo" style="background:'+sfondoArea(o.k)+'"></div>'+sagoma(o,1500,"#fff3cf").replace('class="sag"','class="sag grande"')+TIMBRO+
@@ -1549,7 +1561,7 @@ function voce(x,i){
       '<div class="vazioni"><button class="va salva'+(eSalvato(x)?" salvato":"")+'" aria-label="Salva nella mia guida">'+IC.cuore+'</button><button class="va invia" aria-label="Condividi">'+IC.invia+'</button>'+
       autoBtn(x,"va")+'<button class="va suMappa" aria-label="Mappa">'+IC.mappa+"</button>"+('<button class="va scheda" aria-label="Tutto sul locale" title="Tutto sul locale">'+IC.pagina.replace(/#fff/g,"currentColor")+"</button>")+"</div>"+
     "</div></article>"}
-const PIEDE='<footer class="piede">Ach\'s Dinners riporta solo ciò che si trova online: guide, stampa e blog. Nessuno può pagare per entrare nella guida o per avere una visibilità privilegiata. Prima di andare verifica aperture e orari sul sito del locale.<span class="legale"><a href="../chi-siamo/">Chi siamo</a> · <a href="../privacy/">Privacy</a> · <a href="../collaborano/">Collaborano con noi</a></span></footer>';
+const PIEDE='<footer class="piede">Ach\'s Dinners riporta solo ciò che si trova online: guide, stampa e blog. Confini di regioni, province e comuni: ISTAT, elaborazione openpolis (CC BY 4.0). Nessuno può pagare per entrare nella guida o per avere una visibilità privilegiata. Prima di andare verifica aperture e orari sul sito del locale.<span class="legale"><a href="../chi-siamo/">Chi siamo</a> · <a href="../privacy/">Privacy</a> · <a href="../collaborano/">Collaborano con noi</a></span></footer>';
 function vistaElenco(lista,salvatiPag){
   const V=document.getElementById("vista");
   if(!lista.length){V.innerHTML='<div class="pagina"><div class="vuoto chiaro">'+(salvatiPag?"La tua guida è vuota.<br>Tocca il cuore su un locale per ritrovarlo qui.":"Nessun locale con questi filtri.")+
