@@ -138,12 +138,12 @@ def giro(b, w, h, nome):
     pg.locator("#dove .chip.azz").click()
     # aggregatore: + fino all'area, − fino a spento; i riquadri aprono le schede delle aree (stile TikTok)
     for lv in range(1, 6):
-        pg.locator('#filtri .agg [data-ag="1"]').click()
+        pg.locator('#sezioni .agg [data-ag="1"]').click()
         passo(f"aggregatore livello {lv}")
         if not pg.locator(".tile").count():
             difetti.append(f"{nome}: aggregatore livello {lv} senza riquadri")
     for _ in range(3):
-        pg.locator('#filtri .agg [data-ag="-1"]').click()
+        pg.locator('#sezioni .agg [data-ag="-1"]').click()
     passo("aggregatore per provincia")
     pg.locator(".tile").first.click()
     pg.wait_for_selector("#schermo:not([hidden]) .carta.area")
@@ -155,7 +155,7 @@ def giro(b, w, h, nome):
     if not pg.locator("#dove .menu.on").count():
         difetti.append(f"{nome}: «Elenco» della provincia non ha messo il filtro")
     pg.locator("#dove .chip.azz").click()
-    pg.locator('#filtri .agg [data-ag="1"]').click()
+    pg.locator('#sezioni .agg [data-ag="1"]').click()
     pg.locator(".tile").first.click()
     pg.wait_for_selector("#schermo:not([hidden]) .carta.area")
     pg.locator("#schermo .carta.area .aScorri").first.click()
@@ -167,8 +167,8 @@ def giro(b, w, h, nome):
     pg.wait_for_selector(".lcopertina")
     passo("aggregatore: entra nel comune")
     pg.locator("#lind").click()
-    if pg.locator('#filtri .agg [data-ag="-1"]').is_enabled():
-        pg.locator('#filtri .agg [data-ag="-1"]').click()
+    if pg.locator('#sezioni .agg [data-ag="-1"]').is_enabled():
+        pg.locator('#sezioni .agg [data-ag="-1"]').click()
     passo("aggregatore spento")
     # elenco e scorrimento
     # scendendo nell'elenco la testata si ritira e restano schede e «Dove»; risalendo torna
