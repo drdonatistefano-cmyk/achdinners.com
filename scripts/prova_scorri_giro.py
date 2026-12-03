@@ -97,25 +97,47 @@ def giro(b, w, h, nome):
     pg.locator("#filtrifoglio [data-azz]").click()
     pg.locator("#filtrifoglio .fvedi").click()
     passo("filtri chiusi")
-    # zona
-    pg.locator("#cittab").click()
-    for liv in ("prov", "zona", "com", "vic", "reg"):
-        pg.locator(f'#zonafoglio [data-liv="{liv}"]').click()
-        passo(f"zona: {liv}")
-    pg.locator('#zonafoglio .fchips .chip').nth(4).click()
-    passo("zona: una regione")
-    pg.locator('#zonafoglio [data-liv="vic"]').click()
+    # i menu del «Dove»: regione, provincia, zona (divise per regione), comune, vicino a
+    for campo in ("reg", "prov", "zona", "com"):
+        pg.locator("#dove .menu").nth(["reg", "prov", "zona", "com"].index(campo)).click()
+        pg.wait_for_selector("#zonafoglio:not([hidden])")
+        if campo in ("prov", "zona") and not pg.locator("#zonafoglio .mreg").count():
+            difetti.append(f"{nome}: il menu {campo} non è diviso per regione")
+        if campo == "com":
+            pg.locator("#zonafoglio [data-m]").fill("bolo")
+        pg.locator("#zonafoglio .fchips .chip").first.click()
+        passo(f"menu {campo}: una voce")
+        pg.locator("#zonafoglio .fvedi").click()
+        passo(f"menu {campo} chiuso")
+        if not pg.locator("#dove .menu.on").count():
+            difetti.append(f"{nome}: dopo il menu {campo} la riga Dove non mostra la scelta")
+        if campo != "com":
+            pg.locator("#dove .menu.on .x").first.click()
+            pg.wait_for_timeout(300)
+    pg.locator("#dove .menu").first.click()
+    pg.locator("#zonafoglio .fchips .chip").first.click()
+    pg.locator("#zonafoglio .fvedi").click()
+    pg.locator("#dove .menu.on .x").first.click()
+    pg.wait_for_timeout(300)
+    if "tolto" not in pg.inner_text("#avvisoA"):
+        difetti.append(f"{nome}: togliendo un filtro non compare l'avviso")
+    pg.locator("#dove .chip.azz").click()
+    pg.wait_for_timeout(300)
+    if "Tolti tutti" not in pg.inner_text("#avvisoA") and "azzerato" not in pg.inner_text("#avvisoA"):
+        difetti.append(f"{nome}: «Azzera tutto» senza avviso chiaro")
+    if pg.evaluate("Object.values(P.stato.f).some(v=>v.length)"):
+        difetti.append(f"{nome}: «Azzera tutto» non ha tolto i filtri")
+    passo("azzera tutto")
+    pg.locator("#dove .menu").nth(4).click()
     pg.locator("#zonafoglio [data-vcom]").fill("Bologna (BO)")
     pg.locator("#zonafoglio [data-vcom]").dispatch_event("change")
     pg.locator('#zonafoglio [data-vkm="25"]').click()
     passo("vicino a Bologna, 25 km")
     pg.locator("#zonafoglio .fvedi").click()
     passo("elenco vicino a Bologna")
-    if "Vicino a" not in pg.inner_text("#cittab"):
-        difetti.append(f"{nome}: il bottone della zona non dice «Vicino a…»")
-    pg.locator("#cittab").click()
-    pg.locator("#zonafoglio [data-tutta]").click()
-    pg.locator("#zonafoglio .fvedi").click()
+    if "Vicino a" not in pg.inner_text("#dove"):
+        difetti.append(f"{nome}: la riga Dove non dice «Vicino a…»")
+    pg.locator("#dove .chip.azz").click()
     # elenco e scorrimento
     if pg.locator("#altri").count():
         pg.locator("#altri").click()
@@ -135,6 +157,26 @@ def giro(b, w, h, nome):
     passo("scorrimento: salva e invia")
     if pg.evaluate("P.mg().fav.length") < 1:
         difetti.append(f"{nome}: «Salva» non ha salvato nella mia guida")
+    if not pg.locator("#sbarra").count():
+        difetti.append(f"{nome}: nello scorrimento manca la barra dei filtri in basso")
+    else:
+        pg.locator('#sbarra [data-s="t2"]').click()
+        pg.wait_for_timeout(600)
+        passo("scorrimento: tema cambiato dalla barra in basso")
+        pg.locator('#sbarra [data-s="dove"]').click()
+        pg.locator("#zonafoglio .fchips .chip").first.click()
+        pg.locator("#zonafoglio .fvedi").click()
+        pg.wait_for_timeout(600)
+        if pg.locator("#schermo").is_hidden():
+            difetti.append(f"{nome}: cambiando zona dallo scorrimento lo scorrimento si chiude")
+        passo("scorrimento: zona cambiata dalla barra in basso")
+        pg.locator('#sbarra [data-s="az"]').click()
+        pg.wait_for_timeout(500)
+        pg.locator('#sbarra [data-s="tog"]').click()
+        pg.locator('#sbarra [data-s="tog"]').click()
+        passo("scorrimento: azzera e barra a scomparsa")
+        pg.keyboard.press("ArrowDown")
+        pg.wait_for_timeout(600)
     pg.locator("#schermo .carta .suMappa").nth(1).click()
     pg.wait_for_timeout(1500)
     passo("dallo scorrimento alla mappa")
