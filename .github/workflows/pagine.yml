@@ -29,3 +29,19 @@ jobs:
           if git diff --cached --quiet; then echo "nessun cambiamento"; exit 0; fi
           git commit -qm "Pagine per Google: aggiornate dalla guida"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && exit 0; sleep 10; done; exit 1
+      - name: Avvisa Events se i città della mappa del sito sono cambiati (3/12/2026)
+        # Stefano 3/12: «quando si aggiorna Dinners e c'è un aggiornamento che incide, aggiorna anche l'altro; solo se necessario».
+        # Events (eventi-bologna) collega i suoi luoghi alle pagine /citta/ di questa guida: lo avvisiamo solo se l'elenco
+        # cambia. Senza la chiave EVENTS_AVVISO non fa niente e non ferma niente.
+        if: success()
+        env: { T: "${{ secrets.EVENTS_AVVISO }}" }
+        run: |
+          [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ] && { echo "niente salvato, niente avviso"; exit 0; }
+          a=$(git show "$GITHUB_SHA:sitemap-pagine.xml" 2>/dev/null | grep -o '/citta/[a-z0-9-]*/' | sort -u | md5sum)
+          b=$(grep -o '/citta/[a-z0-9-]*/' sitemap-pagine.xml | sort -u | md5sum)
+          [ "$a" = "$b" ] && { echo "elenco uguale, niente avviso a Events"; exit 0; }
+          [ -z "$T" ] && { echo "::warning::elenco cambiato ma manca la chiave EVENTS_AVVISO: Events non avvisato"; exit 0; }
+          curl -fsS -o /dev/null -X POST -H "Authorization: Bearer $T" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/drdonatistefano-cmyk/eventi-bologna/dispatches \
+            -d '{"event_type":"guide-cambiate","client_payload":{"da":"dinners"}}' && echo "avviso mandato a Events" \
+            || echo "::warning::avviso a Events non riuscito"
