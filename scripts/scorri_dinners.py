@@ -22,6 +22,37 @@ MODELLO = os.path.join(RADICE, "scripts", "scorri_modello.html")
 USCITA = os.path.join(RADICE, "scorri", "index.html")
 
 
+# ---- temi di colore (Stefano 3/12 19:38: «Provo il tema Verde oliva») ----
+# Il tema si sceglie in scripts/scorri_tema.txt (oro, oliva). Con un tema diverso dall'oro ogni colore dorato o marrone
+# (tinta fra 25° e 58°, non grigio) diventa il corrispondente del tema con la stessa luminosità; bianchi, neri, grigi,
+# il blu della posizione e i colori di Places, Events e Dishes restano come sono.
+import colorsys
+TEMI = {"oliva": (76, 0.62)}   # tinta di arrivo in gradi, quanto si tiene della saturazione
+def _nuovo(r, g, b, t):
+    h, l, sa = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+    if sa < 0.10 or not (25 / 360 <= h <= 58 / 360): return None
+    tinta, fs = TEMI[t]
+    h2 = (tinta + (h * 360 - 40) * 0.35) / 360
+    r2, g2, b2 = colorsys.hls_to_rgb(h2, l, sa * fs)
+    return round(r2 * 255), round(g2 * 255), round(b2 * 255)
+def tema(out):
+    try: t = open(os.path.join(os.path.dirname(__file__), "scorri_tema.txt")).read().strip() or "oro"
+    except OSError: t = "oro"
+    if t == "oro": return out
+    if t not in TEMI: sys.exit(f"tema sconosciuto: {t}")
+    def esa(mo):
+        x = mo.group(1)
+        if len(x) == 3: x = "".join(c * 2 for c in x)
+        n = _nuovo(int(x[0:2], 16), int(x[2:4], 16), int(x[4:6], 16), t)
+        return mo.group(0) if n is None else "#%02x%02x%02x" % n
+    def rgba(mo):
+        n = _nuovo(int(mo.group(2)), int(mo.group(3)), int(mo.group(4)), t)
+        return mo.group(0) if n is None else f"{mo.group(1)}({n[0]},{n[1]},{n[2]}{mo.group(5)}"
+    out = re.sub(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-fA-F])", esa, out)
+    out = re.sub(r"(rgba?)\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*([,)])", rgba, out)
+    print(f"tema di colore: {t}")
+    return out
+
 def taglia(testo, inizio, fine=None, *, riga=False):
     """Il pezzo di codice della guida da `inizio` (compreso) a `fine` (escluso), oppure la sola riga di `inizio`."""
     a = testo.find(inizio)
@@ -74,6 +105,7 @@ def main():
     if "/*@@GUIDA@@*/" not in m:
         sys.exit("Nel modello manca il segnaposto /*@@GUIDA@@*/.")
     out = m.replace("/*@@GUIDA@@*/", "\n".join(blocchi))
+    out = tema(out)
     os.makedirs(os.path.dirname(USCITA), exist_ok=True)
     open(USCITA, "w", encoding="utf-8").write(out)
     print(f"scritto {os.path.relpath(USCITA, RADICE)}: {len(out):,} caratteri, {len(pezzi)} pezzi copiati dalla guida")
