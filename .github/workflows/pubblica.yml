@@ -1,0 +1,63 @@
+name: Pubblica il sito (GitHub Pages)
+# 3/12/2026 (Stefano 21:34 «procedi con la sostituzione del vecchio» → «Sì, Scorri come pagina principale»): come Places
+# (achplaces/.github/workflows/pubblica.yml) il sito si pubblica «via GitHub Actions» invece che direttamente dal ramo,
+# perché sulla copia da pubblicare Scorri va alla pagina principale e la guida di prima in /classica/.
+# Il repository non cambia: index.html resta la guida classica, scritta ogni notte da pubblica_sito.sh, e la leggono
+# tutti i programmi di ogni giorno (prove, controlli delle lettere, vetrina, guardiano).
+# Per farlo partire serve, una volta: Settings → Pages → Build and deployment → Source: «GitHub Actions».
+# Per tornare a prima: Source «Deploy from a branch» (main, / root) — oppure togliere il passo «radice».
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['.github/**', 'README.md']
+  # i salvataggi dei flussi col GITHUB_TOKEN non fanno partire i push: si pubblica quando finiscono
+  workflow_run:
+    workflows: ["Pagine per Google (ristoranti, città, province)", "Rassegna stampa (candidati)", "Guardiano delle statistiche"]
+    types: [completed]
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: { name: github-pages, url: "${{ steps.d1.outputs.page_url || steps.d2.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, ref: main }
+      - name: Solo i file del sito
+        run: |
+          mkdir _site
+          for f in * .nojekyll; do case "$f" in README.md|_site) ;; *) [ -e "$f" ] && cp -r "$f" _site/ ;; esac; done
+          touch _site/.nojekyll
+          echo "file: $(find _site -type f | wc -l)  peso: $(du -sh _site | cut -f1)"
+          echo "${{ github.sha }}" > _site/versione.txt
+      # come Places e pubblica_sito.sh: prima dello scambio la copia passa i controlli dei dati della verifica di ogni mattina
+      - name: Controlli dei dati sulla copia da pubblicare
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/${{ github.repository_owner }}/eventi-bologna /tmp/eb
+          git -C /tmp/eb sparse-checkout set scripts
+          python3 -c "import requests" 2>/dev/null || pip install -q requests
+          python3 /tmp/eb/scripts/verifica_locale.py dinners _site
+      - name: Scorri pagina principale, guida di prima in /classica/
+        run: python3 scripts/radice.py _site
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - run: sleep 20
+      - id: d1
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with: { timeout: 1800000 }
+      - if: steps.d1.outcome == 'failure'
+        run: sleep 60
+      - id: d2
+        if: steps.d1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with: { timeout: 1800000 }
