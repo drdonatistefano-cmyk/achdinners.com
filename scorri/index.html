@@ -1744,6 +1744,8 @@ function apriGuide(k){const F=document.getElementById("guidefoglio");F.hidden=fa
   F.onclick=function(e){if(e.target===F||e.target.closest("[data-chiudi]"))F.hidden=true}}
 const IC_AUTO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><path d="M5 12h14"/><circle cx="8" cy="15" r="1.2" fill="currentColor"/><circle cx="16" cy="15" r="1.2" fill="currentColor"/><path d="M6 17v2M18 17v2"/></svg>';
 /* le indicazioni stradali di Google Maps verso il locale: è solo un link, nessun dato di Google sulla pagina */
+// v35 (Stefano 4/12 17:55-18:02): «Foto» apre il locale su Google Maps, dove ci sono le sue foto
+function fotoMaps(x){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x.n+", "+x.c+" "+x.p)}
 function strada(x){return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(x.n+", "+x.c+" "+x.p)}
 function autoBtn(x,cl){return '<a class="auto'+(cl?" "+cl:"")+'" href="'+esc(strada(x))+'" target="_blank" rel="noopener noreferrer" aria-label="Indicazioni stradali" title="Come arrivare">'+IC_AUTO+"</a>"}
 function gruppoFonte(t){return LEG[t[0]]&&t[0]!=="CRIT"?"Guide":/BLOG/i.test(t[0])?"Blog":"Stampa e critica"}
@@ -1756,7 +1758,7 @@ function apriPagina(x,lista){PAGL={x:x,l:lista||[x]};const P=document.getElement
    '<div class="pgcorpo"><div class="pghero"><span class="pgtipo">'+emDi(x)+" "+esc(t)+"</span><h1>"+esc(x.n)+segniNome(x)+"</h1>"+
    '<div class="pgdove">'+esc(x.c+" ("+x.p+")")+(x.cu&&x.cu!==t?" · "+esc(x.cu):"")+'</div><div class="pgind" id="pgind"></div>'+
    '<div class="pgmed">'+(x._sel?'<div class="pgmd"><b>'+fmt(x._sel)+"°</b><span>"+esc(temaCorto())+"</span></div>":"")+'<div><b>'+(x.s>0?(femm(x)?"Segnalata":"Segnalato"):ci?(femm(x)?"Citata":"Citato"):x.h?"Locale storico":"In elenco")+"</b><span>"+(ci?"da "+esc(ci):"nelle anagrafi aperte")+'</span><span class="pgpill" id="pgpill">'+(x.h?"<i>"+ico("colonna")+" Storico</i>":"")+(x.nst?"<i>"+ico("scintilla")+" Charme</i>":"")+"</span></div></div></div>"+
-   '<div class="pgaz">'+bott(strada(x),IC_AUTO,"Strada","pgauto")+'<button class="pb pgmappa" type="button"><span>'+L1+ICP.pin+L2+"</span>Mappa</button>"+bott(GQ(nomeQ(x),"&udm=2"),L1+'<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>'+L2,"Foto","pgfoto")+
+   '<div class="pgaz">'+bott(strada(x),IC_AUTO,"Strada","pgauto")+'<button class="pb pgmappa" type="button"><span>'+L1+ICP.pin+L2+"</span>Mappa</button>"+bott(fotoMaps(x),L1+'<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>'+L2,"Foto","pgfoto")+
      bott(GQ(nomeQ(x)+" menu"),L1+'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/>'+L2,"Menu","pgmenu")+bott(prenotaLink(x),L1+'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/>'+L2,"Prenota","pgpren prim")+
      '<a class="pb pgsito" hidden target="_blank" rel="noopener noreferrer"><span>'+L1+ICP.link+L2+"</span>Sito</a>"+
      '<button class="pb pgsalva'+(eSalvato(x)?" on":"")+'"><span>'+L1+'<path d="M12 20s-7-4.4-9.3-8.8C1.2 8 3 4.5 6.4 4.5c2 0 3.3 1.1 4.1 2.2h3c.8-1.1 2.1-2.2 4.1-2.2 3.4 0 5.2 3.5 3.7 6.7C19 15.6 12 20 12 20z"/>'+L2+"</span>Salva</button>"+
@@ -1778,7 +1780,7 @@ function apriPagina(x,lista){PAGL={x:x,l:lista||[x]};const P=document.getElement
     if(w){const a=P.querySelector(".pgsito");a.href=urlSito(w);a.hidden=false}
     if(/^https?:/i.test(mz[0]||""))P.querySelector(".pgmenu").href=mz[0];
     if(mz[1]){const pl=document.getElementById("pgpill");pl.insertAdjacentHTML("afterbegin","<i>"+esc(mz[1])+"</i>")}
-    if(/^https?:/i.test(mz[2]||""))P.querySelector(".pgfoto").href=mz[2];
+    // v35 (Stefano 4/12 17:55): le foto sempre su Google Maps (fotoMaps), non più la pagina foto del sito del locale, spesso senza foto
     if(/^(https?:|tel:|mailto:)/i.test(mz[3]||""))P.querySelector(".pgpren").href=mz[3];
     const fs=fontiOrd(f),gr={};fs.forEach(function(t){(gr[gruppoFonte(t)]=gr[gruppoFonte(t)]||[]).push(t)});
     if(fs.length)document.getElementById("pgfonti").innerHTML=["Guide","Stampa e critica","Blog"].filter(function(k){return gr[k]}).map(function(k){
