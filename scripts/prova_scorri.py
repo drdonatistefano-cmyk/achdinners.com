@@ -41,6 +41,13 @@ def main():
     dopo = open(os.path.join(RADICE, "scorri", "index.html"), encoding="utf-8").read()
     if prima != dopo:
         difetti.append("scorri/index.html non era aggiornato alla guida: rifatto adesso, ricontrolla e rifai il commit")
+    # il sigillo è dell'oro delle lettere (#8a6d1f su #f6efe3) con ogni tema; con grafite e blu, tocchi d'oro protetti (Stefano 4/12 15:44)
+    import re as _re
+    sig = _re.findall(r'<svg class="sig".*?</svg>', dopo, flags=_re.S)
+    if not sig or any('fill="#8a6d1f"' not in x or '#f6efe3' not in x for x in sig):
+        difetti.append("il sigillo non è più dell'oro delle lettere (#8a6d1f su #f6efe3)")
+    if 'class="ic-colore"' in dopo and "--oro:#8a6d1f;--oro-ch:#c9a54a;--oro-lt:#ead7a0" not in dopo:
+        difetti.append("i tocchi d'oro del tema sono stati ricolorati dal tema")
     srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORTA)], cwd=RADICE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1)
     try:

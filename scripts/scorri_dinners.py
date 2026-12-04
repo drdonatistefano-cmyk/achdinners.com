@@ -42,7 +42,7 @@ def _nuovo(r, g, b, t):
     h, l, sa = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
     if sa < 0.10 or not (25 / 360 <= h <= 58 / 360): return None
     if t == "blunotte" and l > 0.62 and sa > 0.45 and l < 0.93 and (r, g, b) not in BLU_SEMPRE: return None
-    if t == "blunotte" and (r, g, b) in ORO_GIOIELLO: return None
+    if t in ("blunotte", "grafiteblu") and (r, g, b) in ORO_GIOIELLO: return None   # grafiteblu: medaglie d'oro (Stefano 4/12 15:44)
     tinta, fs = TEMI[t]
     if t == "grafiteblu" and l < 0.62 and sa > 0.35 and (r, g, b) not in ORO_GIOIELLO and (r, g, b) != (0xd9, 0xb3, 0x5c):
         tinta, fs = BLU
@@ -55,7 +55,7 @@ def tema(out):
     except OSError: t = "oro"
     if t == "oro": return out
     if t not in TEMI: sys.exit(f"tema sconosciuto: {t}")
-    i = out.find(".ic-colore{--ic-")   # la tavolozza delle icone resta com'è: è già pensata per il tema
+    i = out.find(".ic-colore{--")   # la tavolozza delle icone resta com'è: è già pensata per il tema
     protetti = set(re.findall(r"#[0-9a-fA-F]{6}", out[i:out.find("}", i)])) if i >= 0 else set()
     def esa(mo):
         if mo.group(0) in protetti: return mo.group(0)
@@ -66,8 +66,13 @@ def tema(out):
     def rgba(mo):
         n = _nuovo(int(mo.group(2)), int(mo.group(3)), int(mo.group(4)), t)
         return mo.group(0) if n is None else f"{mo.group(1)}({n[0]},{n[1]},{n[2]}{mo.group(5)}"
+    # il sigillo resta dell'oro delle lettere (Stefano 4/12 15:44: «il sigillo facciamolo oro come quelli che abbiamo mandato via»)
+    sigilli = []
+    def tieni(mo): sigilli.append(mo.group(0)); return f"\x00SIG{len(sigilli) - 1}\x00"
+    out = re.sub(r'<svg class="sig".*?</svg>', tieni, out, flags=re.S)
     out = re.sub(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-fA-F])", esa, out)
     out = re.sub(r"(rgba?)\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*([,)])", rgba, out)
+    out = re.sub(r"\x00SIG(\d+)\x00", lambda mo: sigilli[int(mo.group(1))], out)
     if t in TEMI_ICONE: out = out.replace("<body", '<body class="ic-colore"', 1)
     print(f"tema di colore: {t}")
     return out
