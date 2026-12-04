@@ -241,6 +241,8 @@ def giro(b, w, h, nome):
     passo("scorrimento")
     pg.keyboard.press("ArrowDown")
     pg.wait_for_timeout(700)
+    if pg.locator(".voce .salva").count():
+        difetti.append(f"{nome}: nell'elenco c'è ancora il cuore (Stefano 4/12: si salva solo dentro la scheda)")
     pg.locator("#schermo .carta .salva").nth(1).click()
     pg.locator("#schermo .carta .invia").nth(1).click()
     pg.wait_for_timeout(400)

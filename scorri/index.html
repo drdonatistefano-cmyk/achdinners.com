@@ -132,6 +132,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--bg);borde
 .leaflet-popup-content b{font-family:var(--serif);font-size:15px}
 .leaflet-popup-content button{margin-top:6px;margin-right:4px;background:var(--terra);color:#fff;border-radius:999px;padding:5px 10px;font-weight:700;font-size:12px}
 /* ---------- elenco: schede ricche con la copertina verticale ---------- */
+/* v34 (Stefano 4/12 16:14-16:15): nell'elenco niente cuore, si salva solo dentro la scheda */
 .elenco-pag{padding:8px 10px 96px}
 .testa{font-size:13px;color:var(--mute);margin:2px 4px 2px}
 .testa b{color:var(--terra-ink)}
@@ -1628,7 +1629,7 @@ function voce(x,i){
       (m?'<div class="vm">'+m+"</div>":"")+
       '<div class="vl">'+ico("pin")+' <b>'+esc(x.c)+" ("+esc(x.p)+")</b>"+(zonaDi(x)?" · "+esc(zonaDi(x)):"")+(dist(x)?" · "+dist(x):"")+' <span class="entra">il comune ›</span></div>'+
       gettoni(x,8)+
-      '<div class="vazioni"><button class="va salva'+(eSalvato(x)?" salvato":"")+'" aria-label="Salva nella mia guida">'+IC.cuore+'</button><button class="va invia" aria-label="Condividi">'+IC.invia+'</button>'+
+      '<div class="vazioni"><button class="va invia" aria-label="Condividi">'+IC.invia+'</button>'+
       autoBtn(x,"va")+'<button class="va suMappa" aria-label="Mappa">'+IC.mappa+"</button>"+('<button class="va scheda" aria-label="Tutto sul locale" title="Tutto sul locale">'+IC.pagina.replace(/#fff/g,"currentColor")+"</button>")+"</div>"+
     "</div></article>"}
 const PIEDE='<footer class="piede">Ach\'s Dinners riporta solo ciò che si trova online: guide, stampa e blog. Confini di regioni, province e comuni: ISTAT, elaborazione openpolis (CC BY 4.0). Nessuno può pagare per entrare nella guida o per avere una visibilità privilegiata. Prima di andare verifica aperture e orari sul sito del locale.<span class="legale"><a href="../chi-siamo/">Chi siamo</a> · <a href="../privacy/">Privacy</a> · <a href="../collaborano/">Collaborano con noi</a></span></footer>';
