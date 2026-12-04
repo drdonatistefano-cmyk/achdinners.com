@@ -48,6 +48,8 @@ def main():
         difetti.append("il sigillo non è più dell'oro delle lettere (#8a6d1f su #f6efe3)")
     if 'class="ic-colore"' in dopo and "--oro:#8a6d1f;--oro-ch:#c9a54a;--oro-lt:#ead7a0;--oro-vivo:#d9ad45" not in dopo:
         difetti.append("i tocchi d'oro del tema sono stati ricolorati dal tema")
+    if 'P.querySelector(".pgfoto").href=mz[2]' in dopo or 'bott(fotoMaps(x)' not in dopo or 'google.com/maps/search/?api=1&query=' not in dopo:
+        difetti.append("il tasto Foto non porta più alle foto su Google Maps (Stefano 4/12: niente pagina foto del sito del locale)")
     if 'class="ic-colore"' in dopo and (".ic-colore .vm{color:var(--oro);font-weight:700}" not in dopo or ".ic-colore .tile .sag .conf{stroke:var(--oro)" not in dopo):
         difetti.append("la riga del tipo di cucina o i contorni non sono più d'oro")
     srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORTA)], cwd=RADICE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
