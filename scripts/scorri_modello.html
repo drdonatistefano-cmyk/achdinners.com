@@ -819,12 +819,13 @@ button.pb{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .ic-colore header{border-bottom:0!important;box-shadow:0 1px 0 color-mix(in srgb,var(--oro-ch) 60%,transparent),0 4px 14px -10px color-mix(in srgb,var(--oro) 70%,transparent)}
 .ic-colore header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--oro-ch) 70%,transparent) 20%,var(--oro-lt) 50%,color-mix(in srgb,var(--oro-ch) 70%,transparent) 80%,transparent)}
 .ic-colore .cop{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--oro-ch) 70%,transparent)}
-.ic-colore .cop .gg,.ic-colore .cop .mm{color:var(--oro-lt)}
+.ic-colore .cop .gg{color:var(--oro-lt)}
+.ic-colore .cop .mm{color:var(--oro-vivo);text-shadow:0 1px 2px rgba(0,0,0,.35)}   /* v33: la scritta sotto il numero d'oro come il sigillo (Stefano 4/12 15:57) */
 .ic-colore nav.basso{border-top-color:color-mix(in srgb,var(--oro-ch) 45%,#e5e2dc)}
 .ic-colore .marchio .sig,.ic-colore .timbro .sig{filter:drop-shadow(0 1px 3px color-mix(in srgb,var(--oro) 45%,transparent))}
 .ic-colore .carica .sig{filter:drop-shadow(0 8px 26px color-mix(in srgb,var(--oro-ch) 55%,transparent))}
 /* v31 — icone con tinte tenui per tipo, solo con i temi che lo chiedono (body.ic-colore). Mai sulle etichette scelte né sulle schede scure. */
-.ic-colore{--oro:#8a6d1f;--oro-ch:#c9a54a;--oro-lt:#ead7a0;--ic-stella:#b08a3c;--ic-premio:#7b6aa3;--ic-vino:#9a5163;--ic-forch:#5d6b7c;--ic-pizza:#bc6d43;--ic-pesce:#3f7f8b;--ic-foglia:#5f8a4e;--ic-colonna:#8a6f55;
+.ic-colore{--oro:#8a6d1f;--oro-ch:#c9a54a;--oro-lt:#ead7a0;--oro-vivo:#d9ad45;--ic-stella:#b08a3c;--ic-premio:#7b6aa3;--ic-vino:#9a5163;--ic-forch:#5d6b7c;--ic-pizza:#bc6d43;--ic-pesce:#3f7f8b;--ic-foglia:#5f8a4e;--ic-colonna:#8a6f55;
  --ic-scintilla:#b38a30;--ic-giornale:#4f6d8f;--ic-penna:#6c6090;--ic-link:#3b6aa0;--ic-mondo:#3f7f8b;--ic-bacchette:#a3573f;--ic-carne:#9a503f;--ic-onda:#3a7d9e;
  --ic-monte:#677a58;--ic-casa:#7d6b5a;--ic-map:#56708c;--ic-city:#5d6b7c;--ic-bussola:#3b6aa0;--ic-pin:#b5573f;--ic-vicino:#1a73e8;--ic-cuore:#bf5670;--ic-euro:#3f8a6c;--ic-libro:#7d623f}
 .ic-colore :is(header .chip:not(.on),.ftile:not(.on) .fti,.fgi,.mrow:not(.on) .mic,.tile .tic,.ltab button:not(.on),.pgsez,.pghero .pgtipo,.gfc,#sezioni button:not(.on)) svg.i[data-ic]{stroke:var(--c)}
