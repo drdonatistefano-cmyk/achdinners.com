@@ -241,8 +241,18 @@ def giro(b, w, h, nome):
     passo("scorrimento")
     pg.keyboard.press("ArrowDown")
     pg.wait_for_timeout(700)
+    # v36 (Stefano 4/12 18:14): la macchina fotografica anche davanti, nell'elenco e nella scheda che scorre, su Google Maps
+    fe = pg.evaluate("(function(){const a=document.querySelector('.voce a.vfoto');return a?[a.href,a.target,a.offsetWidth]:null})()")
+    if not fe or "google.com/maps/search/" not in fe[0] or fe[1] != "_blank" or not fe[2]:
+        difetti.append(f"{nome}: nell'elenco manca il tasto Foto su Google Maps ({fe})")
     if pg.locator(".voce .salva").count():
         difetti.append(f"{nome}: nell'elenco c'è ancora il cuore (Stefano 4/12: si salva solo dentro la scheda)")
+    fs = pg.evaluate("(function(){const a=document.querySelector('#schermo .carta a.afoto');return a?[a.href,a.target,a.offsetWidth]:null})()")
+    if not fs or "google.com/maps/search/" not in fs[0] or fs[1] != "_blank" or not fs[2]:
+        difetti.append(f"{nome}: nella scheda che scorre manca il tasto Foto su Google Maps ({fs})")
+    fuori = pg.evaluate("(function(){const c=document.querySelectorAll('#schermo .carta')[1]||document.querySelector('#schermo .carta');return [...c.querySelectorAll('.azioni .az:not([hidden])')].filter(function(a){const r=a.getBoundingClientRect();return r.left<-1||r.right>innerWidth+1}).length})()")
+    if fuori:
+        difetti.append(f"{nome}: nella scheda che scorre {fuori} tasti escono dallo schermo")
     pg.locator("#schermo .carta .salva").nth(1).click()
     pg.locator("#schermo .carta .invia").nth(1).click()
     pg.wait_for_timeout(400)

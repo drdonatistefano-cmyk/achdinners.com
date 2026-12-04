@@ -526,7 +526,8 @@ nav.basso{transition:transform .25s ease}
 .az:active .c{transform:scale(.9)}.az .c svg{width:22px;height:22px;fill:#fff}.az .c.ii{font-family:var(--serif);font-size:22px;font-weight:800}
 .az.prim .c{background:#aeaba6;border-color:#aeaba6}.az.prim .c svg{fill:#152231}.az.prim .c path[stroke]{stroke:#152231}.az.prim{color:#d9d7d4}
 .az.salvato .c svg{fill:#ff5a7a}
-@media (max-width:379px){.az .c{width:44px;height:44px}.azioni{gap:8px}.medaglia{width:68px;height:68px}}
+@media (max-width:699px){.azioni{gap:6px;padding:0 6px}.az{min-width:44px}.az .c{width:45px;height:45px}}   /* v36: sette tasti stanno sul telefono */
+@media (max-width:379px){.az .c{width:40px;height:40px}.az{min-width:40px;font-size:10.5px}.azioni{gap:4px}.medaglia{width:68px;height:68px}}
 @media (min-width:700px){.sk .testo{padding-top:90px}.azioni{gap:18px}.az .c{width:54px;height:54px}.sk .pres{font-size:16.5px}.medaglia{width:86px;height:86px}.medaglia b{font-size:31px}}
 /* guide e articoli: righe moderne, carattere lineare */
 .guideL{font-family:var(--sans)}
@@ -681,6 +682,9 @@ a.auto.va{width:36px;height:36px;box-shadow:none;background:#ececeb;color:var(--
 .cop::after{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(19,27,35,.28))!important}
 .cop .nn,.cop .gg,.cop .mm{text-shadow:0 1px 6px rgba(21,34,50,.35)}
 .cop{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+a.va.vfoto{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#ececeb;color:var(--terra-ink)}a.va.vfoto svg{width:19px;height:19px;fill:none}
+.az.afoto .c svg{fill:none;stroke:#fff}
+.ic-colore .vazioni a.vfoto{color:var(--ic-foto)}
 a.auto svg path{fill:none!important}a.auto svg circle{fill:currentColor!important;stroke:none}
 /* v17: classifica dell'area più lunga e più leggibile */
 .carta.area .mlist.topl{gap:9px}.carta.area .mlist.topl li{font-size:16.5px;gap:11px}
@@ -830,7 +834,7 @@ button.pb{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .ic-colore .marchio .sig,.ic-colore .timbro .sig{filter:drop-shadow(0 1px 3px color-mix(in srgb,var(--oro) 45%,transparent))}
 .ic-colore .carica .sig{filter:drop-shadow(0 8px 26px color-mix(in srgb,var(--oro-ch) 55%,transparent))}
 /* v31 — icone con tinte tenui per tipo, solo con i temi che lo chiedono (body.ic-colore). Mai sulle etichette scelte né sulle schede scure. */
-.ic-colore{--oro:#8a6d1f;--oro-ch:#c9a54a;--oro-lt:#ead7a0;--oro-vivo:#d9ad45;--ic-stella:#b08a3c;--ic-premio:#7b6aa3;--ic-vino:#9a5163;--ic-forch:#5d6b7c;--ic-pizza:#bc6d43;--ic-pesce:#3f7f8b;--ic-foglia:#5f8a4e;--ic-colonna:#8a6f55;
+.ic-colore{--oro:#8a6d1f;--oro-ch:#c9a54a;--oro-lt:#ead7a0;--oro-vivo:#d9ad45;--ic-foto:#7a6a9a;--ic-stella:#b08a3c;--ic-premio:#7b6aa3;--ic-vino:#9a5163;--ic-forch:#5d6b7c;--ic-pizza:#bc6d43;--ic-pesce:#3f7f8b;--ic-foglia:#5f8a4e;--ic-colonna:#8a6f55;
  --ic-scintilla:#b38a30;--ic-giornale:#4f6d8f;--ic-penna:#6c6090;--ic-link:#3b6aa0;--ic-mondo:#3f7f8b;--ic-bacchette:#a3573f;--ic-carne:#9a503f;--ic-onda:#3a7d9e;
  --ic-monte:#677a58;--ic-casa:#7d6b5a;--ic-map:#56708c;--ic-city:#5d6b7c;--ic-bussola:#3b6aa0;--ic-pin:#b5573f;--ic-vicino:#1a73e8;--ic-cuore:#bf5670;--ic-euro:#3f8a6c;--ic-libro:#7d623f}
 .ic-colore :is(header .chip:not(.on),.ftile:not(.on) .fti,.fgi,.mrow:not(.on) .mic,.tile .tic,.ltab button:not(.on),.pgsez,.pghero .pgtipo,.gfc,#sezioni button:not(.on)) svg.i[data-ic]{stroke:var(--c)}
@@ -1630,7 +1634,7 @@ function voce(x,i){
       '<div class="vl">'+ico("pin")+' <b>'+esc(x.c)+" ("+esc(x.p)+")</b>"+(zonaDi(x)?" · "+esc(zonaDi(x)):"")+(dist(x)?" · "+dist(x):"")+' <span class="entra">il comune ›</span></div>'+
       gettoni(x,8)+
       '<div class="vazioni"><button class="va invia" aria-label="Condividi">'+IC.invia+'</button>'+
-      autoBtn(x,"va")+'<button class="va suMappa" aria-label="Mappa">'+IC.mappa+"</button>"+('<button class="va scheda" aria-label="Tutto sul locale" title="Tutto sul locale">'+IC.pagina.replace(/#fff/g,"currentColor")+"</button>")+"</div>"+
+      autoBtn(x,"va")+fotoBtn(x,"va vfoto")+'<button class="va suMappa" aria-label="Mappa">'+IC.mappa+"</button>"+('<button class="va scheda" aria-label="Tutto sul locale" title="Tutto sul locale">'+IC.pagina.replace(/#fff/g,"currentColor")+"</button>")+"</div>"+
     "</div></article>"}
 const PIEDE='<footer class="piede">Ach\'s Dinners riporta solo ciò che si trova online: guide, stampa e blog. Confini di regioni, province e comuni: ISTAT, elaborazione openpolis (CC BY 4.0). Nessuno può pagare per entrare nella guida o per avere una visibilità privilegiata. Prima di andare verifica aperture e orari sul sito del locale.<span class="legale"><a href="../chi-siamo/">Chi siamo</a> · <a href="../privacy/">Privacy</a> · <a href="../collaborano/">Collaborano con noi</a></span></footer>';
 function vistaElenco(lista,salvatiPag){
@@ -1692,6 +1696,7 @@ function carta(x){
    '<button class="az salva'+(eSalvato(x)?" salvato":"")+'" aria-label="Salva"><span class="c">'+IC.cuore+"</span>Salva</button>"+
    '<button class="az invia" aria-label="Condividi"><span class="c">'+IC.invia+"</span>Invia</button>"+
    '<button class="az suMappa" aria-label="Sulla mappa"><span class="c">'+IC.mappa+"</span>Mappa</button>"+
+   fotoBtn(x,"az afoto","Foto")+
    /* Stefano 3/12 12:26: «non ho capito che link è quello delle info»: è la pagina completa del locale su achdinners.com */
    '<button class="az apag" title="La scheda del locale"><span class="c">'+IC.pagina+"</span>Scheda</button>"+
    '<a class="az sito" hidden target="_blank" rel="noopener noreferrer"><span class="c">'+IC.sito+"</span>Sito</a>"+
@@ -1745,6 +1750,9 @@ function apriGuide(k){const F=document.getElementById("guidefoglio");F.hidden=fa
 const IC_AUTO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><path d="M5 12h14"/><circle cx="8" cy="15" r="1.2" fill="currentColor"/><circle cx="16" cy="15" r="1.2" fill="currentColor"/><path d="M6 17v2M18 17v2"/></svg>';
 /* le indicazioni stradali di Google Maps verso il locale: è solo un link, nessun dato di Google sulla pagina */
 // v35 (Stefano 4/12 17:55-18:02): «Foto» apre il locale su Google Maps, dove ci sono le sue foto
+const IC_FOTO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>';
+// v36 (Stefano 4/12 18:14): la macchina fotografica anche davanti, nell'elenco e nella scheda che scorre
+function fotoBtn(x,cl,txt){return '<a class="'+cl+'" href="'+esc(fotoMaps(x))+'" target="_blank" rel="noopener noreferrer" aria-label="Le foto su Google Maps" title="Le foto su Google Maps">'+(txt?'<span class="c">'+IC_FOTO+"</span>"+txt:IC_FOTO)+"</a>"}
 function fotoMaps(x){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x.n+", "+x.c+" "+x.p)}
 function strada(x){return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(x.n+", "+x.c+" "+x.p)}
 function autoBtn(x,cl){return '<a class="auto'+(cl?" "+cl:"")+'" href="'+esc(strada(x))+'" target="_blank" rel="noopener noreferrer" aria-label="Indicazioni stradali" title="Come arrivare">'+IC_AUTO+"</a>"}
