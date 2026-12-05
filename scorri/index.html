@@ -880,15 +880,15 @@ button.pb{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .ic-colore .pgaz>.pb:last-child svg{stroke:var(--ic-euro)}
 /* i tondi delle azioni nell'elenco */
 .ic-colore .vazioni .va.salva svg{fill:var(--ic-cuore)}.ic-colore .vazioni .va.suMappa svg{fill:var(--ic-pin)}.ic-colore .vazioni a.auto{color:var(--ic-link)}
-/* v37 (Stefano 5/12/2026 13:04): sul sito le icone del prototipo Airbnb (icona sopra, nome sotto, linea sotto la scelta) e
-   la videata «Come funziona la guida» come nel prototipo. L'elenco resta com'è. */
-header .tempo,#filtri{gap:22px!important;padding-top:6px!important;padding-bottom:0!important;max-height:96px!important;border-bottom:1px solid var(--line);scrollbar-width:none}
-header .tempo .chip,#filtri .chip{flex-direction:column!important;align-items:center!important;gap:5px!important;background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;padding:4px 1px 9px!important;color:var(--mute)!important;font-size:12px!important;font-weight:650!important;min-height:58px;position:relative}
+/* v37 (Stefano 5/12/2026 13:04 e 14:02): nelle file di temi e guide solo le icone del prototipo Airbnb, ravvicinate, con la
+   linea sotto la scelta; il nome resta per chi legge con la voce (font-size 0) e nel suggerimento. Scendendo spariscono come
+   prima (niente !important sull'altezza: vale body.compatta). Più la videata «Come funziona la guida». L'elenco resta com'è. */
+header .tempo,#filtri{gap:6px!important;padding-top:4px;padding-bottom:0;border-bottom:1px solid var(--line);scrollbar-width:none}
+header .tempo .chip,#filtri .chip{flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;padding:7px 9px 8px!important;color:var(--mute)!important;font-size:0!important;min-height:44px;min-width:44px;position:relative}
 header .tempo .chip.on,#filtri .chip.on{color:var(--ink)!important;border-bottom-color:var(--ink)!important;background:none!important}
 header .tempo .chip .tic{position:static!important;background:none!important;width:auto!important;height:auto!important;padding:0!important;box-shadow:none!important;display:flex;color:inherit!important}
-header .tempo .chip .i,header .tempo .chip .isl,#filtri .chip .i{width:26px!important;height:26px!important;stroke:currentColor!important;stroke-width:1.5!important;margin:0!important}
-#filtri .chip small{position:absolute;top:0;left:calc(50% + 12px);font-size:9.5px!important;color:var(--mute)!important;background:var(--bg);border-radius:6px;padding:0 3px}
-#filtri .chip.on small{color:var(--ink)!important}
+header .tempo .chip .i,header .tempo .chip .isl,#filtri .chip .i{width:27px!important;height:27px!important;stroke:currentColor!important;stroke-width:1.5!important;margin:0!important}
+#filtri .chip small{display:none!important}
 .clas-air .passi{display:grid;gap:14px;margin:6px 0 18px}
 .clas-air .passo{display:flex;gap:14px;align-items:flex-start}
 .clas-air .passo>span{flex:none;width:44px;height:44px;border-radius:22px;background:#1b2a4a;color:var(--oro-lt,#ead7a0);display:flex;align-items:center;justify-content:center}
@@ -1310,7 +1310,7 @@ function disegnaSezioni(){const el=document.getElementById("sezioni");el.innerHT
     const n=s.k===stato.sez?ULT.length:(NSEZ[fk]!==undefined?NSEZ[fk]:NSEZ_U[s.k]);if(s.k===stato.sez)NSEZ_U[s.k]=n;b.dataset.k=s.k;
     b.innerHTML=s.em+'<span class="sn"><b>'+s.nome+"</b> <small>"+(n!==undefined?fmt(n):"…")+"</small></span>";
     b.onclick=function(){stato.sez=s.k;stato.f={};stato.mostra=60;ricorda();usaSez();if(stato.vista!=="mappa"&&stato.vista!=="luoghi")stato.vista="elenco";tutto()};el.appendChild(b)});if(conAgg)el.appendChild(aggCtl())}
-function chip(dove,t,on,fn,cls){const b=document.createElement("button");b.className="chip"+(on?" on":"")+(cls?" "+cls:"");b.innerHTML=t;b.onclick=fn;dove.appendChild(b);return b}
+function chip(dove,t,on,fn,cls){const b=document.createElement("button");b.className="chip"+(on?" on":"")+(cls?" "+cls:"");b.innerHTML=t;if(!b.title)b.title=b.textContent.replace(/\s+/g," ").trim();b.onclick=fn;dove.appendChild(b);return b}
 /* v19 (Stefano 3/12 16:57: «etichette grandi uguali, stile TikTok ma più regolari, più moderne»): ogni tema ha la sua icona */
 const IC_CUORE='<svg class="i" data-ic="cuore" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.3-8.8C1.2 8 3 4.5 6.4 4.5c2 0 3.3 1.1 4.1 2.2h3c.8-1.1 2.1-2.2 4.1-2.2 3.4 0 5.2 3.5 3.7 6.7C19 15.6 12 20 12 20z"/></svg>';
 const IC_EURO='<svg class="i" data-ic="euro" viewBox="0 0 24 24"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10.5h9M4 13.5h9"/></svg>';
