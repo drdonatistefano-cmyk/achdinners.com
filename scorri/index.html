@@ -1292,9 +1292,16 @@ function passa(x,salta){
 function nFiltri(){let n=0;for(const c in stato.f)n+=stato.f[c].length;return n+(stato.vic&&(stato.vic.km||stato.vic.min)?1:0)}
 function elenco(s){s=s||stato.sez;let r=ordinatiSez(s).filter(function(x){return passa(x)});
   if(stato.vic&&(stato.vic.km||stato.vic.min)){const c=[],u=[];r.slice().sort(function(a,b){return a._d-b._d}).forEach(function(x){(x.s>0?c:u).push(x)});r=c.concat(u)}
+  else r=perGrado(r);
   /* come filtrati() della guida: con più parole, prima i locali che hanno la frase intera nel nome */
   const qs=pul(stato.q);if(qs.indexOf(" ")>=0){const fr=" "+qs,a=r.filter(function(x){return (" "+pul(x.n)+" ").indexOf(fr)>=0});if(a.length&&a.length<r.length){const st=new Set(a);r=a.concat(r.filter(function(x){return !st.has(x)}))}}
   return r}
+/* v38 (Stefano 5/12/2026 14:45): con una guida scelta nei filtri, prima i gradi più alti di quella guida (Michelin: ★★★, poi ★★,
+   poi ★; Gambero Rosso: Tre Forchette prima…); a parità di grado resta l'ordine del tema. Con «Tutte le guide» nulla cambia. */
+function perGrado(r){const sel=(stato.f.fam||[]).filter(function(f){return f!=="Altre guide"});if(!sel.length)return r;
+  const gr=function(x){let m=0;for(const g of x.g2)if(sel.indexOf(FAMIGLIA(g))>=0){const w=(LEG[g]||[])[1]||0;if(w>m)m=w}return m};
+  const c=[],u=[];r.forEach(function(x,k){x._k=k;x._g=gr(x);(x.s>0?c:u).push(x)});
+  c.sort(function(a,b){return b._g-a._g||a._k-b._k});return c.concat(u)}
 let ULT=[];
 function numera(l){let k=0;l.forEach(function(x){x._sel=x.s>0?++k:0})}
 /* ---------- testata ---------- */

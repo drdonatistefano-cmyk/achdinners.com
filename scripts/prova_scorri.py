@@ -115,6 +115,14 @@ def main():
                     difetti.append(f"filtro {nome}: guida {ng}, prototipo {np_}")
                 else:
                     a, c = nomi_guida(g, 20), nomi_proto(s, 20)
+                    if js.startswith("stato.f.fam="):
+                        # v38 (Stefano 5/12/2026 14:45): con una guida scelta lo Scorri mette prima i gradi più alti di
+                        # quella guida; a parità di grado l'ordine resta quello della guida classica
+                        fam = js.split("'")[1]
+                        a = g.evaluate("(()=>{const f=" + repr(fam) + ";const gr=x=>Math.max(0,...x.g2.filter(c=>FAMIGLIA(c)===f)"
+                                       ".map(c=>(LEG[c]||[])[1]||0));const r=ULT.map((x,k)=>[x,k,gr(x)]);"
+                                       "const c=r.filter(t=>t[0].s>0),u=r.filter(t=>!(t[0].s>0));c.sort((p,q)=>q[2]-p[2]||p[1]-q[1]);"
+                                       "return c.concat(u).slice(0,20).map(t=>t[0].n)})()")
                     if a != c:
                         difetti.append(f"filtro {nome}: stessi numeri ({ng}) ma ordine diverso")
             # aggregatore: stessi gruppi della guida, livello per livello
