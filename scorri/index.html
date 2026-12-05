@@ -880,6 +880,28 @@ button.pb{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .ic-colore .pgaz>.pb:last-child svg{stroke:var(--ic-euro)}
 /* i tondi delle azioni nell'elenco */
 .ic-colore .vazioni .va.salva svg{fill:var(--ic-cuore)}.ic-colore .vazioni .va.suMappa svg{fill:var(--ic-pin)}.ic-colore .vazioni a.auto{color:var(--ic-link)}
+/* v37 (Stefano 5/12/2026 13:04): sul sito le icone del prototipo Airbnb (icona sopra, nome sotto, linea sotto la scelta) e
+   la videata «Come funziona la guida» come nel prototipo. L'elenco resta com'è. */
+header .tempo,#filtri{gap:22px!important;padding-top:6px!important;padding-bottom:0!important;max-height:96px!important;border-bottom:1px solid var(--line);scrollbar-width:none}
+header .tempo .chip,#filtri .chip{flex-direction:column!important;align-items:center!important;gap:5px!important;background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;padding:4px 1px 9px!important;color:var(--mute)!important;font-size:12px!important;font-weight:650!important;min-height:58px;position:relative}
+header .tempo .chip.on,#filtri .chip.on{color:var(--ink)!important;border-bottom-color:var(--ink)!important;background:none!important}
+header .tempo .chip .tic{position:static!important;background:none!important;width:auto!important;height:auto!important;padding:0!important;box-shadow:none!important;display:flex;color:inherit!important}
+header .tempo .chip .i,header .tempo .chip .isl,#filtri .chip .i{width:26px!important;height:26px!important;stroke:currentColor!important;stroke-width:1.5!important;margin:0!important}
+#filtri .chip small{position:absolute;top:0;left:calc(50% + 12px);font-size:9.5px!important;color:var(--mute)!important;background:var(--bg);border-radius:6px;padding:0 3px}
+#filtri .chip.on small{color:var(--ink)!important}
+.clas-air .passi{display:grid;gap:14px;margin:6px 0 18px}
+.clas-air .passo{display:flex;gap:14px;align-items:flex-start}
+.clas-air .passo>span{flex:none;width:44px;height:44px;border-radius:22px;background:#1b2a4a;color:var(--oro-lt,#ead7a0);display:flex;align-items:center;justify-content:center}
+.clas-air .passo .i{width:22px;height:22px;stroke:var(--oro-lt,#ead7a0)}
+.clas-air .passo b{display:block;font-size:15px;color:var(--ink)}.clas-air .passo p{margin:2px 0 0;font-size:13.5px;color:var(--mute);line-height:1.45}
+.clas-air .eroe{background:#1b2a4a;color:#fff;border-radius:18px;padding:20px;margin-bottom:18px}
+.clas-air .eroe h3{font-family:var(--serif);font-size:22px;line-height:1.15;color:#fff;margin:0 0 6px}.clas-air .eroe p{margin:0;color:#c9cfdb;font-size:14px}
+.clas-air h5{font-size:13px;color:var(--terra-ink);margin:18px 0 8px}
+.clas-air .pr{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(70px,38%);gap:10px;align-items:center;padding:6px 0;font-size:13.5px}
+.clas-air .pr .i{width:20px;height:20px;stroke:var(--ink)}
+.clas-air .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.clas-air .bar i{display:block;height:100%;background:linear-gradient(90deg,#1b2a4a,#4f6d8f);border-radius:5px}
+.clas-air .bott{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.clas-air .bott button{flex:1 1 140px;min-height:46px;border-radius:12px;font-weight:750;border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
+.clas-air .bott button.pieno{background:#1b2a4a;border-color:#1b2a4a;color:#fff}
 </style>
 </head>
 <body class="ic-colore">
@@ -1151,6 +1173,21 @@ const ICP={griglia:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x
  mondo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z"/>',
  bacchette:'<path d="M5 21 17 3M9 21 19 5"/>',
  carne:'<path d="M15 4a5 5 0 0 1 5 5c0 5-6 9-11 9H5v-4c0-5 4-10 10-10z"/><circle cx="14" cy="10" r="1.5"/>'};
+Object.assign(ICP,{/* v37: il set di icone del prototipo Airbnb */
+ trattoria:'<path d="M4 20h16M6 20V10l6-5 6 5v10M10 20v-5h4v5"/>',
+ cloche:'<path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 8V6M10 6h4"/>',
+ spicchio:'<path d="M12 3 3 20h18L12 3ZM9 14h.01M13 11h.01M14 16h.01"/>',
+ chiocciola:'<path d="M12 20a8 8 0 1 1 8-8c0 3-2 4-4 4s-3-1-3-3 1-3 3-3"/>',
+ gambero:'<path d="M4 14c3-1 5-4 6-8 2 3 6 5 10 5-3 3-7 4-12 4M6 17c4 1 9 1 14-2"/>',
+ bib:'<path d="M8 11a4 4 0 1 1 8 0v1H8v-1ZM6 12h12l-1 8H7l-1-8Z"/>',
+ coppa:'<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4ZM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',
+ cappello:'<path d="M6 14a4 4 0 0 1 1-7.9A5 5 0 0 1 16.9 6 4 4 0 0 1 18 14v6H6v-6ZM6 17h12"/>',
+ forchetta:'<path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 2-2 6 0 8v10"/>',
+ medaglia:'<path d="M8 3h8l-2 6h-4L8 3Z"/><circle cx="12" cy="15" r="5"/><path d="M12 13v4"/>',
+ globo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+ spiga:'<path d="M12 21V8M12 8c-3-1-4-3-4-5 3 0 4 2 4 5Zm0 0c3-1 4-3 4-5-3 0-4 2-4 5ZM12 13c-3-1-4-3-4-5 3 0 4 2 4 5Zm0 0c3-1 4-3 4-5-3 0-4 2-4 5Z"/>',
+ fiamma:'<path d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-3-2 2-3 4-3 7a6 6 0 0 0 6 6Z"/>',
+ tutte:'<path d="M4 6h16M4 12h16M4 18h16"/>'});
 function ico(n,cl){return '<svg class="i'+(cl?" "+cl:"")+'" data-ic="'+(ICP[n]?n:"forch")+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICP[n]||ICP.forch)+"</svg>"}
 const SEZ=[{k:"rico",nome:"Ristoranti",em:ico("forch")},{k:"piz",nome:"Pizzerie",em:ico("pizza")}];
 /* colori della copertina per tipo di locale, nei toni della guida */
@@ -1277,7 +1314,7 @@ function chip(dove,t,on,fn,cls){const b=document.createElement("button");b.class
 /* v19 (Stefano 3/12 16:57: «etichette grandi uguali, stile TikTok ma più regolari, più moderne»): ogni tema ha la sua icona */
 const IC_CUORE='<svg class="i" data-ic="cuore" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.3-8.8C1.2 8 3 4.5 6.4 4.5c2 0 3.3 1.1 4.1 2.2h3c.8-1.1 2.1-2.2 4.1-2.2 3.4 0 5.2 3.5 3.7 6.7C19 15.6 12 20 12 20z"/></svg>';
 const IC_EURO='<svg class="i" data-ic="euro" viewBox="0 0 24 24"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10.5h9M4 13.5h9"/></svg>';
-function icTema(l){return /mia/i.test(l)?IC_CUORE:/Prezz|conto|econom/i.test(l)?IC_EURO:ico(/Tradiz|Osteri/i.test(l)?"vino":/Alta|Stell|Michelin/i.test(l)?"stella":/Stori/i.test(l)?"colonna":/Stampa|Critic/i.test(l)?"giornale":/Blog/i.test(l)?"penna":/Pizz|Napol|Spicch/i.test(l)?"pizza":/Mare|Pesce/i.test(l)?"pesce":/Charme/i.test(l)?"scintilla":"forch")}
+function icTema(l){return /mia/i.test(l)?IC_CUORE:/Prezz|conto|econom/i.test(l)?IC_EURO:ico(/Tradiz|Osteri/i.test(l)?"trattoria":/Alta|Stell|Michelin/i.test(l)?"cloche":/Stori/i.test(l)?"colonna":/Stampa|Critic/i.test(l)?"giornale":/Blog/i.test(l)?"penna":/Pizz|Napol|Spicch/i.test(l)?"pizza":/Mare|Pesce/i.test(l)?"pesce":/Charme/i.test(l)?"scintilla":"forch")}
 function disegnaTemi(){const T=document.getElementById("tempo");const sx=T.scrollLeft;T.innerHTML="";usaSez();
   /* come la guida (26/11 16:13, Stefano: «La mia guida con il cuore al posto della scelta di Ach»): il primo tema è «♥ La mia
      guida», parte con i pesi della Scelta di Ach; toccato quando non è scelto torna ai propri pesi, quando è scelto apre i pesi */
@@ -1292,12 +1329,13 @@ function disegnaTemi(){const T=document.getElementById("tempo");const sx=T.scrol
 let CFAM={};
 function disegnaFiltri(){const el=document.getElementById("filtri");const sx=el.scrollLeft;el.innerHTML="";
   chip(el,IC_INFO+"Le guide",false,function(){apriGuide()},"info");
+  chip(el,ico("coppa")+"Come funziona",false,apriClassifica,"clas");
   /* v23: i conteggi delle guide non dipendono dal tema; si rifanno solo se cambiano sezione, filtri o ricerca */
   const campo="fam",ck=stato.sez+JSON.stringify([stato.f,stato.vic,stato.q]);
   if(CFAM.k!==ck){const c0={};ordinatiSez(stato.sez).forEach(function(x){if(passa(x,campo))valori(x,campo).forEach(function(v){c0[v]=(c0[v]||0)+1})});CFAM={k:ck,c:c0}}
   const conta=Object.assign({},CFAM.c);
   const sel=stato.f[campo]||[];sel.forEach(function(v){if(!(v in conta))conta[v]=0});
-  chip(el,"Tutte le guide",!sel.length,function(){if(sel.length){stato.f[campo]=[];dopoFiltri();avviso("✓ Guide: filtro tolto")}});
+  chip(el,ico("tutte")+"Tutte le guide",!sel.length,function(){if(sel.length){stato.f[campo]=[];dopoFiltri();avviso("✓ Guide: filtro tolto")}});
   Object.keys(conta).sort(function(a,b){return (a==="Altre guide")-(b==="Altre guide")||conta[b]-conta[a]}).forEach(function(g){
     chip(el,icVal("fam",g)+esc(ETIF(g))+" <small>"+fmt(conta[g])+"</small>",sel.indexOf(g)>=0,function(){alterna(campo,g);dopoFiltri()})});
   el.scrollLeft=sx}
@@ -1560,7 +1598,8 @@ const IC_FILTRI='<svg class="isl" viewBox="0 0 24 24" aria-hidden="true"><path d
 const CU_IC={"Italiana e del territorio":"forch","Pesce":"pesce","Carne e griglia":"carne","Pizzeria":"pizza","Vegetariana e vegana":"foglia","Vegetariana":"foglia","Giapponese":"bacchette","Cinese":"bacchette","Etnica":"mondo"};
 const ST_IC={"Osteria e trattoria":"vino","Ristorante":"forch","Alta cucina":"stella","Sul mare":"onda","Rifugio":"monte","Locanda":"casa"};
 const SG_IC={"🏅 Solo segnalati":"premio","🏛️ Storici":"colonna","✨ Con charme":"scintilla","🔗 Con sito":"link","📰 Stampa":"giornale","📝 Blog":"penna","✨ Charme e storia":"scintilla"};
-function icVal(c,v){return ico(c==="fam"?(/Michelin/.test(v)?"stella":/Altre/.test(v)?"libro":"premio"):c==="cu"?(CU_IC[v]||"forch"):c==="st"?(ST_IC[v]||"forch"):SG_IC[v]||"premio")}
+function icGuida(v){return /Bib/.test(v)?"bib":/Stelle/.test(v)?"stella":/Michelin/.test(v)?"cloche":/Falstaff|Touring/.test(v)?"medaglia":/Forchette/.test(v)?"forchetta":/Gamberi/.test(v)?"gambero":/Spicch/.test(v)?"spicchio":/Chiocciola|Slow/.test(v)?"chiocciola":/Osterie|Bottigl/.test(v)?"vino":/premi/.test(v)?"premio":/regional/.test(v)?"spiga":/Espresso/.test(v)?"cappello":/50 Top|Pizza/.test(v)?"coppa":/World/.test(v)?"globo":/Identit/.test(v)?"fiamma":/Romagna|Tavola|Golosario/.test(v)?"spiga":/Touring|Falstaff/.test(v)?"medaglia":/Altri premi/.test(v)?"premio":"libro"}
+function icVal(c,v){return ico(c==="fam"?icGuida(v):c==="cu"?(CU_IC[v]||"forch"):c==="st"?(ST_IC[v]||"forch"):SG_IC[v]||"premio")}
 /* i valori con l'emoji davanti (segni, altre fonti) si mostrano senza: l'icona è a linea */
 function etiV(v){return ETIF(v).replace(/^[^\p{L}\p{N}]+\s/u,"")}
 function disegnaDove(){const el=document.getElementById("dove");const sx=el.scrollLeft;el.innerHTML="";const n=nFiltri()+(stato.q?1:0);
@@ -1740,6 +1779,23 @@ function urlSito(w){let u=/^https?:\/\//i.test(w)?w:"https://"+w.replace(/^\/+/,
    Va assolutamente messo, un bottoncino, un tondo»): un tondo «i» apre «Come lavorano le guide» (GF, copiato dalla guida):
    nella riga delle guide in alto, nei riquadri «Guide e articoli», nella scheda del locale e accanto a ogni guida nei pesi */
 const IC_INFO='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>';
+/* v37: «Come funziona la guida» come una pagina di Airbnb: tre passi e quanto conta ogni guida nel tema scelto (pesi veri) */
+function apriClassifica(){usaSez();const F=document.getElementById("guidefoglio");F.hidden=false;
+  let mx=0;PP_GUIDE.forEach(function(sz){sz[1].forEach(function(r){mx=Math.max(mx,PP.W[r[0]]||0)})});mx=mx||1;
+  let h='<div class="ftesta"><h4>'+ico("coppa")+' Come funziona la guida</h4><button class="fx" data-chiudi>✕</button></div><div class="fcorpo clas-air">'+
+    '<div class="eroe"><h3>Nessuno può pagare per entrare o per salire</h3><p>Ach\'s Dinners non dà voti suoi: riporta solo ciò che si trova online, cioè guide, stampa e blog.</p></div>'+
+    '<div class="passi">'+
+    '<div class="passo"><span>'+ico("libro")+'</span><div><b>1. Raccogliamo i riconoscimenti</b><p>Michelin, Gambero Rosso, Espresso, Slow Food, 50 Top, Touring e le altre guide, più articoli e blog.</p></div></div>'+
+    '<div class="passo"><span>'+ico("premio")+'</span><div><b>2. Ogni premio vale di più se è più alto</b><p>Tre stelle valgono più di una, i Tre Gamberi più di due. Chi è premiato da più guide sale.</p></div></div>'+
+    '<div class="passo"><span>'+IC_CUORE+'</span><div><b>3. Il tema decide quanto conta ogni guida</b><p>Ora: «'+esc(temaCorto())+'». Tradizione, Prezzo, Alta cucina e gli altri temi danno più peso a guide diverse.</p></div></div></div>';
+  PP_GUIDE.forEach(function(sz){h+='<h5>'+esc(sz[0])+'</h5>';sz[1].forEach(function(r){const v=PP.W[r[0]]||0;
+    h+='<div class="pr">'+ico(icGuida(r[1]))+'<span>'+esc(r[1])+'</span><span class="bar" title="'+esc(ppParola(v))+'"><i style="width:'+Math.round(v/mx*100)+'%"></i></span></div>'})});
+  h+='<p style="font-size:12.5px;color:var(--mute);margin-top:12px">Le barre mostrano quanto pesa ogni guida nel tema «'+esc(temaCorto())+'». Con «Regola i pesi» puoi farti la tua classifica.</p>'+
+    '<div class="bott"><button class="pieno" data-pesi>Regola i pesi</button><button data-guide>Come lavorano le guide</button></div></div>';
+  F.firstElementChild.innerHTML=h;
+  F.onclick=function(e){if(e.target===F||e.target.closest("[data-chiudi]")){F.hidden=true;return}
+    if(e.target.closest("[data-pesi]")){F.hidden=true;apriPesi();return}
+    if(e.target.closest("[data-guide]")){apriGuide();return}}}
 function gfDi(k){return GF.find(function(g){return g[1].indexOf(k)>=0})}
 function apriGuide(k){const F=document.getElementById("guidefoglio");F.hidden=false;
   F.firstElementChild.innerHTML='<div class="ftesta"><h4>'+IC_INFO+' Come lavorano le guide</h4><button class="fx" data-chiudi>✕</button></div><div class="fcorpo">'+
