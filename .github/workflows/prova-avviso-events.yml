@@ -1,0 +1,19 @@
+name: Prova dell'avviso a Events
+# 5/12/2026 (chat Events, con l'autorizzazione di Stefano: «Ti autorizzo, fai tutte le prove»): parte solo a mano e manda a
+# eventi-bologna l'avviso «guide-cambiate», come fa «Pagine per Google» quando cambiano i comuni. Prova la chiave
+# EVENTS_AVVISO. Non tocca il sito né i dati.
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Manda l'avviso di prova
+        env: { T: "${{ secrets.EVENTS_AVVISO }}" }
+        run: |
+          [ -z "$T" ] && { echo "::error::manca la chiave EVENTS_AVVISO in questo repository"; exit 1; }
+          curl -fsS -o /dev/null -w "risposta di GitHub: %{http_code}\n" -X POST -H "Authorization: Bearer $T" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/drdonatistefano-cmyk/eventi-bologna/dispatches \
+            -d '{"event_type":"guide-cambiate","client_payload":{"da":"dinners","prova":true}}' && echo "avviso di prova mandato a Events"
