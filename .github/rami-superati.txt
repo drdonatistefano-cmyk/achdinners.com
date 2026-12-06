@@ -2,3 +2,4 @@
 # (etichetta cestino/AAAA-MM-GG/<ramo> per 7 giorni, poi cancellata). Una riga: «ramo | motivo con la frase di Stefano».
 # Prima di scrivere una riga: doppio controllo (avvio.py --sicuro nel privato e il fatto vero).
 claude/dinners-cappelletta-sito | l'unica riga del ramo è su main (pubblicata a386c7b il 2/12); Stefano 2/12/2026 21:14 «quando alcune cose sono inutili, dopo aver fatto un doppio controllo procedi in automatico»
+claude/dinners-scorri-airbnb | prototipo «crasi Airbnb» (le sole icone già online dalla v37, il resto scartato); Stefano 6/12/2026 23:40 «Cancello il prototipo Airbnb»
