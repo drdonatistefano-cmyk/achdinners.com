@@ -27,6 +27,19 @@ def pulisci(u):
         return u
 
 
+def primi20_guida(g, f, v):
+    """Primi 20 della guida classica. Con una guida scelta (f-ric) lo Scorri v38 (Stefano 5/12/2026 14:45, pubblicato 14:55)
+    mette prima i segnalati col grado più alto di quella guida; a parità di grado resta l'ordine della guida classica.
+    «Altre guide» non cambia l'ordine. Stessa regola di prova_scorri.py (6/12/2026, Cobra: la prova notturna del 5/12
+    dava «Altri premi Gambero Rosso: ordine diverso» perché questa prova non era stata adeguata alla v38)."""
+    if f != "f-ric" or v == "Altre guide":
+        return g.evaluate("ULT.slice(0,20).map(x=>x.n)")
+    return g.evaluate("(()=>{const f=" + json.dumps(v) + ";const gr=x=>Math.max(0,...x.g2.filter(c=>FAMIGLIA(c)===f)"
+                      ".map(c=>(LEG[c]||[])[1]||0));const r=ULT.map((x,k)=>[x,k,gr(x)]);"
+                      "const c=r.filter(t=>t[0].s>0),u=r.filter(t=>!(t[0].s>0));c.sort((p,q)=>q[2]-p[2]||p[1]-q[1]);"
+                      "return c.concat(u).slice(0,20).map(t=>t[0].n)})()")
+
+
 def main():
     srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORTA)], cwd=RADICE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1)
@@ -91,7 +104,7 @@ def main():
                         nprove += 1
                         if ng != ns:
                             difetti.append(f"{sez} · filtro {f}={v}: guida {ng}, Scorri {ns}")
-                        elif g.evaluate("ULT.slice(0,20).map(x=>x.n)") != s.evaluate("P.ULT.slice(0,20).map(x=>x.n)"):
+                        elif primi20_guida(g, f, v) != s.evaluate("P.ULT.slice(0,20).map(x=>x.n)"):
                             difetti.append(f"{sez} · filtro {f}={v}: stessi numeri ({ng}) ma ordine diverso")
                 for nome, jg, js in (("solo segnalati", "c-cit", "🏅 Solo segnalati"), ("storici", "c-sto", "🏛️ Storici"),
                                      ("con charme", "c-cha", "✨ Con charme"), ("con sito", "c-sito", "🔗 Con sito")):
