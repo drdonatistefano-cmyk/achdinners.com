@@ -136,6 +136,25 @@ def main():
             g.evaluate("AGLV=0;draw();agDraw()")
             s.evaluate("P.stato.ag=0;P.tutto()")
             print(f"confrontati: 2 schede, {len(temi)} temi, {len(prove)} filtri, 5 livelli dell'aggregatore")
+            # v39 (Stefano 6/12/2026 23:40 «imposta che se si tocca una guida l'altra si spegne»): una guida alla volta
+            s.evaluate("P.stato.f={};P.stato.q='';P.tutto()")
+            gu = s.evaluate("[...document.querySelectorAll('#filtri .chip')].filter(b=>!/info|clas/.test(b.className)&&!/Tutte le guide/.test(b.textContent)).slice(0,2).map(b=>b.title)")
+            for t in gu:
+                s.evaluate("(t=>[...document.querySelectorAll('#filtri .chip')].find(b=>b.title===t).click())(" + repr(t) + ")")
+                s.wait_for_timeout(300)
+            accese = s.evaluate("(P.stato.f.fam||[]).length")
+            if len(gu) < 2 or accese != 1:
+                difetti.append(f"guide una alla volta: dopo due tocchi le guide accese sono {accese} (devono essere 1)")
+            s.evaluate("(t=>[...document.querySelectorAll('#filtri .chip')].find(b=>b.title===t).click())(" + repr(gu[-1] if gu else "") + ")")
+            s.wait_for_timeout(300)
+            if s.evaluate("(P.stato.f.fam||[]).length") != 0:
+                difetti.append("guide una alla volta: toccando di nuovo la guida accesa non si spegne")
+            # v39 (Stefano 6/12/2026 23:40 «togli l'indirizzo della prima guida»): Invia e WhatsApp danno l'indirizzo dello Scorri
+            mod = open(os.path.join(RADICE, "scripts", "scorri_modello.html"), encoding="utf-8").read()
+            for pezzo in ['cp||"https://achdinners.com/"', 'schedaVera(x)||"https://achdinners.com/"', "url=sv||"]:
+                if pezzo in mod:
+                    difetti.append(f"Invia: c'è ancora un indirizzo della guida di prima ({pezzo})")
+            s.evaluate("P.stato.f={};P.stato.q='';P.tutto()")
             # 5) link interni del prototipo
             # (si guarda l'elenco dei file del sito in git: la copia leggera non ha tutte le cartelle)
             nel_sito = set(subprocess.run(["git", "ls-tree", "-r", "--name-only", "HEAD"], cwd=RADICE, capture_output=True, text=True).stdout.split())
