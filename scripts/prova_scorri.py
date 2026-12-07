@@ -53,7 +53,15 @@ def main():
     if 'class="ic-colore"' in dopo and (".ic-colore .vm{color:var(--oro);font-weight:700}" not in dopo or ".ic-colore .tile .sag .conf{stroke:var(--oro)" not in dopo):
         difetti.append("la riga del tipo di cucina o i contorni non sono più d'oro")
     srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORTA)], cwd=RADICE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    time.sleep(1)
+    # 7/12/2026 (coordinamento, Stefano «ancora delle prove che si bloccano»): nel giro notturno, con altre prove in corso,
+    # un secondo non bastava al server per partire e la prova falliva solo lì; ora si aspetta che risponda (fino a 30 s)
+    import urllib.request
+    for _ in range(60):
+        try:
+            urllib.request.urlopen(f"http://localhost:{PORTA}/", timeout=2).close()
+            break
+        except Exception:
+            time.sleep(0.5)
     try:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
