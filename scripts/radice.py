@@ -106,7 +106,7 @@ def scambia(site):
         import json as _json
         man = _json.loads(mf.read_text(encoding="utf-8"))
         if man.get("idx") and man.get("aux") and all((site / man[k]).exists() for k in ("idx", "aux")):
-            pre = "".join(f'<link rel="preload" href="./{man[k]}" as="fetch" crossorigin>' for k in ("idx", "aux"))
+            pre = f'<link rel="preload" href="./{man["idx"]}" as="fetch" crossorigin>'   # v41: solo l'indice, aux dopo il primo disegno
             dati = _json.dumps(man, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
             n = n.replace(SEGNO + "\n", SEGNO + "\n" + pre + "\n<script>window.__MAN=" + dati + "</script>\n", 1)
     radice.write_text(n, encoding="utf-8")

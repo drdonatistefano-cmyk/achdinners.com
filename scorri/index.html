@@ -1231,13 +1231,23 @@ function jsonLav(us){
       w.onerror=function(ev){if(ev&&ev.preventDefault)ev.preventDefault();prima()};
       try{w.postMessage(bufs,bufs)}catch(e){prima()}})})}
 function manifesto(){const m=window.__MAN;const fresco=function(){return fetch("../manifest.json",{cache:"no-store"}).then(function(r){return r.json()})};
-  if(!m||!m.idx||!m.aux)return fresco().then(function(man){return [man,jsonLav(["../"+man.idx,"../"+man.aux])]});
-  const p=jsonLav(["../"+m.idx,"../"+m.aux]);
-  return p.then(function(){return [m,p]},function(){return fresco().then(function(man){return [man,jsonLav(["../"+man.idx,"../"+man.aux])]})})}
+  /* v41 (Stefano 8/12/2026 11:37 «snellisci»): per il primo disegno basta l'indice; le coordinate (aux) arrivano subito dopo */
+  if(!m||!m.idx||!m.aux)return fresco().then(function(man){return [man,jsonLav(["../"+man.idx])]});
+  const p=jsonLav(["../"+m.idx]);
+  return p.then(function(){return [m,p]},function(){return fresco().then(function(man){return [man,jsonLav(["../"+man.idx])]})})}
+/* v41: coordinate e ordine dei non citati, dopo il primo disegno. Svuota le cache che li usano e ridisegna solo se serve. */
+let AUXOK=false;
+function caricaAux(man){return jsonLav(["../"+man.aux]).then(function(r){const a=r[0];let la=0,lo=0;
+  for(let i=0;i<L.length;i++){la+=a.la[i];lo+=a.lo[i];L[i].la=la/1e4;L[i].lo=lo/1e4}
+  const rn=new Int32Array(L.length);a.ordN.forEach(function(i,k){rn[i]=k});RN=rn;ORDN=a.ordN;AUXOK=true;
+  ORDC={};ORDF="";for(const k in SAG)delete SAG[k];
+  const nc=ULT.slice(0,stato.mostra).some(function(x){return !(x.s>0)});
+  if(document.getElementById("schermo").hidden&&!stato.ag&&(stato.vista==="mappa"||stato.vista==="luoghi"||stato.vic||(stato.vista==="elenco"&&nc)))tutto()})}
 function carica(){
   return manifesto().then(function(mp){const man=mp[0];
     IDXF=man.idx;FILES=man.files||{};
     const dopo=function(){
+      caricaAux(man).catch(function(){setTimeout(function(){caricaAux(man).catch(function(){})},3000)});
       (man.nomi?json("../"+man.nomi):Promise.resolve(null)).then(function(nomi){if(!nomi)return;const vuoti=ULT.slice(0,stato.mostra).some(function(x){return x.n===""});
         let j=0;for(const x of L)if(x.n==="")x.n=nomi[j++]||"";NOMIOK=true;
         if(vuoti&&document.getElementById("schermo").hidden&&stato.vista==="elenco"&&!stato.ag)tutto()}).catch(function(){});
@@ -1247,8 +1257,8 @@ function carica(){
       setTimeout(function(){(window.requestIdleCallback||setTimeout)(function(){caricaMappa().catch(function(){})})},4000);};
     return mp[1].then(function(r){r=r.slice();r.push(dopo);return r});
   }).then(function(r){
-    D=r[0];const z=D.dz,C=D.col,a=r[1];
-    const LL=new Array(C.n.length);let la=0,lo=0;
+    D=r[0];const z=D.dz,C=D.col;
+    const LL=new Array(C.n.length);
     for(let i=0;i<LL.length;i++){
       /* come avvia() della guida: stessi campi, stessa regola delle pizzerie, stesse famiglie e fonti */
       const g2=C.g[i].map(function(q){return z.g[q]}),cu=C.cu[i],st=C.st[i];
@@ -1256,11 +1266,10 @@ function carica(){
       x.r=D.regp[x.p]||"";x.pz=g2.some(function(c){return PIZ.test(c)})||(x.cu==="Pizzeria"&&!g2.some(function(c){return RIST.test(c)}));
       x.fam=Array.from(new Set(g2.map(FAMIGLIA)));x.fo=[x.ns?"📰 Stampa":"",x.nb?"📝 Blog":"",x.nst?"✨ Charme e storia":""].filter(Boolean);x.nf=g2.length+x.ns+x.nb+x.nst;
       for(const c of g2){const f=FAMIGLIA(c);if(!FAM_IC[f])FAM_IC[f]=TK(c)[0]}
-      la+=a.la[i];lo+=a.lo[i];x.la=la/1e4;x.lo=lo/1e4;
       LL[i]=x;}
-    L=LL;RN=new Int32Array(L.length);a.ordN.forEach(function(i,k){RN[i]=k});ORDN=a.ordN;
+    L=LL;
     ppPrepara(true);
-    setTimeout(r[2],50);
+    setTimeout(r[r.length-1],50);   /* v41: l'ultimo è «dopo» (prima erano indice, aux, dopo) */
   });
 }
 const FAM_IC={"Altre guide":"📗"};
@@ -1289,6 +1298,7 @@ function ordinatiSez(s){const f=JSON.stringify([RCC.S.W,PZC.S.W]);if(f!==ORDF){O
   if(ORDN&&ORDN.length===L.length){const dentro=new Uint8Array(L.length),u0=[],u1=[];for(const x of u)dentro[x.i]=1;
     for(let k=0;k<ORDN.length;k++){const x=L[ORDN[k]];if(dentro[x.i])((x.nf>0||x.h)?u0:u1).push(x)}
     return ORDC[s]=c.concat(u0,u1)}
+  if(!RN){const u0=[],u1=[];for(const x of u)((x.nf>0||x.h)?u0:u1).push(x);return c.concat(u0,u1)}   /* v41: aux non ancora arrivato, niente cache */
   u.sort(function(a,b){return ((a.nf>0||a.h)?0:1)-((b.nf>0||b.h)?0:1)||RN[a.i]-RN[b.i]});
   return ORDC[s]=c.concat(u)}
 function usaSez(){ppUsa(stato.sez)}
@@ -2201,7 +2211,7 @@ if(/(^|\.)achdinners\.com$/.test(location.hostname)){try{const s=document.create
 contaSalvati();
 carica().then(function(){daIndirizzo();usaSez();tutto();altezzaTestata();document.getElementById("carica").remove()}).catch(function(e){document.getElementById("caricaT").textContent="Non riesco a caricare la guida: "+e.message});
 /* per le prove (scripts/prova_scorri*.py) */
-window.P={apriPagina:apriPagina,gruppiLv:gruppiLv,valori:valori,L:function(){return L},stato:stato,gruppi:gruppi,ordinatiSez:ordinatiSez,usaSez:usaSez,scegliTema:scegliTema,tutto:tutto,mg:mg,get ULT(){return ULT},get PP_PROF(){return PP_PROF},get carta(){return carta_},RN:function(){return RN},colonne:function(){return D&&D.col&&D.col.s?D.col.s.constructor.name:""}};
+window.P={apriPagina:apriPagina,gruppiLv:gruppiLv,valori:valori,L:function(){return L},stato:stato,gruppi:gruppi,ordinatiSez:ordinatiSez,usaSez:usaSez,scegliTema:scegliTema,tutto:tutto,mg:mg,get ULT(){return ULT},get PP_PROF(){return PP_PROF},get carta(){return carta_},RN:function(){return RN},get AUXOK(){return AUXOK},colonne:function(){return D&&D.col&&D.col.s?D.col.s.constructor.name:""}};
 })();
 </script>
 </body>

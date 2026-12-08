@@ -2,6 +2,7 @@
 """Prova di Scorri v40, più veloce (Stefano 8/12/2026 11:12 «velocizza il sito»).
 Monta in una cartella temporanea la pagina principale come la pubblica pubblica.yml (radice.py) e controlla che:
   1. il manifest sia dentro la pagina e indice e coordinate partano col preload, una volta sola, senza chiedere manifest.json;
+  1b. il primo disegno non aspetti le coordinate (aux), che arrivano subito dopo (v41, «snellisci»);
   2. con un manifest vecchio nella pagina (file non più in linea) Scorri torni al manifest fresco e mostri l'elenco;
   3. l'ordine dei locali (citati e non citati, Ristoranti e Pizzerie) sia uguale al sort di prima;
   4. Leaflet non sia nell'apertura e la mappa si apra lo stesso, con i punti;
@@ -72,15 +73,27 @@ def main():
             # 1, 3, 4, 5
             rich, err = [], []
             ctx, pg = apri(b, base, rich, err)
-            for f in ("ix1", "aux"):
-                n = sum(1 for r in rich if r.startswith(f + "."))
-                if n != 1:
-                    difetti.append(f"{f}: chiesto {n} volte (deve essere 1, dal preload)")
+            n = sum(1 for r in rich if r.startswith("ix1."))
+            if n != 1:
+                difetti.append(f"ix1: chiesto {n} volte (deve essere 1, dal preload)")
             primo = next((k for k, r in enumerate(rich) if r.startswith("ix1.")), None)
             if primo is None or "manifest.json" in rich[:primo]:
                 difetti.append("manifest.json chiesto prima dei dati: il manifest nella pagina non è usato")
             if primo is not None and any("leaflet" in r for r in rich[:primo + 2]):
                 difetti.append("Leaflet scaricato prima dei dati")
+            # v41 (Stefano 8/12 11:37 «snellisci»): per il primo disegno solo l'indice; le coordinate arrivano dopo
+            if 'rel="preload" href="./aux.' in h:
+                difetti.append("aux è ancora nel preload: deve arrivare dopo il primo disegno")
+            prima_aux = pg.evaluate("P.AUXOK")
+            try:
+                pg.wait_for_function("P.AUXOK", timeout=30000)
+            except Exception:
+                difetti.append("le coordinate (aux) non arrivano dopo il primo disegno")
+            if sum(1 for r in rich if r.startswith("aux.")) != 1:
+                difetti.append("aux: deve essere chiesto una volta sola")
+            if pg.evaluate("P.L().filter(x=>x.la!=null).length") < 40000:
+                difetti.append("dopo aux mancano le coordinate dei locali")
+            print("elenco disegnato prima delle coordinate:", "sì" if not prima_aux else "no (arrivate insieme)")
             tipi = pg.evaluate("(()=>{const x=P.L();return x.length})()")
             if tipi < 40000:
                 difetti.append(f"locali caricati: {tipi}")
