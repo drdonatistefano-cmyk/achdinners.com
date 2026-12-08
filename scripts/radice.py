@@ -99,6 +99,16 @@ def scambia(site):
         raise SystemExit("radice: in Scorri non trovo <meta charset>")
     if 'name="robots"' in n[:n.index("</head>")]:
         raise SystemExit("radice: è rimasto un noindex nella nuova pagina principale")
+    # v40 (Stefano 8/12/2026 11:12 «velocizza il sito»): il manifest della copia che si pubblica entra nella pagina e indice e
+    # coordinate partono subito (preload), senza aspettare manifest.json. Scorri torna al manifest fresco se non li trova.
+    mf = site / "manifest.json"
+    if mf.exists():
+        import json as _json
+        man = _json.loads(mf.read_text(encoding="utf-8"))
+        if man.get("idx") and man.get("aux") and all((site / man[k]).exists() for k in ("idx", "aux")):
+            pre = "".join(f'<link rel="preload" href="./{man[k]}" as="fetch" crossorigin>' for k in ("idx", "aux"))
+            dati = _json.dumps(man, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+            n = n.replace(SEGNO + "\n", SEGNO + "\n" + pre + "\n<script>window.__MAN=" + dati + "</script>\n", 1)
     radice.write_text(n, encoding="utf-8")
 
     # 3. /scorri/ rimanda alla pagina principale

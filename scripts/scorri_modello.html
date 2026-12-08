@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f8f3ea">
 <title>Ach's Dinners · Scorri (prototipo)</title>
-<link rel="stylesheet" href="../lib/mappa/leaflet.css">
+<link rel="stylesheet" href="../lib/mappa/leaflet.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="../lib/mappa/MarkerCluster.css">
 <!-- 3/12/2026. Stefano (chat Dinners, 00:18): «Vedi le regole per fare il nuovo prototipo su events e procedi al prototipo».
      Regole: ristoranti-archivio/coordinamento/MODELLO-SCORRI.md. Pagina GENERATA da scripts/scorri_dinners.py partendo da
@@ -933,8 +933,6 @@ header .tempo .chip .i,header .tempo .chip .isl,#filtri .chip .i{width:23px!impo
 <div class="foglio" id="foglio" hidden><div></div></div>
 <div class="foglio guidef" id="guidefoglio" hidden><div></div></div>
 <div id="pagloc" hidden></div>
-<script src="../lib/mappa/leaflet.js"></script>
-<script src="../lib/mappa/leaflet.markercluster.js"></script>
 <script>
 (function(){
 "use strict";
@@ -1009,8 +1007,31 @@ let FILES={},DET={},INC={};
 /* Stefano 3/12 10:47: «l'applicazione è lentissima». Prima si scaricano solo indice e coordinate (circa mezzo mega
    compresso) e si disegna; nomi dei locali non citati, luoghi, schede delle aree e pagine arrivano dopo, senza bloccare. */
 let NOMIOK=false;
+/* v40 (Stefano 8/12/2026 11:12 «velocizza il sito»): il manifest è già nella pagina (radice.py, a ogni pubblicazione) e indice e
+   coordinate sono già chiesti dal <link rel="preload">: niente giro in più prima dei dati. Se la pagina è vecchia (file non più
+   in linea), si torna al manifest fresco come prima. */
+/* v40: indice e coordinate (2,7 MB da leggere) si leggono in un lavoratore: il telefono resta libero mentre arrivano.
+   La pagina scarica (e usa il preload), il lavoratore legge e restituisce le colonne di numeri già pronte (Int32Array).
+   Senza lavoratori, o se qualcosa va storto, si leggono come prima. */
+const LEGGI='function tipa(o,tr){for(const k in o){const v=o[k];if(!Array.isArray(v)||v.length<64)continue;let int=true,ok=true;'+
+  'for(let i=0;i<v.length;i++){const n=v[i];if(typeof n!=="number"){ok=false;break}if(int&&n!==(n|0))int=false}if(!ok)continue;'+
+  'const t=int?Int32Array.from(v):Float64Array.from(v);o[k]=t;tr.push(t.buffer)}}'+
+  'onmessage=function(e){try{const td=new TextDecoder(),tr=[];const r=e.data.map(function(b){const o=JSON.parse(td.decode(b));tipa(o.col||o,tr);return o});'+
+  'postMessage({r:r},tr)}catch(x){postMessage({err:String(x)})}}';
+function jsonLav(us){
+  if(!window.Worker||!window.TextDecoder||!window.Blob)return Promise.all(us.map(json));
+  return Promise.all(us.map(function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u+" "+r.status);return r.arrayBuffer()})})).then(function(bufs){
+    return new Promise(function(ok){let w=null;const prima=function(){if(w)try{w.terminate()}catch(e){}ok(Promise.all(us.map(json)))};
+      try{w=new Worker(URL.createObjectURL(new Blob([LEGGI],{type:"text/javascript"})))}catch(e){return prima()}
+      w.onmessage=function(e){if(e.data.err)return prima();try{w.terminate()}catch(x){}ok(e.data.r)};
+      w.onerror=function(ev){if(ev&&ev.preventDefault)ev.preventDefault();prima()};
+      try{w.postMessage(bufs,bufs)}catch(e){prima()}})})}
+function manifesto(){const m=window.__MAN;const fresco=function(){return fetch("../manifest.json",{cache:"no-store"}).then(function(r){return r.json()})};
+  if(!m||!m.idx||!m.aux)return fresco().then(function(man){return [man,jsonLav(["../"+man.idx,"../"+man.aux])]});
+  const p=jsonLav(["../"+m.idx,"../"+m.aux]);
+  return p.then(function(){return [m,p]},function(){return fresco().then(function(man){return [man,jsonLav(["../"+man.idx,"../"+man.aux])]})})}
 function carica(){
-  return fetch("../manifest.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(man){
+  return manifesto().then(function(mp){const man=mp[0];
     IDXF=man.idx;FILES=man.files||{};
     const dopo=function(){
       (man.nomi?json("../"+man.nomi):Promise.resolve(null)).then(function(nomi){if(!nomi)return;const vuoti=ULT.slice(0,stato.mostra).some(function(x){return x.n===""});
@@ -1018,8 +1039,9 @@ function carica(){
         if(vuoti&&document.getElementById("schermo").hidden&&stato.vista==="elenco"&&!stato.ag)tutto()}).catch(function(){});
       json("../"+man.extra).then(function(e){EX=e}).catch(function(){});
       if(SCHF)json("../"+SCHF).then(function(e){SCH=e;if(stato.vista==="luoghi"||stato.ag)tutto()}).catch(function(){});
-      json("../pagine.json").then(function(e){(e.pagine||[]).forEach(function(p){PAG[p]=1})}).catch(function(){});};
-    return Promise.all([json("../"+man.idx),json("../"+man.aux)]).then(function(r){r.push(dopo);return r});
+      json("../pagine.json").then(function(e){(e.pagine||[]).forEach(function(p){PAG[p]=1})}).catch(function(){});
+      setTimeout(function(){(window.requestIdleCallback||setTimeout)(function(){caricaMappa().catch(function(){})})},4000);};
+    return mp[1].then(function(r){r=r.slice();r.push(dopo);return r});
   }).then(function(r){
     D=r[0];const z=D.dz,C=D.col,a=r[1];
     const LL=new Array(C.n.length);let la=0,lo=0;
@@ -1032,7 +1054,7 @@ function carica(){
       for(const c of g2){const f=FAMIGLIA(c);if(!FAM_IC[f])FAM_IC[f]=TK(c)[0]}
       la+=a.la[i];lo+=a.lo[i];x.la=la/1e4;x.lo=lo/1e4;
       LL[i]=x;}
-    L=LL;RN=new Int32Array(L.length);a.ordN.forEach(function(i,k){RN[i]=k});
+    L=LL;RN=new Int32Array(L.length);a.ordN.forEach(function(i,k){RN[i]=k});ORDN=a.ordN;
     ppPrepara(true);
     setTimeout(r[2],50);
   });
@@ -1054,10 +1076,16 @@ function caricaProv(p){if(DET[p])return Promise.resolve(DET[p]);if(INC[p])return
   return INC[p]=json("../"+FILES[p]).then(function(v){DET[p]=v;return v}).catch(function(e){delete INC[p];throw e})}
 function det(x){const k=x.p+"|"+x.k;if(k in DETX)return DETX[k];const v=DET[x.p];return v&&v[x.k]||null}
 /* ---------- l'ordine della guida: prima i citati per il tema scelto, poi gli altri ---------- */
-let ORDC={},ORDF="";
+let ORDC={},ORDF="",ORDN=null;
 function ordinatiSez(s){const f=JSON.stringify([RCC.S.W,PZC.S.W]);if(f!==ORDF){ORDC={};ORDF=f}if(ORDC[s])return ORDC[s];
   const B=L.filter(VISTE[s]),c=[],u=[];for(const x of B)(x.s>0?c:u).push(x);   /* (i nomi non citati arrivano dopo: l'ordine non li usa) */
-  c.sort(ORDS.punteggio[1]);u.sort(function(a,b){return ((a.nf>0||a.h)?0:1)-((b.nf>0||b.h)?0:1)||RN[a.i]-RN[b.i]});
+  c.sort(ORDS.punteggio[1]);
+  /* v40: i non citati in ordine (prima chi ha fonti o storia, poi gli altri, ciascuno nell'ordine della guida) senza ordinare
+     46.000 locali: si percorre una volta l'ordine della guida (ORDN, lo stesso di RN). Stesso risultato del sort di prima. */
+  if(ORDN&&ORDN.length===L.length){const dentro=new Uint8Array(L.length),u0=[],u1=[];for(const x of u)dentro[x.i]=1;
+    for(let k=0;k<ORDN.length;k++){const x=L[ORDN[k]];if(dentro[x.i])((x.nf>0||x.h)?u0:u1).push(x)}
+    return ORDC[s]=c.concat(u0,u1)}
+  u.sort(function(a,b){return ((a.nf>0||a.h)?0:1)-((b.nf>0||b.h)?0:1)||RN[a.i]-RN[b.i]});
   return ORDC[s]=c.concat(u)}
 function usaSez(){ppUsa(stato.sez)}
 /* gli ultimi pesi regolati a mano, per scheda: «♥ La mia guida» ci torna */
@@ -1863,8 +1891,15 @@ function perMappa(){const l=fuoco?[fuoco]:ULT,n={"":l.length,s:0,h:0};l.forEach(
   return {l:l.filter(function(x){return x.la!=null&&(!stato.mt||(stato.mt==="s"?x.s>0:(x.h||x.nst)))}),n:n}}
 const IC_GRANDE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
  IC_PICCOLA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+/* v40: Leaflet (circa 150 KB) non più nell'apertura: si carica quando si apre la mappa, o con calma dopo il primo disegno */
+let LEAF=null;
+function caricaMappa(){if(window.L&&window.L.map)return Promise.resolve();if(LEAF)return LEAF;
+  const s=function(u){return new Promise(function(ok,no){const e=document.createElement("script");e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)})};
+  return LEAF=s("../lib/mappa/leaflet.js").then(function(){return s("../lib/mappa/leaflet.markercluster.js")}).catch(function(e){LEAF=null;throw e})}
 function vistaMappa(){
   const V=document.getElementById("vista");
+  if(!(window.L&&window.L.map)){V.innerHTML='<div class="pagina"><p>Carico la mappa…</p></div>';
+    caricaMappa().then(function(){if(stato.vista==="mappa")vistaMappa()},function(){if(stato.vista==="mappa")V.innerHTML='<div class="pagina"><p>La mappa non si è caricata.</p></div>'});return}
   if(carta_&&document.getElementById("carta")&&!fuoco)return disegnaPunti(false);
   if(carta_){try{carta_.remove()}catch(e){}carta_=null}
   stato.mt="";
@@ -1962,7 +1997,7 @@ if(/(^|\.)achdinners\.com$/.test(location.hostname)){try{const s=document.create
 contaSalvati();
 carica().then(function(){daIndirizzo();usaSez();tutto();altezzaTestata();document.getElementById("carica").remove()}).catch(function(e){document.getElementById("caricaT").textContent="Non riesco a caricare la guida: "+e.message});
 /* per le prove (scripts/prova_scorri*.py) */
-window.P={apriPagina:apriPagina,gruppiLv:gruppiLv,valori:valori,L:function(){return L},stato:stato,gruppi:gruppi,ordinatiSez:ordinatiSez,usaSez:usaSez,scegliTema:scegliTema,tutto:tutto,mg:mg,get ULT(){return ULT},get PP_PROF(){return PP_PROF},get carta(){return carta_}};
+window.P={apriPagina:apriPagina,gruppiLv:gruppiLv,valori:valori,L:function(){return L},stato:stato,gruppi:gruppi,ordinatiSez:ordinatiSez,usaSez:usaSez,scegliTema:scegliTema,tutto:tutto,mg:mg,get ULT(){return ULT},get PP_PROF(){return PP_PROF},get carta(){return carta_},RN:function(){return RN},colonne:function(){return D&&D.col&&D.col.s?D.col.s.constructor.name:""}};
 })();
 </script>
 </body>
