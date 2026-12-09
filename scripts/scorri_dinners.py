@@ -100,6 +100,44 @@ def inl(testo):
     return {k: dati[k] for k in tieni if k in dati}
 
 
+def inglese(out, g):
+    """9/12/2026 (Stefano: «deve esserci il tasto in inglese» nella guida): il motore inglese e le note tradotte sono quelli della
+    guida pubblicata (en.<impronta>.js, en.note.<impronta>.json, scritti ogni notte da en_build.py); il dizionario di questa
+    pagina sta in scripts/scorri_en.json (tradotto a mano) e si pubblica come en.guida.<impronta>.json accanto al motore;
+    il programma della lingua è lingua.js (lo stesso di tutte le pagine del sito), copiato dentro la pagina.
+    Prova: scripts/prova_scorri_inglese.py."""
+    js = re.search(r's\.src="(en\.[0-9a-f]{10}\.js)"', g)
+    nota = re.search(r'"note":"(en\.note\.[0-9a-f]{10}\.json)"', g)
+    if not js or not nota:
+        sys.exit("Nella guida non trovo il motore inglese (en.<impronta>.js) o le note tradotte.")
+    for f in (js.group(1), nota.group(1)):
+        if not os.path.exists(os.path.join(RADICE, f)):
+            sys.exit(f"Manca {f} accanto alla guida.")
+    diz = json.load(open(os.path.join(RADICE, "scripts", "scorri_en.json"), encoding="utf-8"))
+    for a, b in diz.get("PAT", []):
+        re.compile(a)
+    d = {}
+    # le descrizioni dei temi hanno già la loro versione inglese nella guida (PP_DESC: [italiano, inglese])
+    a = out.find("const PP_DESC={")
+    if a >= 0:
+        for it, en in re.findall(r'\["((?:[^"\\]|\\.)*)","((?:[^"\\]|\\.)*)"\]', out[a:out.find("};", a)]):
+            d[json.loads('"' + it + '"')] = json.loads('"' + en + '"')
+    d.update(diz.get("D", {}))
+    piu = json.dumps({"D": d, "PAT": diz.get("PAT", [])}, ensure_ascii=False, separators=(",", ":"))
+    # un file a parte, accanto al motore: chi legge in italiano non lo scarica
+    import glob, hashlib
+    nome = "en.guida." + hashlib.sha256(piu.encode()).hexdigest()[:10] + ".json"
+    for f in glob.glob(os.path.join(RADICE, "en.guida.*.json")):
+        if os.path.basename(f) != nome: os.remove(f)
+    open(os.path.join(RADICE, nome), "w", encoding="utf-8").write(piu)
+    lingua = open(os.path.join(RADICE, "lingua.js"), encoding="utf-8").read().replace("</", "<\\/")
+    for seg, val in (("@@EN_JS@@", js.group(1)), ("@@EN_NOTE@@", nota.group(1)), ("@@EN_PIU@@", nome), ("/*@@LINGUA@@*/", lingua)):
+        if seg not in out:
+            sys.exit(f"Nel modello manca {seg}.")
+        out = out.replace(seg, val)
+    return out
+
+
 def main():
     g = open(GUIDA, encoding="utf-8").read()
     pezzi = [
@@ -129,6 +167,7 @@ def main():
     if "/*@@GUIDA@@*/" not in m:
         sys.exit("Nel modello manca il segnaposto /*@@GUIDA@@*/.")
     out = m.replace("/*@@GUIDA@@*/", "\n".join(blocchi))
+    out = inglese(out, g)
     out = tema(out)
     os.makedirs(os.path.dirname(USCITA), exist_ok=True)
     open(USCITA, "w", encoding="utf-8").write(out)
