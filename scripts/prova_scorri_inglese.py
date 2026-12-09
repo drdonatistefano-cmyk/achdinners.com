@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
 """La guida in inglese (Stefano 9/12/2026: «deve esserci il tasto in inglese … dappertutto»).
 
-Apre la guida (scorri/index.html) su telefono e PC con ?lang=en, passa da ogni vista (elenco, ogni sezione e tema, filtri,
+Apre la guida su telefono e PC con ?lang=en, sulla copia come la pubblica .github/workflows/pubblica.yml (scripts/radice.py:
+la guida alla radice, con i nomi dei file inglesi di oggi, che cambiano quando la guida si ricostruisce di notte), passa da ogni vista (elenco, ogni sezione e tema, filtri,
 menu del Dove, pesi e filosofie delle guide, 25 schede di locali, Luoghi a ogni livello, un comune, mappa, cerca, la mia
 guida, lo scorrimento) e raccoglie TUTTE le scritte della pagina (testi e aria-label/title/placeholder). Una scritta che è
 ancora italiana è un difetto: si aggiunge la traduzione in scripts/scorri_en.json e si rilancia scripts/scorri_dinners.py.
 Non sono difetti i nomi propri: locali, comuni, province, regioni, zone e i nomi delle guide e delle testate.
 Prova anche il pulsante: IT → EN traduce senza ricaricare, EN → IT torna all'italiano, e la scelta resta.
-Uso: python3 scripts/prova_scorri_inglese.py [--elenco FILE] [--tutte FILE]   (avvia da sé il server su :8797)
+Uso: python3 scripts/prova_scorri_inglese.py [--elenco FILE] [--tutte FILE]   (prepara da sé la copia e il server su :8797)
 """
 import json, os, re, subprocess, sys, time, urllib.request
 from playwright.sync_api import sync_playwright
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORTA = 8797
-U = f"http://localhost:{PORTA}/scorri/index.html"
+U = f"http://localhost:{PORTA}/"
 difetti, viste = [], {}
 
 # parole che in un testo inglese non ci devono essere (prese da sole, come parole intere)
@@ -38,11 +39,15 @@ NOMI = r"""()=>{const s=new Set();try{for(const x of P.L()){for(const k of ['n',
 
 
 def su():
-    try:
-        urllib.request.urlopen(f"http://localhost:{PORTA}/", timeout=3); return None
-    except Exception:
-        return subprocess.Popen([sys.executable, "-m", "http.server", str(PORTA)], cwd=RADICE,
-                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    """La copia come si pubblica (radice.py) in una cartella temporanea, servita su PORTA."""
+    import shutil, tempfile
+    sys.path.insert(0, os.path.join(RADICE, "scripts")); import radice
+    t = tempfile.mkdtemp(); site = os.path.join(t, "_site")
+    shutil.copytree(RADICE, site, ignore=shutil.ignore_patterns(".git", ".github", "README.md", "_site"))
+    radice.scambia(site)
+    srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORTA)], cwd=site, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    srv.cartella = t
+    return srv
 
 
 NOMEPREP = {"e", "il", "lo", "la", "del", "della", "dello", "dei", "delle", "degli", "nel", "nella", "sul", "sulla", "per", "con",
@@ -173,7 +178,8 @@ def main():
                 riga = [f.lineno for f in tb if f.filename.endswith("inglese.py")][-1]
                 difetti.append(f"{nome}: il giro si è fermato alla riga {riga}: {str(e).splitlines()[0]}")
         b.close()
-    if srv: srv.terminate()
+    if srv:
+        srv.terminate(); import shutil; shutil.rmtree(srv.cartella, ignore_errors=True)
     diz = json.load(open(os.path.join(RADICE, "scripts", "scorri_en.json"), encoding="utf-8"))
     propri |= set(diz.get("RESTANO", []))   # nomi propri e testate scritti a mano: restano in italiano
     rimaste = sorted(t for t in viste if italiana(t, propri))
