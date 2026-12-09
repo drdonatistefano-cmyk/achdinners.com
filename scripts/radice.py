@@ -11,8 +11,9 @@ che si pubblica (.github/workflows/pubblica.yml, cartella _site) e scambia le pa
   - _site/classica/index.html ← la guida di prima, archiviata (noindex), uguale a com'era: <base href="/"> perché i suoi
                                  file restano alla radice; i suoi link «#…» restano dentro /classica/;
   - _site/scorri/index.html   ← rimanda alla pagina principale (stesso ?… e #…).
-Vanno alla guida classica: chi vuole l'inglese (?lang=en o scelta salvata) e i vecchi indirizzi #metodo, #guide, #fonti,
-#mappa, #mia=…; «#cerca=Nome», «#pizzerie» e «#ristoranti» li apre Scorri.
+Vanno alla guida classica solo i vecchi indirizzi #metodo, #guide, #fonti, #mappa, #mia=…; «#cerca=Nome», «#pizzerie» e
+«#ristoranti» li apre Scorri. L'inglese resta nella guida nuova (Stefano 9/12/2026: «deve esserci il tasto in inglese»):
+?lang=en, la scelta salvata e i browser senza l'italiano la aprono già tradotta.
 
 Uso: python3 scripts/radice.py _site          Prova: python3 scripts/prova_radice.py
 Per tornare indietro basta togliere il passo che lo chiama in .github/workflows/pubblica.yml.
@@ -23,12 +24,10 @@ import sys
 
 SEGNO = "<!--ACH-RADICE-SCORRI-->"
 
-# Prima di tutto il resto: inglese e vecchi indirizzi della guida → guida classica (stesso ?… e #…).
-SMISTA = """<script>/* radice.py: chi vuole l'inglese e i vecchi #metodo, #guide… vanno alla guida classica (tradotta) */
-(function(){try{var L=null;try{L=localStorage.getItem("lang")}catch(e){}
-var q=location.search.match(/[?&]lang=(it|en)\\b/);if(q){L=q[1];try{localStorage.setItem("lang",L)}catch(e){}}
-var h=(location.hash||"").slice(1),qui=h===""||/^(cerca=|pizzerie$|ristoranti$|classifica$|ordina$|lista$)/.test(h);
-if(L==="en"||!qui)location.replace("/classica/"+location.search+location.hash)}catch(e){}})();</script>"""
+# Prima di tutto il resto: vecchi indirizzi della guida → guida classica (stesso ?… e #…).
+SMISTA = """<script>/* radice.py: i vecchi #metodo, #guide… vanno alla guida classica; l'inglese resta qui (9/12/2026) */
+(function(){try{var h=(location.hash||"").slice(1),qui=h===""||/^(cerca=|pizzerie$|ristoranti$|classifica$|ordina$|lista$)/.test(h);
+if(!qui)location.replace("/classica/"+location.search+location.hash)}catch(e){}})();</script>"""
 
 # Nella guida classica: la sua <base href="/"> farebbe uscire i link «#…» verso la pagina principale.
 RESTA_QUI = """<script>/* radice.py: con <base href="/"> i link e gli indirizzi «#…» restano in /classica/ */
@@ -109,6 +108,13 @@ def scambia(site):
             pre = f'<link rel="preload" href="./{man["idx"]}" as="fetch" crossorigin>'   # v41: solo l'indice, aux dopo il primo disegno
             dati = _json.dumps(man, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
             n = n.replace(SEGNO + "\n", SEGNO + "\n" + pre + "\n<script>window.__MAN=" + dati + "</script>\n", 1)
+    # inglese (9/12/2026): il motore e le note tradotte cambiano nome quando la guida si ricostruisce di notte; la pagina
+    # principale prende sempre quelli della guida di questa pubblicazione (così non punta mai a un file tolto)
+    js = re.search(r's\.src="(en\.[0-9a-f]{10}\.js)"', guida)
+    nota = re.search(r'"note":"(en\.note\.[0-9a-f]{10}\.json)"', guida)
+    if js and nota:
+        n = re.sub(r'"\./en\.[0-9a-f]{10}\.js"', '"./' + js.group(1) + '"', n)
+        n = re.sub(r'"\./en\.note\.[0-9a-f]{10}\.json"', '"./' + nota.group(1) + '"', n)
     radice.write_text(n, encoding="utf-8")
 
     # 3. /scorri/ rimanda alla pagina principale

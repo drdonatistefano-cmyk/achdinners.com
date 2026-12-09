@@ -3,7 +3,7 @@
 Costruisce in una cartella temporanea la copia come la fa .github/workflows/pubblica.yml, la serve in locale e controlla:
 radice = Scorri indicizzabile con titolo, descrizione e canonico della guida, contatore delle visite; Scorri alla radice
 carica i locali e i contorni senza errori; /classica/ = la guida di prima (noindex) che carica i suoi locali;
-#metodo e ?lang=en vanno alla classica; #cerca=Nome e ?ref=P2#cerca=Bologna restano sullo Scorri e cercano;
+#metodo va alla classica; ?lang=en resta nella guida nuova, tradotta; #cerca=Nome e ?ref=P2#cerca=Bologna restano sullo Scorri e cercano;
 /scorri/ rimanda alla radice; un secondo passaggio si ferma; il repository non cambia."""
 import http.server, os, shutil, socketserver, subprocess, sys, tempfile, threading
 from playwright.sync_api import sync_playwright
@@ -24,6 +24,10 @@ prova("radice: contatore delle visite", "achdinners.goatcounter.com" in n)
 prova("radice: nessun indirizzo «../»", '"../' not in n and "(../" not in n)
 prova("classica: noindex e base /", 'name="robots" content="noindex"' in cl and '<base href="/">' in cl)
 prova("classica: è la guida di prima", "function waDin(" in cl)
+import re as _re
+_js = _re.search(r'"\./(en\.[0-9a-f]{10}\.js)"', n); _no = _re.search(r'"\./(en\.note\.[0-9a-f]{10}\.json)"', n); _gu = _re.search(r'"\./(en\.guida\.[0-9a-f]{10}\.json)"', n)
+prova("radice: inglese con i file della guida di questa pubblicazione", bool(_js and _no and _gu) and _js.group(1) in cl and _no.group(1) in cl
+      and all(os.path.exists(os.path.join(site, x.group(1))) for x in (_js, _no, _gu)))
 prova("/scorri/ rimanda alla radice", "location.replace" in open(os.path.join(site, "scorri", "index.html")).read())
 try: radice.scambia(site); prova("secondo passaggio fermato", False)
 except SystemExit: prova("secondo passaggio fermato", True)
@@ -53,7 +57,9 @@ with sync_playwright() as p:
     if err: print("   ", err[:5])
     pg.close()
     pg, _ = apri(U + "#metodo", 2500); prova("#metodo va alla classica", "/classica/" in pg.url and pg.url.endswith("#metodo")); pg.close()
-    pg, _ = apri(U + "?lang=en", 2500); prova("?lang=en va alla classica", "/classica/" in pg.url); pg.close()
+    pg, _ = apri(U + "?lang=en", 6000)
+    prova("?lang=en resta nella guida nuova ed è in inglese", "/classica/" not in pg.url and pg.evaluate("document.documentElement.lang") == "en"
+          and "List" in pg.inner_text("nav.basso") and pg.inner_text("#langbtn .lc").strip() == "IT"); pg.close()
     pg, _ = apri(U + "#cerca=Osteria", 6000)
     prova("#cerca=Osteria resta sullo Scorri e cerca", "/classica/" not in pg.url and pg.locator("#q").count() and pg.input_value("#q") == "Osteria"); pg.close()
     pg, _ = apri(U + "?ref=P2#cerca=Bologna", 6000)

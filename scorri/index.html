@@ -2,10 +2,52 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<script id="en-boot">/* 9/12/2026, Stefano (chat Dinners): «deve esserci il tasto in inglese … dappertutto». La lingua della guida: scelta salvata,
+   oppure ?lang=, altrimenti la lingua del browser (senza l'italiano tra le lingue del browser la guida si apre in inglese, come
+   la guida di prima dal 14/11); motori di ricerca in italiano. L'inglese usa il motore della guida (en.<impronta>.js, copiato da
+   scorri_dinners.py) più il dizionario di questa pagina (scripts/scorri_en.json, tradotto a mano). Il pulsante IT/EN è nella
+   testata: verso l'inglese traduce subito senza ricaricare, verso l'italiano ricarica la pagina. */
+(function(){var L=null,d=document.documentElement;try{L=localStorage.getItem("lang")}catch(e){}
+var q=location.search.match(/[?&]lang=(it|en)\b/);if(q){L=q[1];try{localStorage.setItem("lang",L)}catch(e){}}
+if(L!=="it"&&L!=="en"&&(navigator.webdriver||/bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent||"")))L="it";
+if(L!=="it"&&L!=="en"){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"it"];L="en";for(var i=0;i<ls.length;i++)if(/^it\b/i.test(ls[i]||"")){L="it";break}}
+window.ACH_LANG=L;
+function carica(){d.lang="en";if(window.ACH_EN)return;d.classList.add("en-wait");setTimeout(function(){d.classList.remove("en-wait")},1200);
+  window.ACH_EN_MAN={"note":"../en.note.6feb4b1643.json"};var diz=fetch("../en.guida.a773de8dc4.json").then(function(r){return r.ok?r.json():null}).catch(function(){return null});
+  var s=document.createElement("script");s.src="../en.c0b48b8371.js";s.async=true;
+  s.onload=function(){var E=window.ACH_EN;if(!E){d.classList.remove("en-wait");return}
+    diz.then(function(J){enPagina(E,J);E.giro(document.body);if(document.title)document.title=E.tr(document.title);d.classList.remove("en-wait")})};
+  s.onerror=function(){d.classList.remove("en-wait")};document.head.appendChild(s)}
+window.achLingua=function(){var n=window.ACH_LANG==="en"?"it":"en";try{localStorage.setItem("lang",n)}catch(e){}
+  var u=location.href.replace(/([?&])lang=(it|en)&?/,"$1").replace(/[?&](#|$)/,"$1");
+  if(n==="it"){if(u!==location.href)location.replace(u);else location.reload();return}
+  if(u!==location.href)history.replaceState(history.state,"",u);window.ACH_LANG="en";bottone();carica()};
+function bottone(){var b=document.getElementById("langbtn");if(!b)return;var en=window.ACH_LANG==="en";
+  b.querySelector(".lc").textContent=en?"IT":"EN";b.querySelector(".lt").textContent=en?"Italiano":"English";
+  b.setAttribute("aria-label",en?"Versione italiana":"English version");b.title=en?"Versione italiana":"English version"}
+window.achLinguaBottone=bottone;document.addEventListener("DOMContentLoaded",bottone);
+/* il dizionario di questa pagina (scripts/scorri_en.json, scritto da scorri_dinners.py in en.guida.<impronta>.json, scaricato solo in inglese): frasi esatte in E.D; frasi con numeri e nomi da PAT, lette dal motore
+   come se fossero nel dizionario (un oggetto «prototipo» di D: il motore cerca D[frase] e, se manca, chiede qui).
+   Nella traduzione «$1» rimette la parte com'è (nomi), «§1» la traduce, «#1» è un numero scritto all'inglese (16.953 → 16,953);
+   una traduzione che comincia con «=>» è una piccola funzione (m = le parti, T = traduci, N = numero). Un testo di più frasi
+   si traduce frase per frase. */
+function enPagina(E,J){if(!J||E.__piu)return;E.__piu=1;
+  var D=J.D||{};for(var k in D)E.D[k]=D[k];
+  var N=function(v){return String(v==null?"":v).replace(/(\d)\.(?=\d{3}\b)/g,"$1,")},T=function(v){return v?E.tr(v):""};
+  var P=(J.PAT||[]).map(function(x){var f=x[1];if(f.slice(0,2)==="=>"){try{f=new Function("m","T","N","return "+f.slice(2))}catch(e){f=""}}return[new RegExp(x[0]),f]});
+  function cerca(c){var fr=c.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý«])/);
+    if(fr.length>1){var t=fr.map(T);for(var j=0;j<fr.length;j++)if(t[j]!==fr[j])return t.join(" ");return undefined}
+    for(var i=0;i<P.length;i++){var m=c.match(P[i][0]);if(m){var f=P[i][1];
+      return typeof f==="function"?f(m,T,N):f.replace(/([$§#])(\d)/g,function(_,w,n){var v=m[+n]||"";return w==="§"?T(v):w==="#"?N(v):v})}}
+    return undefined}
+  var sopra=Object.getPrototypeOf(E.D);
+  try{Object.setPrototypeOf(E.D,new Proxy(sopra||{},{get:function(t,c){if(typeof c!=="string"||c in Object.prototype||c.length<2)return t[c];return cerca(c)}}))}catch(e){}}
+if(L==="en")carica();
+})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f1f1f1">
-<title>Ach's Dinners · Scorri (prototipo)</title>
+<title>Ach's Dinners</title>
 <link rel="stylesheet" href="../lib/mappa/leaflet.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="../lib/mappa/MarkerCluster.css">
 <!-- 3/12/2026. Stefano (chat Dinners, 00:18): «Vedi le regole per fare il nuovo prototipo su events e procedi al prototipo».
@@ -41,6 +83,12 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--bg);borde
 .tondo svg{width:30px;height:30px;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.15));transition:transform .15s}.tondo:hover svg{transform:scale(1.08)}
 @media (max-width:379px){.tondo span{display:none}.tondo svg{width:28px;height:28px}.marchio span{font-size:17px}}
 @media (min-width:700px){.guide{gap:12px}.tondo{font-size:11px}.tondo svg{width:36px;height:36px}}
+html.en-wait body{opacity:0}
+.tondo.lingua{background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+.tondo.lingua .lc{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--terra-ink);border:1.6px solid currentColor;font-size:11.5px;font-weight:800;letter-spacing:.04em;box-shadow:0 1px 2px rgba(0,0,0,.15);transition:transform .15s}
+.tondo.lingua:hover .lc{transform:scale(1.08)}
+@media (max-width:379px){.tondo.lingua .lc{width:28px;height:28px}}
+@media (min-width:700px){.tondo.lingua .lc{width:36px;height:36px;font-size:12.5px}}
 .piede{grid-column:1/-1;margin:26px 4px 0;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5;color:var(--mute)}
 .piede a{color:var(--terra-ink);font-weight:650}.piede .legale{display:block;margin-top:6px}
 .lato-piede{display:none}
@@ -910,7 +958,7 @@ header .tempo .chip .i,header .tempo .chip .isl,#filtri .chip .i{width:23px!impo
   <div class="riga1">
     <a class="marchio" href="../" aria-label="Ach's Dinners, torna alla guida"><svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#8a6d1f"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f6efe3" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#f6efe3"/><g transform="translate(29 29) scale(.42)" stroke="#8a6d1f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M34 22v18c0 6 4 9 9 9s9-3 9-9V22M43 22v56"/><path d="M66 78V22c-7 6-10 16-10 28h10"/></g></svg><span>Ach's <i>Dinners</i></span></a>
     <button class="cittab" id="cittab" aria-label="Scegli dove">Italia ▾</button>
-    <nav class="guide" aria-label="Le altre guide di Ach"><a class="tondo" href="https://achplaces.com/" title="Ach's Places: cosa visitare" aria-label="Ach's Places: cosa visitare"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2f7a5c"/><circle cx="50" cy="50" r="41" fill="none" stroke="#eeedec" stroke-width="4"/><g transform="translate(24 22) scale(.52)" stroke="#eeedec" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86Z"/><circle cx="50" cy="40" r="5" fill="#eeedec"/></g></svg><span>Places</span></a><a class="tondo" href="https://achevents.com/" title="Ach's Events: cosa fare" aria-label="Ach's Events: cosa fare"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#3d5f7d"/><circle cx="50" cy="50" r="44" fill="none" stroke="#eeedec" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#eeedec"/><g transform="translate(29 29) scale(.42)" stroke="#3d5f7d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M18 30h64v12a8 8 0 0 0 0 16v12H18V58a8 8 0 0 0 0-16Z"/><path d="M60 32v6M60 47v6M60 62v6"/></g></svg><span>Events</span></a><a class="tondo" href="https://achdishes.com/" title="Ach's Dishes: cosa cucinare" aria-label="Ach's Dishes: cosa cucinare"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#a4462b"/><circle cx="50" cy="50" r="44" fill="none" stroke="#eeedec" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#eeedec"/><g transform="translate(29 30) scale(.42)" stroke="#a4462b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M30 62 C14 60 10 40 24 34 C24 20 40 14 50 22 C60 14 76 20 76 34 C90 40 86 60 70 62"/><path d="M30 62 V80 H70 V62"/><path d="M30 71 H70"/></g></svg><span>Dishes</span></a></nav>
+    <nav class="guide" aria-label="Le altre guide di Ach"><a class="tondo" href="https://achplaces.com/" title="Ach's Places: cosa visitare" aria-label="Ach's Places: cosa visitare"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2f7a5c"/><circle cx="50" cy="50" r="41" fill="none" stroke="#eeedec" stroke-width="4"/><g transform="translate(24 22) scale(.52)" stroke="#eeedec" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86Z"/><circle cx="50" cy="40" r="5" fill="#eeedec"/></g></svg><span>Places</span></a><a class="tondo" href="https://achevents.com/" title="Ach's Events: cosa fare" aria-label="Ach's Events: cosa fare"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#3d5f7d"/><circle cx="50" cy="50" r="44" fill="none" stroke="#eeedec" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#eeedec"/><g transform="translate(29 29) scale(.42)" stroke="#3d5f7d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M18 30h64v12a8 8 0 0 0 0 16v12H18V58a8 8 0 0 0 0-16Z"/><path d="M60 32v6M60 47v6M60 62v6"/></g></svg><span>Events</span></a><a class="tondo" href="https://achdishes.com/" title="Ach's Dishes: cosa cucinare" aria-label="Ach's Dishes: cosa cucinare"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#a4462b"/><circle cx="50" cy="50" r="44" fill="none" stroke="#eeedec" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#eeedec"/><g transform="translate(29 30) scale(.42)" stroke="#a4462b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M30 62 C14 60 10 40 24 34 C24 20 40 14 50 22 C60 14 76 20 76 34 C90 40 86 60 70 62"/><path d="M30 62 V80 H70 V62"/><path d="M30 71 H70"/></g></svg><span>Dishes</span></a><button class="tondo lingua" id="langbtn" type="button" data-noen onclick="achLingua()" aria-label="English version" title="English version"><span class="lc">EN</span><span class="lt">English</span></button></nav>
   </div>
   <nav class="sezioni" id="sezioni" role="tablist" aria-label="Sezione"></nav>
   <div class="filtri tempo" id="tempo" role="group" aria-label="Come ti piace mangiare"></div>
@@ -1453,7 +1501,7 @@ function vistaLuoghi(){caricaContorni(stato.livL||4);
 h+='<nav class="ltab" role="tablist">'+LIV.map(function(l){const n=l[0]===lv?v.length:null;return '<button role="tab" class="'+(l[0]===lv?"on":"")+'" data-lv="'+l[0]+'"><span>'+l[2]+"</span>"+l[1]+(n!==null?" <small>"+fmt(n)+"</small>":"")+"</button>"}).join("")+"</nav>";
   if(lv===3)h+='<p class="agnota">Le zone tradizionali di Ach\'s Dishes e Ach\'s Places, con i comuni che le formano.</p>';
   if(!v.length)h+='<p class="vuoto chiaro">Nessun luogo con questi filtri.</p>';
-  griglia(V,v,lv,h,'<button class="avvia" id="avvia"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Scorri</button>');
+  griglia(V,v,lv,h,'<button class="avvia" id="avvia"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Sfoglia</button>');
   V.querySelectorAll(".ltab button").forEach(function(b){b.onclick=function(){stato.livL=+b.dataset.lv;stato.mostraL=60;tutto()}});
   document.getElementById("avvia").onclick=function(){vistaScorri(v,0,"aree",cartaArea)};
 }
@@ -1486,7 +1534,7 @@ function cartaArea(o){caricaContorni(o.lv);
     (st.length?'<div class="astat">'+st.map(function(v){return '<button class="ast" data-f="'+v[3]+'">'+ico(v[1])+" <b>"+fmt(v[0])+"</b> "+v[2]+" ›</button>"}).join("")+"</div>":"")+
     (gl?'<div class="riq guideB"><h5>Nelle altre guide</h5><div class="aguide">'+gl+"</div></div>":"")+"</div>"+
     '<div class="azioni">'+
-    '<button class="az prim aScorri"><span class="c"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>Scorri</button>'+
+    '<button class="az prim aScorri"><span class="c"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>Sfoglia</button>'+
     '<button class="az aVedi"><span class="c"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span>Elenco</button>'+
     '<button class="az aEntra"><span class="c ii">›</span>'+(o.lv===1?"Entra":o.lv===4?"Province":"Comuni")+"</button>"+
     '<button class="az aMappa"><span class="c">'+IC.mappa+"</span>Mappa</button>"+
@@ -1504,7 +1552,7 @@ function cartaArea(o){caricaContorni(o.lv);
 function vistaGruppi(){const V=document.getElementById("vista"),v=gruppi(),sez=SEZ.find(function(s){return s.k===stato.sez});
   let h='<div class="testa"><b>'+fmt(v.length)+"</b> "+AG_NOMI[stato.ag]+" · "+fmt(ULT.length)+" "+sez.nome.toLowerCase()+" · "+esc(temaCorto())+"</div>";
   if(stato.ag===3)h+='<p class="agnota">Le zone tradizionali di Ach\'s Dishes e Ach\'s Places, con i comuni che le formano.</p>';
-  griglia(V,v,stato.ag,h,'<button class="avvia" id="avvia"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Scorri</button>');
+  griglia(V,v,stato.ag,h,'<button class="avvia" id="avvia"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Sfoglia</button>');
   document.getElementById("avvia").onclick=function(){vistaScorri(v,0,"aree",cartaArea)}}
 /* «Vedi i locali»: il gruppo diventa UN filtro (una zona resta «Romagna ×», come nella guida dal 27/11) e si torna ai locali */
 function entraArea(o){if(o.lv===1){const k=o.k.split("|");return apriComune(k[0],k[1])}
@@ -1736,7 +1784,7 @@ function vistaElenco(lista,salvatiPag){
   for(let i=0;i<fino;i++){const x=lista[i],g=salvatiPag?"":x.s>0?"Segnalati":"Altri locali in elenco";if(g!==corr){corr=g;h+='<h3 class="giorno">'+g+"</h3>"}h+=voce(x,i)}
   if(lista.length>fino)h+='<button class="altri" id="altri">Mostra altri '+fmt(Math.min(60,lista.length-fino))+" (ne restano "+fmt(lista.length-fino)+")</button>";
   h+=PIEDE+"</div>";
-  V.innerHTML=h+'<button class="avvia" id="avvia"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Scorri</button>';
+  V.innerHTML=h+'<button class="avvia" id="avvia"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Sfoglia</button>';
   const P=V.querySelector(".pagina");
   P.addEventListener("click",function(ev){if(ev.target.id==="altri"){const s=P.scrollTop;stato.mostra+=60;vistaElenco(lista,salvatiPag);V.querySelector(".pagina").scrollTop=s;return}
     const a=ev.target.closest(".voce");if(!a)return;const x=lista[+a.dataset.i];
@@ -1812,7 +1860,7 @@ function sitoDi(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){
 function nomeFonte(t){if(LEG[t[0]]&&t[0]!=="CRIT")return corto(t[0]);let n=String(t[1]||"").replace(/\s*\([^)]*\)/g,"").split(" – ");return n.slice(0,2).join(" – ")}
 function guidaDi(t){if(LEG[t[0]]&&t[0]!=="CRIT"){const f=FAMIGLIA(t[0]);return f==="Altre guide"?"":/^50 Top/.test(f)?"50 Top":f}return t[0]==="CRIT"?"stampa e critica":""}
 function rigaGuida(code,anno,url,sotto,nome){const n=nome||corto(code);
-  return '<li class="gr">'+(anno?'<span class="ga">'+esc(anno)+"</span>":'<span class="ga vuoto">'+ico(TK(code)[2]==="mi"?"stella":"premio")+"</span>")+'<span class="gn"><b>'+esc(n)+"</b>"+(sotto?"<small>"+esc(sotto)+"</small>":"")+"</span>"+
+  return '<li class="gr">'+(anno?'<span class="ga">'+esc(anno)+"</span>":'<span class="ga vuoto">'+ico(TK(code)[2]==="mi"?"stella":"premio")+"</span>")+'<span class="gn"><b'+(nome?' data-noen':'')+'>'+esc(n)+"</b>"+(sotto?"<small>"+esc(sotto)+"</small>":"")+"</span>"+
     (url?'<a class="gv" href="'+esc(url)+'" target="_blank" rel="noopener" aria-label="Apri la fonte">›</a>':"")+"</li>"}
 /* Stefano 3/12 15:39 (foto della scheda della guida): «questa scheda non si può guardare, va completamente rivista». Nel prototipo
    «Pagina» apre una pagina del locale nuova, chiara e ordinata, con tutte le cose della scheda della guida: Mappa, Foto, Menu,
@@ -1874,7 +1922,7 @@ function apriPagina(x,lista){PAGL={x:x,l:lista||[x]};const P=document.getElement
      '<button class="pb pgsalva'+(eSalvato(x)?" on":"")+'"><span>'+L1+'<path d="M12 20s-7-4.4-9.3-8.8C1.2 8 3 4.5 6.4 4.5c2 0 3.3 1.1 4.1 2.2h3c.8-1.1 2.1-2.2 4.1-2.2 3.4 0 5.2 3.5 3.7 6.7C19 15.6 12 20 12 20z"/>'+L2+"</span>Salva</button>"+
      bott("https://wa.me/?text="+encodeURIComponent(x.n+" · "+x.c+" ("+x.p+") — su Ach's Dinners https://achdinners.com/#cerca="+encodeURIComponent(x.n+" "+x.c)),L1+'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/>'+L2,"WhatsApp")+"</div>"+
    '<section class="pgsez"><h2>Guide e articoli<button class="ginfo chiaro" data-ginfo aria-label="Come lavorano le guide" title="Come lavorano le guide">i</button></h2><div id="pgfonti">'+(x.g2.length?x.g2.slice().sort(function(a,b){return ((LEG[b]||[])[1]||0)-((LEG[a]||[])[1]||0)}).map(function(g){return '<div class="pgr"><span class="ga vuoto">'+ico("premio")+'</span><span class="gn"><b>'+esc(corto(g))+"</b></span></div>"}).join(""):'<p class="pgvuoto">'+(x.nf>0||x.h?"Carico le fonti…":"Nessuna guida, testata o blog lo cita ancora: è in elenco perché compare nelle anagrafi aperte.")+"</p>")+"</div></section>"+
-   (function(){const v=vicini(x);return v.length?'<section class="pgsez"><h2>Da vedere qui vicino</h2>'+v.map(function(t){return '<div class="pgr"><span class="pgmin">'+t[1]+'′</span><span class="gn"><b>'+esc(t[0][0])+"</b><small>"+esc(t[0][2]+" · "+t[0][3])+"</small></span></div>"}).join("")+"</section>":""})()+
+   (function(){const v=vicini(x);return v.length?'<section class="pgsez"><h2>Da vedere qui vicino</h2>'+v.map(function(t){return '<div class="pgr"><span class="pgmin">'+t[1]+'′</span><span class="gn"><b data-noen>'+esc(t[0][0])+"</b><small>"+esc(t[0][2]+" · "+t[0][3])+"</small></span></div>"}).join("")+"</section>":""})()+
    (function(){const a=ordinatiSez(x.pz?"piz":"rico").filter(function(y){return y.s>0&&y.c===x.c&&y.p===x.p&&y!==x}).slice(0,5);return a.length?'<section class="pgsez"><h2>Altri segnalati a '+esc(x.c)+"</h2>"+a.map(function(y,j){return '<button class="pgr pgaltro" data-j="'+j+'"><span class="ga vuoto">'+emDi(y)+'</span><span class="gn"><b>'+esc(y.n)+"</b><small>"+esc(citato(y))+'</small></span><span class="gv">›</span></button>'}).join("")+"</section>":""})()+
    "</div>";
   P.scrollTop=0;
@@ -1894,7 +1942,7 @@ function apriPagina(x,lista){PAGL={x:x,l:lista||[x]};const P=document.getElement
     if(/^(https?:|tel:|mailto:)/i.test(mz[3]||""))P.querySelector(".pgpren").href=mz[3];
     const fs=fontiOrd(f),gr={};fs.forEach(function(t){(gr[gruppoFonte(t)]=gr[gruppoFonte(t)]||[]).push(t)});
     if(fs.length)document.getElementById("pgfonti").innerHTML=["Guide","Stampa e critica","Blog"].filter(function(k){return gr[k]}).map(function(k){
-      return '<h3>'+k+" <small>"+gr[k].length+"</small></h3>"+gr[k].map(function(t){return '<a class="pgr" href="'+esc(t[2])+'" target="_blank" rel="noopener">'+(annoDi(t)?'<span class="ga">'+esc(annoDi(t))+'</span>':'<span class="ga vuota">'+ico("forch")+'</span>')+'<span class="gn"><b>'+esc(nomeFonte(t))+"</b><small>"+esc([guidaDi(t),sitoDi(t[2])].filter(Boolean).join(" · "))+'</small></span><span class="gv">›</span></a>'}).join("")}).join("")},function(){})}
+      return '<h3>'+k+" <small>"+gr[k].length+"</small></h3>"+gr[k].map(function(t){return '<a class="pgr" href="'+esc(t[2])+'" target="_blank" rel="noopener">'+(annoDi(t)?'<span class="ga">'+esc(annoDi(t))+'</span>':'<span class="ga vuota">'+ico("forch")+'</span>')+'<span class="gn"><b data-noen>'+esc(nomeFonte(t))+"</b><small>"+esc([guidaDi(t),sitoDi(t[2])].filter(Boolean).join(" · "))+'</small></span><span class="gv">›</span></a>'}).join("")}).join("")},function(){})}
 function chiudiPagina(){const P=document.getElementById("pagloc");P.hidden=true;P.innerHTML="";document.body.classList.remove("conpagina");PAGL=null}
 function vicini(x){if(x.la==null||!EX)return[];return EX.luoghi.map(function(l){return [l,minu(kmd(x.la,x.lo,l[4],l[5]))]}).filter(function(t){return t[1]<=15}).sort(function(a,b){return a[1]-b[1]}).slice(0,6)}
 function corto(g){const n=(LEG[g]&&LEG[g][0])||g;return n.replace(/^Gambero Rosso /,"").replace(/^Guide de L'Espresso – /,"Espresso ").replace(/^Slow Food Osterie d'Italia – /,"Slow Food ").replace(/ Restaurant Guide Italia$/,"").replace(/^Touring Club – /,"Touring ").replace(/^il Golosario Ristoranti 2027 – /,"Golosario ")}
@@ -2063,13 +2111,13 @@ function vistaComune(){
     '<div class="lcopertina" style="background:'+sfondo("#8a6d1f")+'">'+ARCHI+'<div class="ltipo">Comune · '+esc(D.provn[p]||p)+(zona?" · "+esc(zona):"")+"</div><h2>"+esc(c)+"</h2>"+
       '<div class="ldove">'+ico("pin")+' '+esc(D.regp[p]||"")+"</div>"+
       '<div class="lnum"><span>'+ico("forch")+' <b>'+fmt(rist.length)+"</b> ristoranti</span><span>"+ico("pizza")+" <b>"+fmt(piz.length)+"</b> pizzerie</span><span>"+ico("premio")+" <b>"+fmt(nseg)+"</b> segnalati</span>"+(nsto?"<span>"+ico("colonna")+" <b>"+fmt(nsto)+"</b> storici</span>":"")+"</div>"+
-      '<div class="lazioni"><button id="lscorri" class="lpr">▶ Scorri il comune</button><button id="lmappa">'+ico("map")+' Mappa</button>'+(cp?'<a href="'+esc(cp)+'" target="_blank" rel="noopener">i Pagina del comune</a>':"")+'<button id="linvia">↗ Invia</button></div>';
+      '<div class="lazioni"><button id="lscorri" class="lpr">▶ Sfoglia il comune</button><button id="lmappa">'+ico("map")+' Mappa</button>'+(cp?'<a href="'+esc(cp)+'" target="_blank" rel="noopener">i Pagina del comune</a>':"")+'<button id="linvia">↗ Invia</button></div>';
   /* tondini delle altre guide per questo comune (scheda.json della guida: luoghi, ricette, prodotti, eventi) */
   const gl=[];if(ln.p&&num[0])gl.push(["p",num[0]]);if(ln.r&&num[1])gl.push(["r",num[1]]);if(ln.d&&num[2])gl.push(["d",num[2]]);if(ln.e&&num[3])gl.push(["e",num[3]]);
   if(gl.length)h+='<div class="lguide">'+gl.map(function(g){const t=GUIDE_T[g[0]];const sv=document.querySelector('.tondo[href*="ach'+t[0].toLowerCase()+'"] svg');return '<a href="'+esc(ln[g[0]])+'" target="_blank" rel="noopener">'+(sv?sv.outerHTML:"")+fmt(g[1])+" "+t[1]+" su "+t[0]+"</a>"}).join("")+"</div>";
   h+="</div>";
   const vic=EX?EX.luoghi.filter(function(l){return l[3]===c}).slice(0,8):[];
-  if(vic.length)h+='<div class="vicini"><b>Da vedere qui</b> (Ach\'s Places): '+vic.map(function(l){return l[1]+" "+esc(l[0])}).join(" · ")+"</div>";
+  if(vic.length)h+='<div class="vicini"><b>Da vedere qui</b> (Ach\'s Places): '+vic.map(function(l){return '<span data-noen>'+l[1]+" "+esc(l[0])+"</span>"}).join(" · ")+"</div>";
   let corr="",i=0;h+='<h3 class="ltit">'+(stato.sez==="piz"?"Pizzerie":"Ristoranti")+" · "+esc(temaCorto())+"</h3>";
   numera(sec);numera(prim);
   if(!ordine.length)h+='<p class="vuoto chiaro">Nessun locale in questo comune.</p>';
@@ -2148,7 +2196,7 @@ function disegnaPunti(centra){
     S.querySelectorAll("button").forEach(function(b){b.onclick=function(){stato.mt=b.dataset.mt;disegnaPunti(false)}})}
   strato.clearLayers();
   const m=PM.l.map(function(x){const mk=window.L.circleMarker([x.la,x.lo],{radius:x.s>0?8:5,weight:x.s>0?2:1,color:"#fff",fillColor:colore(x),fillOpacity:.95});
-    mk.bindPopup(function(){return "<b>"+esc(x.n)+"</b><br>"+esc(x.c)+" ("+esc(x.p)+")"+(citato(x)?"<br>Citato da "+esc(citato(x)):"")+'<br><button data-i="'+x.i+'">▶ Scorri</button><button data-com="'+esc(x.p+"|"+x.c)+'">Entra nel comune ›</button>'});return mk});
+    mk.bindPopup(function(){return "<b>"+esc(x.n)+"</b><br>"+esc(x.c)+" ("+esc(x.p)+")"+(citato(x)?"<br>Citato da "+esc(citato(x)):"")+'<br><button data-i="'+x.i+'">▶ Sfoglia</button><button data-com="'+esc(x.p+"|"+x.c)+'">Entra nel comune ›</button>'});return mk});
   if(strato.addLayers)strato.addLayers(m);else m.forEach(function(k){k.addTo(strato)});
   const tutta=ak===JSON.stringify([[],[],[],[],null]);
   if(f)carta_.setView([f.la,f.lo],16);
