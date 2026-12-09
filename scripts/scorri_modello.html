@@ -1049,17 +1049,29 @@ function caricaAux(man){return jsonLav(["../"+man.aux]).then(function(r){const a
   ORDC={};ORDF="";for(const k in SAG)delete SAG[k];
   const nc=ULT.slice(0,stato.mostra).some(function(x){return !(x.s>0)});
   if(document.getElementById("schermo").hidden&&!stato.ag&&(stato.vista==="mappa"||stato.vista==="luoghi"||stato.vic||(stato.vista==="elenco"&&nc)))tutto()})}
+/* 9/12/2026 (Stefano 19:12: «va a scatti, si carica male, velocizza»): dopo la prima schermata i dati che non servono
+   subito (nomi dei locali non segnalati, pagine, luoghi vicini, altre guide per area) arrivano UNO ALLA VOLTA quando il
+   telefono è libero, letti dal lavoratore: prima arrivavano tutti insieme e leggerli bloccava lo scorrimento per quasi un
+   secondo. Se una vista ne ha bisogno prima (Cerca, Luoghi, un comune, i luoghi vicini), lo chiede subito lei: prendi(). */
+let PRENDIBILI={};const PRESI={};
+function prendi(k){if(PRESI[k])return PRESI[k];const f=PRENDIBILI[k];if(!f)return Promise.resolve(null);
+  return PRESI[k]=f().catch(function(e){delete PRESI[k];throw e})}
+function inCoda(ks){let i=0;const libero=window.requestIdleCallback||function(f){return setTimeout(f,300)};
+  const passo=function(){if(i>=ks.length)return;const k=ks[i++];libero(function(){prendi(k).catch(function(){}).then(function(){setTimeout(passo,200)})},{timeout:4000})};
+  setTimeout(passo,800)}
 function carica(){
   return manifesto().then(function(mp){const man=mp[0];
     IDXF=man.idx;FILES=man.files||{};
     const dopo=function(){
       caricaAux(man).catch(function(){setTimeout(function(){caricaAux(man).catch(function(){})},3000)});
-      (man.nomi?json("../"+man.nomi):Promise.resolve(null)).then(function(nomi){if(!nomi)return;const vuoti=ULT.slice(0,stato.mostra).some(function(x){return x.n===""});
-        let j=0;for(const x of L)if(x.n==="")x.n=nomi[j++]||"";NOMIOK=true;
-        if(vuoti&&document.getElementById("schermo").hidden&&stato.vista==="elenco"&&!stato.ag)tutto()}).catch(function(){});
-      json("../"+man.extra).then(function(e){EX=e}).catch(function(){});
-      if(SCHF)json("../"+SCHF).then(function(e){SCH=e;if(stato.vista==="luoghi"||stato.ag)tutto()}).catch(function(){});
-      json("../pagine.json").then(function(e){(e.pagine||[]).forEach(function(p){PAG[p]=1})}).catch(function(){});
+      PRENDIBILI={
+        nomi:function(){return man.nomi?jsonLav(["../"+man.nomi]).then(function(r){const nomi=r[0];if(!nomi)return;const vuoti=ULT.slice(0,stato.mostra).some(function(x){return x.n===""});
+          let j=0;for(const x of L)if(x.n==="")x.n=nomi[j++]||"";NOMIOK=true;
+          if(vuoti&&document.getElementById("schermo").hidden&&(stato.vista==="elenco"||stato.vista==="cerca")&&!stato.ag)tutto()}):Promise.resolve()},
+        pagine:function(){return jsonLav(["../pagine.json"]).then(function(r){((r[0]||{}).pagine||[]).forEach(function(p){PAG[p]=1})})},
+        extra:function(){return jsonLav(["../"+man.extra]).then(function(r){EX=r[0]})},
+        sch:function(){return SCHF?jsonLav(["../"+SCHF]).then(function(r){SCH=r[0];if(stato.vista==="luoghi"||stato.ag||stato.vista==="luogo")tutto()}):Promise.resolve()}};
+      inCoda(["nomi","pagine","extra","sch"]);
       setTimeout(function(){(window.requestIdleCallback||setTimeout)(function(){caricaMappa().catch(function(){})})},4000);};
     return mp[1].then(function(r){r=r.slice();r.push(dopo);return r});
   }).then(function(r){
@@ -1542,13 +1554,18 @@ function vistaElenco(lista,salvatiPag){
   let h='<div class="pagina elenco-pag">';
   if(!salvatiPag)h+='<div class="testa"><b>'+fmt(lista.length)+"</b> "+(lista.length===1?(stato.sez==="piz"?"pizzeria":"ristorante"):sez.nome.toLowerCase())+(lista.length<tot?" su "+fmt(tot):"")+" · "+fmt(nc)+" segnalati · "+esc(temaCorto())+(stato.vic&&(stato.vic.km||stato.vic.min)?" · per distanza":"")+(stato.q?" · «"+esc(stato.q)+"»":"")+"</div>";
   else h+='<div class="testa"><b>'+fmt(lista.length)+"</b> nella tua guida"+(mg().nome?" «"+esc(mg().nome)+"»":"")+"</div>";
+  /* 9/12/2026 (Stefano 19:12: «va a scatti»): arrivati in fondo si AGGIUNGONO le 60 carte nuove; prima si ridisegnava tutto
+     l'elenco (60, poi 120, poi 180 carte…) e lo scorrimento si fermava ogni volta per 0,2-0,3 secondi */
   let corr="";const fino=Math.min(lista.length,stato.mostra);
-  for(let i=0;i<fino;i++){const x=lista[i],g=salvatiPag?"":x.s>0?"Segnalati":"Altri locali in elenco";if(g!==corr){corr=g;h+='<h3 class="giorno">'+g+"</h3>"}h+=voce(x,i)}
-  if(lista.length>fino)h+='<button class="altri" id="altri">Mostra altri '+fmt(Math.min(60,lista.length-fino))+" (ne restano "+fmt(lista.length-fino)+")</button>";
+  const pezzo=function(da,a){let t="";for(let i=da;i<a;i++){const x=lista[i],g=salvatiPag?"":x.s>0?"Segnalati":"Altri locali in elenco";if(g!==corr){corr=g;t+='<h3 class="giorno">'+g+"</h3>"}t+=voce(x,i)}return t};
+  const scrittaAltri=function(f){return "Mostra altri "+fmt(Math.min(60,lista.length-f))+" (ne restano "+fmt(lista.length-f)+")"};
+  h+=pezzo(0,fino);
+  if(lista.length>fino)h+='<button class="altri" id="altri">'+scrittaAltri(fino)+"</button>";
   h+=PIEDE+"</div>";
   V.innerHTML=h+'<button class="avvia" id="avvia"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Sfoglia</button>';
   const P=V.querySelector(".pagina");
-  P.addEventListener("click",function(ev){if(ev.target.id==="altri"){const s=P.scrollTop;stato.mostra+=60;vistaElenco(lista,salvatiPag);V.querySelector(".pagina").scrollTop=s;return}
+  P.addEventListener("click",function(ev){if(ev.target.id==="altri"){const b=ev.target,da=stato.mostra;stato.mostra+=60;const a=Math.min(lista.length,stato.mostra);
+      b.insertAdjacentHTML("beforebegin",pezzo(da,a));if(lista.length>a){b.textContent=scrittaAltri(a);b._v=0}else b.remove();return}
     const a=ev.target.closest(".voce");if(!a)return;const x=lista[+a.dataset.i];
     if(ev.target.closest(".salva")){ev.target.closest(".salva").classList.toggle("salvato",alternaSalvato(x));return}
     if(ev.target.closest(".invia")){condividi(x,ev.target.closest(".invia"));return}
@@ -1706,7 +1723,7 @@ function apriPagina(x,lista){PAGL={x:x,l:lista||[x]};const P=document.getElement
     if(fs.length)document.getElementById("pgfonti").innerHTML=["Guide","Stampa e critica","Blog"].filter(function(k){return gr[k]}).map(function(k){
       return '<h3>'+k+" <small>"+gr[k].length+"</small></h3>"+gr[k].map(function(t){return '<a class="pgr" href="'+esc(t[2])+'" target="_blank" rel="noopener">'+(annoDi(t)?'<span class="ga">'+esc(annoDi(t))+'</span>':'<span class="ga vuota">'+ico("forch")+'</span>')+'<span class="gn"><b data-noen>'+esc(nomeFonte(t))+"</b><small>"+esc([guidaDi(t),sitoDi(t[2])].filter(Boolean).join(" · "))+'</small></span><span class="gv">›</span></a>'}).join("")}).join("")},function(){})}
 function chiudiPagina(){const P=document.getElementById("pagloc");P.hidden=true;P.innerHTML="";document.body.classList.remove("conpagina");PAGL=null}
-function vicini(x){if(x.la==null||!EX)return[];return EX.luoghi.map(function(l){return [l,minu(kmd(x.la,x.lo,l[4],l[5]))]}).filter(function(t){return t[1]<=15}).sort(function(a,b){return a[1]-b[1]}).slice(0,6)}
+function vicini(x){if(!EX)prendi("extra").catch(function(){});if(x.la==null||!EX)return[];return EX.luoghi.map(function(l){return [l,minu(kmd(x.la,x.lo,l[4],l[5]))]}).filter(function(t){return t[1]<=15}).sort(function(a,b){return a[1]-b[1]}).slice(0,6)}
 function corto(g){const n=(LEG[g]&&LEG[g][0])||g;return n.replace(/^Gambero Rosso /,"").replace(/^Guide de L'Espresso – /,"Espresso ").replace(/^Slow Food Osterie d'Italia – /,"Slow Food ").replace(/ Restaurant Guide Italia$/,"").replace(/^Touring Club – /,"Touring ").replace(/^il Golosario Ristoranti 2027 – /,"Golosario ")}
 /* dalla scheda della provincia (stesso file della guida): indirizzo, sito, fascia di prezzo, link del locale, fonti con l'anno */
 function completa(el,x){const d=det(x);if(!d)return;const f=d[0]||[],w=d[1],ind=d[4],mz=d[5];
@@ -1931,7 +1948,7 @@ function vistaMappa(){
   if(!window.L){V.innerHTML='<div class="pagina"><p>La mappa non si è caricata.</p></div>';return}
   carta_=window.L.map("carta",{zoomControl:false,preferCanvas:true}).setView([42.5,12.5],6);
   window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(carta_);
-  strato=window.L.markerClusterGroup?window.L.markerClusterGroup({chunkedLoading:true,showCoverageOnHover:false,maxClusterRadius:50}):window.L.layerGroup();strato.addTo(carta_);
+  strato=window.L.markerClusterGroup?window.L.markerClusterGroup({chunkedLoading:true,chunkInterval:40,chunkDelay:16,showCoverageOnHover:false,maxClusterRadius:50}):window.L.layerGroup();strato.addTo(carta_);
   carta_.on("popupopen",function(e){const el=e.popup.getElement();const b=el.querySelector("button[data-com]");if(b)b.onclick=function(){const k=b.dataset.com.split("|");apriComune(k[0],k[1])};
     const s=el.querySelector("button[data-i]");if(s)s.onclick=function(){const x=L[+s.dataset.i];vistaScorri([x],0)}});
   const mt=document.getElementById("mtorna");if(mt)mt.onclick=function(){const r=RIT;RIT=null;document.body.classList.remove("mappagrande","menuvisti");stato.vista=r.v&&r.v!=="mappa"?r.v:"elenco";tutto();
@@ -1968,6 +1985,8 @@ function disegnaPunti(centra){
     for(;k0<fine;k0++){const mk=fa(PM.l[k0]);m.push(mk);nuovi.push(mk)}
     if(strato.addLayers)strato.addLayers(nuovi);else nuovi.forEach(function(k){k.addTo(strato)});
     if(k0<PM.l.length)setTimeout(blocco,16)})();
+  /* 9/12/2026 (Stefano 19:12: «va a scatti»): i raggruppamenti della mappa lavorano a pezzi di 40 ms (erano 200 ms, il
+     valore di serie di Leaflet.markercluster), e uscendo dalla mappa i blocchi che restano si fermano (vedi tutto()) */
   const tutta=ak===JSON.stringify([[],[],[],[],null]);
   if(f)carta_.setView([f.la,f.lo],16);
   else if((centra||nuovaArea)&&tutta)carta_.setView([42.3,12.6],matchMedia("(min-width:700px)").matches?6:5);
@@ -1988,7 +2007,9 @@ function vistaCerca(){
 /* ---------- tutto insieme ---------- */
 function segnaBasso(){document.querySelectorAll("nav.basso button").forEach(function(b){b.classList.toggle("on",b.dataset.v===stato.vista||(stato.vista==="luogo"&&b.dataset.v==="luoghi"))})}
 function disegnaTesta(){usaSez();ULT=elenco();document.getElementById("cittab").textContent=etichettaArea()+" ▾";disegnaSezioni();disegnaTemi();disegnaDove();disegnaFiltri();segnaBasso()}
-function tutto(){if(stato.vista!=="mappa"){document.body.classList.remove("mappagrande","menuvisti");RIT=null}
+function tutto(){if(stato.vista==="luoghi"||stato.ag||stato.vista==="luogo"){prendi("sch").catch(function(){});prendi("pagine").catch(function(){})}
+  if(stato.vista==="cerca"||stato.q)prendi("nomi").catch(function(){});
+  if(stato.vista!=="mappa"){document.body.classList.remove("mappagrande","menuvisti");RIT=null;if(carta_)GIRO_PUNTI++}
   compatta(false);SC_EL=null;
   disegnaTesta();
   document.body.classList.toggle("inluogo",stato.vista==="luogo");
