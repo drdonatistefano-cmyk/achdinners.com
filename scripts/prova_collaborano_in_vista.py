@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""«Collaborano con noi» in vista all'inizio della guida (Stefano 9/12/2026 17:36: «i sostenitori lavorano con noi, mettiamolo
+un po' più in vista all'inizio»). Sulla copia come si pubblica (radice.py), su telefono e PC: nella fila in testa c'è il bottone
+«Collaborano con noi», subito dopo «Come funziona», visibile nella prima schermata senza scorrere; porta a /collaborano/, che
+risponde; in inglese si legge «Our partners». Uso: python3 scripts/prova_collaborano_in_vista.py"""
+import os, shutil, subprocess, sys, tempfile, time, urllib.request
+from playwright.sync_api import sync_playwright
+RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(RADICE, "scripts")); import radice
+PORTA = 8796
+difetti = []
+t = tempfile.mkdtemp(); site = os.path.join(t, "_site")
+shutil.copytree(RADICE, site, ignore=shutil.ignore_patterns(".git", ".github", "README.md", "_site"))
+radice.scambia(site)
+srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORTA)], cwd=site, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+time.sleep(1)
+U = f"http://localhost:{PORTA}/"
+try:
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        for nome, w, h, tocco in (("telefono", 390, 844, True), ("pc", 1366, 800, False)):
+            for lingua, atteso in (("it", "Collaborano con noi"), ("en", "Our partners")):
+                pg = b.new_page(viewport={"width": w, "height": h}, has_touch=tocco)
+                pg.goto(U + f"?lang={lingua}"); pg.wait_for_selector("#carica", state="detached", timeout=120000); pg.wait_for_timeout(1500)
+                c = pg.locator("#filtri a.collab")
+                if not c.count(): difetti.append(f"{nome} {lingua}: manca il bottone"); pg.close(); continue
+                ordine = pg.evaluate("[...document.querySelectorAll('#filtri > *')].slice(0,3).map(e=>e.classList.contains('collab'))")
+                if True not in ordine: difetti.append(f"{nome} {lingua}: il bottone non è fra i primi tre della fila")
+                box = c.bounding_box()
+                if not box or box["y"] + box["height"] > h or box["x"] + box["width"] > w: difetti.append(f"{nome} {lingua}: il bottone non si vede nella prima schermata ({box})")
+                if atteso not in c.inner_text(): difetti.append(f"{nome} {lingua}: scritta «{c.inner_text()}» invece di «{atteso}»")
+                href = c.get_attribute("href")
+                if href != "./collaborano/": difetti.append(f"{nome} {lingua}: porta a {href}")
+                elif urllib.request.urlopen(U + "collaborano/").status != 200: difetti.append("/collaborano/ non risponde")
+                pg.close()
+        b.close()
+finally:
+    srv.terminate(); shutil.rmtree(t, ignore_errors=True)
+print("\n".join(difetti) if difetti else "prova_collaborano_in_vista: TUTTO OK")
+sys.exit(1 if difetti else 0)
