@@ -146,7 +146,7 @@ def main():
             print(f"confrontati: 2 schede, {len(temi)} temi, {len(prove)} filtri, 5 livelli dell'aggregatore")
             # v39 (Stefano 6/12/2026 23:40 «imposta che se si tocca una guida l'altra si spegne»): una guida alla volta
             s.evaluate("P.stato.f={};P.stato.q='';P.tutto()")
-            gu = s.evaluate("[...document.querySelectorAll('#filtri .chip')].filter(b=>!/info|clas/.test(b.className)&&!/Tutte le guide/.test(b.textContent)).slice(0,2).map(b=>b.title)")
+            gu = s.evaluate("[...document.querySelectorAll('#filtri .chip')].filter(b=>!/info|clas|collab/.test(b.className)&&!/Tutte le guide/.test(b.textContent)).slice(0,2).map(b=>b.title)")
             for t in gu:
                 s.evaluate("(t=>[...document.querySelectorAll('#filtri .chip')].find(b=>b.title===t).click())(" + repr(t) + ")")
                 s.wait_for_timeout(300)

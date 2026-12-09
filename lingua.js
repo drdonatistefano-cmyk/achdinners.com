@@ -62,7 +62,10 @@ function piu(E,J){if(!J||E.__piu)return;E.__piu=1;
       return typeof f==="function"?f(m,T,N):f.replace(/([$§#])(\d)/g,function(_,w,n){var v=m[+n]||"";return w==="§"?T(v):w==="#"?N(v):v})}}
     return undefined}
   var sopra=Object.getPrototypeOf(E.D);
-  try{Object.setPrototypeOf(E.D,new Proxy(sopra||{},{get:function(t,c){if(typeof c!=="string"||c in Object.prototype||c.length<2)return t[c];return cerca(c)}}))}catch(e){}}
+  /* ogni frase si cerca una volta sola (9/12/2026: in inglese l'elenco aggiunge 60 carte alla volta, con nomi che si ripetono) */
+  var MEMO=new Map();
+  try{Object.setPrototypeOf(E.D,new Proxy(sopra||{},{get:function(t,c){if(typeof c!=="string"||c in Object.prototype||c.length<2)return t[c];
+    if(MEMO.has(c))return MEMO.get(c);var r=cerca(c);if(MEMO.size>20000)MEMO.clear();MEMO.set(c,r);return r}}))}catch(e){}}
 
 /* il pulsante: nella guida c'è già (#langbtn, con .lc e .lt); nelle altre pagine si mette accanto alle altre guide, se no in alto a destra */
 function bottone(){var b=document.getElementById("langbtn"),en=window.ACH_LANG==="en";
