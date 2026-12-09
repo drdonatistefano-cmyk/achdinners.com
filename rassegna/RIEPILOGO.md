@@ -1,21 +1,22 @@
 # Rassegna stampa: candidati da valutare
 
-Ultimo giro: 2026-12-05  
-Candidati in attesa di giudizio: **72** (nuovi in questo giro: 12)  
+Ultimo giro: 2026-12-09  
+Candidati in attesa di giudizio: **87** (nuovi in questo giro: 15)  
 Pagine-elenco delle guide nuove o cambiate: **13** (50toppizza, slowfood-chiocciole, identitagolose-guide, identitagolose-italia, lespresso-attualita, 50topitaly, carlino-cosafare, ilnordest-sapori, giornaledibrescia-cucina, arezzo24-winefood, siviaggia-notizie, mentelocale-milano, ladige-cronaca)
 
 | Testata | Candidati |
 |---|---:|
-| Luciano Pignataro Wine Blog | 30 |
-| Scatti di Gusto | 17 |
-| Gambero Rosso | 13 |
+| Luciano Pignataro Wine Blog | 34 |
+| Scatti di Gusto | 21 |
+| Gambero Rosso | 18 |
 | SiciliaFan | 5 |
 | Ristorazione Italiana Magazine | 3 |
+| greenMe | 2 |
 | il Forchettiere | 2 |
-| greenMe | 1 |
+| Dissapore | 1 |
 | Puntarella Rossa | 1 |
 
-Province toccate: RM (10), NA (9), MI (7), PA (3), ME (3), AL (3), SA (3), MO (3), BS (3), FR (2), PV (2), SI (2), AV (2), BO (1), GE (1), CS (1), TV (1), SR (1), RN (1), LC (1)
+Province toccate: NA (11), RM (11), MI (8), AV (4), SA (4), PA (3), ME (3), AL (3), MO (3), BS (3), TO (2), FR (2), PV (2), SI (2), BA (1), VC (1), FG (1), CZ (1), MS (1), RC (1)
 
 Il testo di ogni articolo e' gia' salvato in `rassegna/testi/<file>.txt` (colonna `testo` del CSV) e quello delle pagine-elenco nuove o cambiate in `rassegna/elenchi/<id>.txt`: **non serve aprire nessun sito**, si leggono da file.
 
