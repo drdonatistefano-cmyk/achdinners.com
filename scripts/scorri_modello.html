@@ -2,48 +2,9 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<script id="en-boot">/* 9/12/2026, Stefano (chat Dinners): «deve esserci il tasto in inglese … dappertutto». La lingua della guida: scelta salvata,
-   oppure ?lang=, altrimenti la lingua del browser (senza l'italiano tra le lingue del browser la guida si apre in inglese, come
-   la guida di prima dal 14/11); motori di ricerca in italiano. L'inglese usa il motore della guida (en.<impronta>.js, copiato da
-   scorri_dinners.py) più il dizionario di questa pagina (scripts/scorri_en.json, tradotto a mano). Il pulsante IT/EN è nella
-   testata: verso l'inglese traduce subito senza ricaricare, verso l'italiano ricarica la pagina. */
-(function(){var L=null,d=document.documentElement;try{L=localStorage.getItem("lang")}catch(e){}
-var q=location.search.match(/[?&]lang=(it|en)\b/);if(q){L=q[1];try{localStorage.setItem("lang",L)}catch(e){}}
-if(L!=="it"&&L!=="en"&&(navigator.webdriver||/bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent||"")))L="it";
-if(L!=="it"&&L!=="en"){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"it"];L="en";for(var i=0;i<ls.length;i++)if(/^it\b/i.test(ls[i]||"")){L="it";break}}
-window.ACH_LANG=L;
-function carica(){d.lang="en";if(window.ACH_EN)return;d.classList.add("en-wait");setTimeout(function(){d.classList.remove("en-wait")},1200);
-  window.ACH_EN_MAN={"note":"../@@EN_NOTE@@"};var diz=fetch("../@@EN_PIU@@").then(function(r){return r.ok?r.json():null}).catch(function(){return null});
-  var s=document.createElement("script");s.src="../@@EN_JS@@";s.async=true;
-  s.onload=function(){var E=window.ACH_EN;if(!E){d.classList.remove("en-wait");return}
-    diz.then(function(J){enPagina(E,J);E.giro(document.body);if(document.title)document.title=E.tr(document.title);d.classList.remove("en-wait")})};
-  s.onerror=function(){d.classList.remove("en-wait")};document.head.appendChild(s)}
-window.achLingua=function(){var n=window.ACH_LANG==="en"?"it":"en";try{localStorage.setItem("lang",n)}catch(e){}
-  var u=location.href.replace(/([?&])lang=(it|en)&?/,"$1").replace(/[?&](#|$)/,"$1");
-  if(n==="it"){if(u!==location.href)location.replace(u);else location.reload();return}
-  if(u!==location.href)history.replaceState(history.state,"",u);window.ACH_LANG="en";bottone();carica()};
-function bottone(){var b=document.getElementById("langbtn");if(!b)return;var en=window.ACH_LANG==="en";
-  b.querySelector(".lc").textContent=en?"IT":"EN";b.querySelector(".lt").textContent=en?"Italiano":"English";
-  b.setAttribute("aria-label",en?"Versione italiana":"English version");b.title=en?"Versione italiana":"English version"}
-window.achLinguaBottone=bottone;document.addEventListener("DOMContentLoaded",bottone);
-/* il dizionario di questa pagina (scripts/scorri_en.json, scritto da scorri_dinners.py in en.guida.<impronta>.json, scaricato solo in inglese): frasi esatte in E.D; frasi con numeri e nomi da PAT, lette dal motore
-   come se fossero nel dizionario (un oggetto «prototipo» di D: il motore cerca D[frase] e, se manca, chiede qui).
-   Nella traduzione «$1» rimette la parte com'è (nomi), «§1» la traduce, «#1» è un numero scritto all'inglese (16.953 → 16,953);
-   una traduzione che comincia con «=>» è una piccola funzione (m = le parti, T = traduci, N = numero). Un testo di più frasi
-   si traduce frase per frase. */
-function enPagina(E,J){if(!J||E.__piu)return;E.__piu=1;
-  var D=J.D||{};for(var k in D)E.D[k]=D[k];
-  var N=function(v){return String(v==null?"":v).replace(/(\d)\.(?=\d{3}\b)/g,"$1,")},T=function(v){return v?E.tr(v):""};
-  var P=(J.PAT||[]).map(function(x){var f=x[1];if(f.slice(0,2)==="=>"){try{f=new Function("m","T","N","return "+f.slice(2))}catch(e){f=""}}return[new RegExp(x[0]),f]});
-  function cerca(c){var fr=c.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý«])/);
-    if(fr.length>1){var t=fr.map(T);for(var j=0;j<fr.length;j++)if(t[j]!==fr[j])return t.join(" ");return undefined}
-    for(var i=0;i<P.length;i++){var m=c.match(P[i][0]);if(m){var f=P[i][1];
-      return typeof f==="function"?f(m,T,N):f.replace(/([$§#])(\d)/g,function(_,w,n){var v=m[+n]||"";return w==="§"?T(v):w==="#"?N(v):v})}}
-    return undefined}
-  var sopra=Object.getPrototypeOf(E.D);
-  try{Object.setPrototypeOf(E.D,new Proxy(sopra||{},{get:function(t,c){if(typeof c!=="string"||c in Object.prototype||c.length<2)return t[c];return cerca(c)}}))}catch(e){}}
-if(L==="en")carica();
-})();</script>
+<script>/* 9/12/2026: la lingua della guida è il programma di tutto il sito (lingua.js, copiato qui da scorri_dinners.py) */
+window.ACH_LINGUA_FILE={js:"../@@EN_JS@@",note:"../@@EN_NOTE@@",guida:"../@@EN_PIU@@"};</script>
+<script id="en-boot">/*@@LINGUA@@*/</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f8f3ea">
@@ -2045,15 +2006,27 @@ window.addEventListener("resize",altezzaTestata);
 let ALTO_T=0;new ResizeObserver(function(){clearTimeout(ALTO_T);ALTO_T=setTimeout(altezzaTestata,260)}).observe(document.querySelector("header"));
 /* v32 (Stefano 3/12 21:34: Scorri pagina principale di achdinners.com): i vecchi indirizzi della guida si aprono qui.
    «#cerca=Nome» (Invia, WhatsApp, lettere) apre la ricerca con quel nome; «#pizzerie» e «#ristoranti» la sezione.
-   Gli altri (#metodo, #guide, …) li manda alla guida classica radice.py, prima che la pagina parta. */
-function daIndirizzo(){const h=decodeURIComponent((location.hash||"").slice(1));
+   9/12/2026 (Stefano: «togli la classica dopo aver controllato tutto»): anche gli indirizzi che andavano alla guida classica
+   si aprono qui: «#metodo» → Come funziona la guida; «#guide» e «#fonti» → Come lavorano le guide; «#mappa» → la mappa;
+   «#mia=…» (il link «La mia guida» mandato a un amico) → i suoi locali col cuore si aggiungono alla propria guida. */
+function daIndirizzo(){const h=decodeURIComponent((location.hash||"").slice(1));let dopo=null;
   if(/^cerca=/.test(h)){stato.q=h.slice(6).trim();if(stato.q)stato.vista="cerca"}
   else if(h==="pizzerie"&&SEZ.some(function(z){return z.k==="piz"}))stato.sez="piz";
-  else if(h==="ristoranti")stato.sez="rico"}
+  else if(h==="ristoranti")stato.sez="rico";
+  else if(h==="mappa")stato.vista="mappa";
+  else if(h==="metodo")dopo=apriClassifica;
+  else if(h==="guide"||h==="fonti")dopo=function(){apriGuide()};
+  else if(/^mia=/.test(h)){dopo=function(){miaDaLink(h.slice(4))};try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+  return dopo}
+function miaDaLink(t){let o=null;try{o=JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,"+").replace(/_/g,"/")))))}catch(e){}
+  if(!o||o.v!==1||!Array.isArray(o.f))return;const m=mg();let n=0;
+  o.f.filter(function(k){return typeof k==="string"}).slice(0,200).forEach(function(k){if(m.fav.indexOf(k)<0){m.fav.push(k);n++}});
+  if(!m.nome&&o.n)m.nome=String(o.n).slice(0,40);mgScrivi(m);
+  stato.vista="salvati";tutto();avviso(n?"♥ "+n+(n===1?" locale aggiunto":" locali aggiunti")+" a La mia guida":"♥ La mia guida: nessun locale nuovo")}
 /* il contatore delle visite della guida (GoatCounter «achdinners»), come nella guida: solo sul sito vero */
 if(/(^|\.)achdinners\.com$/.test(location.hostname)){try{const s=document.createElement("script");s.async=true;s.dataset.goatcounter="https://achdinners.goatcounter.com/count";s.src="https://gc.zgo.at/count.js";document.body.appendChild(s)}catch(_){}}
 contaSalvati();
-carica().then(function(){daIndirizzo();usaSez();tutto();altezzaTestata();document.getElementById("carica").remove()}).catch(function(e){document.getElementById("caricaT").textContent="Non riesco a caricare la guida: "+e.message});
+carica().then(function(){const dopo=daIndirizzo();usaSez();tutto();altezzaTestata();document.getElementById("carica").remove();if(dopo)setTimeout(dopo,50)}).catch(function(e){document.getElementById("caricaT").textContent="Non riesco a caricare la guida: "+e.message});
 /* per le prove (scripts/prova_scorri*.py) */
 window.P={apriPagina:apriPagina,gruppiLv:gruppiLv,valori:valori,L:function(){return L},stato:stato,gruppi:gruppi,ordinatiSez:ordinatiSez,usaSez:usaSez,scegliTema:scegliTema,tutto:tutto,mg:mg,get ULT(){return ULT},get PP_PROF(){return PP_PROF},get carta(){return carta_},RN:function(){return RN},get AUXOK(){return AUXOK},colonne:function(){return D&&D.col&&D.col.s?D.col.s.constructor.name:""}};
 })();

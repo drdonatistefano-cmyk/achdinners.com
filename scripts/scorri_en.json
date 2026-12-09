@@ -323,6 +323,7 @@
   "▶ Sfoglia": "▶ Browse",
   "▶ Sfoglia il comune": "▶ Browse the town",
   "Scorri in su ↑": "Swipe up ↑",
+  "scorri ↓": "scroll ↓",
   "per scorrere ·": "to scroll ·",
   "per tornare": "to go back",
   "Menu": "Menu",
@@ -351,7 +352,144 @@
   "WhatsApp": "WhatsApp",
   "Prima di andare verifica aperture e orari sul sito del locale.": "Before you go, check opening days and hours on the restaurant's website.",
   "50 Top Italy – Grandi ristoranti": "50 Top Italy – Great restaurants",
-  "50 Top Italy – Trattorie": "50 Top Italy – Trattorias"
+  "50 Top Italy – Trattorie": "50 Top Italy – Trattorias",
+  "Chi siamo e come lavoriamo": "About us and how we work",
+  "Chi siamo e come lavoriamo | Ach's Dinners Guide": "About us and how we work | Ach's Dinners Guide",
+  "Privacy | Ach's Dinners Guide": "Privacy | Ach's Dinners Guide",
+  "Collaborano con noi | Ach's Dinners Guide": "Our partners | Ach's Dinners Guide",
+  "Eventi": "Events",
+  "Contatti": "Contact",
+  "Torna alla guida": "Back to the guide",
+  "Le guide di Ach": "Ach's guides",
+  "Le guide di Ach sono tre guide gratuite e senza pubblicità: Dinners per i ristoranti, Places per i luoghi da visitare, Events per gli spettacoli e gli eventi. Le cura una piccola redazione di Bologna.": "Ach's guides are three free, ad-free guides: Dinners for restaurants, Places for places to visit, Events for shows and events. They are made by a small editorial team in Bologna.",
+  "Da dove vengono le informazioni": "Where the information comes from",
+  "seleziona i ristoranti in base alla reputazione documentata da fonti autorevoli e indipendenti. Nessuno può pagare per entrare nella guida o per avere una visibilità privilegiata.": "selects restaurants according to the reputation documented by authoritative, independent sources. Nobody can pay to get into the guide or for special visibility.",
+  "raccoglie oltre 17.000 luoghi da visitare in tutta Italia. Le informazioni vengono da fonti ufficiali e pubbliche, e ogni scheda indica la fonte delle informazioni pratiche.": "gathers over 17,000 places to visit all over Italy. The information comes from official, public sources, and every card states the source of its practical information.",
+  "raccoglie spettacoli, mostre, cinema, concerti e partite dai programmi ufficiali.": "gathers shows, exhibitions, cinema, concerts and matches from the official programmes.",
+  "Cosa non facciamo": "What we don't do",
+  "Non vendiamo posizioni: l'ordine e la presenza nelle guide dipendono solo dalle fonti.": "We don't sell positions: the order and presence in the guides depend only on the sources.",
+  "Non pubblichiamo recensioni anonime.": "We don't publish anonymous reviews.",
+  "Non mostriamo pubblicità. Alcuni link a biglietti e visite guidate sono affiliati: se acquistate, la guida riceve una piccola commissione senza costi in più per voi. Sono sempre segnalati.": "We show no advertising. Some links to tickets and guided tours are affiliate links: if you buy, the guide receives a small commission at no extra cost to you. They are always marked.",
+  "Errori e correzioni": "Errors and corrections",
+  "Il progetto è partito da poco e qualche informazione può essere imprecisa o non aggiornata: la correggiamo ogni settimana. Se gestite un locale o ci avete mangiato da poco e qualcosa non è giusto (indirizzo, chiusura, sito), scriveteci a": "The project started recently and some information may be inaccurate or out of date: we correct it every week. If you run a restaurant or have eaten there recently and something is not right (address, closure, website), write to us at",
+  ". Leggiamo ogni messaggio personalmente. Le correzioni riguardano le informazioni pratiche: la selezione dipende solo dalle fonti.": ". We read every message personally. Corrections concern practical information: the selection depends only on the sources.",
+  "Perché vi abbiamo scritto": "Why we wrote to you",
+  "Se avete ricevuto una nostra email di presentazione, è perché il vostro indirizzo è pubblicato su una fonte pubblica ed è legato a un luogo, un territorio o un'attività presente nelle guide. In fondo a ogni email indichiamo la fonte. Con un clic o rispondendo «CANCELLA» non riceverete più nulla da nessuna delle tre guide: i dettagli sono nella pagina": "If you received an introductory email from us, it is because your address is published in a public source and linked to a place, an area or a business featured in the guides. At the bottom of every email we state the source. With one click, or by replying «CANCELLA» (unsubscribe), you will receive nothing more from any of the three guides: the details are on the page",
+  "Redazione delle guide di Ach ·": "Editorial team of Ach's guides ·",
+  "Ach's Dinners Guide fa parte delle guide di Ach:": "Ach's Dinners Guide is one of Ach's guides:",
+  "Informativa sulla privacy": "Privacy notice",
+  "Questa pagina spiega quali dati personali trattano le guide di Ach (achplaces.com, achdinners.com, achevents.com), perché e per quanto tempo, e come potete esercitare i vostri diritti (Regolamento UE 2016/679, «GDPR»).": "This page explains which personal data Ach's guides (achplaces.com, achdinners.com, achevents.com) process, why and for how long, and how you can exercise your rights (EU Regulation 2016/679, «GDPR»).",
+  "1. Visite ai siti": "1. Visits to the websites",
+  "Le guide non usano cookie di profilazione né pubblicità. Per contare le visite usiamo uno strumento che non usa cookie e non conserva gli indirizzi IP: vediamo solo totali anonimi. Il fornitore che ospita i siti registra dati tecnici delle richieste per motivi di sicurezza.": "The guides use no profiling cookies and no advertising. To count visits we use a tool that uses no cookies and does not store IP addresses: we only see anonymous totals. The provider hosting the websites records technical data about requests for security reasons.",
+  "Le mappe delle guide usano la carta di OpenStreetMap: aprendole, il vostro browser si collega ai server di OpenStreetMap per scaricare le immagini della carta. La posizione, se la attivate, resta sul vostro dispositivo: non la riceviamo e non la conserviamo.": "The guides' maps use OpenStreetMap: when you open them, your browser connects to OpenStreetMap's servers to download the map images. Your location, if you turn it on, stays on your device: we neither receive nor store it.",
+  "2. Email di presentazione": "2. Introductory emails",
+  "Quali dati:": "Which data:",
+  "indirizzo email di enti, uffici e attività (non caselle personali), nome dell'ente o dell'attività, località, fonte pubblicamente accessibile da cui l'indirizzo è stato preso (indicata in ogni email) e data.": "email addresses of organisations, offices and businesses (not personal mailboxes), name of the organisation or business, location, the publicly accessible source the address was taken from (stated in every email) and date.",
+  "Perché:": "Why:",
+  "presentare le guide a chi gestisce un luogo, un territorio o un'attività presente nelle guide e chiedere eventuali correzioni.": "to introduce the guides to those who manage a place, an area or a business featured in the guides and to ask for any corrections.",
+  "Base giuridica:": "Legal basis:",
+  "legittimo interesse (art. 6, par. 1, lett. f GDPR) a far conoscere una guida gratuita e a tenerne aggiornate le informazioni.": "legitimate interest (Art. 6(1)(f) GDPR) in making a free guide known and keeping its information up to date.",
+  "Non ricevere più email:": "Stop receiving emails:",
+  "ogni email contiene un link di disiscrizione e la possibilità di rispondere «CANCELLA». Da quel momento non scriviamo più a quell'indirizzo da nessuna delle tre guide. Conserviamo solo l'indirizzo e il motivo, per poter rispettare la richiesta.": "every email contains an unsubscribe link and the option to reply «CANCELLA» (unsubscribe). From then on we no longer write to that address from any of the three guides. We keep only the address and the reason, so that we can honour the request.",
+  "Per quanto tempo:": "For how long:",
+  "i dati di contatto restano finché sono utili alla guida o fino alla richiesta di cancellazione; le risposte ricevute sono conservate per 24 mesi.": "contact data are kept as long as they are useful to the guide or until a deletion request; replies received are kept for 24 months.",
+  "3. Modulo «Segnala una correzione»": "3. «Report a correction» form",
+  "il luogo, la correzione, la fonte indicata, chi siete (gestore, ente, visitatore) e, se la lasciate, la vostra email.": "the place, the correction, the source given, who you are (manager, organisation, visitor) and, if you leave it, your email.",
+  "verificare e pubblicare la correzione e, se volete, avvisarvi quando è fatta.": "to check and publish the correction and, if you wish, to let you know when it is done.",
+  "il vostro consenso (art. 6, par. 1, lett. a GDPR), che potete revocare in qualsiasi momento scrivendoci. L'email viene cancellata dopo la risposta; il testo della correzione resta come traccia della modifica, senza dati personali.": "your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time by writing to us. The email is deleted after our reply; the text of the correction remains as a record of the change, without personal data.",
+  "4. Chi tratta i dati per nostro conto": "4. Who processes data on our behalf",
+  "Usiamo fornitori di posta elettronica e di servizi informatici che trattano i dati solo per nostro conto, con sede in Svizzera, nell'Unione europea o negli Stati Uniti; i trasferimenti fuori dall'Unione avvengono verso paesi con decisione di adeguatezza o nel quadro del Data Privacy Framework UE-USA. L'elenco aggiornato dei fornitori è disponibile su richiesta.": "We use email and IT service providers that process data only on our behalf, based in Switzerland, the European Union or the United States; transfers outside the Union go to countries covered by an adequacy decision or under the EU-US Data Privacy Framework. The up-to-date list of providers is available on request.",
+  "I dati non sono venduti né ceduti a nessuno.": "Data are neither sold nor passed on to anyone.",
+  "5. I vostri diritti": "5. Your rights",
+  "Potete chiedere in qualsiasi momento di accedere ai vostri dati, correggerli, cancellarli, limitarne il trattamento o opporvi (artt. 15–22 GDPR), scrivendo a": "You can ask at any time to access your data, correct them, delete them, restrict their processing or object to it (Arts. 15–22 GDPR), by writing to",
+  ". Rispondiamo entro 30 giorni.": ". We reply within 30 days.",
+  "Ristoranti che ci scrivono per tenere giusta la loro scheda: riconoscimenti, indirizzo, sito. Grazie a loro la guida è più precisa. Li ringraziamo, e vi invitiamo ad andarli a trovare.": "Restaurants that write to us to keep their card accurate: awards, address, website. Thanks to them the guide is more precise. We thank them, and invite you to pay them a visit.",
+  "Sito ↗": "Website ↗",
+  "Volete comparire anche voi?": "Would you like to appear here too?",
+  "Scriveteci a": "Write to us at",
+  "se nella vostra scheda manca un riconoscimento o c'è un dato da correggere, con la fonte.": "if your card is missing an award or has something to correct, with the source.",
+  "Controlliamo la fonte e aggiorniamo la scheda, di solito entro una settimana.": "We check the source and update the card, usually within a week.",
+  "Vi aggiungiamo in questa pagina con il vostro nome e il link al vostro sito. Se preferite non comparire, basta dircelo.": "We add you to this page with your name and a link to your website. If you prefer not to appear, just tell us.",
+  "Comparire qui non cambia la vostra posizione nella guida: l'ordine dipende solo da guide e stampa indipendenti, e nessuno può pagare per entrare o salire. Se vi fa piacere, un link ad Ach's Dinners sul vostro sito ci aiuta a farci conoscere.": "Appearing here does not change your position in the guide: the order depends only on independent guides and press, and nobody can pay to get in or move up. If you like, a link to Ach's Dinners on your website helps us become known.",
+  "Ach's Dinners Guide sul telefono": "Ach's Dinners Guide on your phone",
+  "I ristoranti citati dalle guide e dalla stampa, in tutta Italia, sempre in tasca. Mettila sul telefono: si apre come un'app, gratis.": "The restaurants cited by guides and the press, all over Italy, always in your pocket. Put it on your phone: it opens like an app, for free.",
+  "Aggiungila al telefono": "Add it to your phone",
+  "Inquadra con la fotocamera ·": "Scan with your camera ·",
+  "Fatta solo con informazioni pubbliche, disponibili sul web: guide, articoli, blog, siti dei locali e anagrafi aperte. Nessun voto o recensione delle piattaforme.": "Made only with public information available on the web: guides, articles, blogs, restaurants' websites and open registers. No ratings or reviews from platforms.",
+  "Sezioni della guida": "Guide sections",
+  "Cerca locale o comune": "Search a restaurant or town",
+  "Mappa d'Italia dei locali": "Map of Italy's restaurants",
+  "Riconoscimenti e citazioni": "Awards and citations",
+  "Con charme": "Charming",
+  "vedi tutti": "see all",
+  "Tutta la provincia": "The whole province",
+  "Le fonti": "The sources",
+  "Guide": "Guides",
+  "Michelin selezionato": "Michelin selected",
+  "Il menu sul sito del ristorante": "The menu on the restaurant's website",
+  "Condividi su WhatsApp": "Share on WhatsApp",
+  "Cerca la pagina TheFork del locale: se c'è, è il primo risultato": "Search for the restaurant's TheFork page: if there is one, it is the first result",
+  "Fascia di prezzo indicativa, dai prezzi del menu sul sito del locale (€ sotto 12 €, €€ da 12 a 25 €, €€€ oltre 25 €: prezzo mediano dei piatti)": "Indicative price range, from the menu prices on the restaurant's website (€ under €12, €€ €12 to €25, €€€ over €25: median price of the dishes)",
+  "Foto e prenotazione aprono una ricerca per nome e comune; il menu è quello pubblicato sul sito del locale: voti e recensioni dei clienti restano sulle piattaforme, qui non sono riportati.": "Photos and booking open a search by name and town; the menu is the one published on the restaurant's website: customers' ratings and reviews stay on the platforms and are not reported here.",
+  "♡ Preferito": "♡ Favourite",
+  "♥ Preferito": "♥ Favourite",
+  "📅 Prenota": "📅 Book",
+  "🔗 Sito": "🔗 Website",
+  "📷 Foto": "📷 Photos",
+  "🗺️ Mappa": "🗺️ Map",
+  "🏛️ Da vedere qui vicino": "🏛️ Things to see nearby",
+  "Metodo": "Method",
+  "regole": "rules",
+  "♥ La mia guida: nessun locale nuovo": "♥ My guide: no new places",
+  "Chiese e pievi": "Churches and parish churches",
+  "Castelli e fortezze": "Castles and fortresses",
+  "Arte antica": "Old masters",
+  "Piazze e centro storico": "Squares and old town",
+  "Palazzi e ville": "Palaces and villas",
+  "Tematici": "Themed",
+  "Borghi": "Villages",
+  "Monumenti e memoriali": "Monuments and memorials",
+  "Archeologia": "Archaeology",
+  "Archeologici": "Archaeological",
+  "Arte moderna": "Modern art",
+  "Parchi e riserve naturali": "Parks and nature reserves",
+  "Case museo": "House museums",
+  "Angoli nascosti": "Hidden corners",
+  "Storia della città": "City history",
+  "Cattedrali e duomi": "Cathedrals",
+  "Parchi urbani": "City parks",
+  "Abbazie e monasteri": "Abbeys and monasteries",
+  "Basiliche": "Basilicas",
+  "Torri": "Towers",
+  "Teatri storici": "Historic theatres",
+  "Santuari": "Sanctuaries",
+  "Mare e spiagge": "Sea and beaches",
+  "Scienza e università": "Science and universities",
+  "Mercati storici": "Historic markets",
+  "Laghi e fiumi": "Lakes and rivers",
+  "Colline e sentieri": "Hills and trails",
+  "Terme": "Spas",
+  "Complessi monumentali": "Monumental complexes",
+  "Giardini botanici": "Botanical gardens",
+  "Enogastronomia": "Food and wine",
+  "Grotte e geositi": "Caves and geosites",
+  "Motori": "Motors",
+  "Montagna": "Mountains",
+  "Paesaggi e zone d'interesse": "Landscapes and areas of interest",
+  "Cimiteri monumentali": "Monumental cemeteries",
+  "Artigianato": "Crafts",
+  "Portici UNESCO": "UNESCO porticoes",
+  "Borghi abbandonati": "Abandoned villages",
+  "Ristorante": "Restaurant",
+  "Trattoria": "Trattoria",
+  "Osteria": "Osteria",
+  "Agriturismo": "Farm restaurant",
+  "Enoteca": "Wine shop",
+  "Bistrot": "Bistro",
+  "Rifugio": "Mountain hut",
+  "Locanda": "Inn",
+  "Sul mare": "By the sea",
+  "Osteria e trattoria": "Osteria and trattoria"
  },
  "RESTANO": [
   "Il Golosario",
@@ -384,6 +522,74 @@
   "Valle d'Aosta/Vallée d'Aoste"
  ],
  "PAT": [
+  [
+   "^› (.+)$",
+   "› §1"
+  ],
+  [
+   "^Aggiornato il (\\S+) ·$",
+   "Updated $1 ·"
+  ],
+  [
+   "^♥ (\\d+) locali? aggiunt[oi] a La mia guida$",
+   "=>'♥ '+m[1]+(m[1]==='1'?' place':' places')+' added to My guide'"
+  ],
+  [
+   "^(\\d[\\d.]*) (ristoranti|pizzerie|locali)$",
+   "#1 §2"
+  ],
+  [
+   "^(ristoranti|pizzerie) segnalati da guide e stampa (a|in provincia di) (.+)\\.$",
+   "=>T(m[1]).charAt(0).toUpperCase()+T(m[1]).slice(1)+' recommended by guides and press '+(m[2]==='a'?'in ':'in the province of ')+m[3]+'.'"
+  ],
+  [
+   "^(ristoranti|pizzerie) segnalati (a|in provincia di) ([^·]+)$",
+   "=>T(m[1])+' recommended '+(m[2]==='a'?'in ':'in the province of ')+m[3]"
+  ],
+  [
+   "^(Ristoranti|Pizzerie) (a|in provincia di) (.+?): i (\\d+) migliori \\| (.+)$",
+   "=>'The '+m[4]+' best '+T(m[1]).toLowerCase()+' '+(m[2]==='a'?'in ':'in the province of ')+m[3]+' | '+m[5]"
+  ],
+  [
+   "^(Ristoranti|Pizzerie) (a|in provincia di) ([^·:|]+)$",
+   "=>T(m[1])+' '+(m[2]==='a'?'in ':'in the province of ')+m[3]"
+  ],
+  [
+   "^(.+) · Provincia di (.+)$",
+   "$1 · Province of $2"
+  ],
+  [
+   "^Altre città in provincia di (.+)$",
+   "Other towns in the province of $1"
+  ],
+  [
+   "^Tutta la provincia di (.+)$",
+   "The whole province of $1"
+  ],
+  [
+   "^Gli altri (\\d[\\d.]*) sono nella guida:$",
+   "The other #1 are in the guide:"
+  ],
+  [
+   "^(Altri ristoranti segnalati|Torna ai ristoranti|Tutti i ristoranti segnalati): (provincia di )?(.+)$",
+   "=>({'Altri ristoranti segnalati':'Other recommended restaurants','Torna ai ristoranti':'Back to the restaurants','Tutti i ristoranti segnalati':'All recommended restaurants'})[m[1]]+': '+(m[2]?'province of ':'')+m[3]"
+  ],
+  [
+   "^(.+) \\(dal centro del comune\\)$",
+   "§1 (from the town centre)"
+  ],
+  [
+   "^· (.+)$",
+   "· §1"
+  ],
+  [
+   "^(.+) ·$",
+   "§1 ·"
+  ],
+  [
+   "^(.+?) a (.+?): (.+) \\| (Ach.s Dinners.*)$",
+   "$1 in $2: §3 | $4"
+  ],
   [
    "^Come lavora (.+)$",
    "How §1 works"
@@ -565,7 +771,7 @@
    "§1 +$2"
   ],
   [
-   "^(.+?) (\\d[\\d.]*)$",
+   "^(.*(?:Michelin|Gambero|Slow Food|Espresso|Touring|Falstaff|Golosario|Identità|50 Top|World|[Gg]uide|Premi|premi|Emilia|Bib|Chiocciola|Osterie|Critica|Stampa|Spicchi|Forchette|Gamberi).*?) (\\d[\\d.]*)$",
    "=>(function(a){return a===m[1]?undefined:a+' '+N(m[2])})(T(m[1]))"
   ]
  ]

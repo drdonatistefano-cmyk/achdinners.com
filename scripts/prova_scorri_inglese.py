@@ -17,7 +17,7 @@ U = f"http://localhost:{PORTA}/scorri/index.html"
 difetti, viste = [], {}
 
 # parole che in un testo inglese non ci devono essere (prese da sole, come parole intere)
-ITA = re.compile(r"\b(il|lo|gli|del|della|dello|dei|delle|degli|nel|nella|nei|negli|sul|sulla|per|con|non|che|una|uno|sono|è|più|"
+ITA = re.compile(r"\b(e|il|lo|gli|del|della|dello|dei|delle|degli|nel|nella|nei|negli|sul|sulla|per|con|non|che|una|uno|sono|è|più|"
                  r"locali|locale|guida|cerca|chiudi|apri|scegli|torna|vedi|mostra|elenco|luoghi|comune|comuni|provincia|"
                  r"regione|regioni|vicino|filtri|tema|temi|pizzerie|ristoranti|salvati|mia|tua|tuo|ancora|nessun|nessuna|qui|"
                  r"prenota|invia|sito|indirizzo|citato|citata|fonti|anni|anno|tutti|tutte|tutto|segnalato|segnalata|segnalati|stelle|altri|altre|lavora|"
@@ -45,7 +45,7 @@ def su():
                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
-NOMEPREP = {"il", "lo", "la", "del", "della", "dello", "dei", "delle", "degli", "nel", "nella", "sul", "sulla", "per", "con",
+NOMEPREP = {"e", "il", "lo", "la", "del", "della", "dello", "dei", "delle", "degli", "nel", "nella", "sul", "sulla", "per", "con",
             "pizzerie", "ristoranti", "guida", "guide"}
 
 
@@ -54,6 +54,7 @@ def ha_italiano(p):
     maiuscola: «Il Golosario», «il Resto del Carlino», «Pizzerie d'Italia», «Farina Del Mio Sacco»)."""
     for m in ITA.finditer(p):
         dopo, prima = p[m.end():], p[:m.start()]
+        if m.group(0) == "E": continue   # «E.g.»: la «e» italiana conta solo minuscola
         if m.group(0).lower() in NOMEPREP and re.match(r"\s+(d')?[A-ZÀ-Ý0-9]|\s*d'[A-ZÀ-Ý]", dopo): continue
         if re.search(r"[A-ZÀ-Ý][\w'’-]*\s+$", prima) and m.group(0)[0].isupper(): continue
         return True

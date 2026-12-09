@@ -1,22 +1,21 @@
 #!/usr/bin/env python3
-"""Scorri diventa la pagina principale di achdinners.com (Stefano 3/12/2026 21:34: «procedi con la sostituzione del vecchio»,
-e alla domanda: «Sì, Scorri come pagina principale»). Stesso schema di Places (achplaces/sorgenti/scorri/radice.py).
+"""La guida nuova è la pagina principale di achdinners.com (Stefano 3/12/2026 21:34: «procedi con la sostituzione del
+vecchio»). Dal 9/12/2026 la guida classica non si pubblica più (Stefano 15:50: «togli la classica dopo aver controllato tutto»).
 
-Non cambia niente nel repository: ogni notte pubblica_sito.sh continua a scrivere index.html (la guida «classica») e
-scripts/scorri_dinners.py scrive scorri/index.html. Tutti i programmi che leggono index.html del repository (prove,
-controlli delle lettere, vetrina, guardiano) continuano a leggere la guida classica. Questo programma gira SOLO sulla copia
-che si pubblica (.github/workflows/pubblica.yml, cartella _site) e scambia le pagine:
-  - _site/index.html          ← Scorri, con titolo, descrizione, anteprima, indirizzo canonico e app della guida, indicizzabile;
+Non cambia niente nel repository: ogni notte pubblica_sito.sh continua a scrivere index.html (la guida classica, da cui
+scripts/scorri_dinners.py copia le regole della classifica) e mappa.html; tutti i programmi che leggono index.html del
+repository (prove, controlli delle lettere, vetrina, guardiano) continuano a leggerlo. Questo programma gira SOLO sulla
+copia che si pubblica (.github/workflows/pubblica.yml, cartella _site):
+  - _site/index.html          ← la guida nuova, con titolo, descrizione, anteprima, indirizzo canonico e app della guida;
                                  i suoi indirizzi «../» diventano «./» e i contorni stanno in scorri/contorni/;
-  - _site/classica/index.html ← la guida di prima, archiviata (noindex), uguale a com'era: <base href="/"> perché i suoi
-                                 file restano alla radice; i suoi link «#…» restano dentro /classica/;
-  - _site/scorri/index.html   ← rimanda alla pagina principale (stesso ?… e #…).
-Vanno alla guida classica solo i vecchi indirizzi #metodo, #guide, #fonti, #mappa, #mia=…; «#cerca=Nome», «#pizzerie» e
-«#ristoranti» li apre Scorri. L'inglese resta nella guida nuova (Stefano 9/12/2026: «deve esserci il tasto in inglese»):
-?lang=en, la scelta salvata e i browser senza l'italiano la aprono già tradotta.
+  - _site/classica/index.html ← rimanda alla pagina principale (stesso ?… e #…): i vecchi link non si rompono;
+  - _site/mappa.html          ← rimanda alla mappa della guida (/#mappa);
+  - _site/scorri/index.html   ← rimanda alla pagina principale (stesso ?… e #…);
+  - tutte le altre pagine     ← <script src="/lingua.js"> (pulsante IT/EN, 9/12/2026) e _site/en.json coi nomi dei file inglesi.
+I vecchi indirizzi (#metodo, #guide, #fonti, #mappa, #mia=…, #cerca=…) li apre la guida nuova (daIndirizzo nel modello).
+L'inglese è nella guida nuova (9/12/2026): ?lang=en, la scelta salvata e i browser senza l'italiano la aprono tradotta.
 
 Uso: python3 scripts/radice.py _site          Prova: python3 scripts/prova_radice.py
-Per tornare indietro basta togliere il passo che lo chiama in .github/workflows/pubblica.yml.
 """
 import pathlib
 import re
@@ -24,24 +23,16 @@ import sys
 
 SEGNO = "<!--ACH-RADICE-SCORRI-->"
 
-# Prima di tutto il resto: vecchi indirizzi della guida → guida classica (stesso ?… e #…).
-SMISTA = """<script>/* radice.py: i vecchi #metodo, #guide… vanno alla guida classica; l'inglese resta qui (9/12/2026) */
-(function(){try{var h=(location.hash||"").slice(1),qui=h===""||/^(cerca=|pizzerie$|ristoranti$|classifica$|ordina$|lista$)/.test(h);
-if(!qui)location.replace("/classica/"+location.search+location.hash)}catch(e){}})();</script>"""
+def avanti(percorso="/", hash_fisso=None):
+    """Una pagina che rimanda alla guida (noindex) con lo stesso ?…; il #… resta lo stesso, oppure è hash_fisso."""
+    h = f'"#{hash_fisso}"' if hash_fisso else "location.hash"
+    return ('<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex">\n'
+            '<link rel="canonical" href="https://achdinners.com/"><title>Ach\'s Dinners Guide</title>\n'
+            f'<script>location.replace("{percorso}"+location.search+{h})</script></head>\n'
+            '<body><p><a href="/">Ach\'s Dinners Guide</a></p></body></html>\n')
 
-# Nella guida classica: la sua <base href="/"> farebbe uscire i link «#…» verso la pagina principale.
-RESTA_QUI = """<script>/* radice.py: con <base href="/"> i link e gli indirizzi «#…» restano in /classica/ */
-(function(){var P=location.pathname;function fix(u){return typeof u==="string"&&u.charAt(0)==="#"?P+location.search+u:u}
-["pushState","replaceState"].forEach(function(n){var f=history[n];history[n]=function(s,t,u){return f.call(history,s,t,fix(u))}});
-document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href^='#']");
-  if(!a||e.defaultPrevented||a.target)return;var h=a.getAttribute("href");e.preventDefault();if(h==="#"){return}
-  if(location.hash!==h)location.hash=h.slice(1);else window.dispatchEvent(new HashChangeEvent("hashchange"))},true)})();</script>"""
 
-AVANTI = """<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex">
-<link rel="canonical" href="https://achdinners.com/"><title>Ach's Dinners Guide</title>
-<script>location.replace("/"+location.search+location.hash)</script></head>
-<body><p><a href="/">Ach's Dinners Guide</a></p></body></html>
-"""
+AVANTI = avanti()
 
 
 def testa_guida(guida):
@@ -80,20 +71,17 @@ def scambia(site):
         raise SystemExit("radice: scorri/index.html non sembra Scorri")
     testa = testa_guida(guida)
 
-    # 1. la guida classica, archiviata
-    cl = guida.replace("<head>", '<head>\n<base href="/">\n<meta name="robots" content="noindex">\n' + RESTA_QUI, 1)
-    if cl == guida:
-        raise SystemExit("radice: nella guida non trovo <head>")
-    # i dati che la guida scarica in sottofondo: l'indirizzo partiva da location.href (che ora è /classica/), non dalla base
-    cl = cl.replace("new URL(nome,location.href)", "new URL(nome,document.baseURI)")
+    # 1. la guida classica non si pubblica più: chi ha un vecchio link arriva alla guida (9/12/2026)
     (site / "classica").mkdir(exist_ok=True)
-    (site / "classica" / "index.html").write_text(cl, encoding="utf-8")
+    (site / "classica" / "index.html").write_text(avanti(), encoding="utf-8")
+    if (site / "mappa.html").exists():
+        (site / "mappa.html").write_text(avanti("/", "mappa"), encoding="utf-8")
 
     # 2. Scorri alla radice: testata della guida al posto di quella del prototipo
     n = alla_radice(nuovo)
     n = re.sub(r'<meta name="robots" content="noindex[^"]*">\n?', "", n, count=1)
     n = re.sub(r"<title>.*?</title>", "", n, count=1, flags=re.S)
-    n = n.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + SEGNO + "\n" + SMISTA + "\n" + testa, 1)
+    n = n.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + SEGNO + "\n" + testa, 1)
     if SEGNO not in n:
         raise SystemExit("radice: in Scorri non trovo <meta charset>")
     if 'name="robots"' in n[:n.index("</head>")]:
@@ -117,9 +105,26 @@ def scambia(site):
         n = re.sub(r'"\./en\.note\.[0-9a-f]{10}\.json"', '"./' + nota.group(1) + '"', n)
     radice.write_text(n, encoding="utf-8")
 
+    # 4. inglese in tutte le altre pagine (Stefano 9/12/2026 15:50: «sì inglese»): /en.json dice i nomi dei file inglesi di
+    # questa pubblicazione e ogni pagina riceve lingua.js (pulsante IT/EN e traduzione); le pagine di rimando no
+    gu = re.search(r'"\./(en\.guida\.[0-9a-f]{10}\.json)"', n)
+    if js and nota and gu and (site / "lingua.js").exists():
+        import json as _json
+        (site / "en.json").write_text(_json.dumps({"js": js.group(1), "note": nota.group(1), "guida": gu.group(1)}), encoding="utf-8")
+        for f in site.rglob("*.html"):
+            if f in (radice, site / "classica" / "index.html", site / "scorri" / "index.html", site / "mappa.html"):
+                continue
+            t = f.read_text(encoding="utf-8")
+            if "/lingua.js" in t or "<head" not in t:
+                continue
+            t2 = re.sub(r"(<meta charset=[\"']?utf-8[\"']?\s*/?>)", r'\1<script src="/lingua.js"></script>', t, count=1, flags=re.I)
+            if t2 == t:
+                t2 = re.sub(r"(<head[^>]*>)", r'\1<script src="/lingua.js"></script>', t, count=1, flags=re.I)
+            f.write_text(t2, encoding="utf-8")
+
     # 3. /scorri/ rimanda alla pagina principale
     scorri.write_text(AVANTI, encoding="utf-8")
-    return n, cl
+    return n
 
 
 if __name__ == "__main__":
@@ -127,4 +132,4 @@ if __name__ == "__main__":
         print(__doc__)
         sys.exit(2)
     scambia(sys.argv[1])
-    print("radice: Scorri è la pagina principale di achdinners.com; la guida di prima è in /classica/")
+    print("radice: la guida nuova è la pagina principale di achdinners.com; /classica/ e mappa.html rimandano alla guida")
