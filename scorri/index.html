@@ -2237,6 +2237,7 @@ function vistaMappa(){
 let AREA_M=null;
 function areaChiave(){const f=stato.f,v=stato.vic&&(stato.vic.km||stato.vic.min)?[stato.vic.la,stato.vic.lo,stato.vic.km,stato.vic.min]:null;
   return JSON.stringify([f.reg||[],f.prov||[],f.zona||[],f.com||[],v])}
+let GIRO_PUNTI=0;
 function disegnaPunti(centra){
   if(!carta_||!strato)return;const PM=perMappa(),f=fuoco;fuoco=null;
   const ak=areaChiave(),nuovaArea=AREA_M!==null&&ak!==AREA_M;AREA_M=ak;
@@ -2244,9 +2245,16 @@ function disegnaPunti(centra){
   if(S){S.innerHTML=[["","Tutti"],["s",ico("premio")+" Segnalati"],["h",ico("colonna")+" Storici e charme"]].map(function(b){return '<button class="mtm'+(stato.mt===b[0]?" on":"")+'" data-mt="'+b[0]+'">'+b[1]+" <small>"+fmt(PM.n[b[0]])+"</small></button>"}).join("");
     S.querySelectorAll("button").forEach(function(b){b.onclick=function(){stato.mt=b.dataset.mt;disegnaPunti(false)}})}
   strato.clearLayers();
-  const m=PM.l.map(function(x){const mk=window.L.circleMarker([x.la,x.lo],{radius:x.s>0?8:5,weight:x.s>0?2:1,color:"#fff",fillColor:colore(x),fillOpacity:.95});
-    mk.bindPopup(function(){return "<b>"+esc(x.n)+"</b><br>"+esc(x.c)+" ("+esc(x.p)+")"+(citato(x)?"<br>Citato da "+esc(citato(x)):"")+'<br><button data-i="'+x.i+'">▶ Sfoglia</button><button data-com="'+esc(x.p+"|"+x.c)+'">Entra nel comune ›</button>'});return mk});
-  if(strato.addLayers)strato.addLayers(m);else m.forEach(function(k){k.addTo(strato)});
+  /* 9/12/2026 (coordinamento, misura della velocità: «apri la mappa» 528 ms, blocco 494 ms su telefono lento): i segnaposto
+     di tutti i ristoranti si creavano in un colpo solo prima di disegnare. Ora i primi 100 subito, gli altri a blocchi di
+     1.500 fra un disegno e l'altro; un nuovo disegno (filtro cambiato) ferma i blocchi del disegno di prima. */
+  const fa=function(x){const mk=window.L.circleMarker([x.la,x.lo],{radius:x.s>0?8:5,weight:x.s>0?2:1,color:"#fff",fillColor:colore(x),fillOpacity:.95});
+    mk.bindPopup(function(){return "<b>"+esc(x.n)+"</b><br>"+esc(x.c)+" ("+esc(x.p)+")"+(citato(x)?"<br>Citato da "+esc(citato(x)):"")+'<br><button data-i="'+x.i+'">▶ Sfoglia</button><button data-com="'+esc(x.p+"|"+x.c)+'">Entra nel comune ›</button>'});return mk};
+  const m=[],giro=++GIRO_PUNTI;let k0=0;
+  (function blocco(){if(giro!==GIRO_PUNTI)return;const fine=Math.min(PM.l.length,k0+(k0?1500:100)),nuovi=[];
+    for(;k0<fine;k0++){const mk=fa(PM.l[k0]);m.push(mk);nuovi.push(mk)}
+    if(strato.addLayers)strato.addLayers(nuovi);else nuovi.forEach(function(k){k.addTo(strato)});
+    if(k0<PM.l.length)setTimeout(blocco,16)})();
   const tutta=ak===JSON.stringify([[],[],[],[],null]);
   if(f)carta_.setView([f.la,f.lo],16);
   else if((centra||nuovaArea)&&tutta)carta_.setView([42.3,12.6],matchMedia("(min-width:700px)").matches?6:5);
