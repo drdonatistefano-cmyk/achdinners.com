@@ -3,8 +3,8 @@
 con noi, pagine per Google di locali, città e province).
 
 Costruisce in una cartella temporanea la copia come la fa .github/workflows/pubblica.yml (scripts/radice.py: ogni pagina riceve
-lingua.js e /en.json dice i nomi dei file inglesi), la serve in locale e apre con ?lang=en: Chi siamo, Privacy, Collaborano,
-una pagina dell'app, 6 città, 6 province e 12 locali scelti in tutta Italia. Ogni scritta ancora italiana è un difetto (stesso
+lingua.js e /en.json dice i nomi dei file inglesi), la serve in locale e apre con ?lang=en: Chi siamo, Privacy, Collaborano e
+la pagina dell'app (dal 10/12/2026 le vecchie pagine per Google di città, province e locali rimandano alla guida). Ogni scritta ancora italiana è un difetto (stesso
 controllo di scripts/prova_scorri_inglese.py); non lo sono i nomi propri (locali, comuni, indirizzi, luoghi vicini, titoli
 delle fonti, nomi delle guide e dei premi). Prova anche il pulsante: c'è, porta all'inglese senza ricaricare e torna all'italiano.
 Uso: python3 scripts/prova_lingua_pagine.py [--elenco FILE]
@@ -38,7 +38,7 @@ def pagine_campione(site):
         passo = max(1, len(nomi) // n)
         return [f"{cartella}/{x}/" for x in nomi[::passo][:n]]
     fisse = ["chi-siamo/", "privacy/", "collaborano/"] + (["app/"] if os.path.exists(os.path.join(site, "app", "index.html")) else [])
-    return fisse + scegli("citta", 6) + scegli("provincia", 6) + scegli("locale", 12)
+    return fisse   # 10/12/2026: città, province e locali (vecchie pagine per Google) ora rimandano alla guida
 
 
 def main():

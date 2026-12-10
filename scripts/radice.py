@@ -11,6 +11,8 @@ copia che si pubblica (.github/workflows/pubblica.yml, cartella _site):
   - _site/classica/index.html ← rimanda alla pagina principale (stesso ?… e #…): i vecchi link non si rompono;
   - _site/mappa.html          ← rimanda alla mappa della guida (/#mappa);
   - _site/scorri/index.html   ← rimanda alla pagina principale (stesso ?… e #…);
+  - citta/, provincia/, locale/ (le vecchie pagine per Google, 10/12/2026) ← rimandano alla guida (comune: #<comune>-<pv>;
+                                 provincia e locale: #cerca=…), noindex; sitemap.xml porta solo a sitemap-guida.xml;
   - tutte le altre pagine     ← <script src="/lingua.js"> (pulsante IT/EN, 9/12/2026) e _site/en.json coi nomi dei file inglesi.
 I vecchi indirizzi (#metodo, #guide, #fonti, #mappa, #mia=…, #cerca=…) li apre la guida nuova (daIndirizzo nel modello).
 L'inglese è nella guida nuova (9/12/2026): ?lang=en, la scelta salvata e i browser senza l'italiano la aprono tradotta.
@@ -19,6 +21,7 @@ Uso: python3 scripts/radice.py _site          Prova: python3 scripts/prova_radic
 """
 import pathlib
 import re
+import urllib.parse
 import sys
 
 SEGNO = "<!--ACH-RADICE-SCORRI-->"
@@ -56,6 +59,29 @@ def alla_radice(sc):
     if '"../' in sc or "('../" in sc or "(../" in sc:
         raise SystemExit("radice: in Scorri è rimasto un indirizzo «../»")
     return sc
+
+
+def vecchie(site):
+    import html as _h
+    n = 0
+    for f in list((site / "citta").glob("*/index.html")):
+        f.write_text(avanti("/", f.parent.name), encoding="utf-8"); n += 1
+    for f in list((site / "provincia").glob("*/index.html")) + list((site / "locale").glob("*/index.html")):
+        t = f.read_text(encoding="utf-8")
+        if "provincia" in f.parts:
+            m = re.search(r"<title>[^<]*? in provincia di ([^:<]+):", t)
+        else:
+            m = re.search(r"<h1>([^<]+)</h1>", t)
+        cosa = _h.unescape(m.group(1)).strip() if m else ""
+        f.write_text(avanti("/", "cerca=" + urllib.parse.quote(cosa)) if cosa else avanti(), encoding="utf-8"); n += 1
+    if (site / "sitemap.xml").exists():
+        (site / "sitemap-guida.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join(f"<url><loc>https://achdinners.com/{p}</loc></url>\n" for p in ("", "chi-siamo/", "collaborano/", "privacy/"))
+            + "</urlset>\n", encoding="utf-8")
+        (site / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                          '<sitemap><loc>https://achdinners.com/sitemap-guida.xml</loc></sitemap>\n</sitemapindex>\n', encoding="utf-8")
+    return n
 
 
 def scambia(site):
@@ -105,6 +131,11 @@ def scambia(site):
         n = re.sub(r'"\./en\.note\.[0-9a-f]{10}\.json"', '"./' + nota.group(1) + '"', n)
     radice.write_text(n, encoding="utf-8")
 
+    # 5. le vecchie pagine per Google (fatte da scripts/pagine.py con l'aspetto della guida classica) non si mostrano più
+    # (Stefano 10/12/2026 11:27: «da dove esce questa videata del vecchio sito? Devono sparire»): ognuna rimanda alla guida
+    # (comune → «Sei dentro a» quel comune; provincia e locale → la ricerca), noindex; la mappa del sito porta solo alla guida
+    vecchie(site)
+
     # 4. inglese in tutte le altre pagine (Stefano 9/12/2026 15:50: «sì inglese»): /en.json dice i nomi dei file inglesi di
     # questa pubblicazione e ogni pagina riceve lingua.js (pulsante IT/EN e traduzione); le pagine di rimando no
     gu = re.search(r'"\./(en\.guida\.[0-9a-f]{10}\.json)"', n)
@@ -115,7 +146,7 @@ def scambia(site):
             if f in (radice, site / "classica" / "index.html", site / "scorri" / "index.html", site / "mappa.html"):
                 continue
             t = f.read_text(encoding="utf-8")
-            if "/lingua.js" in t or "<head" not in t:
+            if "/lingua.js" in t or "<head" not in t or 'location.replace("/"' in t:   # le pagine di rimando no
                 continue
             t2 = re.sub(r"(<meta charset=[\"']?utf-8[\"']?\s*/?>)", r'\1<script src="/lingua.js"></script>', t, count=1, flags=re.I)
             if t2 == t:

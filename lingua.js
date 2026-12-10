@@ -25,7 +25,7 @@ var st=document.createElement("style");
 st.textContent="html.en-wait body{opacity:0}"+
   ".ach-lingua{display:inline-flex;align-items:center;gap:5px;font:700 12.5px/1 system-ui,-apple-system,sans-serif;letter-spacing:.04em;"+
   "color:inherit;background:transparent;border:1.5px solid currentColor;border-radius:999px;padding:5px 10px;cursor:pointer;opacity:.85}"+
-  ".ach-lingua:hover{opacity:1}nav.tabs .ach-lingua{align-self:center;margin-left:auto;flex:none}.ach-lingua.galleggia{position:fixed;top:10px;right:10px;z-index:50;background:#fff;color:#1f1d1a;"+
+  ".ach-lingua:hover{opacity:1}.ach-guide .ach-lingua,header .ach-lingua{align-self:center;flex:none;margin:6px 0 0}.ach-lingua.galleggia{position:fixed;top:10px;right:10px;z-index:50;background:#fff;color:#1f1d1a;"+
   "box-shadow:0 2px 8px rgba(0,0,0,.18);border-color:#c9c4bb}";
 (document.head||d).appendChild(st);
 
@@ -71,7 +71,8 @@ function piu(E,J){if(!J||E.__piu)return;E.__piu=1;
 function bottone(){var b=document.getElementById("langbtn"),en=window.ACH_LANG==="en";
   if(!b){if(!document.body)return;b=document.createElement("button");b.id="langbtn";b.type="button";b.className="ach-lingua";b.setAttribute("data-noen","");
     b.onclick=function(){window.achLingua()};
-    var dove=document.querySelector('nav.guide,header nav,nav.tabs');
+    /* in quest'ordine (10/12/2026: dentro le linguette di Ristoranti/Pizzerie/Metodo le schiacciava e i numeri si accavallavano) */
+    var dove=document.querySelector("nav.guide")||document.querySelector("header nav")||document.querySelector("header");
     if(dove)dove.appendChild(b);else{b.classList.add("galleggia");document.body.appendChild(b)}}
   var lc=b.querySelector(".lc"),lt=b.querySelector(".lt");
   if(lc){lc.textContent=en?"IT":"EN";if(lt)lt.textContent=en?"Italiano":"English"}else b.textContent=en?"IT · Italiano":"EN · English";
