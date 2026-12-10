@@ -48,6 +48,17 @@ jobs:
           python3 /tmp/eb/scripts/verifica_locale.py dinners _site
       - name: Scorri pagina principale, guida di prima in /classica/
         run: python3 scripts/radice.py _site
+      # 10/12/2026 (Stefano: «Velocizza tutti i siti in particolare dinners places events»): la prima schermata (prime
+      # schede, categorie, filtri) si copia dalla pagina aperta nel browser e si scrive nella pagina stessa: chi apre il
+      # sito la vede subito, prima che arrivino i dati (sulle copie: 4G da 1,7 s a 0,5 s; 3G da 3,1 s a 0,8 s).
+      # Se qualcosa non va, la pagina resta com'era (eventi-bologna/scripts/istantanea.py).
+      - name: Prima schermata subito (istantanea)
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/${{ github.repository_owner }}/eventi-bologna /tmp/ebi
+          git -C /tmp/ebi sparse-checkout set scripts
+          pip install -q playwright && python3 -m playwright install --with-deps chromium >/dev/null 2>&1 || true
+          python3 /tmp/ebi/scripts/istantanea.py _site --parti vista,sezioni,tempo,dove,filtri --memoria ach-scorri-dinners --nascondi carica || true
+
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
       - run: sleep 20

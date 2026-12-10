@@ -492,7 +492,11 @@
   "Osteria e trattoria": "Osteria and trattoria",
   "I ristoranti che collaborano con la guida": "The restaurants that work with the guide",
   "Chiudi e torna alla guida": "Close and go back to the guide",
-  "‹ Torna alla guida": "‹ Back to the guide"
+  "‹ Torna alla guida": "‹ Back to the guide",
+  "Nei dintorni": "Nearby",
+  "su Places": "on Places",
+  "su Events": "on Events",
+  "su Dishes": "on Dishes"
  },
  "RESTANO": [
   "Il Golosario",
@@ -630,8 +634,8 @@
    "of #1 §2"
   ],
   [
-   "^(\\d[\\d.]*) (ricette|prodotti|prodotti tipici|eventi|luoghi)( su (Dishes|Events|Places))?$",
-   "=>N(m[1])+' '+({ricette:'recipes',prodotti:'products','prodotti tipici':'typical products',eventi:'events',luoghi:'places'})[m[2]]+(m[4]?' on '+m[4]:'')"
+   "^(\\d[\\d.]*) (ricette|prodotti|prodotti tipici|eventi|luoghi)( su (?:Ach's )?(Dishes|Events|Places))?$",
+   "=>N(m[1])+' '+({ricette:'recipes',prodotti:'products','prodotti tipici':'typical products',eventi:'events',luoghi:'places'})[m[2]]+(m[4]?' on '+(m[3].indexOf(\"Ach\")>0?\"Ach's \":\"\")+m[4]:'')"
   ],
   [
    "^Altri (\\d[\\d.]*) comuni: scrivi qualche lettera in più\\.$",
