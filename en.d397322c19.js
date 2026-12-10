@@ -158,6 +158,8 @@ function ricercaInglese(el){if(!el||el.__en)return;el.__en=1;const P=Object.getO
 function cercaCaselle(){for(const id of ["q","mq","qs","luogo","pv-q"])ricercaInglese(document.getElementById(id));for(const e of document.querySelectorAll('input[type="search"]'))ricercaInglese(e);}
 W.ACH_EN={tr,giro,carica:caricaMem,enk,MEM,D,qIt};
 W.ENL=s=>tr(s);
+/* 9/12/2026: achdinners.com aggiunge il suo dizionario (lingua.js) PRIMA della prima traduzione della pagina */
+if(W.ACH_EN_PRIMA)try{W.ACH_EN_PRIMA(W.ACH_EN);}catch(e){}
 let agganciato=false;
 function aggancia(){/* Guida: anche le province lette dalla memoria del telefono (senza fetch) */
   if(agganciato)return;return;
