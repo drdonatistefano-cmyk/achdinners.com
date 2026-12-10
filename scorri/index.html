@@ -1513,7 +1513,7 @@ function gruppi(){return gruppiLv(stato.ag,ULT)}
 /* le altre guide per il gruppo (scheda.json della guida: livello 1 comune, 2 provincia, 3 zona, 4 regione, 5 area) */
 function schedaGruppo(o){const l=SCH&&SCH[String(o.lv)];return l&&l[o.k]||null}
 function altreGuide(o){const sc=schedaGruppo(o),ln=sc&&sc[5]||{},num=sc||[],gl=[];
-  if(ln.p&&num[0])gl.push(["p",num[0],"luoghi","places"]);if(ln.r&&num[1])gl.push(["r",num[1],"ricette","dishes"]);if(ln.d&&num[2])gl.push(["d",num[2],"prodotti","dishes"]);if(ln.e&&num[3])gl.push(["e",num[3],"eventi","events"]);
+  if(ln.p&&num[0])gl.push(["p",num[0],"luoghi","places"]);   /* 10/12/2026: solo Places (Stefano, come la pagina del comune) */
   return gl.map(function(g){const sv=document.querySelector('.tondo[href*="ach'+g[3]+'"] svg');return '<a href="'+esc(ln[g[0]])+'" target="_blank" rel="noopener">'+(sv?sv.outerHTML:"")+fmt(g[1])+" "+g[2]+"</a>"}).join("")}
 /* ---------- Luoghi in stile TikTok (Stefano 3/12 10:47: «partire dall'Italia, poi le schede delle regioni, delle zone, delle
    province, in uno stile moderno, modello TikTok»; «anche l'elenco dei comuni e delle province va fatto modello TikTok») ---------- */
@@ -2181,12 +2181,11 @@ function vistaComune(){
       '<div class="ldove">'+ico("pin")+' '+esc(D.regp[p]||"")+"</div>"+
       '<div class="lnum"><span>'+ico("forch")+' <b>'+fmt(rist.length)+"</b> ristoranti</span><span>"+ico("pizza")+" <b>"+fmt(piz.length)+"</b> pizzerie</span><span>"+ico("premio")+" <b>"+fmt(nseg)+"</b> segnalati</span>"+(nsto?"<span>"+ico("colonna")+" <b>"+fmt(nsto)+"</b> storici</span>":"")+"</div>"+
       '<div class="lazioni"><button id="lscorri" class="lpr">▶ Sfoglia il comune</button><button id="lmappa">'+ico("map")+' Mappa</button>'+(cp?'<a href="'+esc(cp)+'" target="_blank" rel="noopener">i Pagina del comune</a>':"")+'<button id="linvia">↗ Invia</button></div>';
-  /* tondini delle altre guide per questo comune (scheda.json della guida: luoghi, ricette, prodotti, eventi) */
-  const gl=[];if(ln.p&&num[0])gl.push(["p",num[0]]);if(ln.r&&num[1])gl.push(["r",num[1]]);if(ln.d&&num[2])gl.push(["d",num[2]]);if(ln.e&&num[3])gl.push(["e",num[3]]);
+  /* tondino di Places per questo comune (scheda.json della guida). 10/12/2026 (Stefano 11:03-11:04: «lascia solo il sigillo
+     Places», «togli tutto il resto che non c'entra con Dinners»): niente più ricette, prodotti ed eventi, né «Da vedere qui» */
+  const gl=[];if(ln.p&&num[0])gl.push(["p",num[0]]);
   if(gl.length)h+='<div class="lguide">'+gl.map(function(g){const t=GUIDE_T[g[0]];const sv=document.querySelector('.tondo[href*="ach'+t[0].toLowerCase()+'"] svg');return '<a href="'+esc(ln[g[0]])+'" target="_blank" rel="noopener">'+(sv?sv.outerHTML:"")+fmt(g[1])+" "+t[1]+" su "+t[0]+"</a>"}).join("")+"</div>";
   h+="</div>";
-  const vic=EX?EX.luoghi.filter(function(l){return l[3]===c}).slice(0,8):[];
-  if(vic.length)h+='<div class="vicini"><b>Da vedere qui</b> (Ach\'s Places): '+vic.map(function(l){return '<span data-noen>'+l[1]+" "+esc(l[0])+"</span>"}).join(" · ")+"</div>";
   let corr="",i=0;h+='<h3 class="ltit">'+(stato.sez==="piz"?"Pizzerie":"Ristoranti")+" · "+esc(temaCorto())+"</h3>";
   numera(sec);numera(prim);
   if(!ordine.length)h+='<p class="vuoto chiaro">Nessun locale in questo comune.</p>';
