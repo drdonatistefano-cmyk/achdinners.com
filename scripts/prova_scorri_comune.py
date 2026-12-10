@@ -1,4 +1,4 @@
-"""Prova: la guida apre un comune dall'indirizzo (10/12/2026, Stefano 10:38 «I filtri dei ristoranti non è per comune»).
+"""Prova: la guida apre un comune, o i locali vicini a un punto, dall'indirizzo (10/12/2026, Stefano 10:38 «I filtri dei ristoranti non è per comune»).
 
 Events manda a achdinners.com/#<comune>-<pv> (per esempio #bologna-bo): la guida deve aprire «Sei dentro a» quel comune e
 mostrare solo i suoi locali, non quelli della provincia (#cerca=Bologna prendeva anche Valsamoggia).
@@ -40,6 +40,19 @@ if sync_playwright and not DIFETTI:
                 if err:
                     DIFETTI.append(f"#{h}: errori JavaScript {err[:2]}")
                 pg.close()
+            # 10:54 (Stefano «meglio distanti max 10 km»): #vicino= dal luogo di Events, entro 10 km, conteggi giusti
+            pg = b.new_page(locale="it-IT")
+            pg.goto("http://localhost:8893/scorri/#vicino=44.49654,11.34230,10,Oratorio di San Filippo Neri", wait_until="networkidle")
+            pg.wait_for_timeout(5000)
+            t = pg.evaluate("()=>document.body.innerText")
+            sez = pg.evaluate("()=>[...document.querySelectorAll('#sezioni button small')].map(e=>e.textContent)")
+            if "Vicino a" not in t and "per distanza" not in t:
+                DIFETTI.append("#vicino=: il filtro «Vicino a» non è attivo")
+            if "Valsamoggia (BO)" in t:
+                DIFETTI.append("#vicino=: compare Valsamoggia, a più di 10 km da Bologna centro")
+            if any(x.strip() in ("0", "") for x in sez):
+                DIFETTI.append(f"#vicino=: una sezione conta 0 locali entro 10 km da Bologna centro ({sez})")
+            pg.close()
             b.close()
     finally:
         srv.terminate()

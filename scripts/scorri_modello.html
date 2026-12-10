@@ -247,9 +247,7 @@ body.inluogo #sezioni,body.inluogo #tempo,body.inluogo #filtri,body.inluogo #dov
 .lazioni{position:relative;display:flex;flex-wrap:wrap;gap:8px}
 .lazioni button,.lazioni a{font-size:13.5px;font-weight:750;color:#fff;background:rgba(255,255,255,.18);border-radius:999px;padding:9px 13px;text-decoration:none}
 .lazioni .lpr{background:#fff;color:var(--terra-ink)}
-.lguide{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.lguide a{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);color:var(--ink);text-decoration:none;border-radius:999px;padding:5px 12px 5px 5px;font-size:13px;font-weight:700}
-.lguide svg{width:28px;height:28px}
+.lguide{position:relative;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.25)}.lguide>span{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;opacity:.85;margin-bottom:8px}.dtondi{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px;max-width:460px}.dtondo{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;text-decoration:none;color:#fff;padding:4px 2px;border-radius:14px}.dtondo:hover{background:rgba(255,255,255,.08)}.dtondo svg{width:52px;height:52px;display:block;margin-bottom:5px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.3));transition:transform .15s}.dtondo:hover svg{transform:scale(1.06)}.dtondo b{font-size:13.5px;font-weight:800;line-height:1.2}.dtondo small{font-size:11px;font-weight:600;opacity:.8;line-height:1.25}@media (min-width:700px){.dtondi{gap:18px}.dtondo svg{width:56px;height:56px}}
 .ltit{font-family:var(--serif);font-size:19px;color:var(--terra-ink);margin:18px 4px 0}
 .vicini{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:10px;font-size:13.5px;line-height:1.5}
 .vicini a{color:var(--terra-ink);font-weight:700}
@@ -1047,6 +1045,8 @@ function caricaAux(man){return jsonLav(["../"+man.aux]).then(function(r){const a
   for(let i=0;i<L.length;i++){la+=a.la[i];lo+=a.lo[i];L[i].la=la/1e4;L[i].lo=lo/1e4}
   const rn=new Int32Array(L.length);a.ordN.forEach(function(i,k){rn[i]=k});RN=rn;ORDN=a.ordN;AUXOK=true;
   ORDC={};ORDF="";for(const k in SAG)delete SAG[k];
+  /* 10/12/2026: i conteggi delle sezioni fatti prima delle coordinate (filtro «Vicino a») valevano 0: si rifanno */
+  for(const k in NSEZ)delete NSEZ[k];
   const nc=ULT.slice(0,stato.mostra).some(function(x){return !(x.s>0)});
   if(document.getElementById("schermo").hidden&&!stato.ag&&(stato.vista==="mappa"||stato.vista==="luoghi"||stato.vic||(stato.vista==="elenco"&&nc)))tutto()})}
 /* 9/12/2026 (Stefano 19:12: «va a scatti, si carica male, velocizza»): dopo la prima schermata i dati che non servono
@@ -1892,8 +1892,10 @@ function vistaComune(){
       '<div class="lnum"><span>'+ico("forch")+' <b>'+fmt(rist.length)+"</b> ristoranti</span><span>"+ico("pizza")+" <b>"+fmt(piz.length)+"</b> pizzerie</span><span>"+ico("premio")+" <b>"+fmt(nseg)+"</b> segnalati</span>"+(nsto?"<span>"+ico("colonna")+" <b>"+fmt(nsto)+"</b> storici</span>":"")+"</div>"+
       '<div class="lazioni"><button id="lscorri" class="lpr">▶ Sfoglia il comune</button><button id="lmappa">'+ico("map")+' Mappa</button>'+(cp?'<a href="'+esc(cp)+'" target="_blank" rel="noopener">i Pagina del comune</a>':"")+'<button id="linvia">↗ Invia</button></div>';
   /* tondini delle altre guide per questo comune (scheda.json della guida: luoghi, ricette, prodotti, eventi) */
-  const gl=[];if(ln.p&&num[0])gl.push(["p",num[0]]);if(ln.r&&num[1])gl.push(["r",num[1]]);if(ln.d&&num[2])gl.push(["d",num[2]]);if(ln.e&&num[3])gl.push(["e",num[3]]);
-  if(gl.length)h+='<div class="lguide">'+gl.map(function(g){const t=GUIDE_T[g[0]];const sv=document.querySelector('.tondo[href*="ach'+t[0].toLowerCase()+'"] svg');return '<a href="'+esc(ln[g[0]])+'" target="_blank" rel="noopener">'+(sv?sv.outerHTML:"")+fmt(g[1])+" "+t[1]+" su "+t[0]+"</a>"}).join("")+"</div>";
+  /* 10/12/2026 (Stefano 10:50 «anche su dinners voglio i sigilli tondi»): come «Nei dintorni» di Events, i sigilli delle
+     guide in fila, nell'ordine della testata (Places, Events, Dishes), col numero sotto */
+  const gl=[];if(ln.p&&num[0])gl.push(["p",num[0]]);if(ln.e&&num[3])gl.push(["e",num[3]]);if(ln.r&&num[1])gl.push(["r",num[1]]);if(ln.d&&num[2])gl.push(["d",num[2]]);
+  if(gl.length)h+='<div class="lguide"><span>Nei dintorni</span><div class="dtondi">'+gl.map(function(g){const t=GUIDE_T[g[0]];const sv=document.querySelector('.tondo[href*="ach'+t[0].toLowerCase()+'"] svg');return '<a class="dtondo" href="'+esc(ln[g[0]])+'" target="_blank" rel="noopener" aria-label="'+esc(fmt(g[1])+" "+t[1]+" su Ach\'s "+t[0])+'">'+(sv?sv.outerHTML:"")+"<b>"+fmt(g[1])+" "+(g[0]==="d"?"prodotti":t[1])+"</b><small>"+(g[0]==="d"?"tipici, ":"")+"su "+t[0]+"</small></a>"}).join("")+"</div></div>";
   h+="</div>";
   const vic=EX?EX.luoghi.filter(function(l){return l[3]===c}).slice(0,8):[];
   if(vic.length)h+='<div class="vicini"><b>Da vedere qui</b> (Ach\'s Places): '+vic.map(function(l){return '<span data-noen>'+l[1]+" "+esc(l[0])+"</span>"}).join(" · ")+"</div>";
@@ -2055,6 +2057,10 @@ function daIndirizzo(){const h=decodeURIComponent((location.hash||"").slice(1));
      stesso nome delle vecchie pagine /citta/) apre «Sei dentro a» quel comune, solo i suoi locali: lo usa Events */
   else if(/^[a-z0-9-]+-[a-z]{2}$/.test(h)){const x=L.find(function(y){return y.c&&y.p&&slugC(y.c,y.p)===h});
     if(x)dopo=function(){apriComune(x.p,x.c)}}
+  /* 10/12/2026 (Stefano 10:54 «solo ristoranti del comune, meglio distanti max 10 km»): «#vicino=lat,lon,km,nome» apre
+     l'elenco col filtro «Vicino a» già scelto (il punto del luogo di Events, raggio in km), i locali in ordine di distanza */
+  else if(/^vicino=/.test(h)){const a=h.slice(7).split(","),la=+a[0],lo=+a[1],km=+a[2]||10,nome=a.slice(3).join(",").trim()||"il luogo";
+    if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180){stato.vic={la:la,lo:lo,km:Math.min(km,50),nome:nome};stato.vista="elenco"}}
   return dopo}
 function miaDaLink(t){let o=null;try{o=JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,"+").replace(/_/g,"/")))))}catch(e){}
   if(!o||o.v!==1||!Array.isArray(o.f))return;const m=mg();let n=0;
