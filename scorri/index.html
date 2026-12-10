@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* 9/12/2026: la lingua della guida è il programma di tutto il sito (lingua.js, copiato qui da scorri_dinners.py) */
-window.ACH_LINGUA_FILE={js:"../en.c0b48b8371.js",note:"../en.note.6feb4b1643.json",guida:"../en.guida.087b810b86.json"};</script>
+window.ACH_LINGUA_FILE={js:"../en.c0b48b8371.js",note:"../en.note.6feb4b1643.json",guida:"../en.guida.bfe5adf166.json"};</script>
 <script id="en-boot">/* La lingua di achdinners.com (9/12/2026, Stefano: «deve esserci il tasto in inglese … dappertutto»; 15:50 «sì inglese» anche
    in Chi siamo, Privacy, Collaborano e nelle pagine per Google).
 
@@ -31,7 +31,7 @@ var st=document.createElement("style");
 st.textContent="html.en-wait body{opacity:0}"+
   ".ach-lingua{display:inline-flex;align-items:center;gap:5px;font:700 12.5px/1 system-ui,-apple-system,sans-serif;letter-spacing:.04em;"+
   "color:inherit;background:transparent;border:1.5px solid currentColor;border-radius:999px;padding:5px 10px;cursor:pointer;opacity:.85}"+
-  ".ach-lingua:hover{opacity:1}nav.tabs .ach-lingua{align-self:center;margin-left:auto;flex:none}.ach-lingua.galleggia{position:fixed;top:10px;right:10px;z-index:50;background:#fff;color:#1f1d1a;"+
+  ".ach-lingua:hover{opacity:1}.ach-guide .ach-lingua,header .ach-lingua{align-self:center;flex:none;margin:6px 0 0}.ach-lingua.galleggia{position:fixed;top:10px;right:10px;z-index:50;background:#fff;color:#1f1d1a;"+
   "box-shadow:0 2px 8px rgba(0,0,0,.18);border-color:#c2c2c2}";
 (document.head||d).appendChild(st);
 
@@ -77,7 +77,8 @@ function piu(E,J){if(!J||E.__piu)return;E.__piu=1;
 function bottone(){var b=document.getElementById("langbtn"),en=window.ACH_LANG==="en";
   if(!b){if(!document.body)return;b=document.createElement("button");b.id="langbtn";b.type="button";b.className="ach-lingua";b.setAttribute("data-noen","");
     b.onclick=function(){window.achLingua()};
-    var dove=document.querySelector('nav.guide,header nav,nav.tabs');
+    /* in quest'ordine (10/12/2026: dentro le linguette di Ristoranti/Pizzerie/Metodo le schiacciava e i numeri si accavallavano) */
+    var dove=document.querySelector("nav.guide")||document.querySelector("header nav")||document.querySelector("header");
     if(dove)dove.appendChild(b);else{b.classList.add("galleggia");document.body.appendChild(b)}}
   var lc=b.querySelector(".lc"),lt=b.querySelector(".lt");
   if(lc){lc.textContent=en?"IT":"EN";if(lt)lt.textContent=en?"Italiano":"English"}else b.textContent=en?"IT · Italiano":"EN · English";
@@ -2344,6 +2345,11 @@ function daIndirizzo(){const h=decodeURIComponent((location.hash||"").slice(1));
   else if(h==="metodo")dopo=apriClassifica;
   else if(h==="guide"||h==="fonti")dopo=function(){apriGuide()};
   else if(/^mia=/.test(h)){dopo=function(){miaDaLink(h.slice(4))};try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+  /* 10/12/2026: «#<comune>-<pv>» (per esempio #alba-cn, lo stesso nome delle vecchie pagine /citta/) apre «Sei dentro a»
+     quel comune. Lo stesso codice è sul ramo di Events claude/dinners-comune-da-indirizzo (Stefano 10:38); qui serve perché
+     le vecchie pagine /citta/ ora rimandano alla guida (Stefano 11:27: «devono sparire»). */
+  else if(/^[a-z0-9-]+-[a-z]{2}$/.test(h)){const x=L.find(function(y){return y.c&&y.p&&slugC(y.c,y.p)===h});
+    if(x)dopo=function(){apriComune(x.p,x.c)}}
   return dopo}
 function miaDaLink(t){let o=null;try{o=JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,"+").replace(/_/g,"/")))))}catch(e){}
   if(!o||o.v!==1||!Array.isArray(o.f))return;const m=mg();let n=0;

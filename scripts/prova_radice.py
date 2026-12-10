@@ -24,6 +24,10 @@ prova("radice: contatore delle visite", "achdinners.goatcounter.com" in n)
 prova("radice: nessun indirizzo «../»", '"../' not in n and "(../" not in n)
 rimando = open(os.path.join(site, "classica", "index.html"), encoding="utf-8").read()
 prova("classica: rimanda alla guida (noindex)", 'location.replace("/"+location.search+location.hash)' in rimando and "noindex" in rimando and "waDin" not in rimando)
+prova("vecchie pagine per Google: rimandano, noindex, senza lingua.js", all('location.replace("/"' in open(os.path.join(site, d, x, "index.html"), encoding="utf-8").read()
+      and "noindex" in open(os.path.join(site, d, x, "index.html"), encoding="utf-8").read() and "/lingua.js" not in open(os.path.join(site, d, x, "index.html"), encoding="utf-8").read()
+      for d in ("citta", "provincia", "locale") for x in sorted(os.listdir(os.path.join(site, d)))[:5]))
+prova("mappa del sito: solo la guida", "sitemap-guida.xml" in open(os.path.join(site, "sitemap.xml")).read() and "sitemap-pagine" not in open(os.path.join(site, "sitemap.xml")).read())
 prova("mappa.html: rimanda alla mappa della guida", 'location.replace("/"+location.search+"#mappa")' in open(os.path.join(site, "mappa.html"), encoding="utf-8").read())
 import re as _re
 _js = _re.search(r'"\./(en\.[0-9a-f]{10}\.js)"', n); _no = _re.search(r'"\./(en\.note\.[0-9a-f]{10}\.json)"', n); _gu = _re.search(r'"\./(en\.guida\.[0-9a-f]{10}\.json)"', n)
@@ -31,8 +35,7 @@ prova("radice: inglese con i file della guida di questa pubblicazione", bool(_js
       and all(os.path.exists(os.path.join(site, x.group(1))) for x in (_js, _no, _gu)))
 prova("en.json coi file inglesi di questa pubblicazione", os.path.exists(os.path.join(site, "en.json")) and _js.group(1) in open(os.path.join(site, "en.json")).read())
 prova("le altre pagine ricevono lingua.js", all('<script src="/lingua.js">' in open(os.path.join(site, f), encoding="utf-8").read()
-      for f in ("chi-siamo/index.html", "privacy/index.html", "collaborano/index.html")) and
-      '<script src="/lingua.js">' in open(os.path.join(site, "locale", sorted(os.listdir(os.path.join(site, "locale")))[0], "index.html"), encoding="utf-8").read())
+      for f in ("chi-siamo/index.html", "privacy/index.html", "collaborano/index.html")))
 prova("/scorri/ rimanda alla radice", "location.replace" in open(os.path.join(site, "scorri", "index.html")).read())
 try: radice.scambia(site); prova("secondo passaggio fermato", False)
 except SystemExit: prova("secondo passaggio fermato", True)
@@ -61,6 +64,14 @@ with sync_playwright() as p:
     pg, _ = apri(U + "#guide", 6000)
     prova("#guide apre Come lavorano le guide", pg.locator("#guidefoglio:not([hidden])").count() > 0 and "Come lavorano le guide" in pg.inner_text("#guidefoglio")); pg.close()
     pg, _ = apri(U + "#fonti", 6000); prova("#fonti apre Come lavorano le guide", pg.locator("#guidefoglio:not([hidden])").count() > 0); pg.close()
+    # 10/12/2026 (Stefano 11:27: le vecchie pagine per Google «devono sparire»): rimandano alla guida
+    pg, _ = apri(U + "citta/alba-cn/", 8000)
+    prova("/citta/alba-cn/ apre «Sei dentro a» Alba nella guida", pg.url.endswith("/#alba-cn") and "Alba" in pg.inner_text("#vista")[:400]
+          and pg.evaluate("document.body.classList.contains('inluogo')")); pg.close()
+    pg, _ = apri(U + "locale/piazza-duomo-alba/", 7000)
+    prova("/locale/… cerca il locale nella guida", "#cerca=Piazza%20Duomo" in pg.url and pg.locator("#q").count() > 0); pg.close()
+    pg, _ = apri(U + "provincia/cn/", 7000)
+    prova("/provincia/… cerca la provincia nella guida", pg.url.endswith("#cerca=Cuneo")); pg.close()
     pg, _ = apri(U + "mappa.html", 7000)
     prova("mappa.html apre la mappa della guida", pg.url.endswith("/#mappa") and pg.locator('nav.basso button.on[data-v="mappa"]').count() > 0); pg.close()
     import base64, json as _json

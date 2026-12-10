@@ -2054,6 +2054,11 @@ function daIndirizzo(){const h=decodeURIComponent((location.hash||"").slice(1));
   else if(h==="metodo")dopo=apriClassifica;
   else if(h==="guide"||h==="fonti")dopo=function(){apriGuide()};
   else if(/^mia=/.test(h)){dopo=function(){miaDaLink(h.slice(4))};try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+  /* 10/12/2026: «#<comune>-<pv>» (per esempio #alba-cn, lo stesso nome delle vecchie pagine /citta/) apre «Sei dentro a»
+     quel comune. Lo stesso codice è sul ramo di Events claude/dinners-comune-da-indirizzo (Stefano 10:38); qui serve perché
+     le vecchie pagine /citta/ ora rimandano alla guida (Stefano 11:27: «devono sparire»). */
+  else if(/^[a-z0-9-]+-[a-z]{2}$/.test(h)){const x=L.find(function(y){return y.c&&y.p&&slugC(y.c,y.p)===h});
+    if(x)dopo=function(){apriComune(x.p,x.c)}}
   return dopo}
 function miaDaLink(t){let o=null;try{o=JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,"+").replace(/_/g,"/")))))}catch(e){}
   if(!o||o.v!==1||!Array.isArray(o.f))return;const m=mg();let n=0;
