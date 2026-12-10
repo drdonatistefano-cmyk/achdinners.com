@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* 9/12/2026: la lingua della guida è il programma di tutto il sito (lingua.js, copiato qui da scorri_dinners.py) */
-window.ACH_LINGUA_FILE={js:"../en.c0b48b8371.js",note:"../en.note.6feb4b1643.json",guida:"../en.guida.92d833bb81.json"};</script>
+window.ACH_LINGUA_FILE={js:"../en.c0b48b8371.js",note:"../en.note.6feb4b1643.json",guida:"../en.guida.94cde0eb92.json"};</script>
 <script id="en-boot">/* La lingua di achdinners.com (9/12/2026, Stefano: «deve esserci il tasto in inglese … dappertutto»; 15:50 «sì inglese» anche
    in Chi siamo, Privacy, Collaborano e nelle pagine per Google).
 
@@ -845,6 +845,24 @@ header .sezioni .sn{display:flex;flex-direction:column;align-items:flex-start;li
 header .sezioni .sn b{font-size:15px;font-weight:800}header .sezioni .sn small{font-size:11px;font-weight:700;opacity:.65}
 header .sezioni .agg{flex:0 0 auto;max-width:118px;height:48px;border-radius:14px!important}
 header .sezioni .agg span{font-size:12px;max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 10/12/2026 (Stefano 15:16 «ridimensiona i tasti affinché l'estetica sul telefono sia garantita»): con la terza scheda «Tutti»
+   le schede sul telefono vanno su due righe, icona e numero sopra, nome sotto, tutte larghe uguali; l'aggregatore si stringe */
+@media (max-width:699px){
+ header .sezioni.tre{gap:6px;padding-left:10px!important;padding-right:10px!important}
+ header .sezioni.tre>button[role=tab]{display:grid;grid-template-columns:auto auto;grid-template-areas:"ic n" "nm nm";justify-content:center;align-content:center;
+  column-gap:5px;row-gap:2px;height:54px;padding:0 4px!important;flex:1 1 0;min-width:0}
+ header .sezioni.tre>button[role=tab]>svg{grid-area:ic;width:17px;height:17px;justify-self:end}
+ header .sezioni.tre .sn{display:contents}
+ header .sezioni.tre .sn small{grid-area:n;font-size:12px;line-height:17px;justify-self:start}
+ header .sezioni.tre .sn b{grid-area:nm;font-size:14px;line-height:1.15;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ header .sezioni.tre .agg{height:54px;max-width:88px;padding:1px 0}
+ header .sezioni.tre .agg button{width:22px}
+ header .sezioni.tre .agg span{max-width:42px}
+}
+@media (max-width:379px){header .sezioni.tre{gap:4px;padding-left:8px!important;padding-right:8px!important}header .sezioni.tre .sn b{font-size:13px}header .sezioni.tre .agg{max-width:80px}}
+@media (min-width:700px){header .sezioni.tre>button[role=tab]{flex:0 1 210px}}
+/* nella scheda «Tutti» l'ordine è la distanza: i temi (che valgono per una sola scheda) si nascondono */
+body.sez-tutti #tempo{display:none}
 /* v20 (Stefano 3/12 17:19) — linguette di Luoghi ben visibili, con bordo nero, ferme in alto sotto i filtri */
 .luoghi-pag .ltab{position:sticky;top:-4px;z-index:6;background:#fff;border:1.5px solid #141414;border-radius:16px;padding:4px;margin:10px 0 8px;gap:4px;box-shadow:0 6px 16px rgba(14,20,26,.10)}
 body.compatta .luoghi-pag .ltab{top:calc(var(--altoC,60px) - var(--altoP,118px) - 4px)}
@@ -1289,6 +1307,13 @@ Object.assign(ICP,{/* v37: il set di icone del prototipo Airbnb */
  tutte:'<path d="M4 6h16M4 12h16M4 18h16"/>'});
 function ico(n,cl){return '<svg class="i'+(cl?" "+cl:"")+'" data-ic="'+(ICP[n]?n:"forch")+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICP[n]||ICP.forch)+"</svg>"}
 const SEZ=[{k:"rico",nome:"Ristoranti",em:ico("forch")},{k:"piz",nome:"Pizzerie",em:ico("pizza")}];
+/* 10/12/2026 (Stefano 15:16 «fai la 2»): con il filtro «Vicino a» c'è una terza scheda, «Tutti»: ristoranti e pizzerie insieme,
+   in ordine di distanza (prima i segnalati, come nelle altre due schede). Senza il filtro la scheda sparisce e si torna ai ristoranti. */
+const SEZ_TUTTI={k:"tutti",nome:"Tutti",em:ico("vicino")};
+function vicAttivo(){return !!(stato.vic&&(stato.vic.km||stato.vic.min))}
+function sezVisibili(){return vicAttivo()?SEZ.concat([SEZ_TUTTI]):SEZ}
+function sezOra(){if(stato.sez==="tutti"&&!vicAttivo())stato.sez="rico";return stato.sez==="tutti"?SEZ_TUTTI:SEZ.find(function(s){return s.k===stato.sez})||SEZ[0]}
+function cosaSez(uno){return stato.sez==="piz"?(uno?"pizzeria":"pizzerie"):stato.sez==="tutti"?(uno?"locale":"locali"):(uno?"ristorante":"ristoranti")}
 /* colori della copertina per tipo di locale, nei toni della guida */
 const SCOL={"Osteria e trattoria":"#a3402f","Ristorante":"#8a6d1f","Alta cucina":"#4f3f7a","Sul mare":"#2f6f8f","Rifugio":"#3f7a4c","Locanda":"#1d416d"};
 function colore(x){return x.pz?"#3f5c7a":x.st==="Alta cucina"?"#2a3b50":x.st==="Osteria e trattoria"?"#2c4565":x.s>0?"#8a6d1f":"#454442"}
@@ -1443,7 +1468,7 @@ function passa(x,salta){
   if(stato.q){const Q=pul(stato.q).split(" ").filter(Boolean);const t=" "+pul(x.n+" "+x.c+" "+(D.provn[x.p]||""))+" ";if(!Q.every(function(w){return t.indexOf(" "+w)>=0}))return false}
   return true}
 function nFiltri(){let n=0;for(const c in stato.f)n+=stato.f[c].length;return n+(stato.vic&&(stato.vic.km||stato.vic.min)?1:0)}
-function elenco(s){s=s||stato.sez;let r=ordinatiSez(s).filter(function(x){return passa(x)});
+function elenco(s){if(!s)sezOra();s=s||stato.sez;let r=ordinatiSez(s).filter(function(x){return passa(x)});
   if(stato.vic&&(stato.vic.km||stato.vic.min)){const c=[],u=[];r.slice().sort(function(a,b){return a._d-b._d}).forEach(function(x){(x.s>0?c:u).push(x)});r=c.concat(u)}
   else r=perGrado(r);
   /* come filtrati() della guida: con più parole, prima i locali che hanno la frase intera nel nome */
@@ -1462,8 +1487,8 @@ const NSEZ={};
 /* v23 (Stefano 3/12 18:17: «lentissimo, flash di banner che compaiono e scompaiono»): l'aggregatore entra subito (prima entrava
    un attimo dopo e le etichette saltavano); il numero dell'altra sezione si conta quando il telefono è libero */
 let NSEZ_U={};
-function disegnaSezioni(){const el=document.getElementById("sezioni");el.innerHTML="";const conAgg=stato.vista!=="mappa"&&stato.vista!=="cerca"&&stato.vista!=="salvati"&&stato.vista!=="luoghi";
-  SEZ.forEach(function(s){const b=document.createElement("button");b.setAttribute("role","tab");b.className=s.k===stato.sez?"on":"";
+function disegnaSezioni(){const el=document.getElementById("sezioni");el.innerHTML="";sezOra();const SV=sezVisibili();el.classList.toggle("tre",SV.length>2);document.body.classList.toggle("sez-tutti",stato.sez==="tutti");const conAgg=stato.vista!=="mappa"&&stato.vista!=="cerca"&&stato.vista!=="salvati"&&stato.vista!=="luoghi";
+  SV.forEach(function(s){const b=document.createElement("button");b.setAttribute("role","tab");b.className=s.k===stato.sez?"on":"";
     const fk=s.k+JSON.stringify([stato.f,stato.vic,stato.q]);
     if(s.k!==stato.sez&&NSEZ[fk]===undefined){const sk=s.k;(window.requestIdleCallback||function(f){return setTimeout(f,200)})(function(){if(NSEZ[fk]===undefined)NSEZ[fk]=ordinatiSez(sk).filter(function(x){return passa(x)}).length;NSEZ_U[sk]=NSEZ[fk];
       const sm=document.querySelector('#sezioni button[data-k="'+sk+'"] small');if(sm)sm.textContent=fmt(NSEZ[fk])})}
@@ -1563,7 +1588,7 @@ function griglia(V,v,lv,testa,piu){const fino=Math.min(v.length,stato.mostraL||6
   pg.addEventListener("click",function(e){const t=e.target.closest(".tile");if(t)return vistaScorri(v,+t.dataset.i,"aree",cartaArea);
     if(e.target.id==="laltri"){const y=pg.scrollTop;stato.mostraL=(stato.mostraL||60)+60;tutto();V.querySelector(".pagina").scrollTop=y}})}
 function vistaLuoghi(){caricaContorni(stato.livL||4);
-  const V=document.getElementById("vista"),lv=stato.livL||4,v=gruppiLv(lv,ULT),sez=SEZ.find(function(s){return s.k===stato.sez});
+  const V=document.getElementById("vista"),lv=stato.livL||4,v=gruppiLv(lv,ULT),sez=sezOra();
   let nseg=0;ULT.forEach(function(x){if(x.s>0)nseg++});
   const area=etichettaArea(),dentro=area!=="Italia";
   /* v22 (Stefano 3/12 17:57: «quella riga Italia non ha assolutamente senso, toglila»): niente testata; le linguette in cima,
@@ -1582,7 +1607,7 @@ function contaArea(o){const c={ost:0,alta:0,sto:0,cha:0,piz:0,mare:0},fam={};
   for(const x of o.m){if(x.st==="Osteria e trattoria")c.ost++;if(x.st==="Alta cucina")c.alta++;if(x.h)c.sto++;if(x.nst)c.cha++;if(x.pz)c.piz++;if(x.st==="Sul mare")c.mare++;
     if(x.s>0)x.fam.forEach(function(f){if(f!=="Altre guide")fam[f]=(fam[f]||0)+1})}
   c.fam=Object.keys(fam).sort(function(a,b){return fam[b]-fam[a]}).slice(0,3).map(function(f){return [f,fam[f]]});return c}
-function testoArea(o,c){const nome=o.lv===1?o.t.replace(/ \(\w\w\)$/,""):o.t,prep=o.lv===1?"A ":o.lv===2?"In provincia di ":"In ",cosa=stato.sez==="piz"?"pizzerie":"ristoranti";
+function testoArea(o,c){const nome=o.lv===1?o.t.replace(/ \(\w\w\)$/,""):o.t,prep=o.lv===1?"A ":o.lv===2?"In provincia di ":"In ",cosa=cosaSez();
   let s=prep+nome+" la guida conta "+fmt(o.n)+" "+cosa+": "+(o.s?fmt(o.s)+(o.s===1?" è segnalato":" sono segnalati")+" da guide, stampa o blog":"nessuno è ancora segnalato")+".";
   if(c.fam.length)s+=" Le guide più presenti: "+elencoE(c.fam.map(function(f){return ETIF(f[0])+" ("+fmt(f[1])+")"}))+".";
   if(o.top[0])s+=" In testa per «"+temaCorto()+"» c'è "+o.top[0].n+(o.lv>1?", a "+o.top[0].c:"")+".";
@@ -1598,7 +1623,7 @@ function cartaArea(o){caricaContorni(o.lv);
   const st=[[c.ost,"vino","osterie e trattorie","st|Osteria e trattoria"],[c.alta,"stella","alta cucina","st|Alta cucina"],[c.sto,"colonna","storici","segni|🏛️ Storici"],[c.cha,"scintilla","con charme","segni|✨ Con charme"],[c.mare,"onda","sul mare","st|Sul mare"]].filter(function(v){return v[0]>0});
   el.innerHTML='<div class="sfondo" style="background:'+sfondoArea(o.k)+'"></div>'+sagoma(o,1500,"#e9e7e5").replace('class="sag"','class="sag grande"')+TIMBRO+
     '<div class="testo"><span class="genere">'+L4[2]+" "+L4[3]+"</span><h2>"+esc(nome)+"</h2>"+(sub?'<div class="sotto">'+esc(sub)+"</div>":"")+
-    '<div class="med"><div class="medaglia"><b>'+fmt(o.s)+'</b><span>segnalati</span></div><div class="mtx2"><b>su '+fmt(o.n)+" "+(stato.sez==="piz"?"pizzerie":"ristoranti")+"</b><span>"+
+    '<div class="med"><div class="medaglia"><b>'+fmt(o.s)+'</b><span>segnalati</span></div><div class="mtx2"><b>su '+fmt(o.n)+" "+cosaSez()+"</b><span>"+
       (c.fam.length?"più presenti: "+esc(c.fam.slice(0,2).map(function(f){return ETIF(f[0])}).join(", ")):"nessuna guida ancora")+"</span></div></div>"+
     '<p class="pres">'+esc(testoArea(o,c))+"</p>"+
     (top.length?'<div class="riq"><h5>In testa · '+esc(temaCorto())+'</h5><ol class="mlist topl">'+top.map(function(x,j){return "<li><i>"+(j+1)+"</i><span>"+esc(x.n)+(o.lv>1?" <small>"+esc(x.c)+"</small>":"")+"</span></li>"}).join("")+"</ol></div>":"")+
@@ -1620,8 +1645,8 @@ function cartaArea(o){caricaContorni(o.lv);
     if(navigator.share)navigator.share({title:nome,text:t,url:"https://achdinners.com/"}).catch(function(){});else copia(t+" https://achdinners.com/",this)};
   return el}
 /* l'aggregatore dell'elenco usa gli stessi riquadri */
-function vistaGruppi(){const V=document.getElementById("vista"),v=gruppi(),sez=SEZ.find(function(s){return s.k===stato.sez});
-  let h='<div class="testa"><b>'+fmt(v.length)+"</b> "+AG_NOMI[stato.ag]+" · "+fmt(ULT.length)+" "+sez.nome.toLowerCase()+" · "+esc(temaCorto())+"</div>";
+function vistaGruppi(){const V=document.getElementById("vista"),v=gruppi(),sez=sezOra();
+  let h='<div class="testa"><b>'+fmt(v.length)+"</b> "+AG_NOMI[stato.ag]+" · "+fmt(ULT.length)+" "+cosaSez()+" · "+esc(temaCorto())+"</div>";
   if(stato.ag===3)h+='<p class="agnota">Le zone tradizionali di Ach\'s Dishes e Ach\'s Places, con i comuni che le formano.</p>';
   griglia(V,v,stato.ag,h,'<button class="avvia" id="avvia"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Sfoglia</button>');
   document.getElementById("avvia").onclick=function(){vistaScorri(v,0,"aree",cartaArea)}}
@@ -1642,7 +1667,7 @@ const apertiF={},cercaF={};
 function apriFiltri(){
   const F=document.getElementById("filtrifoglio");F.hidden=false;
   function disegna(){
-    const B=ordinatiSez(stato.sez),sez=SEZ.find(function(s){return s.k===stato.sez});
+    const B=ordinatiSez(stato.sez),sez=sezOra();
     let h='<div class="ftesta"><h4>'+sez.em+" Filtri · "+esc(sez.nome)+'</h4><button class="fx" data-chiudi>✕</button></div><div class="fcorpo">';
     h+='<button class="fdove" data-dove>'+ico("pin")+' '+esc(etichettaArea())+' <span>· cambia dove ›</span></button>';
     GRUPPI.forEach(function(g,gi){const c=g[0],conta={};
@@ -1753,7 +1778,7 @@ function apriMenu(campo){
 function avviso(t){let a=document.getElementById("avvisoA");if(!a){a=document.createElement("div");a.id="avvisoA";a.className="avvisoA";a.setAttribute("role","status");document.body.appendChild(a)}
   a.textContent=t;a.classList.toggle("alto",!document.getElementById("schermo").hidden);a.classList.remove("su");void a.offsetWidth;a.classList.add("su");clearTimeout(a._t);a._t=setTimeout(function(){a.classList.remove("su")},2600)}
 function azzeraTutto(){const n=nFiltri()+(stato.q?1:0);stato.f={};stato.q="";stato.vic=null;dopoFiltri();
-  const sez=SEZ.find(function(s){return s.k===stato.sez});avviso("✓ "+(n===1?"Filtro azzerato":"Tolti tutti i "+n+" filtri")+": "+fmt(ULT.length)+" "+sez.nome.toLowerCase())}
+  const sez=sezOra();avviso("✓ "+(n===1?"Filtro azzerato":"Tolti tutti i "+n+" filtri")+": "+fmt(ULT.length)+" "+cosaSez())}
 function togliFiltro(c){if(c==="vic")stato.vic=null;else stato.f[c]=[];dopoFiltri();avviso("✓ "+MENU_T[c]+": filtro tolto · "+fmt(ULT.length)+" locali")}
 /* dopo un cambio di filtro: si ridisegna tutto e, se lo scorrimento è aperto dall'elenco, riparte con la lista nuova */
 function dopoFiltri(){stato.mostra=60;tutto();const V=document.getElementById("schermo");if(!V.hidden&&V._da==="elenco")vistaScorri(ULT,0,"elenco")}
@@ -1847,9 +1872,9 @@ function vistaElenco(lista,salvatiPag){
     (salvatiPag?"":'<button id="vuotoTutto">Azzera i filtri</button>')+"</div>"+PIEDE+"</div>";
     const b=document.getElementById("vuotoTutto");if(b)b.onclick=function(){stato.f={};stato.vic=null;stato.q="";tutto()};return}
   numera(lista);
-  const sez=SEZ.find(function(s){return s.k===stato.sez}),tot=ordinatiSez(stato.sez).length;let nc=0;lista.forEach(function(x){if(x.s>0)nc++});
+  const sez=sezOra(),tot=ordinatiSez(stato.sez).length;let nc=0;lista.forEach(function(x){if(x.s>0)nc++});
   let h='<div class="pagina elenco-pag">';
-  if(!salvatiPag)h+='<div class="testa"><b>'+fmt(lista.length)+"</b> "+(lista.length===1?(stato.sez==="piz"?"pizzeria":"ristorante"):sez.nome.toLowerCase())+(lista.length<tot?" su "+fmt(tot):"")+" · "+fmt(nc)+" segnalati · "+esc(temaCorto())+(stato.vic&&(stato.vic.km||stato.vic.min)?" · per distanza":"")+(stato.q?" · «"+esc(stato.q)+"»":"")+"</div>";
+  if(!salvatiPag)h+='<div class="testa"><b>'+fmt(lista.length)+"</b> "+(lista.length===1?cosaSez(1):cosaSez())+(lista.length<tot?" su "+fmt(tot):"")+" · "+fmt(nc)+" segnalati · "+esc(temaCorto())+(stato.vic&&(stato.vic.km||stato.vic.min)?" · per distanza":"")+(stato.q?" · «"+esc(stato.q)+"»":"")+"</div>";
   else h+='<div class="testa"><b>'+fmt(lista.length)+"</b> nella tua guida"+(mg().nome?" «"+esc(mg().nome)+"»":"")+"</div>";
   /* 9/12/2026 (Stefano 19:12: «va a scatti»): arrivati in fondo si AGGIUNGONO le 60 carte nuove; prima si ridisegnava tutto
      l'elenco (60, poi 120, poi 180 carte…) e lo scorrimento si fermava ogni volta per 0,2-0,3 secondi */
@@ -2142,14 +2167,14 @@ function barraScorri(V){if(V._da!=="elenco")return;const n=nFiltri()+(stato.q?1:
     '<div class="sbriga"><button class="sb'+(n?" on":"")+'" data-s="f">'+IC_FILTRI+"Filtri"+(n?" · "+n:"")+"</button>"+(n?'<button class="sb azz" data-s="az">✕ Azzera</button>':"")+
     '<button class="sb" data-s="dove">'+ico("pin")+' '+esc(etichettaArea())+" ▾</button>"+
     PP_PROF.map(function(p,i){const on=i===0?(PP.prof===0||PP.prof<0):PP.prof===i;return '<button class="sb'+(on?" on":"")+'" data-s="t'+i+'">'+(i===0?"♥ La mia guida":esc(PP_BREVE[p[0]]||p[0]))+"</button>"}).join("")+
-    SEZ.map(function(z){return '<button class="sb'+(z.k===stato.sez?" on":"")+'" data-s="z'+z.k+'">'+z.em+" "+z.nome+"</button>"}).join("")+"</div>";
+    sezVisibili().map(function(z){return '<button class="sb'+(z.k===stato.sez?" on":"")+'" data-s="z'+z.k+'">'+z.em+" "+z.nome+"</button>"}).join("")+"</div>";
   b.querySelector(".sbriga").appendChild(aggCtl(true));
   b.onclick=function(e){const t=e.target.closest("[data-s]");if(!t)return;const k=t.dataset.s;
     if(k==="tog"&&b.classList.contains("ritirata")){b.classList.remove("ritirata");t.textContent="⌄";return}
     if(k==="tog"){try{sessionStorage.setItem("ach-sbarra",b.classList.contains("chiusa")?"1":"0")}catch(_){}b.classList.toggle("chiusa");t.innerHTML=b.classList.contains("chiusa")?IC_FILTRI+"Filtri"+(n?" · "+n:""):"⌄";return}
     if(k==="f")return apriFiltri();if(k==="dove")return apriMenu("zona");if(k==="az")return azzeraTutto();
     if(k[0]==="t"){const i=+k.slice(1);if(i===0){const m=mano();if(m){PP.prof=-1;PP.W=Object.assign({},PP_UNO,m);ppSalva();ppPrepara(true)}else scegliTema(0)}else scegliTema(i);avviso("Ordine: "+temaCorto());return dopoFiltri()}
-    if(k[0]==="z"){stato.sez=k.slice(1);stato.f={};ricorda();usaSez();avviso(SEZ.find(function(z){return z.k===stato.sez}).nome);return dopoFiltri()}};
+    if(k[0]==="z"){stato.sez=k.slice(1);stato.f={};ricorda();usaSez();avviso(sezOra().nome);return dopoFiltri()}};
   V.appendChild(b)}
 function chiudiScorri(){const V=document.getElementById("schermo");if(V.hidden)return;V.hidden=true;V.innerHTML=""}
 /* Invia: l'indirizzo dello Scorri con la ricerca del locale (nome e comune), mai la scheda della guida di prima
@@ -2302,7 +2327,7 @@ function vistaCerca(){
   I.oninput=cerca;I.onkeydown=function(e){if(e.key==="Enter"&&pul(I.value).length>=2){stato.q=I.value;stato.vista="elenco";stato.mostra=60;tutto()}};cerca()}
 /* ---------- tutto insieme ---------- */
 function segnaBasso(){document.querySelectorAll("nav.basso button").forEach(function(b){b.classList.toggle("on",b.dataset.v===stato.vista||(stato.vista==="luogo"&&b.dataset.v==="luoghi"))})}
-function disegnaTesta(){usaSez();ULT=elenco();document.getElementById("cittab").textContent=etichettaArea()+" ▾";disegnaSezioni();disegnaTemi();disegnaDove();disegnaFiltri();segnaBasso()}
+function disegnaTesta(){sezOra();usaSez();ULT=elenco();document.getElementById("cittab").textContent=etichettaArea()+" ▾";disegnaSezioni();disegnaTemi();disegnaDove();disegnaFiltri();segnaBasso()}
 function tutto(){if(stato.vista==="luoghi"||stato.ag||stato.vista==="luogo"){prendi("sch").catch(function(){});prendi("pagine").catch(function(){})}
   if(stato.vista==="cerca"||stato.q)prendi("nomi").catch(function(){});
   if(stato.vista!=="mappa"){document.body.classList.remove("mappagrande","menuvisti");RIT=null;if(carta_)GIRO_PUNTI++}
@@ -2354,7 +2379,7 @@ function daIndirizzo(){const h=decodeURIComponent((location.hash||"").slice(1));
   /* 10/12/2026 (Stefano 10:54 «solo ristoranti del comune, meglio distanti max 10 km»): «#vicino=lat,lon,km,nome» apre
      l'elenco col filtro «Vicino a» già scelto (il punto del luogo di Events, raggio in km), i locali in ordine di distanza */
   else if(/^vicino=/.test(h)){const a=h.slice(7).split(","),la=+a[0],lo=+a[1],km=+a[2]||10,nome=a.slice(3).join(",").trim()||"il luogo";
-    if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180){stato.vic={la:la,lo:lo,km:Math.min(km,50),nome:nome};stato.vista="elenco"}}
+    if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180){stato.vic={la:la,lo:lo,km:Math.min(km,50),nome:nome};stato.vista="elenco";stato.sez="tutti"}}
   return dopo}
 function miaDaLink(t){let o=null;try{o=JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,"+").replace(/_/g,"/")))))}catch(e){}
   if(!o||o.v!==1||!Array.isArray(o.f))return;const m=mg();let n=0;

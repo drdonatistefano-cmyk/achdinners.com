@@ -496,7 +496,10 @@
   "Nei dintorni": "Nearby",
   "su Places": "on Places",
   "su Events": "on Events",
-  "su Dishes": "on Dishes"
+  "su Dishes": "on Dishes",
+  "Tutti": "All",
+  "locali": "places",
+  "locale": "place"
  },
  "RESTANO": [
   "Il Golosario",
