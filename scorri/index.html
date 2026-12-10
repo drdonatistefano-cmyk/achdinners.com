@@ -1363,8 +1363,10 @@ function manifesto(){const m=window.__MAN;const fresco=function(){return fetch("
   return p.then(function(){return [m,p]},function(){return fresco().then(function(man){return [man,jsonLav(["../"+man.idx])]})})}
 /* v41: coordinate e ordine dei non citati, dopo il primo disegno. Svuota le cache che li usano e ridisegna solo se serve. */
 let AUXOK=false;
-function caricaAux(man){return jsonLav(["../"+man.aux]).then(function(r){const a=r[0];let la=0,lo=0;
-  for(let i=0;i<L.length;i++){la+=a.la[i];lo+=a.lo[i];L[i].la=la/1e4;L[i].lo=lo/1e4}
+/* 10/12/2026 (Stefano 15:46 «correggi tutto in tutti i siti»): i locali col punto fuori dal loro comune (di solito un omonimo
+   trovato altrove: scripts/punti_fuori_comune.py) restano nell'elenco del comune ma non entrano in «Vicino a» né nella mappa */
+function caricaAux(man){return Promise.all([jsonLav(["../"+man.aux]),fetch("../punti-fuori-comune.json").then(function(r){return r.ok?r.json():{punti:{}}}).catch(function(){return {punti:{}}})]).then(function(rr){const r=rr[0],fc=rr[1].punti||{};const a=r[0];let la=0,lo=0;
+  for(let i=0;i<L.length;i++){la+=a.la[i];lo+=a.lo[i];const x=L[i];if(fc[x.p+"|"+x.k]){x.la=null;x.lo=null}else{x.la=la/1e4;x.lo=lo/1e4}}
   const rn=new Int32Array(L.length);a.ordN.forEach(function(i,k){rn[i]=k});RN=rn;ORDN=a.ordN;AUXOK=true;
   ORDC={};ORDF="";for(const k in SAG)delete SAG[k];
   /* 10/12/2026: i conteggi delle sezioni fatti prima delle coordinate (filtro «Vicino a») valevano 0: si rifanno */
