@@ -333,7 +333,13 @@ body.inluogo #sezioni,body.inluogo #tempo,body.inluogo #filtri,body.inluogo #dov
 .lazioni{position:relative;display:flex;flex-wrap:wrap;gap:8px}
 .lazioni button,.lazioni a{font-size:13.5px;font-weight:750;color:#fff;background:rgba(255,255,255,.18);border-radius:999px;padding:9px 13px;text-decoration:none}
 .lazioni .lpr{background:#fff;color:var(--terra-ink)}
-.lguide{position:relative;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.25)}.lguide>span{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;opacity:.85;margin-bottom:8px}.dtondi{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px;max-width:460px}.dtondo{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;text-decoration:none;color:#fff;padding:4px 2px;border-radius:14px}.dtondo:hover{background:rgba(255,255,255,.08)}.dtondo svg{width:52px;height:52px;display:block;margin-bottom:5px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.3));transition:transform .15s}.dtondo:hover svg{transform:scale(1.06)}.dtondo b{font-size:13.5px;font-weight:800;line-height:1.2}.dtondo small{font-size:11px;font-weight:600;opacity:.8;line-height:1.25}@media (min-width:700px){.dtondi{gap:18px}.dtondo svg{width:56px;height:56px}}
+.lguide{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lguide a{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);color:var(--ink);text-decoration:none;border-radius:999px;padding:5px 12px 5px 5px;font-size:13px;font-weight:700}
+.lguide svg{width:28px;height:28px}
+/* 10/12/2026 (Stefano 11:10: «sigillo tondo»): nella pagina del comune Places è un sigillo tondo, non una pillola */
+.lguide a.lsig{flex-direction:column;gap:5px;background:none;color:#fff;padding:0;border-radius:0;font-size:12.5px;line-height:1.2;text-align:center}
+.lguide a.lsig svg{width:62px;height:62px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));transition:transform .15s}
+.lguide a.lsig:hover svg{transform:scale(1.06)}
 .ltit{font-family:var(--serif);font-size:19px;color:var(--terra-ink);margin:18px 4px 0}
 .vicini{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:10px;font-size:13.5px;line-height:1.5}
 .vicini a{color:var(--terra-ink);font-weight:700}
@@ -1513,7 +1519,7 @@ function gruppi(){return gruppiLv(stato.ag,ULT)}
 /* le altre guide per il gruppo (scheda.json della guida: livello 1 comune, 2 provincia, 3 zona, 4 regione, 5 area) */
 function schedaGruppo(o){const l=SCH&&SCH[String(o.lv)];return l&&l[o.k]||null}
 function altreGuide(o){const sc=schedaGruppo(o),ln=sc&&sc[5]||{},num=sc||[],gl=[];
-  if(ln.p&&num[0])gl.push(["p",num[0],"luoghi","places"]);if(ln.r&&num[1])gl.push(["r",num[1],"ricette","dishes"]);if(ln.d&&num[2])gl.push(["d",num[2],"prodotti","dishes"]);if(ln.e&&num[3])gl.push(["e",num[3],"eventi","events"]);
+  if(ln.p&&num[0])gl.push(["p",num[0],"luoghi","places"]);   /* 10/12/2026: solo Places (Stefano, come la pagina del comune) */
   return gl.map(function(g){const sv=document.querySelector('.tondo[href*="ach'+g[3]+'"] svg');return '<a href="'+esc(ln[g[0]])+'" target="_blank" rel="noopener">'+(sv?sv.outerHTML:"")+fmt(g[1])+" "+g[2]+"</a>"}).join("")}
 /* ---------- Luoghi in stile TikTok (Stefano 3/12 10:47: «partire dall'Italia, poi le schede delle regioni, delle zone, delle
    province, in uno stile moderno, modello TikTok»; «anche l'elenco dei comuni e delle province va fatto modello TikTok») ---------- */
@@ -2181,14 +2187,11 @@ function vistaComune(){
       '<div class="ldove">'+ico("pin")+' '+esc(D.regp[p]||"")+"</div>"+
       '<div class="lnum"><span>'+ico("forch")+' <b>'+fmt(rist.length)+"</b> ristoranti</span><span>"+ico("pizza")+" <b>"+fmt(piz.length)+"</b> pizzerie</span><span>"+ico("premio")+" <b>"+fmt(nseg)+"</b> segnalati</span>"+(nsto?"<span>"+ico("colonna")+" <b>"+fmt(nsto)+"</b> storici</span>":"")+"</div>"+
       '<div class="lazioni"><button id="lscorri" class="lpr">▶ Sfoglia il comune</button><button id="lmappa">'+ico("map")+' Mappa</button>'+(cp?'<a href="'+esc(cp)+'" target="_blank" rel="noopener">i Pagina del comune</a>':"")+'<button id="linvia">↗ Invia</button></div>';
-  /* tondini delle altre guide per questo comune (scheda.json della guida: luoghi, ricette, prodotti, eventi) */
-  /* 10/12/2026 (Stefano 10:50 «anche su dinners voglio i sigilli tondi»): come «Nei dintorni» di Events, i sigilli delle
-     guide in fila, nell'ordine della testata (Places, Events, Dishes), col numero sotto */
-  const gl=[];if(ln.p&&num[0])gl.push(["p",num[0]]);if(ln.e&&num[3])gl.push(["e",num[3]]);if(ln.r&&num[1])gl.push(["r",num[1]]);if(ln.d&&num[2])gl.push(["d",num[2]]);
-  if(gl.length)h+='<div class="lguide"><span>Nei dintorni</span><div class="dtondi">'+gl.map(function(g){const t=GUIDE_T[g[0]];const sv=document.querySelector('.tondo[href*="ach'+t[0].toLowerCase()+'"] svg');return '<a class="dtondo" href="'+esc(ln[g[0]])+'" target="_blank" rel="noopener" aria-label="'+esc(fmt(g[1])+" "+t[1]+" su Ach\'s "+t[0])+'">'+(sv?sv.outerHTML:"")+"<b>"+fmt(g[1])+" "+(g[0]==="d"?"prodotti":t[1])+"</b><small>"+"su "+t[0]+"</small></a>"}).join("")+"</div></div>";
+  /* tondino di Places per questo comune (scheda.json della guida). 10/12/2026 (Stefano 11:03-11:04: «lascia solo il sigillo
+     Places», «togli tutto il resto che non c'entra con Dinners»): niente più ricette, prodotti ed eventi, né «Da vedere qui» */
+  const gl=[];if(ln.p&&num[0])gl.push(["p",num[0]]);
+  if(gl.length)h+='<div class="lguide">'+gl.map(function(g){const t=GUIDE_T[g[0]];const sv=document.querySelector('.tondo[href*="ach'+t[0].toLowerCase()+'"] svg');return '<a class="lsig" href="'+esc(ln[g[0]])+'" target="_blank" rel="noopener" title="'+fmt(g[1])+" "+t[1]+" su "+t[0]+'">'+(sv?sv.outerHTML:"")+"<span>"+fmt(g[1])+" "+t[1]+"<br>su "+t[0]+"</span></a>"}).join("")+"</div>";
   h+="</div>";
-  const vic=EX?EX.luoghi.filter(function(l){return l[3]===c}).slice(0,8):[];
-  if(vic.length)h+='<div class="vicini"><b>Da vedere qui</b> (Ach\'s Places): '+vic.map(function(l){return '<span data-noen>'+l[1]+" "+esc(l[0])+"</span>"}).join(" · ")+"</div>";
   let corr="",i=0;h+='<h3 class="ltit">'+(stato.sez==="piz"?"Pizzerie":"Ristoranti")+" · "+esc(temaCorto())+"</h3>";
   numera(sec);numera(prim);
   if(!ordine.length)h+='<p class="vuoto chiaro">Nessun locale in questo comune.</p>';
