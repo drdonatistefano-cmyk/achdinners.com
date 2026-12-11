@@ -13,7 +13,14 @@ t = tempfile.mkdtemp(); site = os.path.join(t, "_site")
 shutil.copytree(RADICE, site, ignore=shutil.ignore_patterns(".git", ".github", "README.md", "_site"))
 radice.scambia(site)
 srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORTA)], cwd=site, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-time.sleep(1)
+# 11/12/2026 (prove_server_pronto del privato): si chiede al server se è pronto, non un tempo fisso
+import urllib.request as _ur
+for _ in range(60):
+    try:
+        _ur.urlopen(f"http://localhost:{PORTA}/", timeout=2).close()
+        break
+    except Exception:
+        time.sleep(0.5)
 U = f"http://localhost:{PORTA}/"
 try:
     with sync_playwright() as p:

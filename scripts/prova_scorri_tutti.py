@@ -31,7 +31,14 @@ MISURA = """()=>{const v=innerWidth;return [...document.querySelectorAll('#sezio
   return {k:e.dataset.k||'agg',n:+((e.querySelector('small')||{}).textContent||'0').replace(/\\D/g,''),l:q.left,r:q.right,v:v,tagliato:b?b.scrollWidth>b.clientWidth+1:false,on:e.classList.contains('on')}})}"""
 if sync_playwright and not DIFETTI:
     srv = subprocess.Popen([sys.executable, "-m", "http.server", "8894", "-d", R], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    time.sleep(1.5)
+    # 11/12/2026 (prove_server_pronto del privato): si chiede al server se è pronto, non un tempo fisso
+    import urllib.request as _ur
+    for _ in range(60):
+        try:
+            _ur.urlopen("http://localhost:8894/", timeout=2).close()
+            break
+        except Exception:
+            time.sleep(0.5)
     try:
         with sync_playwright() as p:
             b = p.chromium.launch()

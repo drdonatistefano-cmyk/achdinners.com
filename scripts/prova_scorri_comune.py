@@ -24,7 +24,14 @@ except ImportError:
 
 if sync_playwright and not DIFETTI:
     srv = subprocess.Popen([sys.executable, "-m", "http.server", "8893", "-d", R], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    time.sleep(1.5)
+    # 11/12/2026 (prove_server_pronto del privato): si chiede al server se è pronto, non un tempo fisso
+    import urllib.request as _ur
+    for _ in range(60):
+        try:
+            _ur.urlopen("http://localhost:8893/", timeout=2).close()
+            break
+        except Exception:
+            time.sleep(0.5)
     try:
         with sync_playwright() as p:
             b = p.chromium.launch()
