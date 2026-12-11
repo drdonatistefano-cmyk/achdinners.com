@@ -22,10 +22,15 @@ jobs:
       - run: pip install --quiet playwright
       - name: Genera le pagine dalla guida
         run: python3 scripts/pagine.py
+      - name: Scorri allineato alla guida (11/12/2026)
+        # Chat Cobra, Stefano 11/12: «fai in modo che non si verifichino più». prova_scorri cadeva di notte perché la guida
+        # nuova (index.html, file della lingua con impronta nuova) arrivava senza rifare scorri/index.html. Meno di un secondo.
+        run: python3 scripts/scorri_dinners.py
       - name: Salva solo ciò che è cambiato
         run: |
           git config user.name "pagine-dinners"; git config user.email "pagine@achdinners.com"
           git add -A locale citta provincia stile.css sitemap.xml sitemap-pagine.xml robots.txt pagine.json indirizzi.json
+          git add scorri/index.html en.guida.*.json
           if git diff --cached --quiet; then echo "nessun cambiamento"; exit 0; fi
           git commit -qm "Pagine per Google: aggiornate dalla guida"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && exit 0; sleep 10; done; exit 1
