@@ -4,6 +4,8 @@ name: Guardiano delle statistiche
 on:
   push:
     branches: [main]
+    # 12/12/2026: parte solo quando un push tocca (o cancella) statistiche.html, non a ogni push (130-200 giri al mese a vuoto)
+    paths: ['statistiche.html']
   workflow_dispatch:
 permissions:
   contents: write
