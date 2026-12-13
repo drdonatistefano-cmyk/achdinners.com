@@ -2092,6 +2092,12 @@ function daIndirizzo(){const h=decodeURIComponent((location.hash||"").slice(1));
      stesso nome delle vecchie pagine /citta/) apre «Sei dentro a» quel comune, solo i suoi locali: lo usa Events */
   else if(/^[a-z0-9-]+-[a-z]{2}$/.test(h)){const x=L.find(function(y){return y.c&&y.p&&slugC(y.c,y.p)===h});
     if(x)dopo=function(){apriComune(x.p,x.c)}}
+  /* 13/12/2026 (Stefano 18:47 «i collegamenti tra le guide devono essere perfetti»): «#<comune>-<pv>@lat,lon,nome» (da Places):
+     il comune se ci sono locali, altrimenti i locali entro 10 km da quel punto, come «Vicino a» */
+  else if(/^[a-z0-9-]+-[a-z]{2}@/.test(h)){const k=h.slice(0,h.indexOf("@")),a=h.slice(h.indexOf("@")+1).split(","),
+      x=L.find(function(y){return y.c&&y.p&&slugC(y.c,y.p)===k}),la=+a[0],lo=+a[1],nome=a.slice(2).join(",").trim()||"il comune";
+    if(x)dopo=function(){apriComune(x.p,x.c)};
+    else if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180){stato.vic={la:la,lo:lo,km:10,nome:nome};stato.vista="elenco";stato.sez="tutti"}}
   /* 10/12/2026 (Stefano 10:54 «solo ristoranti del comune, meglio distanti max 10 km»): «#vicino=lat,lon,km,nome» apre
      l'elenco col filtro «Vicino a» già scelto (il punto del luogo di Events, raggio in km), i locali in ordine di distanza */
   else if(/^vicino=/.test(h)){const a=h.slice(7).split(","),la=+a[0],lo=+a[1],km=+a[2]||10,nome=a.slice(3).join(",").trim()||"il luogo";
