@@ -1612,7 +1612,7 @@ function vistaElenco(lista,salvatiPag){
     if(ev.target.closest("a"))return;
     if(ev.target.closest(".vl")){apriComune(x.p,x.c);return}
     vistaScorri(lista,+a.dataset.i,salvatiPag?"salvati":"elenco")});
-  P.addEventListener("scroll",function(){if(P.scrollTop+P.clientHeight*2>P.scrollHeight&&lista.length>stato.mostra){const b=document.getElementById("altri");if(b&&!b._v){b._v=1;b.click()}}},{passive:true});
+  /* 13/12/2026 (Stefano «vanno a scatti»): le misure della pagina si leggono una volta per fotogramma, non a ogni movimento */ let rqA=0;P.addEventListener("scroll",function(){if(rqA)return;rqA=requestAnimationFrame(function(){rqA=0;if(P.scrollTop+P.clientHeight*2>P.scrollHeight&&lista.length>stato.mostra){const b=document.getElementById("altri");if(b&&!b._v){b._v=1;b.click()}}})},{passive:true});
   document.getElementById("avvia").onclick=function(){vistaScorri(lista,0,salvatiPag?"salvati":"elenco")};
 }
 /* ---------- lo scorrimento: un locale per schermata ---------- */
