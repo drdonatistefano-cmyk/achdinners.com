@@ -31,7 +31,8 @@ jobs:
         # rifiutava («You have unstaged changes»: giro fallito alle 17:58). --autostash li mette da parte. Prova: scripts/prova_flussi_autostash.py
         run: |
           git config user.name "pagine-dinners"; git config user.email "pagine@achdinners.com"
-          git add -A locale citta provincia stile.css sitemap.xml sitemap-pagine.xml robots.txt pagine.json indirizzi.json
+          python3 scripts/comuni_guida.py . || true   # 13/12/2026: i comuni che la guida sa aprire, per i link delle altre guide
+          git add -A locale citta provincia stile.css sitemap.xml sitemap-pagine.xml robots.txt pagine.json indirizzi.json comuni.json
           git add scorri/index.html en.guida.*.json
           if git diff --cached --quiet; then echo "nessun cambiamento"; exit 0; fi
           git commit -qm "Pagine per Google: aggiornate dalla guida"
@@ -46,6 +47,8 @@ jobs:
           [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ] && { echo "niente salvato, niente avviso"; exit 0; }
           a=$(git show "$GITHUB_SHA:sitemap-pagine.xml" 2>/dev/null | grep -o '/citta/[a-z0-9-]*/' | sort -u | md5sum)
           b=$(grep -o '/citta/[a-z0-9-]*/' sitemap-pagine.xml | sort -u | md5sum)
+          # 13/12/2026: anche i comuni con locali (comuni.json): Events ci costruisce «Dove mangiare» (guide_vicine.py)
+          a="$a $(git show "$GITHUB_SHA:comuni.json" 2>/dev/null | md5sum)"; b="$b $(md5sum < comuni.json 2>/dev/null)"
           [ "$a" = "$b" ] && { echo "elenco uguale, niente avviso a Events"; exit 0; }
           [ -z "$T" ] && { echo "::warning::elenco cambiato ma manca la chiave EVENTS_AVVISO: Events non avvisato"; exit 0; }
           curl -fsS -o /dev/null -X POST -H "Authorization: Bearer $T" -H "Accept: application/vnd.github+json" \
