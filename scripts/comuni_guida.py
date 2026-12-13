@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L'elenco dei comuni che la guida sa aprire: _site/comuni.json (13/12/2026, coordinamento; Stefano 18:47: «i collegamenti
+"""L'elenco dei comuni che la guida sa aprire: comuni.json (13/12/2026, coordinamento; Stefano 18:47: «i collegamenti
 tra Events, Places, Dinners… devono funzionare al meglio, soprattutto con le province nuove; impostato in modo che poi siano
 perfetti»).
 
@@ -8,7 +8,7 @@ l'indirizzo della guida nuova https://achdinners.com/#<comune>-<pv> (lo apre daI
 Un comune è nell'elenco se nella guida c'è almeno un locale: stessi nomi di slugC() della pagina (minuscole, senza accenti,
 trattini). Formato: {"quando": "AAAA-MM-GG", "comuni": ["abano-terme-pd", …]}.
 
-Uso: python3 scripts/comuni_guida.py _site   (lo chiama radice.py)   Prova: python3 scripts/prova_comuni_guida.py"""
+Uso: python3 scripts/comuni_guida.py .   (lo chiama «Pagine per Google», .github/workflows/pagine.yml, e lo salva nel repository)   Prova: python3 scripts/prova_comuni_guida.py"""
 import json, os, re, sys, time, unicodedata
 
 

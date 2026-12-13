@@ -163,7 +163,4 @@ if __name__ == "__main__":
         print(__doc__)
         sys.exit(2)
     scambia(sys.argv[1])
-    # 13/12/2026: l'elenco dei comuni che la guida sa aprire, per i link delle altre guide (scripts/comuni_guida.py)
-    import comuni_guida
-    comuni_guida.scrivi(sys.argv[1])
     print("radice: la guida nuova è la pagina principale di achdinners.com; /classica/ e mappa.html rimandano alla guida")
