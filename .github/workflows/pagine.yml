@@ -27,13 +27,15 @@ jobs:
         # nuova (index.html, file della lingua con impronta nuova) arrivava senza rifare scorri/index.html. Meno di un secondo.
         run: python3 scripts/scorri_dinners.py
       - name: Salva solo ciò che è cambiato
+        # 13/12/2026 (Cobra): si salvano solo alcuni file, gli altri rifatti restano modificati e «pull --rebase» si
+        # rifiutava («You have unstaged changes»: giro fallito alle 17:58). --autostash li mette da parte. Prova: scripts/prova_flussi_autostash.py
         run: |
           git config user.name "pagine-dinners"; git config user.email "pagine@achdinners.com"
           git add -A locale citta provincia stile.css sitemap.xml sitemap-pagine.xml robots.txt pagine.json indirizzi.json
           git add scorri/index.html en.guida.*.json
           if git diff --cached --quiet; then echo "nessun cambiamento"; exit 0; fi
           git commit -qm "Pagine per Google: aggiornate dalla guida"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && exit 0; sleep 10; done; exit 1
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin main && exit 0; sleep 10; done; exit 1
       - name: Avvisa Events se i città della mappa del sito sono cambiati (3/12/2026)
         # Stefano 3/12: «quando si aggiorna Dinners e c'è un aggiornamento che incide, aggiorna anche l'altro; solo se necessario».
         # Events (eventi-bologna) collega i suoi luoghi alle pagine /citta/ di questa guida: lo avvisiamo solo se l'elenco

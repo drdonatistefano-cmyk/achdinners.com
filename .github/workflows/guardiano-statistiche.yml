@@ -29,5 +29,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add statistiche.html
           git commit -q -m "Guardiano: rimesso statistiche.html, cancellato da $(git log -1 --format=%h $ultimo)"
-          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && break; sleep 5; done
           echo "rimesso"
