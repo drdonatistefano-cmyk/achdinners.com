@@ -1359,7 +1359,7 @@ function metodo(){if($("metodo").dataset.ok||!D)return;$("metodo").dataset.ok=1;
   <div id="pv-l"></div><p class="note">Tocca una provincia per vederne tutti i locali.</p>
   <h2 id="m-no">Cosa non c'è, per scelta</h2>
   <p>Voti dei clienti, recensioni, foto, orari e prezzi delle piattaforme. Per quelli, ogni scheda ha il pulsante "Apri in Google Maps". Un locale non citato non è "bocciato": semplicemente nessuna fonte lo ha ancora segnalato.</p>
-  <p class="note">Prototipo del ${esc(D.oggi)}: ${fmt(L.length)} locali in ${Object.keys(D.provn).length} province. Segnalazioni e correzioni sono benvenute.</p>`;
+  <p class="note">In tutto ${fmt(L.length)} locali in ${Object.keys(D.provn).length} province. Segnalazioni e correzioni sono benvenute.</p>`;
   const A={};for(const x of L){const a=A[x.p]||(A[x.p]={p:x.p,n:0,k:0,h:0});a.n++;if(x.s>0)a.k++;if(x.h)a.h++;}
   const pv=()=>{const q=pul($("pv-q").value),r=$("pv-r").value,o=$("pv-o").value;
     let v=Object.values(A).filter(a=>(!r||D.regp[a.p]===r)&&(!q||(" "+pul(D.provn[a.p]+" "+a.p)).includes(" "+q)));
