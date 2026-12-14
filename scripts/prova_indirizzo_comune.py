@@ -13,6 +13,7 @@ def ok(c, cosa):
     if not c: errori.append(cosa)
 m = open(os.path.join(R, "scripts", "scorri_modello.html"), encoding="utf-8").read()
 ok("slugC(y.c,y.p)===h" in m and "slugC(y.c,y.p)===k" in m and "km:10" in m, "il modello ha #comune e #comune@punto")
+ok("function tondiContesto()" in m and 'class="tondo" data-g="p"' in m, "il modello ha i tondi che seguono il comune")
 try:
     from playwright.sync_api import sync_playwright
 except ImportError:
@@ -39,6 +40,13 @@ if sync_playwright:
         t = vedi("#bologna-bo"); ok("SEI DENTRO A" in t.upper() and "Bologna" in t, "#bologna-bo apre Bologna")
         t = vedi("#chatillon-ao@45.74957,7.61325,Châtillon"); ok("SEI DENTRO A" in t.upper() and "Châtillon" in t, "#chatillon-ao@… apre il comune")
         t = vedi("#comune-inesistente-ao@45.6,7.3,Prova"); ok("per distanza" in t and "SEI DENTRO A" not in t.upper(), "comune senza locali: locali vicini, per distanza")
+        # 14/12/2026 (Stefano: «è determinante l'interscambiabilità»): con Bologna aperta i tondi portano a Bologna nelle altre guide
+        p = b.new_page(viewport={"width": 390, "height": 844}); p.goto(base + "#bologna-bo", wait_until="load"); p.wait_for_timeout(7000)
+        h = p.evaluate("Object.fromEntries([...document.querySelectorAll('.guide .tondo[data-g]')].map(a=>[a.dataset.g,a.getAttribute('href')]))"); p.close()
+        ok(h.get("p", "").startswith("https://achplaces.com/#bologna-bo") and h.get("e") == "https://achevents.com/?pv=bo" and h.get("s") == "https://achdishes.com/#comune-bologna", f"tondi di Bologna: {h}")
+        p = b.new_page(viewport={"width": 390, "height": 844}); p.goto(base, wait_until="load"); p.wait_for_timeout(5000)
+        h = p.evaluate("Object.fromEntries([...document.querySelectorAll('.guide .tondo[data-g]')].map(a=>[a.dataset.g,a.getAttribute('href')]))"); p.close()
+        ok(h == {"p": "https://achplaces.com/", "e": "https://achevents.com/", "s": "https://achdishes.com/"}, f"tondi della pagina iniziale: le guide intere {h}")
         b.close()
     srv.shutdown(); shutil.rmtree(d, ignore_errors=True)
 print("prova_indirizzo_comune:", "riuscita" if not errori else f"{len(errori)} errori"); sys.exit(1 if errori else 0)
