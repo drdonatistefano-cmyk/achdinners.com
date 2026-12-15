@@ -30,18 +30,24 @@ st.textContent="html.en-wait body{opacity:0}"+
 (document.head||d).appendChild(st);
 
 function fine(){d.classList.remove("en-wait")}
+/* 15/12/2026 (Stefano «finisci l'inglese»): un download caduto (rete debole, telefono che torna dallo standby) si riprova dopo
+   2, 5, 15 e 30 s; prima la pagina restava in italiano fino a ricaricarla. testo=1: il contenuto come testo, se no JSON */
+function prendi(u,testo,n){n=n||0;return fetch(u).then(function(r){if(!r.ok)throw r.status;return testo?r.text():r.json()})
+  .catch(function(){if(n>=4)return testo?"":null;return new Promise(function(ok){setTimeout(ok,[2e3,5e3,15e3,3e4][n])}).then(function(){return prendi(u,testo,n+1)})})}
 function file(){
   if(window.ACH_LINGUA_FILE)return Promise.resolve(window.ACH_LINGUA_FILE);
-  return fetch("/en.json").then(function(r){return r.ok?r.json():null}).then(function(j){
+  return prendi("/en.json").then(function(j){
     return j&&j.js?{js:"/"+j.js,note:"/"+j.note,guida:"/"+j.guida}:null})}
 function carica(){d.lang="en";if(window.ACH_EN)return;d.classList.add("en-wait");setTimeout(fine,1200);
   file().then(function(F){if(!F)return fine();
     window.ACH_EN_MAN={note:F.note};
     /* dizionario e motore insieme: il dizionario entra nel motore prima della sua prima traduzione (ACH_EN_PRIMA, aggancio di
        guida_trasparente/traduci/en_motore.js dal 9/12/2026; in un motore più vecchio l'aggancio si mette qui) */
-    var diz=fetch(F.guida).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
-    var cod=fetch(F.js).then(function(r){return r.ok?r.text():""}).catch(function(){return ""});
-    Promise.all([diz,cod]).then(function(x){var J=x[0],c=x[1];if(!c)return fine();
+    var diz=prendi(F.guida),cod=prendi(F.js,1);
+    /* il dizionario si aspetta al massimo 3 s: se arriva dopo (riprove) entra lo stesso e la pagina si ritraduce */
+    var presto=Promise.race([diz,new Promise(function(ok){setTimeout(function(){ok(null)},3000)})]);
+    diz.then(function(J){var E=window.ACH_EN;if(J&&E&&!E.__piu){piu(E,J);E.giro(document.body)}});
+    Promise.all([presto,cod]).then(function(x){var J=x[0],c=x[1];if(!c)return fine();
       window.ACH_EN_PRIMA=function(E){piu(E,J)};
       if(c.indexOf("ACH_EN_PRIMA")<0)c=c.replace("W.ENL=s=>tr(s);","W.ENL=s=>tr(s);if(W.ACH_EN_PRIMA)try{W.ACH_EN_PRIMA(W.ACH_EN)}catch(e){}");
       var s=document.createElement("script");s.src=URL.createObjectURL(new Blob([c],{type:"text/javascript"}));
