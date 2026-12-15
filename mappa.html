@@ -780,7 +780,7 @@ const sl40=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[
 const DETP={};let MAN=null;
 async function man(){if(MAN)return MAN;try{MAN=await (await fetch('manifest.json',{cache:'no-store'})).json();}catch(e){MAN={};}return MAN;}
 async function dettagli(pi){const p=P[pi],c=C[p.ci],x=XG()[pi]||{};let det=x.d||null;
-  if(!det){const m=await man(),n=m.det&&m.det[c.pv];if(n){if(!DETP[n])DETP[n]=fetch(n).then(r=>r.ok?r.json():{}).catch(()=>({}));const dd=await DETP[n];det=(dd[c.sl]||{})[c.sl+'--'+(p.sx||sl40(p.n))]||{};}}
+  if(!det){const m=await man(),n=m.det&&m.det[c.pv];if(n){if(!DETP[n])DETP[n]=fetch(n).then(r=>r.ok?r.json():{}).catch(()=>{delete DETP[n];return {}});const dd=await DETP[n];det=(dd[c.sl]||{})[c.sl+'--'+(p.sx||sl40(p.n))]||{};}}
   det=det||{};const u=k=>k!=null&&k>=0?DATA.U[k]:'';
   return {desc:det.desc||x.ds||'',why:det.why,tip:det.tip,sn:det.statusNote,st:p.fl.includes('w')?'warn':p.fl.includes('x')?'closed':'ok',ac:det.access,du:det.duration,ad:det.address,pc:det.price,
     fr:p.fl.includes('g')?true:p.fl.includes('P')?false:null,cd:p.fl.includes('c'),in:p.fl.includes('i'),vw:p.fl.includes('v'),un:p.fl.includes('u'),ps:x.ps,hu:det.hoursUrl,tu:u(x.tu),tf:u(x.tf),tq:u(x.tq),gy:u(x.gy),
@@ -814,7 +814,7 @@ document.addEventListener('keydown',e=>{if(aperta==null||$('gs').classList.conta
 function apri(pi){aperta=pi;lastFocus=document.activeElement;const p=P[pi],c=C[p.ci],g=G[p.g],sh=$('gs');sh.style.setProperty('--g','var(--ac)');
   sh.innerHTML=testata(p)+navSch(pi)+`<div class="ctag">📍 ${esc(c.n)} (${esc(c.pv)})</div><div class="skel" style="width:96%"></div><div class="skel" style="width:84%"></div>`;
   sh.scrollTop=0;sh.classList.remove('off');$('gsscrim').classList.remove('off');$('sclose').onclick=chiudi;navBind(pi);setTimeout(()=>$('sclose')&&$('sclose').focus({preventScroll:true}),40);
-  (async()=>{let row=null;try{await pd();const m=await man(),fn=m.files&&m.files[c.pv];if(fn){if(!DETP[fn])DETP[fn]=fetch(fn).then(r=>r.ok?r.json():[]).catch(()=>[]);const dd=await DETP[fn];row=p.di>=0?dd[p.di]:null;}}catch(e){}
+  (async()=>{let row=null;try{await pd();const m=await man(),fn=m.files&&m.files[c.pv];if(fn){if(!DETP[fn])DETP[fn]=fetch(fn).then(r=>r.ok?r.json():[]).catch(()=>{delete DETP[fn];return []});const dd=await DETP[fn];row=p.di>=0?dd[p.di]:null;}}catch(e){}
     if(aperta!==pi)return;const [cods,ns,nb]=(p.gc||'||').split('|');const cs=cods?cods.split(','):[];
     const ad=row&&row[4]||'',w=row&&row[1]||'',fo=row&&row[0]||[];
     const pos=[p.la,p.lo];const gm=`https://www.google.com/maps/dir/?api=1&destination=${p.la}%2C${p.lo}`;

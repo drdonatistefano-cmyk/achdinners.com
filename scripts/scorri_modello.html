@@ -1280,7 +1280,7 @@ const SAG={};
    quando serve. Con il contorno, i puntini si mettono nella stessa cornice del confine. */
 const CONT={},CONT_F={1:"c",2:"p",3:"z",4:"r"},CONT_C={};
 function caricaContorni(lv){const f=CONT_F[lv];if(!f||CONT_C[f])return;CONT_C[f]=1;
-  fetch("contorni/"+f+".json").then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;CONT[lv]=j;
+  fetch("contorni/"+f+".json").then(function(r){return r.ok?r.json():null},function(){CONT_C[f]=0;return null}).then(function(j){if(!j)return;CONT[lv]=j;
     for(const k in SAG)if(k.indexOf(lv+"|")===0)delete SAG[k];
     document.querySelectorAll('.tile[data-lv="'+lv+'"]').forEach(function(t){const o=TILE_O[+t.dataset.i];if(!o)return;const v=t.querySelector(".sag"),n=sagoma(o,500);if(v&&n)v.outerHTML=n;else if(n)t.insertAdjacentHTML("afterbegin",n)});
     document.querySelectorAll('#schermo .carta.area[data-lv="'+lv+'"]').forEach(function(c){const o=c._o;if(!o)return;const v=c.querySelector(".sag"),n=sagoma(o,1500,"#fff3cf").replace('class="sag"','class="sag grande"');if(v&&n)v.outerHTML=n})}).catch(function(){})}
