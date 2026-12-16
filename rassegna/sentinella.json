@@ -4,23 +4,22 @@
   "nota": "selezione Michelin Italia",
   "impronta": "9711627e61313734",
   "esito": "uguale",
-  "visto": "2026-12-09",
-  "ultimo_errore": "HTTP 404"
+  "visto": "2026-12-16"
  },
  "slowfood-osterie": {
   "pagina": "https://www.slowfoodeditore.it/osterie-ditalia",
   "nota": "Osterie d'Italia, pagina della guida",
   "impronta": "e3b0c44298fc1c14",
   "esito": "uguale",
-  "visto": "2026-12-12"
+  "visto": "2026-12-12",
+  "ultimo_errore": "RemoteDisconnected: Remote end closed connection without response"
  },
  "50toppizza": {
   "pagina": "https://www.50toppizza.it/",
   "nota": "50 Top Pizza, classifiche",
   "impronta": "eaa0492015aec40e",
-  "esito": "cambiata",
-  "visto": "2026-12-12",
-  "testo": "50toppizza.txt"
+  "esito": "uguale",
+  "visto": "2026-12-16"
  },
  "gamberorosso-guide": {
   "ultimo_errore": "HTTP 403"
@@ -30,15 +29,15 @@
   "nota": "cerimonia e novita' Michelin: la guida 2027 esce il 12/11/2026",
   "impronta": "9711627e61313734",
   "esito": "uguale",
-  "visto": "2026-12-09",
-  "ultimo_errore": "HTTP 404"
+  "visto": "2026-12-16"
  },
  "slowfood-chiocciole": {
   "pagina": "https://www.slowfood.it/tutte-le-chiocciole-di-osterie-ditalia-2027-regione-per-regione/",
   "nota": "Chiocciole Osterie d'Italia 2027, regione per regione: pagina gia' usata nella guida",
   "impronta": "e3b0c44298fc1c14",
   "esito": "uguale",
-  "visto": "2026-12-12"
+  "visto": "2026-12-12",
+  "ultimo_errore": "RemoteDisconnected: Remote end closed connection without response"
  },
  "gamberorosso-ristoranti": {
   "ultimo_errore": "HTTP 403"
@@ -46,48 +45,48 @@
  "identitagolose-guide": {
   "pagina": "https://www.identitagolose.it/sito/it/207/guida-alla-guida.html",
   "nota": "Guida alla Guida: annuncio di ogni edizione",
-  "impronta": "bfea3770ea7ef130",
+  "impronta": "6727d7ed744e6cff",
   "esito": "cambiata",
-  "visto": "2026-12-12",
+  "visto": "2026-12-16",
   "testo": "identitagolose-guide.txt"
  },
  "identitagolose-italia": {
   "pagina": "https://www.identitagolose.it/sito/it/44/dallitalia.html",
   "nota": "sezione dove escono gli articoli sui locali",
-  "impronta": "6c19e2c73f9b8472",
+  "impronta": "e9060b1422fae772",
   "esito": "cambiata",
-  "visto": "2026-12-12",
+  "visto": "2026-12-16",
   "testo": "identitagolose-italia.txt"
  },
  "lespresso-attualita": {
   "pagina": "https://lespresso.it/c/attualita/",
   "nota": "Guide de L'Espresso: edizione 2027 non ancora uscita",
-  "impronta": "45a87c46be38e87a",
+  "impronta": "4ce980c62a476cd5",
   "esito": "cambiata",
-  "visto": "2026-12-12"
+  "visto": "2026-12-16"
  },
  "50topitaly": {
   "pagina": "https://www.50topitaly.it/",
   "nota": "50 Top Italy: trattorie e gourmet",
-  "impronta": "35e4e1ad2e5712a9",
+  "impronta": "9cd0aa5b0f89639f",
   "esito": "cambiata",
-  "visto": "2026-12-12",
+  "visto": "2026-12-16",
   "testo": "50topitaly.txt"
  },
  "carlino-cosafare": {
   "pagina": "https://www.ilrestodelcarlino.it/emilia-romagna/cosa-fare",
   "nota": "Il Resto del Carlino: pubblica gli elenchi provinciali (308 citazioni)",
-  "impronta": "3ea7091010330ea5",
+  "impronta": "de2caf191147f204",
   "esito": "cambiata",
-  "visto": "2026-12-12",
+  "visto": "2026-12-16",
   "testo": "carlino-cosafare.txt"
  },
  "ilnordest-sapori": {
   "pagina": "https://www.ilnordest.it/vivere-il-nord-est/sapori-e-territorio/",
   "nota": "Il Nordest: elenchi provinciali del Nordest",
-  "impronta": "cb7701c1b5dd1dad",
+  "impronta": "530938413ebff150",
   "esito": "cambiata",
-  "visto": "2026-12-12",
+  "visto": "2026-12-16",
   "testo": "ilnordest-sapori.txt"
  },
  "quotidiano-gusto": {
@@ -100,32 +99,31 @@
   "pagina": "https://www.giornaledibrescia.it/cucina/",
   "nota": "Giornale di Brescia, sezione cucina",
   "impronta": "07a7985ab5d497db",
-  "esito": "cambiata",
-  "visto": "2026-12-12",
-  "testo": "giornaledibrescia-cucina.txt"
+  "esito": "uguale",
+  "visto": "2026-12-16"
  },
  "arezzo24-winefood": {
   "pagina": "https://www.arezzo24.net/notizie/wine-food/",
   "nota": "Arezzo24, sezione wine e food",
-  "impronta": "582989ba60525177",
+  "impronta": "7e029b74490a193b",
   "esito": "cambiata",
-  "visto": "2026-12-12",
+  "visto": "2026-12-16",
   "testo": "arezzo24-winefood.txt"
  },
  "siviaggia-notizie": {
   "pagina": "https://siviaggia.it/notizie/",
   "nota": "SiViaggia, notizie",
-  "impronta": "80f6f583d147448d",
+  "impronta": "491790b878e99955",
   "esito": "cambiata",
-  "visto": "2026-12-12",
+  "visto": "2026-12-16",
   "testo": "siviaggia-notizie.txt"
  },
  "mentelocale-milano": {
   "pagina": "https://www.mentelocale.it/milano/",
   "nota": "MenteLocale Milano: elenchi Michelin Lombardia",
-  "impronta": "f9a7b3716006acf1",
+  "impronta": "2d4e5111e3c6f88b",
   "esito": "cambiata",
-  "visto": "2026-12-12",
+  "visto": "2026-12-16",
   "testo": "mentelocale-milano.txt"
  },
  "linkiesta-gastronomika": {
@@ -134,9 +132,9 @@
  "ladige-cronaca": {
   "pagina": "https://www.ladige.it/cronaca",
   "nota": "l'Adige: elenchi di Trentino e Alto Adige",
-  "impronta": "566b1646086167e5",
+  "impronta": "989b66061bec59f3",
   "esito": "cambiata",
-  "visto": "2026-12-12",
+  "visto": "2026-12-16",
   "testo": "ladige-cronaca.txt"
  }
 }
