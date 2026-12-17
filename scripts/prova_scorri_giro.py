@@ -282,7 +282,10 @@ def giro(b, w, h, nome):
     if not pg.locator("#schermo .carta .gtutte").count() and pg.locator("#schermo .carta .gpiu").count():
         difetti.append(f"{nome}: manca «Tutte le fonti» che apre la pagina nuova")
     # la pagina del locale (v15, Stefano 3/12: «questa scheda legata va completamente rivista»)
-    pg.evaluate("document.querySelectorAll('#schermo .carta .az.apag')[1].click()")  # il locale che si sta guardando (il secondo)
+    # 17/12/2026 (Stefano, prototipo A2): la scheda si apre dal bottone grande sotto la medaglia, il comune da un link piccolo
+    if pg.evaluate("[...document.querySelectorAll('#schermo .carta.sk')].slice(0,2).some(c=>!c.querySelector('.skScheda.apag')||c.querySelector('.lEntra')||c.querySelector('.azioni .apag'))"):
+        difetti.append(f"{nome}: nella scheda che scorre manca il bottone grande «Apri la scheda» o c'è ancora «Entra»")
+    pg.evaluate("document.querySelectorAll('#schermo .carta .skScheda.apag')[1].click()")  # il locale che si sta guardando (il secondo)
     pg.wait_for_timeout(500)
     if pg.evaluate("document.getElementById('pagloc').hidden"):
         difetti.append(f"{nome}: «Pagina» non apre la pagina del locale")
