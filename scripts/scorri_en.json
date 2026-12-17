@@ -501,7 +501,10 @@
   "locali": "places",
   "locale": "place",
   "Seguici": "Follow us",
-  "L'Italia che non ti aspetti: un posto, un piatto, un evento al giorno": "The Italy you don't expect: a place, a dish, an event every day"
+  "L'Italia che non ti aspetti: un posto, un piatto, un evento al giorno": "The Italy you don't expect: a place, a dish, an event every day",
+  "Apri la scheda del ristorante": "Open the restaurant page",
+  "Apri la scheda della pizzeria": "Open the pizzeria page",
+  "indirizzo, mappa, sito": "address, map, website"
  },
  "RESTANO": [
   "Il Golosario",
@@ -785,6 +788,22 @@
   [
    "^(.*(?:Michelin|Gambero|Slow Food|Espresso|Touring|Falstaff|Golosario|Identità|50 Top|World|[Gg]uide|Premi|premi|Emilia|Bib|Chiocciola|Osterie|Critica|Stampa|Spicchi|Forchette|Gamberi).*?) (\\d[\\d.]*)$",
    "=>(function(a){return a===m[1]?undefined:a+' '+N(m[2])})(T(m[1]))"
+  ],
+  [
+   "^tutte le (\\d+) fonti, indirizzo, mappa, sito$",
+   "all #1 sources, address, map, website"
+  ],
+  [
+   "^Altri (\\d+) locali segnalati a (.+)$",
+   "#1 other recommended places in $2"
+  ],
+  [
+   "^Altri 1 locale segnalato a (.+)$",
+   "1 other recommended place in $1"
+  ],
+  [
+   "^Altri locali a (.+)$",
+   "Other places in $1"
   ]
  ]
 }
