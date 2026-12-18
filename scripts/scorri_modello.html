@@ -1145,17 +1145,31 @@ function carica(){
   }).then(function(r){
     D=r[0];const z=D.dz,C=D.col;
     const LL=new Array(C.n.length);
-    for(let i=0;i<LL.length;i++){
-      /* come avvia() della guida: stessi campi, stessa regola delle pizzerie, stesse famiglie e fonti */
-      const g2=C.g[i].map(function(q){return z.g[q]}),cu=C.cu[i],st=C.st[i];
-      const x={i:i,n:C.n[i],c:z.c[C.c[i]],p:z.p[C.p[i]],la:null,lo:null,k:C.k[i],cu:cu<0?"":z.cu[cu],st:st<0?"":z.st[st],w:C.w[i],s:C.s[i]/10,g2:g2,ns:C.ns[i],nb:C.nb[i],nst:C.nst[i],h:C.h[i],pos:C.pos[i]};
-      x.r=D.regp[x.p]||"";x.pz=g2.some(function(c){return PIZ.test(c)})||(x.cu==="Pizzeria"&&!g2.some(function(c){return RIST.test(c)}));
-      x.fam=Array.from(new Set(g2.map(FAMIGLIA)));x.fo=[x.ns?"📰 Stampa":"",x.nb?"📝 Blog":"",x.nst?"✨ Charme e storia":""].filter(Boolean);x.nf=g2.length+x.ns+x.nb+x.nst;
+    /* 18/12/2026 (Cobra, indice di efficienza: «blocco» giallo, un solo compito da 550 ms all'apertura su un telefono medio):
+       i 49.000 locali si preparano a pezzi di ~30 ms lasciando respirare il telefono fra un pezzo e l'altro, e ciò che dipende
+       solo dalle guide che citano il locale (nomi delle guide, pizzeria sì/no, famiglie, icone) si calcola una volta per ogni
+       combinazione di guide invece che per ogni locale. Stessi campi e stesse regole di prima. */
+    const GC={};
+    const perGuide=function(gi){const kk=gi.join(",");let v=GC[kk];if(v)return v;
+      const g2=gi.map(function(q){return z.g[q]});
+      v=GC[kk]={g2:g2,piz:g2.some(function(c){return PIZ.test(c)}),rist:g2.some(function(c){return RIST.test(c)}),fam:Array.from(new Set(g2.map(FAMIGLIA)))};
       for(const c of g2){const f=FAMIGLIA(c);if(!FAM_IC[f])FAM_IC[f]=TK(c)[0]}
-      LL[i]=x;}
+      return v};
+    const uno=function(i){
+      /* come avvia() della guida: stessi campi, stessa regola delle pizzerie, stesse famiglie e fonti */
+      const pg=perGuide(C.g[i]),g2=pg.g2.slice(),cu=C.cu[i],st=C.st[i];
+      const x={i:i,n:C.n[i],c:z.c[C.c[i]],p:z.p[C.p[i]],la:null,lo:null,k:C.k[i],cu:cu<0?"":z.cu[cu],st:st<0?"":z.st[st],w:C.w[i],s:C.s[i]/10,g2:g2,ns:C.ns[i],nb:C.nb[i],nst:C.nst[i],h:C.h[i],pos:C.pos[i]};
+      x.r=D.regp[x.p]||"";x.pz=pg.piz||(x.cu==="Pizzeria"&&!pg.rist);
+      x.fam=pg.fam.slice();x.fo=[x.ns?"📰 Stampa":"",x.nb?"📝 Blog":"",x.nst?"✨ Charme e storia":""].filter(Boolean);x.nf=g2.length+x.ns+x.nb+x.nst;
+      LL[i]=x};
+    return new Promise(function(fine){let i=0;
+      const pezzo=function(){const t0=performance.now();while(i<LL.length&&performance.now()-t0<30){const f=Math.min(LL.length,i+500);for(;i<f;i++)uno(i)}
+        if(i<LL.length)setTimeout(pezzo,0);else fine()};
+      pezzo()}).then(function(){
     L=LL;
     ppPrepara(true);
     setTimeout(r[r.length-1],50);   /* v41: l'ultimo è «dopo» (prima erano indice, aux, dopo) */
+    });
   });
 }
 const FAM_IC={"Altre guide":"📗"};
@@ -2159,7 +2173,10 @@ function miaDaLink(t){let o=null;try{o=JSON.parse(decodeURIComponent(escape(atob
 /* il contatore delle visite della guida (GoatCounter «achdinners»), come nella guida: solo sul sito vero */
 if(/(^|\.)achdinners\.com$/.test(location.hostname)){try{const s=document.createElement("script");s.async=true;s.dataset.goatcounter="https://achdinners.goatcounter.com/count";s.src="https://gc.zgo.at/count.js";document.body.appendChild(s)}catch(_){}}
 contaSalvati();
-carica().then(function(){const dopo=daIndirizzo();usaSez();tutto();altezzaTestata();document.getElementById("carica").remove();if(dopo)setTimeout(dopo,50)}).catch(function(e){document.getElementById("caricaT").textContent="Non riesco a caricare la guida: "+e.message});
+/* 18/12/2026 (Cobra, indice di efficienza): il primo disegno in tre compiti brevi invece di uno lungo: prima la sezione e il suo
+   ordine (ordinatiSez, salvato nella sua cache), poi una pausa, poi il disegno. Stesso risultato. */
+const pausa0=function(v){return new Promise(function(ok){setTimeout(function(){ok(v)},0)})};
+carica().then(pausa0).then(function(){const dopo=daIndirizzo();try{sezOra();usaSez();if(stato.sez)ordinatiSez(stato.sez)}catch(e){usaSez()}return dopo}).then(pausa0).then(function(dopo){tutto();altezzaTestata();document.getElementById("carica").remove();if(dopo)setTimeout(dopo,50)}).catch(function(e){document.getElementById("caricaT").textContent="Non riesco a caricare la guida: "+e.message});
 /* per le prove (scripts/prova_scorri*.py) */
 window.P={apriPagina:apriPagina,gruppiLv:gruppiLv,valori:valori,L:function(){return L},stato:stato,gruppi:gruppi,ordinatiSez:ordinatiSez,usaSez:usaSez,scegliTema:scegliTema,tutto:tutto,mg:mg,get ULT(){return ULT},get PP_PROF(){return PP_PROF},get carta(){return carta_},RN:function(){return RN},get AUXOK(){return AUXOK},colonne:function(){return D&&D.col&&D.col.s?D.col.s.constructor.name:""}};
 })();
