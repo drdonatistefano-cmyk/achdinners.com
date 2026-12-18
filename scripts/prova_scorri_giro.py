@@ -17,7 +17,11 @@ import sys
 import time
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PORTA = 8796
+# 18/12/2026 (Cobra, indice di efficienza: 221 s, la prova più lenta della notte): i quattro schermi girano due alla volta,
+# ognuno in un suo processo con il suo server (porta 8796 + numero dello schermo). SCHERMI_IN_FILA=1 li rimette in fila.
+SCHERMI = ((390, 844, "telefono"), (390, 664, "iphone-safari"), (820, 1180, "ipad"), (1440, 900, "pc"))
+SOLO = os.environ.get("SOLO_SCHERMO")
+PORTA = 8796 + ([n for _, _, n in SCHERMI].index(SOLO) if SOLO in [n for _, _, n in SCHERMI] else 0)
 FOTO = sys.argv[1] if len(sys.argv) > 1 else None
 difetti = []
 ULTIMO = ["inizio"]
@@ -483,7 +487,31 @@ def giro(b, w, h, nome):
     ctx.close()
 
 
+def in_parallelo(quanti=2):
+    """Rilancia questo programma una volta per schermo, al massimo `quanti` insieme; stampa le uscite in ordine.
+    -> codice d'uscita peggiore."""
+    argv = [sys.executable, os.path.abspath(__file__)] + sys.argv[1:]
+    attesa, corso, uscite, codice = list(SCHERMI), [], {}, 0
+    while attesa or corso:
+        while attesa and len(corso) < quanti:
+            n = attesa.pop(0)[2]
+            corso.append((n, subprocess.Popen(argv, env={**os.environ, "SOLO_SCHERMO": n}, stdout=subprocess.PIPE,
+                                              stderr=subprocess.STDOUT, text=True)))
+        n, pr = corso.pop(0)
+        uscite[n] = pr.communicate()[0]
+        codice = max(codice, pr.returncode)
+    for _, _, n in SCHERMI:
+        righe = [r for r in uscite.get(n, "").splitlines() if r.strip() and not r.startswith("giro completo")]
+        if righe:
+            print("\n".join(righe))
+    if codice == 0:
+        print("giro completo su telefono, iPad e PC: nessun difetto")
+    return codice
+
+
 def main():
+    if not SOLO and not os.environ.get("SCHERMI_IN_FILA"):
+        sys.exit(in_parallelo())
     if FOTO:
         os.makedirs(FOTO, exist_ok=True)
     srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORTA)], cwd=RADICE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -501,7 +529,9 @@ def main():
         with sync_playwright() as p:
             exe = "/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None
             b = p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
-            for w, h, n in ((390, 844, "telefono"), (390, 664, "iphone-safari"), (820, 1180, "ipad"), (1440, 900, "pc")):
+            for w, h, n in SCHERMI:
+                if SOLO and n != SOLO:
+                    continue
                 try:
                     giro(b, w, h, n)
                 except Exception as e:
