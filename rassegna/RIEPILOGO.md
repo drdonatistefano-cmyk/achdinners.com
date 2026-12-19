@@ -1,23 +1,23 @@
 # Rassegna stampa: candidati da valutare
 
-Ultimo giro: 2026-12-16  
-Candidati in attesa di giudizio: **113** (nuovi in questo giro: 7)  
-Pagine-elenco delle guide nuove o cambiate: **10** (identitagolose-guide, identitagolose-italia, lespresso-attualita, 50topitaly, carlino-cosafare, ilnordest-sapori, arezzo24-winefood, siviaggia-notizie, mentelocale-milano, ladige-cronaca)
+Ultimo giro: 2026-12-19  
+Candidati in attesa di giudizio: **125** (nuovi in questo giro: 12)  
+Pagine-elenco delle guide nuove o cambiate: **11** (50toppizza, identitagolose-guide, identitagolose-italia, lespresso-attualita, 50topitaly, carlino-cosafare, ilnordest-sapori, arezzo24-winefood, siviaggia-notizie, mentelocale-milano, ladige-cronaca)
 
 | Testata | Candidati |
 |---|---:|
-| Luciano Pignataro Wine Blog | 49 |
-| Scatti di Gusto | 25 |
-| Gambero Rosso | 21 |
+| Luciano Pignataro Wine Blog | 54 |
+| Scatti di Gusto | 27 |
+| Gambero Rosso | 24 |
 | SiciliaFan | 5 |
 | Ristorazione Italiana Magazine | 4 |
 | Carlo Zucchetti | 3 |
+| Puntarella Rossa | 2 |
+| Dissapore | 2 |
 | greenMe | 2 |
 | il Forchettiere | 2 |
-| Dissapore | 1 |
-| Puntarella Rossa | 1 |
 
-Province toccate: RM (16), NA (13), MI (10), AV (6), SA (5), BS (4), AL (4), CS (3), SI (3), PV (3), PA (3), ME (3), MO (3), VR (2), BO (2), TV (2), FG (2), TO (2), FR (2), PI (1)
+Province toccate: RM (21), NA (15), MI (10), AV (7), SA (6), ME (4), BS (4), AL (4), CS (3), SI (3), PV (3), PA (3), MO (3), VC (2), VR (2), BO (2), TV (2), FG (2), TO (2), FR (2)
 
 Il testo di ogni articolo e' gia' salvato in `rassegna/testi/<file>.txt` (colonna `testo` del CSV) e quello delle pagine-elenco nuove o cambiate in `rassegna/elenchi/<id>.txt`: **non serve aprire nessun sito**, si leggono da file.
 
