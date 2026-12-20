@@ -5,3 +5,4 @@ claude/dinners-cappelletta-sito | l'unica riga del ramo è su main (pubblicata a
 claude/dinners-scorri-airbnb | prototipo «crasi Airbnb» (le sole icone già online dalla v37, il resto scartato); Stefano 6/12/2026 23:40 «Cancello il prototipo Airbnb»
 claude/sfoglia-scheda-a2 | tutto su main (avvio.py --sicuro, 18/12 08:40; pubblicato 43e4dd5 il 17/12); Stefano 18/12/2026 08:38 «devi cancellare sulla roba che non serve e non crea problemi»
 claude/cobra-golosario-2027 | tutto su main (avvio.py --sicuro 19/12: 17 file identici; pubblicato 2ff29cef); Stefano 19/12/2026 «Sì» a togliere il ramo di prova delle Corone del Golosario
+claude/cobra-siti-dubbi | tutto su main (avvio.py --sicuro 20/12: 34 file identici; pubblicato 6af64e41); Stefano 20/12/2026 11:41 «Chiudi chat ma prima sistema tutto ti autorizzo» e «Sì» alla pubblicazione; Stefano 2/12 «dopo aver fatto un doppio controllo procedi in automatico»
