@@ -1432,7 +1432,9 @@ function carica(){
       PRENDIBILI={
         nomi:function(){return man.nomi?jsonLav(["../"+man.nomi]).then(function(r){const nomi=r[0];if(!nomi)return;const vuoti=ULT.slice(0,stato.mostra).some(function(x){return x.n===""});
           let j=0;for(const x of L)if(x.n==="")x.n=nomi[j++]||"";NOMIOK=true;
-          if(vuoti&&document.getElementById("schermo").hidden&&(stato.vista==="elenco"||stato.vista==="cerca")&&!stato.ag)tutto()}):Promise.resolve()},
+          /* 26/12/2026 (chat Dinners): con una ricerca in corso (link «#cerca=Nome Comune» di WhatsApp, Invia, lettere) si ridisegna
+             sempre: prima l'elenco filtrato era vuoto, «vuoti» restava falso e la pagina restava su «Nessun risultato» */
+          if((vuoti||stato.q)&&document.getElementById("schermo").hidden&&(stato.vista==="elenco"||stato.vista==="cerca")&&!stato.ag)tutto()}):Promise.resolve()},
         pagine:function(){return jsonLav(["../pagine.json"]).then(function(r){((r[0]||{}).pagine||[]).forEach(function(p){PAG[p]=1})})},
         extra:function(){return jsonLav(["../"+man.extra]).then(function(r){EX=r[0]})},
         sch:function(){return SCHF?jsonLav(["../"+SCHF]).then(function(r){SCH=r[0];if(stato.vista==="luoghi"||stato.ag||stato.vista==="luogo")tutto()}):Promise.resolve()}};
