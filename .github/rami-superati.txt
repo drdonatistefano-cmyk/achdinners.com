@@ -46,3 +46,4 @@ claude/dinners-scorri-v9 | prototipo della guida superato dalla v31 grafiteblu s
 claude/michelin-selezione | raccolta una tantum del 20/11, superata; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
 claude/velocita-istantanea | istantanea già nella pagina online (10/12); Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
 claude/dinners-segnalati-ach | unito in main il 27/12
+claude/dinners-sigillo-tutti | unito in main il 27/12
