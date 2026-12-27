@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* 9/12/2026: la lingua della guida è il programma di tutto il sito (lingua.js, copiato qui da scorri_dinners.py) */
-window.ACH_LINGUA_FILE={js:"../en.c6e0066305.js",note:"../en.note.6feb4b1643.json",guida:"../en.guida.54316921cb.json"};</script>
+window.ACH_LINGUA_FILE={js:"../en.c6e0066305.js",note:"../en.note.6feb4b1643.json",guida:"../en.guida.4f00ae2223.json"};</script>
 <script id="en-boot">/* La lingua di achdinners.com (9/12/2026, Stefano: «deve esserci il tasto in inglese … dappertutto»; 15:50 «sì inglese» anche
    in Chi siamo, Privacy, Collaborano e nelle pagine per Google).
 
@@ -1462,7 +1462,7 @@ function carica(){
     const uno=function(i){
       /* come avvia() della guida: stessi campi, stessa regola delle pizzerie, stesse famiglie e fonti */
       const pg=perGuide(C.g[i]),g2=pg.g2.slice(),cu=C.cu[i],st=C.st[i];
-      const x={i:i,n:C.n[i],c:z.c[C.c[i]],p:z.p[C.p[i]],la:null,lo:null,k:C.k[i],cu:cu<0?"":z.cu[cu],st:st<0?"":z.st[st],w:C.w[i],s:C.s[i]/10,g2:g2,ns:C.ns[i],nb:C.nb[i],nst:C.nst[i],h:C.h[i],pos:C.pos[i]};
+      const x={i:i,n:C.n[i],c:z.c[C.c[i]],p:z.p[C.p[i]],la:null,lo:null,k:C.k[i],cu:cu<0?"":z.cu[cu],st:st<0?"":z.st[st],w:C.w[i],s:C.s[i]/10,g2:g2,ns:C.ns[i],nb:C.nb[i],nst:C.nst[i],h:C.h[i],pos:C.pos[i],ach:C.ach?C.ach[i]:0};
       x.r=D.regp[x.p]||"";x.pz=pg.piz||(x.cu==="Pizzeria"&&!pg.rist);
       x.fam=pg.fam.slice();x.fo=[x.ns?"📰 Stampa":"",x.nb?"📝 Blog":"",x.nst?"✨ Charme e storia":""].filter(Boolean);x.nf=g2.length+x.ns+x.nb+x.nst;
       LL[i]=x};
@@ -1500,10 +1500,10 @@ function ordinatiSez(s){const f=JSON.stringify([RCC.S.W,PZC.S.W]);if(f!==ORDF){O
   /* v40: i non citati in ordine (prima chi ha fonti o storia, poi gli altri, ciascuno nell'ordine della guida) senza ordinare
      46.000 locali: si percorre una volta l'ordine della guida (ORDN, lo stesso di RN). Stesso risultato del sort di prima. */
   if(ORDN&&ORDN.length===L.length){const dentro=new Uint8Array(L.length),u0=[],u1=[];for(const x of u)dentro[x.i]=1;
-    for(let k=0;k<ORDN.length;k++){const x=L[ORDN[k]];if(dentro[x.i])((x.nf>0||x.h)?u0:u1).push(x)}
-    return ORDC[s]=c.concat(u0,u1)}
-  if(!RN){const u0=[],u1=[];for(const x of u)((x.nf>0||x.h)?u0:u1).push(x);return c.concat(u0,u1)}   /* v41: aux non ancora arrivato, niente cache */
-  u.sort(function(a,b){return ((a.nf>0||a.h)?0:1)-((b.nf>0||b.h)?0:1)||RN[a.i]-RN[b.i]});
+    const ua=[];for(let k=0;k<ORDN.length;k++){const x=L[ORDN[k]];if(dentro[x.i])(x.ach?ua:(x.nf>0||x.h)?u0:u1).push(x)}
+    return ORDC[s]=c.concat(ua,u0,u1)}   /* 27/12/2026: i «Segnalati da Ach's Guides» subito dopo i segnalati dalle guide */
+  if(!RN){const ua=[],u0=[],u1=[];for(const x of u)(x.ach?ua:(x.nf>0||x.h)?u0:u1).push(x);return c.concat(ua,u0,u1)}   /* v41: aux non ancora arrivato, niente cache */
+  const gr=function(x){return x.ach?0:(x.nf>0||x.h)?1:2};u.sort(function(a,b){return gr(a)-gr(b)||RN[a.i]-RN[b.i]});
   return ORDC[s]=c.concat(u)}
 function usaSez(){ppUsa(stato.sez)}
 /* gli ultimi pesi regolati a mano, per scheda: «♥ La mia guida» ci torna */
@@ -1511,7 +1511,7 @@ function mano(){try{return JSON.parse(localStorage.getItem("ach-scorri-mano-"+st
 function salvaMano(){try{localStorage.setItem("ach-scorri-mano-"+stato.sez,JSON.stringify(PP.W))}catch(e){}}
 function scegliTema(i){usaSez();PP.prof=i;PP.W=Object.assign({},PP_PROF[i][1]);ppSalva();ppPrepara(true)}
 /* ---------- filtri: gli stessi della guida, in gruppi a fisarmonica ---------- */
-const SEGNI={"🏅 Solo segnalati":function(x){return x.s>0},"🏛️ Storici":function(x){return !!x.h},"✨ Con charme":function(x){return !!x.nst},"🔗 Con sito":function(x){return !!x.w}};
+const SEGNI={"🏅 Solo segnalati":function(x){return x.s>0},"🧭 Segnalati da Ach's Guides":function(x){return !!x.ach&&!(x.s>0)},"🏛️ Storici":function(x){return !!x.h},"✨ Con charme":function(x){return !!x.nst},"🔗 Con sito":function(x){return !!x.w}};
 const ETIF=function(v){return v==="50 Top (Pizza, Italy, Trattorie)"?(stato.sez==="piz"?"50 Top Pizza":"50 Top Italy e Trattorie"):v};
 const GR_IC={fam:"premio",segni:"scintilla",cu:"forch",st:"casa",fo:"giornale"};
 const GRUPPI=[["fam","Guide"],["segni","Segni"],["cu","Cucina"],["st","Tipo di locale"],["fo","Altre fonti"]];   // dove e «vicino a» sono nei menu della riga «Dove»
@@ -1851,7 +1851,7 @@ const IC_FILTRI='<svg class="isl" viewBox="0 0 24 24" aria-hidden="true"><path d
 /* icone dei valori nei filtri */
 const CU_IC={"Italiana e del territorio":"forch","Pesce":"pesce","Carne e griglia":"carne","Pizzeria":"pizza","Vegetariana e vegana":"foglia","Vegetariana":"foglia","Giapponese":"bacchette","Cinese":"bacchette","Etnica":"mondo"};
 const ST_IC={"Osteria e trattoria":"vino","Ristorante":"forch","Alta cucina":"stella","Sul mare":"onda","Rifugio":"monte","Locanda":"casa"};
-const SG_IC={"🏅 Solo segnalati":"premio","🏛️ Storici":"colonna","✨ Con charme":"scintilla","🔗 Con sito":"link","📰 Stampa":"giornale","📝 Blog":"penna","✨ Charme e storia":"scintilla"};
+const SG_IC={"🏅 Solo segnalati":"premio","🧭 Segnalati da Ach's Guides":"premio","🏛️ Storici":"colonna","✨ Con charme":"scintilla","🔗 Con sito":"link","📰 Stampa":"giornale","📝 Blog":"penna","✨ Charme e storia":"scintilla"};
 function icGuida(v){return /Bib/.test(v)?"bib":/Stelle/.test(v)?"stella":/Michelin/.test(v)?"cloche":/Falstaff|Touring/.test(v)?"medaglia":/Forchette/.test(v)?"forchetta":/Gamberi/.test(v)?"gambero":/Spicch/.test(v)?"spicchio":/Chiocciola|Slow/.test(v)?"chiocciola":/Osterie|Bottigl/.test(v)?"vino":/premi/.test(v)?"premio":/regional/.test(v)?"spiga":/Espresso/.test(v)?"cappello":/50 Top|Pizza/.test(v)?"coppa":/World/.test(v)?"globo":/Identit/.test(v)?"fiamma":/Romagna|Tavola|Golosario/.test(v)?"spiga":/Touring|Falstaff/.test(v)?"medaglia":/Altri premi/.test(v)?"premio":"libro"}
 function icVal(c,v){return ico(c==="fam"?icGuida(v):c==="cu"?(CU_IC[v]||"forch"):c==="st"?(ST_IC[v]||"forch"):SG_IC[v]||"premio")}
 /* i valori con l'emoji davanti (segni, altre fonti) si mostrano senza: l'icona è a linea */
@@ -1922,7 +1922,7 @@ function zonaDi(x){const z=AGZC.get(x.p+"|"+x.c);return z&&z.length?z[0][0]:""}
 function voce(x,i){
   const m=[x.cu&&x.cu!==x.st?x.cu:"",x.st].filter(Boolean).map(esc).join(" · "),ci=citato(x),sv=schedaVera(x);
   return '<article class="voce" data-i="'+i+'">'+copertina(x)+
-    '<div class="corpo"><div class="vq">'+(x.s>0?ico("premio")+" Segnalato"+(ci?" · "+ci:""):ci?"Citato da "+ci:x.h?ico("colonna")+" Locale storico":"In elenco")+'</div><h4>'+esc(x.n)+segniNome(x)+"</h4>"+
+    '<div class="corpo"><div class="vq">'+(x.s>0?ico("premio")+" Segnalato"+(ci?" · "+ci:""):ci?"Citato da "+ci:x.ach?ico("premio")+" Segnalato · Ach's Guides":x.h?ico("colonna")+" Locale storico":"In elenco")+'</div><h4>'+esc(x.n)+segniNome(x)+"</h4>"+
       (m?'<div class="vm">'+m+"</div>":"")+
       '<div class="vl">'+ico("pin")+' <b>'+esc(x.c)+" ("+esc(x.p)+")</b>"+(zonaDi(x)?" · "+esc(zonaDi(x)):"")+(dist(x)?" · "+dist(x):"")+' <span class="entra">il comune ›</span></div>'+
       gettoni(x,8)+
@@ -2083,7 +2083,7 @@ function apriPagina(x,lista){PAGL={x:x,l:lista||[x]};const P=document.getElement
   P.innerHTML='<div class="pgtesta"><button class="pgx" aria-label="Chiudi">‹</button><b>'+esc(x.n)+"</b>"+(n>1?'<span class="pgnav"><button data-d="-1"'+(i>0?"":" disabled")+' aria-label="Precedente">‹</button>'+fmt(i+1)+" di "+fmt(n)+'<button data-d="1"'+(i<n-1?"":" disabled")+' aria-label="Successivo">›</button></span>':"")+"</div>"+
    '<div class="pgcorpo"><div class="pghero"><span class="pgtipo">'+emDi(x)+" "+esc(t)+"</span><h1>"+esc(x.n)+segniNome(x)+"</h1>"+
    '<div class="pgdove">'+esc(x.c+" ("+x.p+")")+(x.cu&&x.cu!==t?" · "+esc(x.cu):"")+'</div><div class="pgind" id="pgind" data-noen></div>'+
-   '<div class="pgmed">'+(x._sel?'<div class="pgmd"><b>'+fmt(x._sel)+"°</b><span>"+esc(temaCorto())+"</span></div>":"")+'<div><b>'+(x.s>0?(femm(x)?"Segnalata":"Segnalato"):ci?(femm(x)?"Citata":"Citato"):x.h?"Locale storico":"In elenco")+"</b><span>"+(ci?"da "+esc(ci):"nelle anagrafi aperte")+'</span><span class="pgpill" id="pgpill">'+(x.h?"<i>"+ico("colonna")+" Storico</i>":"")+(x.nst?"<i>"+ico("scintilla")+" Charme</i>":"")+"</span></div></div></div>"+
+   '<div class="pgmed">'+(x._sel?'<div class="pgmd"><b>'+fmt(x._sel)+"°</b><span>"+esc(temaCorto())+"</span></div>":"")+'<div><b>'+(x.s>0?(femm(x)?"Segnalata":"Segnalato"):ci?(femm(x)?"Citata":"Citato"):x.ach?(femm(x)?"Segnalata":"Segnalato"):x.h?"Locale storico":"In elenco")+"</b><span>"+(ci?"da "+esc(ci):x.ach?"da Ach's Guides":"nelle anagrafi aperte")+'</span><span class="pgpill" id="pgpill">'+(x.h?"<i>"+ico("colonna")+" Storico</i>":"")+(x.nst?"<i>"+ico("scintilla")+" Charme</i>":"")+"</span></div></div></div>"+
    '<div class="pgaz">'+bott(strada(x),IC_AUTO,"Strada","pgauto")+'<button class="pb pgmappa" type="button"><span>'+L1+ICP.pin+L2+"</span>Mappa</button>"+bott(fotoMaps(x),L1+'<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>'+L2,"Foto","pgfoto")+
      bott(GQ(nomeQ(x)+" menu"),L1+'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/>'+L2,"Menu","pgmenu")+bott(prenotaLink(x),L1+'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/>'+L2,"Prenota","pgpren prim")+
      '<a class="pb pgsito" hidden target="_blank" rel="noopener noreferrer"><span>'+L1+ICP.link+L2+"</span>Sito</a>"+
