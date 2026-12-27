@@ -770,11 +770,11 @@ a.auto svg path{fill:none!important}a.auto svg circle{fill:currentColor!importan
 .filtrib .nb{color:#8a6d1f!important;font-weight:800;min-width:18px;text-align:center}
 /* v19 — testata in alto: etichette tutte uguali, regolari (Stefano 3/12 16:57) */
 header .sezioni{display:flex;align-items:center;gap:8px;padding:2px 14px 8px!important}
-header .sezioni>button[role=tab]{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:14px!important;
+header .sezioni>button[data-k]{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:14px!important;
  font-size:15.5px!important;font-weight:800;padding:0 8px!important;background:#fff!important;color:var(--ink)!important;border:1px solid #e9dfcc!important;white-space:nowrap}
-header .sezioni>button[role=tab] small{font-size:11.5px;font-weight:700;opacity:.6}
-header .sezioni>button[role=tab].on{background:linear-gradient(180deg,#b9903a,#8e6a22)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 4px 12px rgba(142,106,34,.25)}
-header .sezioni>button[role=tab].on small{opacity:.85}
+header .sezioni>button[data-k] small{font-size:11.5px;font-weight:700;opacity:.9}
+header .sezioni>button[data-k].on{background:linear-gradient(180deg,#b9903a,#8e6a22)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 4px 12px rgba(142,106,34,.25)}
+header .sezioni>button[data-k].on small{opacity:1}
 header .filtri{display:flex;gap:8px;padding:0 14px 8px!important;overflow-x:auto;scrollbar-width:none}
 header .filtri .chip{flex:0 0 auto;height:40px;min-width:104px;display:inline-flex!important;align-items:center;justify-content:center;gap:7px;
  border-radius:14px!important;font-size:14px!important;font-weight:750!important;padding:0 14px!important;background:#fff!important;color:var(--ink)!important;border:1px solid #e9dfcc!important;box-shadow:none}
@@ -795,8 +795,8 @@ header .dove .chip.filtrib svg{stroke:#fff}
 .lrb{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f5eee2;color:#8a6d1f}
 .lrb svg{width:19px;height:19px}.lrb.pr{background:linear-gradient(180deg,#b9903a,#8e6a22);color:#fff}.lrb.pr svg{fill:#fff;width:16px;height:16px}
 .gpiu .gtutte{color:#f3d98b;font-weight:700;font-size:12.5px;padding:0}
-header .sezioni>button[role=tab]{height:48px;justify-content:flex-start;padding:0 12px!important;gap:9px}
-header .sezioni>button[role=tab]>svg,header .sezioni>button[role=tab]>.i{width:20px;height:20px;flex:none}
+header .sezioni>button[data-k]{height:48px;justify-content:flex-start;padding:0 12px!important;gap:9px}
+header .sezioni>button[data-k]>svg,header .sezioni>button[data-k]>.i{width:20px;height:20px;flex:none}
 header .sezioni .sn{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;min-width:0}
 header .sezioni .sn b{font-size:15px;font-weight:800}header .sezioni .sn small{font-size:11px;font-weight:700;opacity:.9}
 header .sezioni .agg{flex:0 0 auto;max-width:118px;height:48px;border-radius:14px!important}
@@ -805,9 +805,9 @@ header .sezioni .agg span{font-size:12px;max-width:62px;overflow:hidden;text-ove
    le schede sul telefono vanno su due righe, icona e numero sopra, nome sotto, tutte larghe uguali; l'aggregatore si stringe */
 @media (max-width:699px){
  header .sezioni.tre{gap:6px;padding-left:10px!important;padding-right:10px!important}
- header .sezioni.tre>button[role=tab]{display:grid;grid-template-columns:auto auto;grid-template-areas:"ic n" "nm nm";justify-content:center;align-content:center;
+ header .sezioni.tre>button[data-k]{display:grid;grid-template-columns:auto auto;grid-template-areas:"ic n" "nm nm";justify-content:center;align-content:center;
   column-gap:5px;row-gap:2px;height:54px;padding:0 4px!important;flex:1 1 0;min-width:0}
- header .sezioni.tre>button[role=tab]>svg{grid-area:ic;width:17px;height:17px;justify-self:end}
+ header .sezioni.tre>button[data-k]>svg{grid-area:ic;width:17px;height:17px;justify-self:end}
  header .sezioni.tre .sn{display:contents}
  header .sezioni.tre .sn small{grid-area:n;font-size:12px;line-height:17px;justify-self:start}
  header .sezioni.tre .sn b{grid-area:nm;font-size:14px;line-height:1.15;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -816,7 +816,7 @@ header .sezioni .agg span{font-size:12px;max-width:62px;overflow:hidden;text-ove
  header .sezioni.tre .agg span{max-width:42px}
 }
 @media (max-width:379px){header .sezioni.tre{gap:4px;padding-left:8px!important;padding-right:8px!important}header .sezioni.tre .sn b{font-size:13px}header .sezioni.tre .agg{max-width:80px}}
-@media (min-width:700px){header .sezioni.tre>button[role=tab]{flex:0 1 210px}}
+@media (min-width:700px){header .sezioni.tre>button[data-k]{flex:0 1 210px}}
 /* nella scheda «Tutti» l'ordine è la distanza: i temi (che valgono per una sola scheda) si nascondono */
 body.sez-tutti #tempo{display:none}
 /* v20 (Stefano 3/12 17:19) — linguette di Luoghi ben visibili, con bordo nero, ferme in alto sotto i filtri */
@@ -832,7 +832,7 @@ body.compatta .luoghi-pag .ltab{top:calc(var(--altoC,60px) - var(--altoP,118px) 
 @media (max-width:379px){.marchio span{font-size:19px!important}.marchio .sig{width:38px!important;height:38px!important}}
 @media (min-width:700px){
  .marchio{font-size:28px!important}.marchio .sig{width:54px!important;height:54px!important}
- header .sezioni>button[role=tab]{flex:0 0 230px}
+ header .sezioni>button[data-k]{flex:0 0 230px}
  .luoghi-pag .ltab{max-width:720px;margin-left:auto;margin-right:auto;width:100%}
 }
 .luoghi-pag .ltab{box-shadow:0 -16px 0 8px var(--bg),0 6px 16px rgba(30,20,10,.10)}

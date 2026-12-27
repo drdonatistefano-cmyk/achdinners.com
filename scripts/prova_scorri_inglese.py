@@ -107,8 +107,11 @@ def giro(b, w, h, nome, tocco):
     pg.goto(U + "?lang=en"); pg.wait_for_selector("#carica", state="detached", timeout=120000); pg.wait_for_timeout(1500)
     pg.evaluate("window.__scorriPC=false")
     ok("apertura")
-    for si in range(pg.locator("#sezioni button[role=tab]").count()):
-        pg.locator("#sezioni button[role=tab]").nth(si).click(); ok(f"sezione {si}")
+    # 27/12/2026: cambiata un'etichetta nella pagina, qui si trovavano zero sezioni e la prova passava senza provare niente
+    if pg.locator("#sezioni button[data-k]").count() < 2:
+        difetti.append(f"{nome}: la riga delle sezioni non ha i suoi tasti")
+    for si in range(pg.locator("#sezioni button[data-k]").count()):
+        pg.locator("#sezioni button[data-k]").nth(si).click(); ok(f"sezione {si}")
         for ti in range(pg.locator("#tempo .chip:not(.pesi)").count()):
             pg.locator("#tempo .chip:not(.pesi)").nth(ti).click()
             if pg.locator("#pesifoglio:not([hidden])").count(): ok(f"pesi dal tema {ti}"); pg.locator("#pesifoglio .fx").click()

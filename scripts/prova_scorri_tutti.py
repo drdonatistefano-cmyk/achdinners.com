@@ -67,7 +67,7 @@ if sync_playwright and not DIFETTI:
                     DIFETTI.append(f"{w}px: in «Tutti» non ci sono sia ristoranti sia pizzerie")
                 if w == 390:
                     pg.get_by_text("Azzera tutto").first.click(); pg.wait_for_timeout(800)
-                    ks = pg.evaluate("[...document.querySelectorAll('#sezioni button[role=tab]')].map(b=>b.dataset.k+(b.classList.contains('on')?'*':''))")
+                    ks = pg.evaluate("[...document.querySelectorAll('#sezioni button[data-k]')].map(b=>b.dataset.k+(b.classList.contains('on')?'*':''))")
                     if ks != ["rico*", "piz"]:
                         DIFETTI.append(f"senza filtro le schede sono {ks}, attese ristoranti (scelta) e pizzerie")
                 if err:
