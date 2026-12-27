@@ -265,6 +265,7 @@ html.en-wait body{opacity:0}
 .sigach .sig{width:24px;height:24px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}
 .medaglia.sigm{background:none!important;box-shadow:none!important;border:0!important;padding:0}
 .medaglia.sigm .sig{width:100%;height:100%;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+.cop .cosig .sig{width:58px;height:58px;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
 .pgsig .sig{width:58px;height:58px;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
 .voce h4{font-family:var(--serif);font-size:18px;line-height:1.15;color:var(--ink);margin-bottom:4px}
 .segni{white-space:nowrap}
@@ -1922,7 +1923,7 @@ function prenotaLink(x){return GQ(nomeQ(x)+" TheFork prenota")}
 function dist(x){return x._d==null||!stato.vic?"":(x._d<10?x._d.toLocaleString("it-IT",{maximumFractionDigits:1}):Math.round(x._d))+" km · ~"+Math.max(5,Math.round(x._t/5)*5)+" min"}
 /* copertina: la posizione nella classifica del tema scelto (al posto del giorno di Events) */
 function copertina(x){const c=colore(x);
-  return '<div class="cop" style="background:'+sfondoCop(c)+'"><span class="em">'+emDi(x)+"</span>"+(x._sel?'<span class="gg">n°</span><span class="nn'+(x._sel>999?" lungo":"")+'">'+fmt(x._sel)+'</span><span class="mm">'+esc(temaCorto())+"</span>":'<span class="grosso">'+emDi(x)+'</span><span class="mm">in elenco</span>')+
+  return '<div class="cop" style="background:'+sfondoCop(c)+'"><span class="em">'+emDi(x)+"</span>"+(x._sel?'<span class="gg">n°</span><span class="nn'+(x._sel>999?" lungo":"")+'">'+fmt(x._sel)+'</span><span class="mm">'+esc(temaCorto())+"</span>":(x.ach&&!(x.s>0)?'<span class="grosso cosig">'+SIG+'</span><span class="mm">Ach\'s Guides</span>':'<span class="grosso">'+emDi(x)+'</span><span class="mm">in elenco</span>'))+
     '<span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>'}
 function zonaDi(x){const z=AGZC.get(x.p+"|"+x.c);return z&&z.length?z[0][0]:""}
 function voce(x,i){
