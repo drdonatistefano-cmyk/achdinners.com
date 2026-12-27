@@ -7,3 +7,41 @@ claude/sfoglia-scheda-a2 | tutto su main (avvio.py --sicuro, 18/12 08:40; pubbli
 claude/cobra-golosario-2027 | tutto su main (avvio.py --sicuro 19/12: 17 file identici; pubblicato 2ff29cef); Stefano 19/12/2026 «Sì» a togliere il ramo di prova delle Corone del Golosario
 claude/cobra-siti-dubbi | tutto su main (avvio.py --sicuro 20/12: 34 file identici; pubblicato 6af64e41); Stefano 20/12/2026 11:41 «Chiudi chat ma prima sistema tutto ti autorizzo» e «Sì» alla pubblicazione; Stefano 2/12 «dopo aver fatto un doppio controllo procedi in automatico»
 claude/dinners-siti-26 | tutto su main (avvio.py --sicuro 20/12: 34 file identici; stessi 26 siti pubblicati da Cobra in 6af64e41); Stefano 20/12/2026 «Sì» al «pubblica»; Stefano 2/12 «dopo aver fatto un doppio controllo procedi in automatico»
+claude/collegamenti-1312 | pubblicato il 14/12; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-accessibilita | pubblicato il 27/12 (unito in main); Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-anni | prova di novembre superata; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-collaborano-scuro | pubblicato il 27/12 (unito in main); Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-mappa-events | prototipo di novembre superato; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v1 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v10 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v11 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v12 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v13 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v14 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v15 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v16 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v17 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v18 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v19 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v2 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v20 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v21 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v22 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v23 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v24 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v25 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v26-oliva | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v27-blu | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v28-grafite | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v29-contorni | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v3 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v30-grafite | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v31-grafiteblu | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v4 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v5 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v6 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v7 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v8 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/dinners-scorri-v9 | prototipo della guida superato dalla v31 grafiteblu scelta da Stefano; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/michelin-selezione | raccolta una tantum del 20/11, superata; Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
+claude/velocita-istantanea | istantanea già nella pagina online (10/12); Stefano 27/12/2026 «Sì» (riquadro) a togliere i rami vecchi di Dinners
