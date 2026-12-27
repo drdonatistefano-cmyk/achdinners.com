@@ -131,7 +131,22 @@ def main():
                                        ".map(c=>(LEG[c]||[])[1]||0));const r=ULT.map((x,k)=>[x,k,gr(x)]);"
                                        "const c=r.filter(t=>t[0].s>0),u=r.filter(t=>!(t[0].s>0));c.sort((p,q)=>q[2]-p[2]||p[1]-q[1]);"
                                        "return c.concat(u).slice(0,20).map(t=>t[0].n)})()")
+                    # 27/12/2026 (Stefano): i «Segnalati da Ach's Guides» vengono subito dopo i segnalati dalle guide; la guida
+                    # classica non li conosce, quindi il suo ordine si confronta dopo averli spostati lì (resto invariato)
+                    ach = set(s.evaluate("P.L().filter(x=>x.ach&&!(x.s>0)).map(x=>x.i)"))
+                    if ach and "stato.q=" not in js:
+                        tutti = g.evaluate("ULT.map(x=>[x.i,x.n,x.s>0?1:0])")
+                        if js.startswith("stato.f.fam="):
+                            ord_a = {nm: k for k, nm in enumerate(a)}
+                        cc = [t for t in tutti if t[2]]; uu = [t for t in tutti if not t[2]]
+                        if js.startswith("stato.f.fam="):
+                            cc = [t for t in tutti if t[2]]; cc.sort(key=lambda t: ord_a.get(t[1], 10**6))
+                        rn = s.evaluate("(()=>{const r=P.RN();return r?Array.from(r):null})()")
+                        ua = [t for t in uu if t[0] in ach]
+                        if rn: ua.sort(key=lambda t: rn[t[0]])      # tutti insieme, nell'ordine dei nomi della guida (come ordinatiSez)
+                        a = [t[1] for t in cc + ua + [t for t in uu if t[0] not in ach]][:20]
                     if a != c:
+                        if os.environ.get("PROVA_DETTAGLI"): print(nome, "\n guida:", a, "\n proto:", c)
                         difetti.append(f"filtro {nome}: stessi numeri ({ng}) ma ordine diverso")
             # aggregatore: stessi gruppi della guida, livello per livello
             g.evaluate("for(const k in SEL)SEL[k].clear();['c-cit','c-inf','c-cha','c-sto','c-sito'].forEach(i=>$(i).checked=false);S.q='';cascata();draw()")
