@@ -82,7 +82,7 @@ function bottone(){var b=document.getElementById("langbtn"),en=window.ACH_LANG==
     if(dove)dove.appendChild(b);else{b.classList.add("galleggia");document.body.appendChild(b)}}
   var lc=b.querySelector(".lc"),lt=b.querySelector(".lt");
   if(lc){lc.textContent=en?"IT":"EN";if(lt)lt.textContent=en?"Italiano":"English"}else b.textContent=en?"IT · Italiano":"EN · English";
-  b.setAttribute("aria-label",en?"Versione italiana":"English version");b.title=en?"Versione italiana":"English version"}
+  b.setAttribute("aria-label",en?"IT, versione italiana":"EN, English version");b.title=en?"Versione italiana":"English version"}
 window.achLinguaBottone=bottone;
 window.achLingua=function(){var n=window.ACH_LANG==="en"?"it":"en";try{localStorage.setItem("lang",n)}catch(e){}
   var u=location.href.replace(/([?&])lang=(it|en)&?/,"$1").replace(/[?&](#|$)/,"$1");
