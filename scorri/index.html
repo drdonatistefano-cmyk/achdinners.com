@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* 9/12/2026: la lingua della guida è il programma di tutto il sito (lingua.js, copiato qui da scorri_dinners.py) */
-window.ACH_LINGUA_FILE={js:"../en.c6e0066305.js",note:"../en.note.6feb4b1643.json",guida:"../en.guida.4f00ae2223.json"};</script>
+window.ACH_LINGUA_FILE={js:"../en.c6e0066305.js",note:"../en.note.6feb4b1643.json",guida:"../en.guida.19863ff7fa.json"};</script>
 <script id="en-boot">/* La lingua di achdinners.com (9/12/2026, Stefano: «deve esserci il tasto in inglese … dappertutto»; 15:50 «sì inglese» anche
    in Chi siamo, Privacy, Collaborano e nelle pagine per Google).
 
@@ -1974,13 +1974,13 @@ function carta(x){
   const sotto=[x.c+" ("+x.p+")",x.cu&&x.cu!==t&&x.cu!=="Pizzeria"?x.cu:""].filter(Boolean).join(" · ");
   const top=x.g2.slice().sort(function(a,b){return ((LEG[b]||[])[1]||0)-((LEG[a]||[])[1]||0)}).slice(0,6);
   const med=x._sel?'<div class="medaglia"><b>'+fmt(x._sel)+'°</b><span>'+esc(temaCorto())+"</span></div>":'<div class="medaglia spenta">'+emDi(x)+"</div>";
-  const stato_=x.s>0?(femm(x)?"Segnalata":"Segnalato"):ci?(femm(x)?"Citata":"Citato"):x.h?"Locale storico":"In elenco";
+  const stato_=x.s>0?(femm(x)?"Segnalata":"Segnalato"):ci?(femm(x)?"Citata":"Citato"):x.ach?(femm(x)?"Segnalata":"Segnalato"):x.h?"Locale storico":"In elenco";
   el.innerHTML='<div class="sfondo" style="background:'+sfondo(c)+'"></div>'+ARCHI+TIMBRO+
    '<div class="testo">'+
      '<span class="genere">'+emDi(x)+" "+esc(t)+"</span>"+
      "<h2>"+esc(x.n)+segniNome(x)+"</h2>"+
      '<div class="sotto">'+esc(sotto)+"</div>"+
-     '<div class="med">'+med+'<div class="mtx2"><b>'+stato_+"</b><span>"+(ci?"da "+esc(ci):x.h?"nelle anagrafi dei locali storici":"nelle anagrafi aperte")+"</span>"+
+     '<div class="med">'+med+'<div class="mtx2"><b>'+stato_+"</b><span>"+(ci?"da "+esc(ci):x.ach?"da Ach's Guides":x.h?"nelle anagrafi dei locali storici":"nelle anagrafi aperte")+"</span>"+
        '<span class="pilS"><span class="pil fascia" hidden></span>'+(x.h?'<span class="pil">'+ico("colonna")+" Storico</span>":"")+(x.nst?'<span class="pil">'+ico("scintilla")+" Charme</span>":"")+"</span></div></div>"+
      /* 17/12/2026 (Stefano, prototipo A2): la scheda del locale in primo piano, non più un'icona fra sette in fondo */
      '<button class="skScheda apag">'+IC.pagina+'<span class="skT"><b>Apri la scheda '+(x.pz?"della pizzeria":"del ristorante")+"</b><small>"+(x.nf>1?"tutte le "+x.nf+" fonti, ":"")+"indirizzo, mappa, sito</small></span><i>›</i></button>"+
@@ -2019,6 +2019,7 @@ function presentazione(x){const f=femm(x),t=tipoDi(x),dove=" a "+x.c+" ("+x.p+")
   if(x.s>0){const nomi=x.g2.slice().sort(function(a,b){return ((LEG[b]||[])[1]||0)-((LEG[a]||[])[1]||0)}).slice(0,2).map(corto);
     s+=" "+(f?"Segnalata":"Segnalato")+" da "+ci+(nomi.length?", fra cui "+elencoE(nomi):"")+"."}
   else if(ci)s+=" "+(f?"Citata":"Citato")+" da "+ci+"."
+  else if(x.ach)s+=" "+(f?"Segnalata":"Segnalato")+" da Ach's Guides: nessuna guida ne parla ancora, ma ha i segni di un locale di tradizione.";
   else s+=" Per ora nessuna guida, testata o blog ne parla: è in elenco perché compare nelle anagrafi aperte.";
   if(x._sel)s+=" È "+(x._sel===1?"prima":x._sel+"ª")+" nella classifica «"+temaCorto()+"»"+(etichettaArea()==="Italia"?" in tutta Italia":" di "+etichettaArea())+".";
   if(x.h)s+=" È un locale storico.";else if(x.nst)s+=" È segnalato per charme e storia.";

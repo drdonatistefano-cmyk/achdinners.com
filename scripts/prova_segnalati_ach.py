@@ -12,6 +12,8 @@ errori = []
 def ok(c, cosa):
     print(("ok   " if c else "NO   ") + cosa)
     if not c: errori.append(cosa)
+m = open(os.path.join(R, "scripts", "scorri_modello.html"), encoding="utf-8").read()
+ok(m.count("x.ach?") >= 5 and "Segnalato · Ach's Guides" in m, "scheda breve, scheda completa, vista a tutto schermo e presentazione conoscono i Segnalati da Ach")
 idx = json.load(open(glob.glob(os.path.join(R, "idx.*.json"))[0]))
 C = idx["col"]
 ok("ach" in C and len(C["ach"]) == len(C["n"]), "l'indice ha la colonna «ach» per tutti i locali")
