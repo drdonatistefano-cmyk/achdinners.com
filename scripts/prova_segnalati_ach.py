@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Prova dei «Segnalati da Ach's Guides» (27/12/2026, chat Dinners; decisioni di Stefano del 27/12).
+"""Prova dei «Segnalati da Ach's Dinners» (27/12/2026, chat Dinners; decisioni di Stefano del 27/12).
 Sulla pagina montata come si pubblica (radice.py in una cartella temporanea), nel browser:
   - l'indice ha la colonna «ach» e nessun locale con punteggio dalle guide ce l'ha;
   - nel comune di Bologna l'elenco mette prima i segnalati dalle guide, poi i Segnalati da Ach, poi gli altri;
-  - la scheda breve di un Segnalato da Ach dice «Segnalato · Ach's Guides» (in inglese «Recommended · Ach's Guides»);
-  - il filtro «Segnalati da Ach's Guides» esiste e mostra solo loro.
+  - la scheda breve di un Segnalato da Ach dice «Ach's Dinners</span></span> Segnalato» (in inglese «Recommended · Ach's Dinners»);
+  - il filtro «Segnalati da Ach's Dinners» esiste e mostra solo loro.
 Senza Playwright controlla solo l'indice."""
 import os, glob, json, shutil, subprocess, sys, tempfile, threading, functools, http.server, socketserver
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -13,7 +13,7 @@ def ok(c, cosa):
     print(("ok   " if c else "NO   ") + cosa)
     if not c: errori.append(cosa)
 m = open(os.path.join(R, "scripts", "scorri_modello.html"), encoding="utf-8").read()
-ok(m.count("x.ach?") >= 5 and "Segnalato · Ach's Guides" in m, "scheda breve, scheda completa, vista a tutto schermo e presentazione conoscono i Segnalati da Ach")
+ok(m.count("x.ach?") >= 5 and "Ach's Dinners</span></span> Segnalato" in m, "scheda breve, scheda completa, vista a tutto schermo e presentazione conoscono i Segnalati da Ach")
 idx = json.load(open(glob.glob(os.path.join(R, "idx.*.json"))[0]))
 C = idx["col"]
 ok("ach" in C and len(C["ach"]) == len(C["n"]), "l'indice ha la colonna «ach» per tutti i locali")
@@ -44,12 +44,12 @@ if sync_playwright and "ach" in C:
         # ordine nel comune di Bologna: prima s>0, poi ach, poi gli altri
         o = p.evaluate("""()=>{const r=P.ordinatiSez(P.stato.sez).filter(x=>x.c==="Bologna");return r.map(x=>x.s>0?0:x.ach?1:2)}""")
         ok(o == sorted(o) and 1 in o, f"Bologna: segnalati dalle guide, poi Segnalati da Ach, poi gli altri ({o.count(0)}/{o.count(1)}/{o.count(2)})")
-        # filtro: solo loro, e la scheda breve dice «Ach's Guides»
-        p.evaluate("""()=>{P.stato.f={segni:["🧭 Segnalati da Ach's Guides"]};P.stato.q="";P.tutto()}"""); p.wait_for_timeout(1500)
+        # filtro: solo loro, e la scheda breve dice «Ach's Dinners»
+        p.evaluate("""()=>{P.stato.f={segni:["🧭 Solo Ach's Dinners"]};P.stato.q="";P.tutto()}"""); p.wait_for_timeout(1500)
         n, tutti = p.evaluate("()=>[P.ULT.length,P.ULT.every(x=>x.ach&&!(x.s>0))]")
-        ok(n > 5000 and tutti, f"filtro «Segnalati da Ach's Guides»: {n} locali, solo loro")
+        ok(n > 5000 and tutti, f"filtro «Segnalati da Ach's Dinners»: {n} locali, solo loro")
         testo = p.evaluate("(document.querySelector('#vista')||document.body).innerText")
-        ok("Ach's Guides" in testo, "le schede brevi dicono «Ach's Guides»")
+        ok("Ach's Dinners" in testo, "le schede brevi dicono «Ach's Dinners»")
         p.close(); b.close()
     srv.shutdown(); shutil.rmtree(d, ignore_errors=True)
 print("prova_segnalati_ach: " + ("TUTTO OK" if not errori else "%d ERRORI" % len(errori)))
