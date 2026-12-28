@@ -97,9 +97,9 @@ def main():
             tipi = pg.evaluate("(()=>{const x=P.L();return x.length})()")
             if tipi < 40000:
                 difetti.append(f"locali caricati: {tipi}")
-            # ordine dei non citati: confronto col sort di prima (stessa regola, RN dalla guida)
+            # ordine dei non citati: confronto col sort di prima (stessa regola, RN dalla guida; dal 27/12 i «Segnalati da Ach» vengono prima, come in ordinatiSez)
             diff = pg.evaluate("""(()=>{const r=[];for(const s of ['rico','piz']){const a=P.ordinatiSez(s),c=a.filter(x=>x.s>0),u=a.filter(x=>!(x.s>0));
-              const rn=P.RN();const v=u.slice().sort((p,q)=>((p.nf>0||p.h)?0:1)-((q.nf>0||q.h)?0:1)||rn[p.i]-rn[q.i]);
+              const rn=P.RN();const gr=x=>x.ach?0:(x.nf>0||x.h)?1:2;const v=u.slice().sort((p,q)=>gr(p)-gr(q)||rn[p.i]-rn[q.i]);
               let d=0;for(let k=0;k<u.length;k++)if(u[k]!==v[k])d++;r.push(s+":"+d+"/"+u.length)}return r})()""")
             if any(not x.split(":")[1].startswith("0/") for x in diff):
                 difetti.append(f"ordine dei non citati diverso dal sort di prima: {diff}")
