@@ -13,7 +13,7 @@ if(L!=="it"&&L!=="en"){var ls=navigator.languages&&navigator.languages.length?na
 window.ACH_LANG=L;
 if(L==="en"){d.lang="en";d.classList.add("en-wait");setTimeout(function(){d.classList.remove("en-wait");},1200);
 window.ACH_EN_MAN={"note":"en.note.6feb4b1643.json"};/* 15/12/2026 (Stefano «finisci l'inglese»): se il motore non si scarica si riprova dopo 2, 5, 15 e 30 s */
-var prova=function(n){var s=document.createElement("script");s.src="en.c6e0066305.js";s.async=true;s.onerror=function(){s.remove();if(n<4)setTimeout(function(){prova(n+1);},[2e3,5e3,15e3,3e4][n]);else d.classList.remove("en-wait");};document.head.appendChild(s);};prova(0);}
+var prova=function(n){var s=document.createElement("script");s.src="en.4042b4a650.js";s.async=true;s.onerror=function(){s.remove();if(n<4)setTimeout(function(){prova(n+1);},[2e3,5e3,15e3,3e4][n]);else d.classList.remove("en-wait");};document.head.appendChild(s);};prova(0);}
 function bottone(){if(document.getElementById("langbtn"))return;var b=document.createElement("button");b.id="langbtn";b.type="button";b.setAttribute("data-noen","");
 b.setAttribute("aria-label",L==="en"?"IT · Versione italiana":"EN · English version");b.title=L==="en"?"Italiano":"English";
 b.innerHTML=L==="en"?"<span>IT</span>":"<span>EN</span>";
