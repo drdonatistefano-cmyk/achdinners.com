@@ -1528,7 +1528,7 @@ function valori(x,c){if(c==="segni")return valori0(x,c);const a=VC[c]||(VC[c]=[]
 function valori0(x,c){switch(c){
   case "fam":return x.fam;case "fo":return x.fo;case "reg":return x.r?[x.r]:[];case "prov":return [D.provn[x.p]||x.p];
   case "com":return [x.c+" ("+x.p+")"];case "zona":return (AGZC.get(x.p+"|"+x.c)||[]).map(function(t){return t[0]});
-  case "cu":return x.cu?[x.cu]:[];case "st":return x.st?[x.st]:[];
+  case "cu":return x.cu?x.cu.split(", anche ").map(function(t){return t.charAt(0).toUpperCase()+t.slice(1)}):[];case "st":return x.st?[x.st]:[];
   case "segni":return Object.keys(SEGNI).filter(function(k){return SEGNI[k](x)})}return []}
 function vicOk(x){const v=stato.vic;if(!v||(!v.km&&!v.min))return true;if(x.la==null)return false;const d=kmd(v.la,v.lo,x.la,x.lo);x._d=d;x._t=minu(d);
   return (!v.km||d<=v.km)&&(!v.min||x._t<=v.min)}
