@@ -1588,10 +1588,10 @@ function ordinatiSez(s){const f=JSON.stringify([RCC.S.W,PZC.S.W]);if(f!==ORDF){O
   /* v40: i non citati in ordine (prima chi ha fonti o storia, poi gli altri, ciascuno nell'ordine della guida) senza ordinare
      46.000 locali: si percorre una volta l'ordine della guida (ORDN, lo stesso di RN). Stesso risultato del sort di prima. */
   if(ORDN&&ORDN.length===L.length){const dentro=new Uint8Array(L.length),u0=[],u1=[];for(const x of u)dentro[x.i]=1;
-    const ua=[];for(let k=0;k<ORDN.length;k++){const x=L[ORDN[k]];if(dentro[x.i])(x.ach?ua:(x.nf>0||x.h)?u0:u1).push(x)}
-    return ORDC[s]=c.concat(ua,u0,u1)}   /* 27/12/2026: i «Segnalati da Ach's Dinners» subito dopo i segnalati dalle guide */
-  if(!RN){const ua=[],u0=[],u1=[];for(const x of u)(x.ach?ua:(x.nf>0||x.h)?u0:u1).push(x);return c.concat(ua,u0,u1)}   /* v41: aux non ancora arrivato, niente cache */
-  const gr=function(x){return x.ach?0:(x.nf>0||x.h)?1:2};u.sort(function(a,b){return gr(a)-gr(b)||RN[a.i]-RN[b.i]});
+    for(let k=0;k<ORDN.length;k++){const x=L[ORDN[k]];if(dentro[x.i])((x.nf>0||x.h)?u0:u1).push(x)}
+    return ORDC[s]=c.concat(u0,u1)}   /* 29/12/2026 sera (Stefano): i locali di Ach's Dinners stanno con tutti gli altri, senza un gruppo loro */
+  if(!RN){const u0=[],u1=[];for(const x of u)((x.nf>0||x.h)?u0:u1).push(x);return c.concat(u0,u1)}   /* v41: aux non ancora arrivato, niente cache */
+  const gr=function(x){return (x.nf>0||x.h)?1:2};u.sort(function(a,b){return gr(a)-gr(b)||RN[a.i]-RN[b.i]});
   return ORDC[s]=c.concat(u)}
 function usaSez(){ppUsa(stato.sez)}
 /* gli ultimi pesi regolati a mano, per scheda: «♥ La mia guida» ci torna */
@@ -2051,7 +2051,7 @@ function vistaElenco(lista,salvatiPag){
   /* 9/12/2026 (Stefano 19:12: «va a scatti»): arrivati in fondo si AGGIUNGONO le 60 carte nuove; prima si ridisegnava tutto
      l'elenco (60, poi 120, poi 180 carte…) e lo scorrimento si fermava ogni volta per 0,2-0,3 secondi */
   let corr="";const fino=Math.min(lista.length,stato.mostra);
-  const pezzo=function(da,a){let t="";for(let i=da;i<a;i++){const x=lista[i],g=salvatiPag?"":x.s>0?"Segnalati":x.ach?"Segnalati da Ach's Dinners":"Altri locali in elenco";if(g!==corr){corr=g;t+='<h3 class="giorno">'+g+"</h3>"}t+=voce(x,i)}return t};
+  const pezzo=function(da,a){let t="";for(let i=da;i<a;i++){const x=lista[i],g=salvatiPag?"":x.s>0?"Segnalati":"Altri locali in elenco";   /* 29/12/2026 sera (Stefano): un solo titolo per chi non è citato dalle guide */if(g!==corr){corr=g;t+='<h3 class="giorno">'+g+"</h3>"}t+=voce(x,i)}return t};
   const scrittaAltri=function(f){return "Mostra altri "+fmt(Math.min(60,lista.length-f))+" (ne restano "+fmt(lista.length-f)+")"};
   h+=pezzo(0,fino);
   if(lista.length>fino)h+='<button class="altri" id="altri">'+scrittaAltri(fino)+"</button>";
@@ -2401,7 +2401,11 @@ function vistaComune(){
   const nseg=tutti.filter(function(x){return x.s>0}).length,nsto=tutti.filter(function(x){return x.h}).length;
   const sc=SCH&&SCH["1"]&&SCH["1"][p+"|"+c],ln=sc&&sc[5]||{},num=sc||[];
   const zona=zonaDi({p:p,c:c}),cp=PAG["citta/"+slugC(c,p)+"/index.html"]?"https://achdinners.com/citta/"+slugC(c,p)+"/":"";
-  const ordine=seg.concat(seg2).concat(altri.filter(function(x){return !!x.ach}),altri.filter(function(x){return !x.ach}));   /* 27/12/2026: i Segnalati da Ach's Dinners prima degli altri */
+  /* 29/12/2026 sera (Stefano «senza titoli che si alternano»): i segnalati stanno insieme per gruppo (nell'ordine in cui il gruppo
+     compare la prima volta), ognuno nell'ordine della guida; così ogni titolo si scrive una volta sola */
+  const gruppo=function(x){return x.pz?"Pizzerie segnalate":tipoGruppo(x)},insieme=function(v){const ord=new Map();v.forEach(function(x){const g=gruppo(x);if(!ord.has(g))ord.set(g,ord.size)});
+    return v.map(function(x,i){return [ord.get(gruppo(x)),i,x]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).map(function(r){return r[2]})};
+  const ordine=insieme(seg.concat(seg2)).concat(altri);   /* 29/12/2026 sera (Stefano): niente gruppo a parte per i locali di Ach's Dinners */
   const V=document.getElementById("vista");
   let h='<div class="pagina luogo-pag"><div class="lbarra"><button class="lindietro" id="lind">‹ Indietro</button><span>Sei dentro a</span></div>'+
     '<div class="lcopertina" style="background:'+sfondo("#8a6d1f")+'">'+ARCHI+'<div class="ltipo">Comune · '+esc(D.provn[p]||p)+(zona?" · "+esc(zona):"")+"</div><h2>"+esc(c)+"</h2>"+
@@ -2417,7 +2421,7 @@ function vistaComune(){
   numera(sec);numera(prim);
   if(!ordine.length)h+='<p class="vuoto chiaro">Nessun locale in questo comune.</p>';
   const fino=Math.min(ordine.length,seg.length+seg2.length+Math.max(30,stato.mostraC||30));
-  for(;i<fino;i++){const x=ordine[i],g=x.s>0?(x.pz?"Pizzerie segnalate":tipoGruppo(x)):x.ach?"Segnalati da Ach's Dinners":"Altri locali in elenco";if(g!==corr){corr=g;h+='<h3 class="giorno">'+esc(g)+"</h3>"}h+=voce(x,i)}
+  for(;i<fino;i++){const x=ordine[i],g=x.s>0?(x.pz?"Pizzerie segnalate":tipoGruppo(x)):"Altri locali in elenco";if(g!==corr){corr=g;h+='<h3 class="giorno">'+esc(g)+"</h3>"}h+=voce(x,i)}
   if(ordine.length>fino)h+='<button class="altri" id="laltri">Mostra gli altri '+fmt(ordine.length-fino)+"</button>";
   V.innerHTML=h+PIEDE+"</div>";
   document.getElementById("lind").onclick=esciComune;
