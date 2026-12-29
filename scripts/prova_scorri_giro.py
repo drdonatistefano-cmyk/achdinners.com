@@ -274,8 +274,10 @@ def giro(b, w, h, nome):
         difetti.append(f"{nome}: il contenuto della scheda va sotto i bottoni ({sotto})")
     if pg.locator("#schermo .carta .tasto.pren, .voce .va.link").count():
         difetti.append(f"{nome}: il bottone grande «Prenota» c'è ancora")
-    if not pg.locator("#schermo .carta .prenS").count():
-        difetti.append(f"{nome}: nella scheda a scorrimento manca il piccolo «Prenota»")
+    # 29/12/2026 (Stefano: «o vai diretto o non lo metti»): Prenota solo col link del locale, mai una ricerca su Google
+    gq = pg.evaluate("[...document.querySelectorAll('#schermo .carta .prenS:not([hidden])')].map(a=>a.href).filter(h=>/google\\.[a-z.]+\\/search/.test(h))")
+    if gq:
+        difetti.append(f"{nome}: nella scheda a scorrimento «Prenota» porta a una ricerca su Google: {gq[:1]}")
     if pg.evaluate("[...document.querySelectorAll('#schermo .descrS')].some(e=>e.scrollHeight>e.clientHeight+2&&getComputedStyle(e).overflowY!=='hidden')"):
         difetti.append(f"{nome}: le fonti scorrono ancora dentro la scheda")
     if pg.evaluate("P.mg().fav.length") < 1:
@@ -306,6 +308,25 @@ def giro(b, w, h, nome):
         pg.wait_for_timeout(300)
         if mins is not None and (not mins or not all(re.fullmatch(r"\d{1,2} min", m) for m in mins)):
             difetti.append(f"{nome}: «Da vedere qui vicino» con minuti sbagliati: {mins[:3]}")
+        # 29/12/2026 (Stefano: «tutti quei link portano allo stesso posto … o vai diretto o non lo metti»): nessun pulsante
+        # della pagina porta a una ricerca su Google; Erbavoglio non ha prenotazione (niente Prenota) e il suo menu è la prima
+        # pagina del sito (niente Menu, c'è Sito); Joia (Milano) ha il suo link di prenotazione
+        pg.wait_for_timeout(1500)
+        def pulsanti():
+            return pg.evaluate("[...document.querySelectorAll('#pagloc .pgaz a')].map(a=>[a.className,a.hidden,a.getAttribute('href')||''])")
+        pu = pulsanti()
+        gs = [p for p in pu if not p[1] and re.search(r"google\.[a-z.]+/search\?", p[2])]
+        if gs:
+            difetti.append(f"{nome}: nella pagina del locale pulsanti verso una ricerca su Google: {gs}")
+        vis = {p[0].split()[1] for p in pu if not p[1] and len(p[0].split()) > 1}
+        if mins is not None and ("pgpren" in vis or "pgmenu" in vis):
+            difetti.append(f"{nome}: Erbavoglio mostra Prenota o Menu senza un link suo: {sorted(vis)}")
+        j = pg.evaluate("""()=>{const x=P.L().find(x=>/^joia/i.test(x.n)&&x.c==='Milano');if(!x)return 0;P.apriPagina(x,[x]);return 1}""")
+        if j:
+            pg.wait_for_timeout(1500)
+            pr = [p for p in pulsanti() if "pgpren" in p[0]]
+            if not pr or pr[0][1] or "joia.it" not in pr[0][2]:
+                difetti.append(f"{nome}: Joia non ha «Prenota» verso joia.it: {pr}")
         pg.evaluate("document.querySelectorAll('#pagloc .pgx').forEach(b=>b.click())"); pg.wait_for_timeout(200)
         pg.evaluate("document.querySelectorAll('#schermo .carta .skScheda.apag')[1].click()"); pg.wait_for_timeout(500)
         # pulsanti della pagina grandi (v21, Stefano 3/12 17:36): almeno 70 px sul telefono
