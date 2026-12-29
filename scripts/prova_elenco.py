@@ -3,7 +3,8 @@
 esattamente uguale… seconda riga: comune, tipo di locale, fascia di prezzo, guida più importante e aperto oggi solo dove
 lo sappiamo»). Controlli di coordinamento/places/ELENCO-PER-LE-ALTRE-GUIDE.md, a 360/390/768/1024/1470 px, in italiano
 e in inglese:
-  - il pulsante è il primo della riga dei filtri; sul telefono solo l'icona, da 700 px icona e parola (Elenco / Griglia);
+  - il pulsante è il primo della riga dei filtri; sul telefono solo l'icona, da 700 px icona e parola; tre misure in giro:
+    schede grandi → schede medie → elenco (le medie chieste da Stefano il 29/12 sera);
   - righe alte 50-60 px, almeno 9 righe a 390×844, nome su una riga, niente esce dallo schermo, Foto a destra ≥ 44×44;
   - seconda riga: comune, poi tipo · fascia (solo dove c'è) · guida; mai «undefined»;
   - la scelta resta dopo il ricaricamento e vale anche nella pagina del comune e nei Luoghi;
@@ -19,7 +20,7 @@ def ok(c, cosa):
     print(("ok   " if c else "NO   ") + f"[{MOTORE}] " + cosa)
     if not c: errori.append(cosa)
 m = open(os.path.join(R, "scripts", "scorri_modello.html"), encoding="utf-8").read()
-ok('localStorage.getItem("ach-forma")==="fitto"' in m.split("<style")[0], "la scelta si legge prima del disegno (nella testa)")
+ok('localStorage.getItem("ach-forma")' in m.split("<style")[0] and 'f==="medio"' in m.split("<style")[0], "la scelta si legge prima del disegno (nella testa)")
 ok("function rigaElenco" in m and "html.fitto .voce{" in m and "Ach's Guides</span>" not in m, "il modello ha l'Elenco e la copertina dice Ach's Dinners")
 try:
     from playwright.sync_api import sync_playwright
@@ -66,13 +67,23 @@ if sync_playwright:
                 primo = p.evaluate("(()=>{const b=document.querySelector('#dove button');return b?b.id:''})()")
                 ok(primo == "formab" and not g0["fitto"], f"{lang} {w}px: il pulsante è il primo della riga dei filtri, si parte dalla griglia")
                 t = p.inner_text("#formab").strip()
-                atteso = "" if tel else ("List" if lang == "en" else "Elenco")
+                atteso = "" if tel else ("Medium cards" if lang == "en" else "Schede medie")
                 ok(t == atteso, f"{lang} {w}px: scritta del pulsante «{t}» (attesa «{atteso}»)")
+                # schede medie (Stefano 29/12 sera: «modalità intermedia di box»)
+                p.click("#formab"); p.wait_for_timeout(900)
+                Md = p.evaluate(MISURA)
+                tm = p.inner_text("#formab").strip()
+                ok(p.evaluate("document.documentElement.classList.contains('medio')") and Md["n"] == g0["n"], f"{lang} {w}px: schede medie accese, stesse schede")
+                ok(tm == ("" if tel else ("List" if lang == "en" else "Elenco")), f"{lang} {w}px: dalle medie il pulsante dice «{tm}»")
+                ok(all(80 <= a <= 130 for a in Md["al"]) and max(Md["al"]) < min(g0["al"][:12]), f"{lang} {w}px: schede medie alte 80-130 px {Md['al']} (grandi {g0['al'][:3]})")
+                ok(all(f[0] >= 44 and f[1] >= 44 and f[2] >= 0 for f in Md["fo"]) and Md["sw"] <= Md["w"] + 1 and Md["fuori"] == 0, f"{lang} {w}px: schede medie: Foto 44×44, niente esce")
+                if w == 390: foto(p, f"{lang}-telefono-medie")
+                if w == 1470: foto(p, f"{lang}-macbook-medie")
                 p.click("#formab"); p.wait_for_timeout(900)
                 M = p.evaluate(MISURA)
                 ok(M["fitto"] and M["n"] == g0["n"], f"{lang} {w}px: Elenco acceso, stesse schede ({M['n']})")
                 t2 = p.inner_text("#formab").strip()
-                ok(t2 == ("" if tel else ("Grid" if lang == "en" else "Griglia")), f"{lang} {w}px: ora il pulsante dice «{t2}»")
+                ok(t2 == ("" if tel else ("Large cards" if lang == "en" else "Schede grandi")), f"{lang} {w}px: ora il pulsante dice «{t2}»")
                 ok(all(50 <= a <= 60 for a in M["al"]), f"{lang} {w}px: righe alte 50-60 px {M['al']}")
                 ok(all(x <= 26 for x in M["h4"]), f"{lang} {w}px: il nome sta su una riga {M['h4'][:6]}")
                 ok(all(f[0] >= 44 and f[1] >= 44 and f[2] >= 0 for f in M["fo"]), f"{lang} {w}px: Foto a destra almeno 44×44 {M['fo'][:3]}")
@@ -108,10 +119,10 @@ if sync_playwright:
                     ok(T and all(50 <= a <= 60 for a in T), f"{lang} {w}px: Luoghi in Elenco {T[:4]}")
                     foto(p, f"{lang}-{w}-luoghi")
                     p.click("nav.basso [data-v=elenco]"); p.wait_for_timeout(1500)
-                # di nuovo griglia
+                # di nuovo schede grandi
                 p.click("#formab"); p.wait_for_timeout(900)
                 G = p.evaluate(MISURA)
-                ok(not G["fitto"] and G["n"] == g0["n"] and G["al"][:3] and min(G["al"][:3]) > 100, f"{lang} {w}px: di nuovo la griglia, stesse schede ({G['n']})")
+                ok(not G["fitto"] and G["n"] == g0["n"] and G["al"][:3] and min(G["al"][:3]) > 100, f"{lang} {w}px: di nuovo le schede grandi, stesse schede ({G['n']})")
                 if w == 390: foto(p, f"{lang}-telefono-griglia")
                 ok(not err, f"{lang} {w}px: nessun errore nella pagina {err[:1]}")
                 ctx.close()
