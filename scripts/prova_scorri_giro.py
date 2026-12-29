@@ -295,6 +295,15 @@ def giro(b, w, h, nome):
         difetti.append(f"{nome}: «Pagina» non apre la pagina del locale")
     else:
         controlla(pg, f"{nome} · pagina del locale")
+        # 29/12/2026 (Stefano, foto di Erbavoglio a Modena: «bruttissimi numeri» 3.846032703496157′): in «Da vedere qui vicino»
+        # i minuti sono un numero intero con «min»; si prova su un locale che ha sicuramente luoghi vicini
+        mins = pg.evaluate("""()=>{const x=P.L().find(x=>x.n==='Erbavoglio'&&x.c==='Modena');if(!x)return null;P.apriPagina(x,[x]);
+            return [...document.querySelectorAll('#pagloc .pgmin')].map(e=>e.textContent)}""")
+        pg.wait_for_timeout(300)
+        if mins is not None and (not mins or not all(re.fullmatch(r"\d{1,2} min", m) for m in mins)):
+            difetti.append(f"{nome}: «Da vedere qui vicino» con minuti sbagliati: {mins[:3]}")
+        pg.evaluate("document.querySelectorAll('#pagloc .pgx').forEach(b=>b.click())"); pg.wait_for_timeout(200)
+        pg.evaluate("document.querySelectorAll('#schermo .carta .skScheda.apag')[1].click()"); pg.wait_for_timeout(500)
         # pulsanti della pagina grandi (v21, Stefano 3/12 17:36): almeno 70 px sul telefono
         lato = pg.evaluate("Math.round(document.querySelector('#pagloc .pgaz .pb span').getBoundingClientRect().width)")
         if lato < 70:
