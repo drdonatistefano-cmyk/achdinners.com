@@ -1058,6 +1058,30 @@ html.medio .voce .vazioni>a.vfoto{display:inline-flex!important;width:44px!impor
 @media (min-width:700px){html.medio .elenco-pag{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:12px!important}}
 @media (min-width:1100px){html.medio .elenco-pag{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media (min-width:1700px){html.medio .elenco-pag{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+/* 29/12/2026 sera (Stefano: «schede e slide molto più eleganti… la scheda del ristorante più definita»): ritocchi di stile */
+.pghero h1{letter-spacing:-.01em}
+.pgpres{max-width:620px;margin:18px auto 6px;font-size:16.5px;line-height:1.55;color:var(--ink);text-align:left;padding:14px 18px;border-left:3px solid var(--oro,#b8902f);background:linear-gradient(90deg,rgba(184,144,47,.07),transparent)}
+.pgfatti{max-width:620px;margin:12px auto 4px;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.pgfatti>div{padding:9px 4px 9px 2px;border-bottom:1px solid var(--line);min-width:0}.pgfatti>div:nth-child(odd){padding-right:12px}
+.pgfatti dt{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.pgfatti dd{margin:0;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.35;overflow-wrap:anywhere}
+.pgaz{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;margin:18px auto 6px!important;max-width:620px}@media (min-width:700px){.pgaz{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pgaz .pb{flex-direction:row!important;justify-content:center;gap:9px!important;height:52px;padding:0 14px;border:1px solid var(--line);border-radius:26px;background:#fff;font-size:14px!important;font-weight:650!important;color:var(--ink);box-shadow:0 1px 2px rgba(60,40,20,.05)}
+.pgaz .pb span{width:26px!important;height:26px!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+.pgaz .pb span svg{width:23px!important;height:23px!important}.pgaz .pb[hidden]{display:none!important}
+.pgaz .pb.prim{background:var(--terra-ink,#1f3a5f);border-color:transparent;color:#fff}.pgaz .pb.prim svg *{stroke:#fff!important}
+.pgsez{max-width:620px;margin-left:auto!important;margin-right:auto!important}
+.pgsez h2{display:flex;align-items:center;gap:8px;font-size:20px!important;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:10px!important}
+.pgsez h3{font-size:11px;letter-spacing:.09em}
+.pgr{border-radius:12px!important;padding:11px 12px!important;box-shadow:none!important;margin-bottom:6px}
+.pgr .ga{background:none!important;border:1.5px solid var(--oro,#b8902f);color:#7a5a12!important;font-weight:800;box-shadow:none!important}
+.pgr .ga.vuoto,.pgr .ga.vuota{border-color:var(--line)}
+.pgr .gn b{font-weight:700}.pgr .gn small{color:var(--mute)}
+.pgr:hover{border-color:#d9c79f}
+/* slide: la presentazione si legge, più raccolta */
+.sk .pres{display:block!important;text-align:left;font-size:15.5px;line-height:1.55;color:rgba(255,255,255,.94);border-left:2px solid rgba(243,217,139,.8);padding:2px 0 2px 12px;margin:4px 0 14px}
+.carta h2 .segni .i{stroke:#f3d98b!important}
+@media (min-width:1000px){.pgfatti{grid-template-columns:repeat(3,1fr)}.pgpres{font-size:17.5px}}
 </style>
 </head>
 <body>
@@ -1823,7 +1847,7 @@ function elencoE(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" e "+
 /* Stefano 3/12 15:22: «lentissimo, va a scatti»: prima si contavano 32.000 locali per ogni scheda; ora un conteggio solo */
 let CQ=null;function altriQui(x){if(!CQ){CQ={};for(const y of L)if(y.s>0){const k=(y.pz?"p":"r")+y.p+"|"+y.c;CQ[k]=(CQ[k]||0)+1}}
   const n=CQ[(x.pz?"p":"r")+x.p+"|"+x.c]||0;return x.s>0?n-1:n}
-function presentazione(x){const f=femm(x),t=tipoDi(x),dove=" a "+x.c+" ("+x.p+")";
+function presentazione(x){const f=femm(x),t=tipoDi(x),zn=zonaDi(x),dove=" a "+x.c+" ("+x.p+")"+(zn&&zn!==x.c?", "+zn:"");
   let s=(x.pz?"Pizzeria":t==="Osteria e trattoria"?"Osteria e trattoria":t.charAt(0).toUpperCase()+t.slice(1))+dove+(x.cu&&x.cu!==t&&x.cu!=="Pizzeria"?", cucina "+x.cu.toLowerCase():"")+".";
   const ci=citato(x);
   if(x.s>0){const nomi=x.g2.slice().sort(function(a,b){return ((LEG[b]||[])[1]||0)-((LEG[a]||[])[1]||0)}).slice(0,2).map(corto);
@@ -1833,7 +1857,13 @@ function presentazione(x){const f=femm(x),t=tipoDi(x),dove=" a "+x.c+" ("+x.p+")
   else s+=" Per ora nessuna guida, testata o blog ne parla: è in elenco perché compare nelle anagrafi aperte.";
   if(x._sel)s+=" È "+(x._sel===1?"prima":x._sel+"ª")+" nella classifica «"+temaCorto()+"»"+(etichettaArea()==="Italia"?" in tutta Italia":" di "+etichettaArea())+".";
   if(x.h)s+=" È un locale storico.";else if(x.nst)s+=" È segnalato per charme e storia.";
+  if(x.fa)s+=" Prezzi "+["","contenuti","medi","alti"][x.fa]+" ("+"€".repeat(x.fa)+"), secondo il menu sul sito del locale.";   /* 29/12/2026 sera (Stefano: «un po' più di descrizione») */
   return s}
+/* 29/12/2026 sera (Stefano: «la scheda del ristorante… più elegante, più definita»): i fatti in breve, solo quelli che si sanno */
+function fattiScheda(x){const t=tipoDi(x),zn=zonaDi(x),top=x.g2.filter(function(c){return c!=="GOL_R"&&c!=="FAL"}).sort(function(a,b){return ((LEG[b]||[])[1]||0)-((LEG[a]||[])[1]||0)}).slice(0,3).map(corto);
+  const r=[["Dove",x.c+" ("+x.p+")"+(zn&&zn!==x.c?" · "+zn:"")],["Tipo",t],["Cucina",x.cu&&x.cu!==t?x.cu:""],["Prezzi",x.fa?"€".repeat(x.fa):""],["Riconoscimenti",top.join(" · ")],
+    ["Storia",x.h?"Locale storico":x.nst?"Charme e storia":""]].filter(function(v){return v[1]});
+  return '<dl class="pgfatti">'+r.map(function(v){return "<div><dt>"+v[0]+"</dt><dd>"+esc(v[1])+"</dd></div>"}).join("")+"</dl>"}
 function annoDi(t){const m=/\b(20\d\d)\b/.exec(t[1]||"");return m?m[1]:String(t[3]||"").slice(0,4)}
 function sitoDi(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}}
 function nomeFonte(t){if(LEG[t[0]]&&t[0]!=="CRIT")return corto(t[0]);let n=String(t[1]||"").replace(/\s*\([^)]*\)/g,"").split(" – ");return n.slice(0,2).join(" – ")}
@@ -1898,6 +1928,7 @@ function apriPagina(x,lista){PAGL={x:x,l:lista||[x]};const P=document.getElement
    '<div class="pgcorpo"><div class="pghero"><span class="pgtipo">'+emDi(x)+" "+esc(t)+"</span><h1>"+esc(x.n)+segniNome(x)+"</h1>"+
    '<div class="pgdove">'+esc(x.c+" ("+x.p+")")+(x.cu&&x.cu!==t?" · "+esc(x.cu):"")+'</div><div class="pgind" id="pgind" data-noen></div>'+
    '<div class="pgmed">'+(x._sel?'<div class="pgmd"><b>'+fmt(x._sel)+"°</b><span>"+esc(temaCorto())+"</span></div>":x.ach&&!(x.s>0)?'<div class="pgsig">'+SIG+"</div>":"")+'<div><b>'+(seg(x)?(x.s>0?'<span class="sigmini">'+SIG+"</span>":"")+(femm(x)?"Segnalata":"Segnalato"):ci?(femm(x)?"Citata":"Citato"):x.h?"Locale storico":"In elenco")+"</b><span>"+(x.ach&&!(x.s>0)?"da Ach's Dinners"+(ci?" · "+esc(ci):""):ci?"da "+esc(ci):"nelle anagrafi aperte")+'</span><span class="pgpill" id="pgpill">'+(x.h?"<i>"+ico("colonna")+" Storico</i>":"")+(x.nst?"<i>"+ico("scintilla")+" Charme</i>":"")+"</span></div></div></div>"+
+   '<p class="pgpres">'+esc(presentazione(x))+"</p>"+fattiScheda(x)+
    '<div class="pgaz">'+bott(strada(x),IC_AUTO,"Strada","pgauto")+'<button class="pb pgmappa" type="button"><span>'+L1+ICP.pin+L2+"</span>Mappa</button>"+bott(fotoMaps(x),L1+'<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>'+L2,"Foto","pgfoto")+
      bott("#",L1+'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/>'+L2,"Menu","pgmenu"," hidden")+bott("#",L1+'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/>'+L2,"Prenota","pgpren prim"," hidden")+   /* 29/12/2026 (Stefano: «o vai diretto o non lo metti»): Menu e Prenota solo coi link del locale, mai una ricerca su Google */
      '<a class="pb pgsito" hidden target="_blank" rel="noopener noreferrer"><span>'+L1+ICP.link+L2+"</span>Sito</a>"+
@@ -1929,7 +1960,8 @@ function apriPagina(x,lista){PAGL={x:x,l:lista||[x]};const P=document.getElement
       return '<h3>'+k+" <small>"+gr[k].length+"</small></h3>"+gr[k].map(function(t){return '<a class="pgr" href="'+esc(t[2])+'" target="_blank" rel="noopener">'+(annoDi(t)?'<span class="ga">'+esc(annoDi(t))+'</span>':'<span class="ga vuota">'+ico("forch")+'</span>')+'<span class="gn"><b data-noen>'+esc(nomeFonte(t))+"</b><small>"+esc([guidaDi(t),sitoDi(t[2])].filter(Boolean).join(" · "))+'</small></span><span class="gv">›</span></a>'}).join("")}).join("")},function(){})}
 function chiudiPagina(){const P=document.getElementById("pagloc");P.hidden=true;P.innerHTML="";document.body.classList.remove("conpagina");PAGL=null}
 function vicini(x){if(!EX)prendi("extra").catch(function(){});if(x.la==null||!EX)return[];return EX.luoghi.map(function(l){return [l,minu(kmd(x.la,x.lo,l[4],l[5]))]}).filter(function(t){return t[1]<=15}).sort(function(a,b){return a[1]-b[1]}).slice(0,6)}
-function corto(g){const n=(LEG[g]&&LEG[g][0])||g;return n.replace(/^Gambero Rosso /,"").replace(/^Guide de L'Espresso – /,"Espresso ").replace(/^Slow Food Osterie d'Italia – /,"Slow Food ").replace(/ Restaurant Guide Italia$/,"").replace(/^Touring Club – /,"Touring ").replace(/^il Golosario Ristoranti 2027 – /,"Golosario ")}
+function corto(g){const n=(LEG[g]&&LEG[g][0])||g;if(/^Gambero Rosso – /.test(n))return "Gambero Rosso";   /* 29/12/2026 sera: prima diventava «– presente in guida» */
+  return n.replace(/^Gambero Rosso /,"").replace(/^Guide de L'Espresso – /,"Espresso ").replace(/^Slow Food Osterie d'Italia – /,"Slow Food ").replace(/ Restaurant Guide Italia$/,"").replace(/^Touring Club – /,"Touring ").replace(/^il Golosario Ristoranti 2027 – /,"Golosario ")}
 /* dalla scheda della provincia (stesso file della guida): indirizzo, sito, fascia di prezzo, link del locale, fonti con l'anno */
 function completa(el,x){const d=det(x);if(!d)return;const f=d[0]||[],w=d[1],ind=d[4],mz=d[5];
   if(ind){const s=el.querySelector(".ind");if(s)s.textContent=ind;el.querySelectorAll(".afoto").forEach(function(a){a.href=fotoMaps(x,ind)});el.querySelectorAll("a.auto").forEach(function(a){a.href=strada(x,ind)})}
@@ -1966,7 +1998,6 @@ function adatta(el){requestAnimationFrame(function(){const t=el.querySelector(".
     function(){return classe(".pres","corta2")},
     function(){return accorcia(4.2)},
     function(){return via(".guideB")},
-    function(){return via(".pres")},
     function(){return via(".lS2")},
     function(){return accorcia(3.2)},
     function(){return via(".sk .pilS")},
@@ -1979,7 +2010,8 @@ function adatta(el){requestAnimationFrame(function(){const t=el.querySelector(".
     function(){return accorcia(1.6)},
     function(){return via(".sk .luogoS .lS1")},   /* il nome del comune è già sotto il nome del locale: resta il link */
     function(){return accorcia(1.2)},
-    function(){return via(".luogoS")}];
+    function(){return via(".luogoS")},
+    function(){return via(".pres")}];   /* 29/12/2026 sera: la presentazione solo per ultima, sugli schermi più bassi */
   /* via veloce per i locali: una misura sola, poi tutte le modifiche insieme (prima: una misura per ogni passo, a scatti) */
   if(el._x&&troppo()){let E=t.scrollHeight-t.clientHeight+2;const az=[];const hh=function(sel){const e=el.querySelector(sel);return e?e.offsetHeight:0};
     const ps=el.querySelector(".pres"),lh=ps?parseFloat(getComputedStyle(ps).lineHeight)||22:22,hp=ps?ps.offsetHeight:0,h3=hh(".lS3"),h2=hh(".lS2"),hs=hh(".sk .sotto");
@@ -1990,11 +2022,12 @@ function adatta(el){requestAnimationFrame(function(){const t=el.querySelector(".
     prova(ps,pres-lh*2,function(){ps.classList.add("corta","corta2")});pres=Math.min(pres,lh*2);
     const acc=function(n){if(!gl||E<=0)return;const nuovo=Math.max(hr*n,g2-E);if(nuovo<g2-1){E-=g2-nuovo;g2=nuovo;const h=Math.round(nuovo);az.push(function(){gl.style.maxHeight=h+"px";gl.classList.add("scorre")})}};
     acc(4.2);
-    prova(ps,pres+14,function(){via(".pres")});
     prova(h2,h2,function(){via(".lS2")});
     acc(3.2);
     prova(hs,hs+14,function(){via(".sk .sotto")});
     acc(2.2);
+    /* 29/12/2026 sera (Stefano: «più descrizione»): la presentazione resta, al massimo accorciata a due righe; se proprio non ci sta
+       la toglie il giro lento più sotto, per ultima */
     az.forEach(function(f){f()})}
   for(let k=0;k<passi.length&&troppo();k++){if(passi[k]())k--}
   const tot=el.querySelector(".gpiu [data-tot]");if(tot){const n=+tot.dataset.tot-el.querySelectorAll(".glist li").length;tot.textContent=n>0?"e altre "+n+" fonti":""}
