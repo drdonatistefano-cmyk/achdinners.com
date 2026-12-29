@@ -73,7 +73,7 @@ if sync_playwright:
                 ok(M["fitto"] and M["n"] == g0["n"], f"{lang} {w}px: Elenco acceso, stesse schede ({M['n']})")
                 t2 = p.inner_text("#formab").strip()
                 ok(t2 == ("" if tel else ("Grid" if lang == "en" else "Griglia")), f"{lang} {w}px: ora il pulsante dice «{t2}»")
-                ok(all(50 <= a <= 60 for a in M["al"]), f"{lang} {w}px: righe alte 50-60 px {M['al'][:6]}")
+                ok(all(50 <= a <= 60 for a in M["al"]), f"{lang} {w}px: righe alte 50-60 px {M['al']}")
                 ok(all(x <= 26 for x in M["h4"]), f"{lang} {w}px: il nome sta su una riga {M['h4'][:6]}")
                 ok(all(f[0] >= 44 and f[1] >= 44 and f[2] >= 0 for f in M["fo"]), f"{lang} {w}px: Foto a destra almeno 44×44 {M['fo'][:3]}")
                 ok(M["sw"] <= M["w"] + 1 and M["fuori"] == 0, f"{lang} {w}px: niente esce dallo schermo ({M['sw']} su {M['w']})")
@@ -99,7 +99,7 @@ if sync_playwright:
                     # pagina del comune
                     p.locator("#vista .voce .rigaV .vl").first.click(); p.wait_for_timeout(2500)
                     C = p.evaluate(MISURA)
-                    ok(C["n"] > 0 and all(50 <= a <= 60 for a in C["al"]), f"{lang} {w}px: pagina del comune in Elenco ({C['n']} righe, {C['al'][:3]})")
+                    ok(C["n"] > 0 and all(50 <= a <= 60 for a in C["al"]), f"{lang} {w}px: pagina del comune in Elenco ({C['n']} righe, {C['al']})")
                     foto(p, f"{lang}-{w}-comune")
                     # Luoghi
                     p.goto(base + "?lang=" + lang, wait_until="load"); p.wait_for_timeout(8000)
