@@ -68,7 +68,7 @@ def giro(b, w, h, nome):
     passo("apertura")
     # sul PC un locale apre subito la sua scheda, senza lo scorrimento (v23, Stefano 3/12 18:17)
     if pg.evaluate("SUL_PC_PROVA()"):
-        pg.locator("#avvia").click()
+        pg.locator("#vista .voce h4").first.click()   # 29/12/2026: #avvia ora è «Chiedi ad Ach»
         pg.wait_for_timeout(500)
         if pg.evaluate("document.getElementById('pagloc').hidden") or not pg.evaluate("document.getElementById('schermo').hidden"):
             difetti.append(f"{nome}: sul PC il locale non apre direttamente la scheda")
@@ -385,7 +385,7 @@ def giro(b, w, h, nome):
     if pg.locator('header .sezioni .agg').count():
         difetti.append(f"{nome}: in Luoghi c'è ancora l'aggregatore in alto")
     if not pg.locator('.luoghi-pag ~ #avvia, #vista #avvia').count():
-        difetti.append(f"{nome}: in Luoghi manca il pulsante «Scorri»")
+        difetti.append(f"{nome}: in Luoghi manca il pulsante «Chiedi ad Ach»")
     if not pg.locator('.ltab button.on[data-lv="4"]').count():
         difetti.append(f"{nome}: Luoghi non parte dalle regioni d'Italia")
     for lv in ("3", "2", "1", "4"):

@@ -159,8 +159,12 @@ def giro(b, w, h, nome, tocco):
         pg.locator("#q").fill(q); pg.wait_for_timeout(600); ok(f"cerca «{q}»")
     pg.locator('nav.basso button[data-v="salvati"]').click(); pg.wait_for_timeout(400); ok("la mia guida")
     pg.locator('nav.basso button[data-v="elenco"]').click(); pg.wait_for_timeout(300)
-    if tocco and pg.locator("#avvia").count():
-        pg.locator("#avvia").click(); pg.wait_for_timeout(900)
+    if pg.locator("#avvia").count():
+        # 29/12/2026: in basso a destra c'è «Chiedi ad Ach» (al posto di Sfoglia): anche Ach deve parlare inglese
+        pg.locator("#avvia").click(); pg.wait_for_timeout(600); ok("Chiedi ad Ach")
+        pg.locator("#achAss .achX").click(); pg.wait_for_timeout(300)
+    if tocco and pg.locator("#vista .voce").count():
+        pg.locator("#vista .voce").first.click(); pg.wait_for_timeout(900)
         for i in range(6):
             ok(f"scorrimento {i+1}"); pg.keyboard.press("ArrowDown"); pg.wait_for_timeout(350)
         pg.locator("#chiudi").click()

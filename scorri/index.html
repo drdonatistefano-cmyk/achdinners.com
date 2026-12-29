@@ -329,6 +329,36 @@ html.en-wait body{opacity:0}
 .ppodio{font-size:12.5px;color:var(--ink);padding:8px 16px;border-bottom:1px solid var(--line);background:var(--terra-soft)}
 .avvia{position:absolute;right:14px;bottom:14px;z-index:5;display:flex;align-items:center;gap:6px;background:var(--terra);color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:12px 18px 12px 14px;box-shadow:0 6px 20px rgba(23,52,87,.45)}
 .avvia svg{width:20px;height:20px;fill:#fff}
+/* 29/12/2026 «Chiedi ad Ach» (Stefano): il pulsante in basso a destra al posto di Sfoglia e la finestra di Ach */
+.avvia.achb{padding:8px 18px 8px 8px;gap:8px}
+.avvia.achb .sig{width:34px;height:34px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+.achAss{position:fixed;z-index:60;left:0;right:0;bottom:0;height:min(78vh,640px);display:flex;flex-direction:column;background:var(--paper,#fff);color:var(--ink,#222);border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.28)}
+.achAss[hidden]{display:none}
+.achTesta{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line,#dededd)}
+.achTesta .sig{width:40px;height:40px;flex:none}
+.achTesta div{flex:1;min-width:0;display:flex;flex-direction:column}.achTesta b{font-family:var(--serif);font-size:19px;color:var(--terra-ink,#132a47)}
+.achTesta small{font-size:12.5px;color:var(--mute,#50504f)}
+.achX{width:36px;height:36px;border-radius:50%;font-size:17px;color:var(--mute,#50504f);background:var(--bg,#ededed)}
+.achCorpo{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.achMsg{max-width:88%;align-self:flex-start;background:var(--bg,#ededed);border-radius:16px 16px 16px 4px;padding:9px 13px;font-size:14.5px;line-height:1.4}
+.achMsg.tu{align-self:flex-end;background:var(--terra,#8a6d1f);color:#fff;border-radius:16px 16px 4px 16px}
+.achLoc{display:flex;gap:10px;align-items:flex-start}
+.achLoc .achN{flex:none;width:28px;height:28px;border-radius:50%;background:#8a6d1f;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.achLoc b{display:block;font-size:15.5px}.achLoc small{display:block;color:var(--mute,#50504f);font-size:12.5px;margin:1px 0 4px}
+.achLoc p{margin:4px 0 6px;font-size:13.5px}
+.achSig{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#283e5c;background:#ededec;border:1px solid #8a6d1f;border-radius:999px;padding:1px 8px 1px 1px}
+.achSig .sig{width:18px;height:18px}
+.achRiga{padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line,#dededd);display:flex;flex-direction:column;gap:8px}
+.achRiga:empty{display:none}
+.achChips{display:flex;flex-wrap:wrap;gap:8px}
+.achChips .chip{font-size:14px;padding:9px 13px;white-space:normal;text-align:left}
+.achChips .chip.on{background:var(--terra,#8a6d1f)!important;color:#fff;border-color:var(--terra,#8a6d1f)!important}
+.achChips .chip.prim{background:var(--terra,#8a6d1f)!important;border-color:var(--terra,#8a6d1f)!important;color:#fff;font-weight:800}   /* il tema mette .chip bianco con !important */
+.achScrivi{display:flex;gap:8px}
+.achScrivi input{flex:1;min-width:0;font-size:16px;padding:10px 12px;border:1px solid var(--line,#cececd);border-radius:12px;background:#fff;color:#222}
+.achScrivi button{font-weight:800;padding:0 16px;border-radius:12px;background:#8a6d1f;color:#fff}
+body.achOn .avvia{display:none!important}
+@media (min-width:700px){.achAss{left:auto;right:24px;bottom:24px;width:400px;height:min(72vh,640px);border-radius:18px}}
 /* lo scorrimento a tutto schermo, sopra a tutto */
 #schermo{position:fixed;inset:0;z-index:30;background:#111}
 #schermo[hidden]{display:none}
@@ -1669,9 +1699,9 @@ function vistaLuoghi(){caricaContorni(stato.livL||4);
 h+='<nav class="ltab" role="tablist">'+LIV.map(function(l){const n=l[0]===lv?v.length:null;return '<button role="tab" class="'+(l[0]===lv?"on":"")+'" data-lv="'+l[0]+'"><span>'+l[2]+"</span>"+l[1]+(n!==null?" <small>"+fmt(n)+"</small>":"")+"</button>"}).join("")+"</nav>";
   if(lv===3)h+='<p class="agnota">Le zone tradizionali di Ach\'s Dishes e Ach\'s Places, con i comuni che le formano.</p>';
   if(!v.length)h+='<p class="vuoto chiaro">Nessun luogo con questi filtri.</p>';
-  griglia(V,v,lv,h,'<button class="avvia" id="avvia"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Sfoglia</button>');
+  griglia(V,v,lv,h,ACH_BOTT);
   V.querySelectorAll(".ltab button").forEach(function(b){b.onclick=function(){stato.livL=+b.dataset.lv;stato.mostraL=60;tutto()}});
-  document.getElementById("avvia").onclick=function(){vistaScorri(v,0,"aree",cartaArea)};
+  document.getElementById("avvia").onclick=achApri;
 }
 /* la scheda a tutto schermo di una regione, zona, provincia o comune */
 /* numeri e parole di un'area, dai locali della guida */
@@ -1720,8 +1750,8 @@ function cartaArea(o){caricaContorni(o.lv);
 function vistaGruppi(){const V=document.getElementById("vista"),v=gruppi(),sez=sezOra();
   let h='<div class="testa"><b>'+fmt(v.length)+"</b> "+AG_NOMI[stato.ag]+" · "+fmt(ULT.length)+" "+cosaSez()+" · "+esc(temaCorto())+"</div>";
   if(stato.ag===3)h+='<p class="agnota">Le zone tradizionali di Ach\'s Dishes e Ach\'s Places, con i comuni che le formano.</p>';
-  griglia(V,v,stato.ag,h,'<button class="avvia" id="avvia"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Sfoglia</button>');
-  document.getElementById("avvia").onclick=function(){vistaScorri(v,0,"aree",cartaArea)}}
+  griglia(V,v,stato.ag,h,ACH_BOTT);
+  document.getElementById("avvia").onclick=achApri}
 /* «Vedi i locali»: il gruppo diventa UN filtro (una zona resta «Romagna ×», come nella guida dal 27/11) e si torna ai locali */
 function entraArea(o){if(o.lv===1){const k=o.k.split("|");return apriComune(k[0],k[1])}
   vediGruppoLv(o);stato.livL=o.lv===4?2:1;stato.vista="luoghi";stato.mostraL=60;tutto()}
@@ -1958,7 +1988,7 @@ function vistaElenco(lista,salvatiPag){
   h+=pezzo(0,fino);
   if(lista.length>fino)h+='<button class="altri" id="altri">'+scrittaAltri(fino)+"</button>";
   h+=PIEDE+"</div>";
-  V.innerHTML=h+'<button class="avvia" id="avvia"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Sfoglia</button>';
+  V.innerHTML=h+ACH_BOTT;
   const P=V.querySelector(".pagina");
   P.addEventListener("click",function(ev){if(ev.target.id==="altri"){const b=ev.target,da=stato.mostra;stato.mostra+=60;const a=Math.min(lista.length,stato.mostra);
       b.insertAdjacentHTML("beforebegin",pezzo(da,a));if(lista.length>a){b.textContent=scrittaAltri(a);b._v=0}else b.remove();return}
@@ -1971,7 +2001,7 @@ function vistaElenco(lista,salvatiPag){
     if(ev.target.closest(".vl")){apriComune(x.p,x.c);return}
     vistaScorri(lista,+a.dataset.i,salvatiPag?"salvati":"elenco")});
   /* 13/12/2026 (Stefano «vanno a scatti»): le misure della pagina si leggono una volta per fotogramma, non a ogni movimento */ let rqA=0;P.addEventListener("scroll",function(){if(rqA)return;rqA=requestAnimationFrame(function(){rqA=0;if(P.scrollTop+P.clientHeight*2>P.scrollHeight&&lista.length>stato.mostra){const b=document.getElementById("altri");if(b&&!b._v){b._v=1;b.click()}}})},{passive:true});
-  document.getElementById("avvia").onclick=function(){vistaScorri(lista,0,salvatiPag?"salvati":"elenco")};
+  document.getElementById("avvia").onclick=achApri;
 }
 /* ---------- lo scorrimento: un locale per schermata ---------- */
 /* Stefano 3/12 11:49: «l'interno della scheda è pessimo: sobrio, scritte ben distribuite, bottoni moderni, centra la roba,
@@ -2492,7 +2522,152 @@ contaSalvati();
 const pausa0=function(v){return new Promise(function(ok){setTimeout(function(){ok(v)},0)})};
 carica().then(pausa0).then(function(){const dopo=daIndirizzo();try{sezOra();usaSez();if(stato.sez)ordinatiSez(stato.sez)}catch(e){usaSez()}return dopo}).then(pausa0).then(function(dopo){tutto();altezzaTestata();document.getElementById("carica").remove();if(dopo)setTimeout(dopo,50)}).catch(function(e){document.getElementById("caricaT").textContent="Non riesco a caricare la guida: "+e.message});
 /* per le prove (scripts/prova_scorri*.py) */
-window.P={apriPagina:apriPagina,gruppiLv:gruppiLv,valori:valori,L:function(){return L},stato:stato,gruppi:gruppi,ordinatiSez:ordinatiSez,usaSez:usaSez,scegliTema:scegliTema,tutto:tutto,mg:mg,get ULT(){return ULT},get PP_PROF(){return PP_PROF},get carta(){return carta_},RN:function(){return RN},get AUXOK(){return AUXOK},colonne:function(){return D&&D.col&&D.col.s?D.col.s.constructor.name:""}};
+/* ---------- «Chiedi ad Ach» (29/12/2026, Stefano: «un assistente che chiamiamo Ach, fa alcune domande e ti guida tra
+   ristoranti e pizzerie in base alle caratteristiche delle guide o trovate online; in basso a destra al posto di Sfoglia;
+   deve essere davvero utile»). Niente intelligenza artificiale a pagamento e nessun dato che esce dal telefono: Ach fa
+   poche domande (o capisce una frase scritta), poi imposta la guida stessa (sezione, tema, cucina, segni, «Vicino a») e
+   consiglia i primi tre spiegando perché, con le guide, gli articoli e i segni che li fanno scegliere. ---------- */
+const ACHT=function(it,en){return window.ACH_LANG==="en"?en:it};
+const ACH_BOTT='<button class="avvia achb" id="avvia" aria-label="Chiedi ad Ach">'+SIG+'<span>Chiedi ad Ach</span></button>';
+const ACH_TEMI={rico:[["Mangiare bene spendendo il giusto","Good food at a fair price","Prezzo-qualità"],["La cucina della tradizione","Traditional cooking","Tradizione"],
+    ["Una serata speciale","A special evening","Alta cucina"],["Un locale con storia e charme","A place with history and charm","Storici e con charme"],["Scegli tu, Ach","You choose, Ach","La scelta di Ach"]],
+  piz:[["La pizza migliore, per l'impasto","The best pizza, for the dough","L'impasto"],["Una serata in pizzeria","An evening at a pizzeria","La serata"],
+    ["Pizza d'autore","Signature pizza","D'autore"],["La pizzeria della tradizione","A traditional pizzeria","Tradizione"],["Scegli tu, Ach","You choose, Ach","La scelta di Ach"]]};
+const ACH_SEGNI=[["🏛️ Storici","Locale storico","Historic place"],["✨ Con charme","Con charme","Charming"],["🔗 Con sito","Con sito, per prenotare","With a website, to book"],["🏅 Solo segnalati","Solo segnalati","Recommended only"]];
+let ACHS=null;
+function achNorm(t){return (" "+pul(t||"")+" ").replace(/\s+/g," ")}
+/* una frase scritta: «pesce a Cesenatico per una serata speciale», «pizzeria vicino a me», «trattoria tipica a Bologna» */
+function achCapisci(t){const s=achNorm(t),r={};
+  if(/ pizz/.test(s))r.sez="piz";else if(/ (ristorant|trattori|osteri|locand|agriturism|cena|pranzo)/.test(s))r.sez="rico";
+  if(/ (vicino a me|qui vicino|vicino|nei dintorni|intorno a me|near me|nearby)/.test(s))r.geo=1;
+  const cu=[[/ (pesce|mare|crudo|frutti di mare|fish|seafood)/,"Pesce"],[/ (carne|griglia|bistecc|braceria|grill|steak|meat)/,"Carne e griglia"],
+    [/ (vegetarian|vegan)/,"Vegetariana"],[/ (giappones|sushi|ramen|japanese)/,"Giapponese"],[/ (cines|chinese)/,"Cinese"],[/ (etnic|ethnic)/,"Etnica"],
+    [/ (tradizion|tipic|del territorio|nostran|casalingh|regional|traditional)/,"Italiana e del territorio"]];
+  for(const c of cu)if(c[0].test(s)){r.cu=c[1];break}
+  if(r.cu&&!r.sez)r.sez="rico";   /* una cucina detta senza altro vuol dire ristorante */
+  const te=[[/ (special|romantic|anniversari|elegant|stellat|stelle|gourmet|alta cucina|fine dining)/,"alta"],[/ (economic|spendere poco|poco prezzo|prezzo|budget|cheap|value)/,"prezzo"],
+    [/ (storic|antic|charme|historic|old)/,"storia"],[/ (tradizion|tipic|osteri|trattori|traditional)/,"trad"],[/ (impasto|dough)/,"impasto"],[/ (d autore|signature)/,"autore"]];
+  for(const e of te)if(e[0].test(s)){r.tema=e[1];break}
+  if(/ storic/.test(s))r.segni=["🏛️ Storici"];
+  /* il comune: prima quelli dopo «a», «in», «ad», «di», «vicino a» (così «una pizzeria bella» non diventa Bella), poi il nome più lungo */
+  if(EX&&EX.comuni){let best=null,bestP=null;for(const c of EX.comuni){const n=achNorm(c[0]);if(n.length<4)continue;const k=s.indexOf(n);if(k<0)continue;
+      const prima=s.slice(0,k+1);if(/ (a|in|ad|di|da|presso|verso|vicino a|near|at|to) $/.test(prima)){if(!bestP||n.length>bestP[1].length)bestP=[c,n]}
+      else if(n.length-2>6&&(!best||n.length>best[1].length))best=[c,n]}
+    const b=bestP||best;if(b)r.dove={la:b[0][2],lo:b[0][3],nome:b[0][0]+" ("+b[0][1]+")"}}
+  return r}
+function achTemaNome(sez,k){const m={alta:["Alta cucina","D'autore"],prezzo:["Prezzo-qualità","La scelta di Ach"],storia:["Storici e con charme","Tradizione"],trad:["Tradizione","Tradizione"],impasto:["La scelta di Ach","L'impasto"],autore:["Alta cucina","D'autore"]}[k];
+  return m?(sez==="piz"?m[1]:m[0]):null}
+function achApri(){
+  let A=document.getElementById("achAss");
+  if(!A){A=document.createElement("div");A.id="achAss";A.className="achAss";A.setAttribute("data-noen","");A.setAttribute("role","dialog");A.setAttribute("aria-label","Chiedi ad Ach");document.body.appendChild(A)}
+  ACHS={sez:null,dove:null,tema:null,cu:null,segni:null,prima:{f:JSON.parse(JSON.stringify(stato.f)),vic:stato.vic?Object.assign({},stato.vic):null,sez:stato.sez}};
+  A.innerHTML='<div class="achTesta">'+SIG+'<div><b>Ach</b><small>'+ACHT("ti aiuta a scegliere, con le guide e le fonti online","helps you choose, with the guides and online sources")+'</small></div><button class="achX" aria-label="'+ACHT("Chiudi","Close")+'">✕</button></div>'+
+    '<div class="achCorpo" id="achCorpo" aria-live="polite"></div><div class="achRiga" id="achRiga"></div>';
+  A.querySelector(".achX").onclick=achChiudi;A.hidden=false;document.body.classList.add("achOn");
+  prendi("extra").catch(function(){});
+  achDi(ACHT("Ciao, sono Ach! In poche domande ti porto al posto giusto fra "+fmt(L.length)+" ristoranti e pizzerie, scelti da guide, giornali e blog.","Hi, I'm Ach! In a few questions I'll take you to the right place among "+fmt(L.length)+" restaurants and pizzerias, chosen by guides, papers and blogs."));
+  achDi(ACHT("Rispondi toccando un pulsante, oppure scrivimi cosa cerchi.","Tap an answer, or write me what you're looking for."));
+  achPasso(true)}
+function achChiudi(){const A=document.getElementById("achAss");if(A)A.hidden=true;document.body.classList.remove("achOn")}
+function achDi(t,html){const C=document.getElementById("achCorpo");if(!C)return;const d=document.createElement("div");d.className="achMsg";if(html)d.innerHTML=t;else d.textContent=t;C.appendChild(d);C.scrollTop=C.scrollHeight}
+function achTu(t){const C=document.getElementById("achCorpo");const d=document.createElement("div");d.className="achMsg tu";d.textContent=t;C.appendChild(d);C.scrollTop=C.scrollHeight}
+function achScelte(ops,fn,testo){const R=document.getElementById("achRiga");R.innerHTML='<div class="achChips">'+ops.map(function(o,i){return '<button class="chip" data-k="'+i+'">'+esc(o[0])+"</button>"}).join("")+"</div>"+
+    (testo?'<form class="achScrivi"><input type="text" placeholder="'+esc(ACHT("es. pesce a Cesenatico per una serata speciale","e.g. fish in Cesenatico for a special evening"))+'" aria-label="'+esc(ACHT("Scrivi cosa cerchi","Write what you are looking for"))+'"><button type="submit">'+ACHT("Invia","Send")+"</button></form>":"");
+  R.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){const o=ops[+b.dataset.k];achTu(o[0]);fn(o)}});
+  const F=R.querySelector("form");if(F)F.onsubmit=function(ev){ev.preventDefault();const v=F.querySelector("input").value.trim();if(!v)return;achTu(v);
+    const ok=function(){const r=achCapisci(v);let capito=[];
+      if(r.sez){ACHS.sez=r.sez;capito.push(r.sez==="piz"?ACHT("una pizzeria","a pizzeria"):ACHT("un ristorante","a restaurant"))}
+      if(r.dove){ACHS.dove=Object.assign({km:10},r.dove);capito.push(ACHT("a ","in ")+r.dove.nome)}else if(r.geo){ACHS.geo=1;capito.push(ACHT("vicino a te","near you"))}
+      if(r.cu){ACHS.cu=r.cu;capito.push(ACHT("cucina: ","cuisine: ")+r.cu)}
+      if(r.tema){ACHS.temaK=r.tema}
+      if(r.segni)ACHS.segni=r.segni;
+      achDi(capito.length?ACHT("Ho capito: ","Got it: ")+capito.join(", ")+".":ACHT("Non ho capito tutto: ti faccio un paio di domande.","I didn't get everything: let me ask a couple of questions."));
+      achPasso()};
+    if(EX)ok();else prendi("extra").then(ok,ok)}}
+function achPasso(primo){const S=ACHS;
+  if(!S.sez){if(!primo)achDi(ACHT("Ristorante o pizzeria?","Restaurant or pizzeria?"));
+    return achScelte([[ACHT("🍝 Un ristorante","🍝 A restaurant"),"rico"],[ACHT("🍕 Una pizzeria","🍕 A pizzeria"),"piz"]],function(o){S.sez=o[1];achPasso()},!!primo)}
+  if(S.geo&&!S.dove)return achGeo();
+  if(S.dove===null){const qui=S.prima.vic&&S.prima.vic.la!=null?S.prima.vic.nome:["com","zona","prov","reg"].map(function(k){return (S.prima.f[k]||[])[0]}).filter(Boolean)[0];
+    achDi(ACHT("Dove vuoi mangiare?","Where do you want to eat?"));
+    const ops=[[ACHT("📍 Vicino a me","📍 Near me"),"geo"],[ACHT("✍️ Scrivo un comune","✍️ I'll type a town"),"com"]];
+    if(qui)ops.push([ACHT("Dove sto guardando: ","Where I'm looking: ")+qui,"qui"]);ops.push([ACHT("In tutta Italia","Anywhere in Italy"),"it"]);
+    return achScelte(ops,function(o){if(o[1]==="geo")return achGeo();if(o[1]==="com")return achComune();S.dove=o[1]==="qui"?"qui":"it";achPasso()})}
+  if(!S.tema){if(S.temaK){S.tema=achTemaNome(S.sez,S.temaK);if(S.tema)return achPasso()}
+    achDi(ACHT("Che cosa cerchi, soprattutto?","What are you looking for, above all?"));
+    return achScelte(ACH_TEMI[S.sez].map(function(t){return [ACHT(t[0],t[1]),t[2]]}),function(o){S.tema=o[1];achPasso()})}
+  if(S.cu===null&&S.sez==="rico"){const n={};achCandidati().forEach(function(x){valori(x,"cu").forEach(function(c){n[c]=(n[c]||0)+1})});
+    const top=Object.keys(n).sort(function(a,b){return n[b]-n[a]}).slice(0,6);
+    if(top.length<2){S.cu="";return achPasso()}
+    achDi(ACHT("Che cucina ti va?","What kind of food?"));
+    return achScelte([[ACHT("Va bene tutto","Anything is fine"),""]].concat(top.map(function(c){return [c,c]})),function(o){S.cu=o[1];achPasso()})}
+  if(S.segni===null)return achExtra();
+  achRisultato()}
+function achCandidati(){const S=ACHS;let l=ordinatiSez(S.sez);
+  if(S.dove&&S.dove.la!=null){if(!AUXOK)return l;const km=S.dove.km||10;l=l.filter(function(x){return x.la!=null&&kmd(S.dove.la,S.dove.lo,x.la,x.lo)<=km})}
+  else if(S.dove==="qui"){const f=S.prima.f;l=l.filter(function(x){return ["com","zona","prov","reg"].every(function(k){const s=f[k]||[];return !s.length||s.some(function(t){return valori(x,k).indexOf(t)>=0})})})}
+  return l}
+function achGeo(){const S=ACHS;S.geo=0;
+  if(!navigator.geolocation){achDi(ACHT("Questo telefono non dà la posizione: scrivimi il comune.","This device doesn't share its position: type the town."));return achComune()}
+  achDi(ACHT("Leggo la posizione (resta su questo telefono)…","Reading your position (it stays on this device)…"));
+  navigator.geolocation.getCurrentPosition(function(p){S.dove={la:p.coords.latitude,lo:p.coords.longitude,nome:ACHT("dove sei","where you are"),km:10};achPasso()},
+    function(){achDi(ACHT("Posizione non disponibile: scrivimi il comune.","Position not available: type the town."));achComune()},{timeout:10000,maximumAge:300000})}
+function achComune(){const R=document.getElementById("achRiga");
+  R.innerHTML='<form class="achScrivi"><input list="achCom" placeholder="'+esc(ACHT("Scrivi il comune…","Type the town…"))+'" aria-label="'+esc(ACHT("Comune","Town"))+'"><datalist id="achCom"></datalist><button type="submit">OK</button></form>';
+  const F=R.querySelector("form"),inp=F.querySelector("input"),dl=F.querySelector("datalist");inp.focus();
+  const lista=function(){const q=pul(inp.value);dl.innerHTML=!EX||q.length<2?"":EX.comuni.filter(function(c){return pul(c[0]).indexOf(q)===0}).slice(0,12).map(function(c){return '<option value="'+esc(c[0]+" ("+c[1]+")")+'">'}).join("")};
+  inp.oninput=function(){if(EX)lista();else prendi("extra").then(lista,function(){})};
+  F.onsubmit=function(ev){ev.preventDefault();const vai=function(){const m=/^(.*) \((\w\w)\)$/.exec(inp.value.trim()),q=pul(m?m[1]:inp.value);
+      const c=EX&&EX.comuni.find(function(c){return pul(c[0])===q&&(!m||c[1]===m[2])});
+      if(!c){achDi(ACHT("Non trovo questo comune: scegli dall'elenco che compare mentre scrivi.","I can't find this town: pick it from the list that appears as you type."));return}
+      achTu(c[0]+" ("+c[1]+")");ACHS.dove={la:c[2],lo:c[3],nome:c[0]+" ("+c[1]+")",km:10};achPasso()};
+    if(EX)vai();else prendi("extra").then(vai,vai)}}
+function achExtra(){const S=ACHS,sc=new Set();
+  achDi(ACHT("C'è qualcosa che per te conta? Puoi sceglierne più d'uno.","Anything that matters to you? You can pick more than one."));
+  const R=document.getElementById("achRiga");
+  R.innerHTML='<div class="achChips">'+ACH_SEGNI.map(function(g,i){return '<button class="chip" data-g="'+i+'" aria-pressed="false">'+esc(ACHT(g[1],g[2]))+"</button>"}).join("")+'</div><div class="achChips"><button class="chip prim" data-vai>'+ACHT("Fatto, consigliami","Done, recommend")+"</button></div>";
+  R.querySelectorAll("[data-g]").forEach(function(b){b.onclick=function(){const i=+b.dataset.g;if(sc.has(i))sc.delete(i);else sc.add(i);b.classList.toggle("on",sc.has(i));b.setAttribute("aria-pressed",sc.has(i))}});
+  R.querySelector("[data-vai]").onclick=function(){S.segni=Array.from(sc).sort().map(function(i){return ACH_SEGNI[i][0]});
+    achTu(S.segni.length?Array.from(sc).sort().map(function(i){return ACHT(ACH_SEGNI[i][1],ACH_SEGNI[i][2])}).join(", "):ACHT("Niente di particolare","Nothing in particular"));achPasso()}}
+function achPerche(x){const p=[];
+  if(x.g2&&x.g2.length){const nomi=x.g2.slice().sort(function(a,b){return ((LEG[b]||[])[1]||0)-((LEG[a]||[])[1]||0)}).slice(0,2).map(corto);
+    p.push(nomi.join(" e ")+(x.g2.length>2?ACHT(" e altre "+(x.g2.length-2)+" guide"," and "+(x.g2.length-2)+" more guides"):""))}
+  if(x.ns)p.push(x.ns+ACHT(x.ns>1?" articoli":" articolo",x.ns>1?" articles":" article"));if(x.nb)p.push(x.nb+" blog");
+  if(!(x.s>0)&&x.ach)p.push(ACHT("ha i segni di un locale di tradizione","it has the marks of a traditional place"));
+  if(x.h)p.push(ACHT("locale storico","historic place"));if(x.nst)p.push(ACHT("con charme","charming"));
+  if(x._d!=null&&ACHS&&ACHS.dove&&ACHS.dove.la!=null){const d=x._d<1?Math.round(x._d*1000)+" m":(Math.round(x._d*10)/10).toLocaleString(window.ACH_LANG==="en"?"en":"it")+" km";p.push(ACHT("a "+d,d+" away"))}
+  return p}
+function achRisultato(){const S=ACHS;document.getElementById("achRiga").innerHTML="";
+  achDi(ACHT("Cerco nella guida…","Searching the guide…"));
+  const applica=function(km){stato.sez=S.sez;stato.q="";const f={};
+    if(S.dove==="qui")["com","zona","prov","reg"].forEach(function(k){if(S.prima.f[k]&&S.prima.f[k].length)f[k]=S.prima.f[k].slice()});
+    if(S.cu)f.cu=[S.cu];if(S.segni&&S.segni.length)f.segni=S.segni.slice();stato.f=f;
+    stato.vic=S.dove&&S.dove.la!=null?{la:S.dove.la,lo:S.dove.lo,nome:S.dove.nome,km:km}:(S.dove==="qui"?S.prima.vic:null);
+    usaSez();let ti=PP_PROF.findIndex(function(p){return p[0]===S.tema});if(ti<0)ti=0;scegliTema(ti);
+    stato.vista="elenco";stato.ag=0;stato.mostra=60;tutto()};
+  const fine=function(){let km=S.dove&&S.dove.la!=null?(S.dove.km||10):0;applica(km);
+    while(km&&km<50&&ULT.length<3){km=km<25?25:50;applica(km)}
+    if(km&&km!==(S.dove.km||10))achDi(ACHT("Vicino c'era poco: ho allargato a "+km+" km.","There was little nearby: I widened it to "+km+" km."));
+    let tolti=[];
+    if(!ULT.length&&S.segni&&S.segni.length){S.segni=[];tolti.push(ACHT("i segni scelti","the chosen marks"));applica(km)}
+    if(!ULT.length&&S.cu){S.cu="";tolti.push(ACHT("la cucina","the cuisine"));applica(km)}
+    if(tolti.length)achDi(ACHT("Con tutto quello che hai chiesto non c'era nulla: ho tolto ","With everything you asked there was nothing: I removed ")+tolti.join(ACHT(" e "," and "))+".");
+    if(!ULT.length){achDi(ACHT("Qui la guida non ha ancora locali che fanno al caso tuo. Prova un altro comune o «In tutta Italia».","The guide has no places for this yet. Try another town or «Anywhere in Italy»."));
+      return achScelte([[ACHT("Ricomincia","Start again"),"r"]],achApri)}
+    /* con «Vicino a» l'elenco va per distanza; Ach consiglia invece secondo la domanda (il tema), a parità il più vicino */
+    const ord=new Map();ordinatiSez(S.sez).forEach(function(x,k){ord.set(x,k)});
+    const lista=ULT.slice().sort(function(a,b){return (seg(b)-seg(a))||((ord.get(a)||0)-(ord.get(b)||0))||((a._d||0)-(b._d||0))});S.lista=lista;
+    const tre=lista.slice(0,3);
+    achDi(ACHT("Ecco i miei consigli, fra "+fmt(ULT.length)+" "+cosaSez()+" che fanno al caso tuo:","Here are my picks, among "+fmt(ULT.length)+" places that fit:"));
+    tre.forEach(function(x,k){const pp=achPerche(x);
+      achDi('<div class="achLoc"><span class="achN">'+(k+1)+'</span><div><b>'+esc(x.n)+"</b><small>"+esc(x.c+" ("+x.p+")")+(x.cu?" · "+esc(x.cu):"")+"</small>"+
+        (seg(x)?'<span class="achSig">'+SIG+"Ach's Dinners</span>":"")+(pp.length?"<p>"+esc(ACHT("Perché: ","Why: ")+pp.join(" · "))+"</p>":"")+
+        '<button class="chip" data-apri="'+k+'">'+ACHT("Apri","Open")+"</button></div></div>",true)});
+    const C=document.getElementById("achCorpo");C.querySelectorAll("[data-apri]").forEach(function(b){b.onclick=function(){const k=+b.dataset.apri;achChiudi();vistaScorri(lista,k,"elenco")}});
+    achScelte([[ACHT("Vedi tutti i "+fmt(ULT.length)+" nell'elenco","See all "+fmt(ULT.length)+" in the list"),"e"],[ACHT("▶ Sfogliali uno per uno","▶ Browse them one by one"),"s"],[ACHT("Ricomincia","Start again"),"r"]],
+      function(o){if(o[1]==="e")achChiudi();else if(o[1]==="s"){achChiudi();vistaScorri(lista,0,"elenco")}else achApri()})};
+  let t=0;const aspetta=function(){if(!(S.dove&&S.dove.la!=null)||AUXOK||t++>40)return fine();setTimeout(aspetta,250)};aspetta()}
+window.P={achApri:achApri,achCapisci:achCapisci,get ACHS(){return ACHS},apriPagina:apriPagina,gruppiLv:gruppiLv,valori:valori,L:function(){return L},stato:stato,gruppi:gruppi,ordinatiSez:ordinatiSez,usaSez:usaSez,scegliTema:scegliTema,tutto:tutto,mg:mg,get ULT(){return ULT},get PP_PROF(){return PP_PROF},get carta(){return carta_},RN:function(){return RN},get AUXOK(){return AUXOK},colonne:function(){return D&&D.col&&D.col.s?D.col.s.constructor.name:""}};
 })();
 </script>
 </body>
