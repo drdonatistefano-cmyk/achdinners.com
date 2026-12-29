@@ -32,6 +32,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1, ref: main }
+      # 29/12/2026 (Cobra; Stefano: «fai sì che non si verifichino più»): le prove delle pagine PRIMA di pubblicare, non la notte dopo.
+      # Se una cade due volte la modifica non esce e il sito resta com'era. Non nei giri a orario, che portano solo i dati del giorno.
+      - name: Cancello, prove delle pagine
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: |
+          pip install -q playwright pillow pymupdf shapely requests >/dev/null 2>&1 || true
+          (sudo apt-get update -qq; sudo apt-get install -y -qq fonts-inter) >/dev/null 2>&1 || true
+          python3 -m playwright install --with-deps chromium >/dev/null 2>&1
+          PROVE_INSIEME=4 python3 scripts/cancello.py
+          git status --short | head -5
       - name: Solo i file del sito
         run: |
           mkdir _site
