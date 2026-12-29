@@ -1,0 +1,20 @@
+# TEMPORANEO (29/12/2026, chat Dinners): prova dell'Elenco col motore di Safari (WebKit), che qui non si scarica.
+# Gira solo su questo ramo e va tolto prima di unire a main.
+name: Prova Elenco con Safari
+on:
+  push:
+    branches: [claude/dinners-elenco]
+  workflow_dispatch:
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q playwright && python3 -m playwright install --with-deps webkit chromium >/dev/null 2>&1
+      - run: MOTORE=webkit FOTO_ELENCO=foto python3 scripts/prova_elenco.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: foto-safari
+          path: foto
