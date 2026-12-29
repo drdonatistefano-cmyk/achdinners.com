@@ -319,6 +319,9 @@ def giro(b, w, h, nome):
         if gs:
             difetti.append(f"{nome}: nella pagina del locale pulsanti verso una ricerca su Google: {gs}")
         vis = {p[0].split()[1] for p in pu if not p[1] and len(p[0].split()) > 1}
+        fo = [p[2] for p in pu if "pgfoto" in p[0]]
+        if mins is not None and (not fo or "Ramazzini" not in fo[0]):
+            difetti.append(f"{nome}: Foto di Erbavoglio senza l'indirizzo (Google Maps non va dritto al locale): {fo[:1]}")
         if mins is not None and ("pgpren" in vis or "pgmenu" in vis):
             difetti.append(f"{nome}: Erbavoglio mostra Prenota o Menu senza un link suo: {sorted(vis)}")
         j = pg.evaluate("""()=>{const x=P.L().find(x=>/^joia/i.test(x.n)&&x.c==='Milano');if(!x)return 0;P.apriPagina(x,[x]);return 1}""")
