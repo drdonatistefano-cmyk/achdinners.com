@@ -11,7 +11,7 @@ if(L!=="it"&&L!=="en"){var ls=navigator.languages&&navigator.languages.length?na
 window.ACH_LANG=L;
 if(L==="en"){d.lang="en";d.classList.add("en-wait");setTimeout(function(){d.classList.remove("en-wait");},1200);
 window.ACH_EN_MAN={"note":"en.note.6feb4b1643.json"};/* 15/12/2026 (Stefano «finisci l'inglese»): se il motore non si scarica si riprova dopo 2, 5, 15 e 30 s */
-var prova=function(n){var s=document.createElement("script");s.src="en.4042b4a650.js";s.async=true;s.onerror=function(){s.remove();if(n<4)setTimeout(function(){prova(n+1);},[2e3,5e3,15e3,3e4][n]);else d.classList.remove("en-wait");};document.head.appendChild(s);};prova(0);}
+var prova=function(n){var s=document.createElement("script");s.src="en.4858415a10.js";s.async=true;s.onerror=function(){s.remove();if(n<4)setTimeout(function(){prova(n+1);},[2e3,5e3,15e3,3e4][n]);else d.classList.remove("en-wait");};document.head.appendChild(s);};prova(0);}
 function bottone(){if(document.getElementById("langbtn"))return;var b=document.createElement("button");b.id="langbtn";b.type="button";b.setAttribute("data-noen","");
 b.setAttribute("aria-label",L==="en"?"IT · Versione italiana":"EN · English version");b.title=L==="en"?"Italiano":"English";
 b.innerHTML=L==="en"?"<span>IT</span>":"<span>EN</span>";
@@ -982,7 +982,7 @@ if(["","classifica","ordina","ristoranti"].includes((location.hash||"").slice(1)
   $("grid").innerHTML=PRIMI.slice(0,12).map(x=>card(x,{q:[]})).join("");
   setTimeout(()=>{if(!L.length&&$("grid").children.length===12)$("grid").insertAdjacentHTML("beforeend",PRIMI.slice(12,40).map(x=>card(x,{q:[]})).join(""));},0);}
 // ---- velocità (velocizza_food.py): manifest sempre fresco, istantanea, anticipo, indice delle parole ----
-const LSK="achfood_man",ISK="achfood_ist_cb54d0cb";let TOCCO=null,AUX=null,AUXP=null;
+const LSK="achfood_man",ISK="achfood_ist_634bc130";let TOCCO=null,AUX=null,AUXP=null;
 function lsL(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}}
 function lsS(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function usaMan(m){if(!m||!m.idx)return;IDXF=m.idx;AUXF=m.aux;EXF=m.extra;FILES=m.files;}
@@ -1243,8 +1243,7 @@ function htmlFonti(f){const GT=["Guide","Stampa e blog","Charme e storia"];let g
   return fontiOrd(f).map(t=>{const g=t[0]==="STORIA"?2:AGG.has(t[0])?1:0;const h=g!==gl?`<li class="grp">${GT[g]}</li>`:"";gl=g;
    const ic=t[0]==="CRIT"?gettone("📰",0,"nt","Stampa"):t[0]==="BLOG"?gettone("📝",0,"nt","Blog"):t[0]==="STORIA"?gettone("✨",0,"nt","Charme e storia"):(()=>{const [em,n,f]=TK(t[0]);return gettone(em,n,f,LEG[t[0]]?.[0]||t[0]);})();
    return h+`<li><span class="fi">${ic}</span><div>${annoF(t)}${t[2]?`<a href="${esc(t[2])}" target="_blank" rel="noopener">${esc(t[1])}</a>`:`<b>${esc(t[1])}</b>`}<small>${esc(LEG[t[0]]?.[0]||{CRIT:"Stampa",BLOG:"Blog"}[t[0]]||t[0])}${t[4]?`<q>${esc(t[4])}</q>`:""}</small></div></li>`;}).join("");}
-// collegamenti utili. Ricerche senza virgolette (i nomi nelle anagrafi spesso non coincidono parola per parola con quelli del web),
-// in italiano e dall'Italia; per le foto la vista Immagini di Google (udm=2); per prenotare, la pagina TheFork del locale se esiste.
+// collegamenti: solo diretti (29/12/2026, Stefano «o vai diretto o non lo metti»): foto della scheda del locale su Google Maps, menu e prenotazione solo coi link del locale.
 const GQ=(q,extra="")=>"https://www.google.com/search?hl="+(EN?"en":"it")+"&gl=it"+extra+"&q="+encodeURIComponent(q);
 const nomeQ=x=>(x.n+" "+x.c).replace(/\s+/g," ").trim();
 /* 20/11/2026 (richiesta del coordinamento del 19/11): clic dei pulsanti della scheda su GoatCounter, «locale/<pulsante>/<slug>»;
@@ -1256,9 +1255,10 @@ const gcA=(x,k,t)=>` data-goatcounter-click="locale/${k}/${esc(slugL(x))}" data-
 const WAI='<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
 function waDin(x){const u="https://achdinners.com/#cerca="+encodeURIComponent(x.n);const n=x.g2.length,c=[];if(n)c.push(n+(n>1?" guide":" guida"));if(x.ns)c.push(x.ns+(x.ns>1?" articoli":" articolo"));if(x.nb)c.push(x.nb+" blog");const L=[`*${x.n}*`,`📍 ${x.c} (${x.p})`+(x.cu?" · "+x.cu:"")];if(c.length)L.push("Citato da "+c.join(" · "));L.push("","Da Ach's Dinners – "+u);return `<a class="wabtn" title="Condividi su WhatsApp" aria-label="Condividi su WhatsApp" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(L.join("\n"))}">${WAI}</a>`}
 function azioniExtra(x){
-  return `<a class="btn" id="sfoto" href="${GQ(nomeQ(x),"&udm=2")}"${gcA(x,"foto","Foto")} target="_blank" rel="noopener noreferrer">📷 Foto</a>`+
-   `<a class="btn" id="smenu" href="${GQ(nomeQ(x)+" menu")}"${gcA(x,"menu","Menu")} target="_blank" rel="noopener noreferrer">📋 Menu</a>`+
-   `<a class="btn" id="spren" href="${GQ(nomeQ(x)+" TheFork prenota")}"${gcA(x,"prenota","Prenota")} target="_blank" rel="noopener noreferrer" title="Cerca la pagina TheFork del locale: se c'è, è il primo risultato">📅 Prenota</a>`;}
+  /* 29/12/2026 (Stefano: «o vai diretto o non lo metti, ed uguale per tutto il resto»): Menu e Prenota compaiono solo coi
+     link del locale, mai una ricerca su Google; le foto sono quelle della scheda del locale su Google Maps (pulsante «Foto») */
+  return `<a class="btn" id="smenu" href="#" hidden${gcA(x,"menu","Menu")} target="_blank" rel="noopener noreferrer">📋 Menu</a>`+
+   `<a class="btn" id="spren" href="#" hidden${gcA(x,"prenota","Prenota")} target="_blank" rel="noopener noreferrer">📅 Prenota</a>`;}
 function vicini(x){if(x.la==null||!EX)return[];return EX.luoghi.map(l=>[l,minu(kmd(x.la,x.lo,l[4],l[5]))]).filter(t=>t[1]<=15).sort((a,b)=>a[1]-b[1]).slice(0,6);}
 let aperto=null;
 /* 24/11/2026 (Stefano): come nella mappa, «‹ Precedente · n di N · Successivo ›» per scorrere le schede dei locali
@@ -1277,26 +1277,26 @@ function apri(x){aperto=x;try{localStorage.setItem("achfood_ultp",x.p);}catch(e)
   $("sheet").innerHTML=`<div class="grab"></div><button class="sx" type="button" aria-label="Chiudi" id="sx">×</button>
    <h2>${esc(x.n)}${segniNome(x)}</h2>${navG(x)}<div class="where" id="swhere">📍 <b class="com">${esc(x.c)} (${esc(x.p)})</b>${x.cu?" · "+esc(x.cu):""}${x.st?" · "+esc(x.st):""}${PT&&x._d!=null?" · "+distTxt(x):""}</div>
    <div class="addr" id="sind" hidden></div>
-   <div class="actions" id="sazioni"><a class="btn pri" href="${gm}"${gcA(x,"mappa","Mappa")} target="_blank" rel="noopener noreferrer">🗺️ Mappa</a>${azioniExtra(x)}${waDin(x)}</div>
+   <div class="actions" id="sazioni"><a class="btn pri" id="sfoto" href="${gm}"${gcA(x,"foto","Foto")} target="_blank" rel="noopener noreferrer" title="${EN?"Photos and map on Google Maps":"Foto e mappa su Google Maps"}">📷 Foto</a>${azioniExtra(x)}${waDin(x)}</div>
    ${righe(x,0)}${near}${perche}
    <div id="sfonti">${nf||x.h?`<div class="box"><h3>Le fonti</h3><p class="attesa">Carico le fonti…</p></div>`:`<div class="box"><h3>Nessuna informazione trovata</h3><div class="calc">Per ora non abbiamo trovato online nessuna informazione su questo locale: nessuna guida, testata, blog o registro storico lo cita. È in elenco perché esiste nelle anagrafi aperte (Overture Maps, OpenStreetMap).</div></div>`}</div>
-   <p class="note" id="snota">Foto, menu e prenotazione aprono una ricerca per nome e comune: voti e recensioni dei clienti restano sulle piattaforme, qui non sono riportati.</p>`;
+   <p class="note" id="snota">Le foto sono quelle della scheda del locale su Google Maps; menu e prenotazione compaiono solo con i link del locale: voti e recensioni dei clienti restano sulle piattaforme, qui non sono riportati.</p>`;
   $("sx").onclick=()=>$("dlg").close();navGBind();
   try{if(!$("dlg").open)$("dlg").showModal();}catch(e){$("dlg").setAttribute("open","");}$("sheet").scrollTop=0;
   carica(x.p).then(v=>{if(aperto!==x)return;const d=v[x.k];if(!d)return;const [f,w,src,,ind,mz]=d;
     /* 22/11/2026 (Stefano, La Corte del Noce): link indicati dal locale stesso (link_dal_locale.json) per foto e prenotazione */
-    if(mz&&/^https?:\/\//i.test(mz[2]||"")){const b=$("sfoto");if(b){b.href=mz[2];b.textContent="📷 Foto";b.title=EN?"Photos on the restaurant's website":"Le foto sul sito del ristorante";}}
-    if(mz&&/^https?:\/\//i.test(mz[3]||"")){const b=$("spren");if(b){b.href=mz[3];b.textContent="📅 Prenota";b.title=EN?"Book on the restaurant's website":"Prenota sul sito del ristorante";}}
+    if(mz&&/^https?:\/\//i.test(mz[3]||"")){const b=$("spren");if(b){b.href=mz[3];b.hidden=false;b.textContent="📅 Prenota";b.title=EN?"Book on the restaurant's website":"Prenota sul sito del ristorante";}}
     /* 25/11/2026 (Trattoria Trebbi: «l'unica possibilità per prenotare è chiamando o via mail», non sono su TheFork):
        il locale può indicare il telefono (tel:) o l'email (mailto:) al posto della ricerca */
-    else if(mz&&/^(tel|mailto):/i.test(mz[3]||"")){const b=$("spren");if(b){const t=/^tel:/i.test(mz[3]);b.href=mz[3];b.removeAttribute("target");b.textContent=t?"📞 Prenota":"✉️ Prenota";b.title=t?(EN?"Book by phone, as the restaurant asks":"Prenota per telefono, come indica il ristorante"):(EN?"Book by email, as the restaurant asks":"Prenota per email, come indica il ristorante");}}
-    if(mz&&/^https?:\/\//i.test(mz[0])){const b=$("smenu");if(b){b.href=mz[0];b.textContent="📋 Menu ↗";b.title=EN?"The menu on the restaurant's website":"Il menu sul sito del ristorante";}
+    else if(mz&&/^(tel|mailto):/i.test(mz[3]||"")){const b=$("spren");if(b){const t=/^tel:/i.test(mz[3]);b.href=mz[3];b.hidden=false;b.removeAttribute("target");b.textContent=t?"📞 Prenota":"✉️ Prenota";b.title=t?(EN?"Book by phone, as the restaurant asks":"Prenota per telefono, come indica il ristorante"):(EN?"Book by email, as the restaurant asks":"Prenota per email, come indica il ristorante");}}
+    const homeM=mz&&/^https?:\/\//i.test(mz[0]||"")&&(()=>{try{const a=new URL(mz[0]),b=new URL(/^https?:\/\//i.test(w||"")?w:"https://"+(w||mz[0]).replace(/^\/+/,""));return a.hostname.replace(/^www\./,"")===b.hostname.replace(/^www\./,"")&&a.pathname.replace(/\/+$/,"")==="";}catch(e){return false;}})();
+    if(mz&&/^https?:\/\//i.test(mz[0])){const b=$("smenu");if(b&&!homeM){b.href=mz[0];b.hidden=false;b.textContent="📋 Menu ↗";b.title=EN?"The menu on the restaurant's website":"Il menu sul sito del ristorante";}
       if(mz[1])$("swhere").insertAdjacentHTML("beforeend",` · <span class="fascia" title="${EN?"Indicative price range, from the prices on the menu on the restaurant's website (€ under €12, €€ €12–25, €€€ over €25: median price of the dishes)":"Fascia di prezzo indicativa, dai prezzi del menu sul sito del locale (€ sotto 12 €, €€ da 12 a 25 €, €€€ oltre 25 €: prezzo mediano dei piatti)"}">${esc(mz[1])}</span>`);
-      $("snota").textContent="Foto e prenotazione aprono una ricerca per nome e comune; il menu è quello pubblicato sul sito del locale: voti e recensioni dei clienti restano sulle piattaforme, qui non sono riportati.";}
-    if(ind){$("sind").textContent=ind;$("sind").hidden=false;const m=$("sazioni").querySelector(".pri");if(m)m.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x.n+", "+ind);}
+      }
+    if(ind){$("sind").textContent=ind;$("sind").hidden=false;const m=$("sfoto");if(m)m.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x.n+", "+ind);}
     if(nf||x.h)$("sfonti").innerHTML=f.length?`<div class="box"><h3>Le fonti</h3><ul class="fonti">${htmlFonti(f)}</ul></div>`:"";
-    if(w)$("sazioni").insertAdjacentHTML("beforeend",`<a class="btn" href="${esc(/^https?:\/\//i.test(w)?w:"https://"+w.replace(/^\/+/,""))}"${gcA(x,"sito","Sito")} target="_blank" rel="noopener noreferrer">🔗 Sito</a>`);
-    if(mz&&/^https?:\/\//i.test(mz[2]||"")&&/^https?:\/\//i.test(mz[3]||"")&&/^https?:\/\//i.test(mz[0]))$("snota").textContent="Foto, menu e prenotazione portano al sito del locale, come indicato dal locale stesso: voti e recensioni dei clienti restano sulle piattaforme, qui non sono riportati.";
+    const wS=w||(homeM?mz[0]:"");   /* il «menu» che è solo la prima pagina del sito è il Sito */
+    if(wS)$("sazioni").insertAdjacentHTML("beforeend",`<a class="btn" href="${esc(/^https?:\/\//i.test(wS)?wS:"https://"+wS.replace(/^\/+/,""))}"${gcA(x,"sito","Sito")} target="_blank" rel="noopener noreferrer">🔗 Sito</a>`);
     $("snota").textContent+=" Anagrafe: "+(src==="guida"?"nome dalla guida, posizione del comune":src)+".";},
    ()=>{if(aperto===x&&(nf||x.h))$("sfonti").innerHTML=`<div class="box"><h3>Le fonti</h3><p class="attesa">Non riesco a caricare le fonti ora. Riprova tra poco.</p></div>`;});}
 $("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close();});
