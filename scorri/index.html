@@ -1108,7 +1108,7 @@ header .tempo .chip .i,header .tempo .chip .isl,#filtri .chip .i{width:23px!impo
 #formab .fg{display:none!important}html.fitto #formab .fe{display:none!important}html.fitto #formab .fg{display:inline!important}
 #formab{gap:6px}@media (max-width:699px){#formab{padding:0 11px!important;min-width:40px;justify-content:center}html #dove #formab span{display:none!important}}
 html.fitto .elenco-pag{grid-template-columns:minmax(0,1fr)!important;row-gap:0!important}
-html.fitto .voce{display:flex!important;flex-direction:row!important;align-items:center;gap:12px!important;margin:0!important;padding:4px 48px 4px 0!important;min-height:55px;box-sizing:border-box;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;background:none!important;position:relative;contain-intrinsic-size:auto 55px;overflow:hidden!important}
+html.fitto .voce{display:flex!important;flex-direction:row!important;align-items:center;gap:12px!important;margin:0!important;padding:4px 48px 4px 0!important;min-height:55px;box-sizing:border-box;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;background:none!important;position:relative;contain-intrinsic-size:auto 46px;overflow:hidden!important}
 html.fitto .voce:active{transform:none}
 html.fitto .voce .cop{flex:0 0 46px!important;width:46px!important;height:46px!important;aspect-ratio:auto!important;border-radius:12px!important;align-self:center!important}
 html.fitto .voce .cop .em,html.fitto .voce .cop .gg,html.fitto .voce .cop .mm,html.fitto .voce .cop .play{display:none!important}
@@ -2004,7 +2004,7 @@ function guidaTop(x){const g=x.g2.filter(function(c){return c!=="GOL_R"&&c!=="FA
 function rigaElenco(x){const f=x.fa?"€".repeat(x.fa):"",g=guidaTop(x),info=[esc(tipoDi(x)),f,esc(g)].filter(Boolean),
     alt=x.g2.length>1?x.g2.slice().sort(function(a,b){return ((LEG[b]||[])[1]||0)-((LEG[a]||[])[1]||0)}).slice(1,4).map(corto):[];
   return '<div class="rigaV"><div class="vl vcom"><b>'+esc(x.c)+"</b></div>"+(info.length?'<p class="vinfo">'+info.map(function(t){return "<span>"+t+"</span>"}).join("")+"</p>":"")+
-    (alt.length||x.h?'<p class="vd">'+esc((alt.length?alt.join(", "):"")+(x.h?(alt.length?" · ":"")+"Locale storico":""))+"</p>":"")+"</div>"}
+    (alt.length||x.h?'<p class="vd">'+alt.concat(x.h?["Locale storico"]:[]).map(function(t){return "<span>"+esc(t)+"</span>"}).join(", ")+"</p>":"")+"</div>"}
 function zonaDi(x){const z=AGZC.get(x.p+"|"+x.c);return z&&z.length?z[0][0]:""}
 function voce(x,i){
   const m=[x.cu&&x.cu!==x.st?x.cu:"",x.st].filter(Boolean).map(esc).join(" · "),ci=citato(x),sv=schedaVera(x);
