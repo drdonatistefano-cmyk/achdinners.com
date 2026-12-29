@@ -124,7 +124,7 @@ def giro(b, w, h, nome, tocco):
     # lo scorrimento (solo dove c'è): 15 schede in giù con i bottoni
     if tocco:
         pg.locator('nav.basso button[data-v="elenco"]').click(); pg.wait_for_timeout(300)
-        pg.locator("#avvia").click(); pg.wait_for_timeout(800)
+        pg.locator("#vista .voce").first.click(); pg.wait_for_timeout(800)   # 29/12/2026: #avvia ora è «Chiedi ad Ach»
         for i in range(15):
             ok(f"scorrimento {i+1}"); pg.keyboard.press("ArrowDown"); pg.wait_for_timeout(350); n += 1
         pg.locator("#chiudi").click()
