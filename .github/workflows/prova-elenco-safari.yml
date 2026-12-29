@@ -1,0 +1,20 @@
+# TEMPORANEO (29/12/2026, chat Dinners): prova dell'Elenco col motore di Safari (WebKit), che qui non si scarica.
+# Gira solo su questo ramo e va tolto prima di unire a main.
+name: Prova Elenco con Safari
+on:
+  push:
+    branches: [claude/dinners-box-medi]
+  workflow_dispatch:
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q playwright && python3 -m playwright install --with-deps webkit chromium >/dev/null 2>&1
+      - run: MOTORE=webkit FOTO_ELENCO=foto python3 scripts/prova_elenco.py
+      - if: always()
+        run: |   # le foto su un ramo a parte (gli allegati di GitHub non si scaricano dall'officina)
+          cd foto && git init -q -b claude/dinners-box-medi-foto && git add . && git -c user.name=prova -c user.email=prova@achdinners.com commit -qm "foto Safari" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" claude/dinners-box-medi-foto
+permissions:
+  contents: write
