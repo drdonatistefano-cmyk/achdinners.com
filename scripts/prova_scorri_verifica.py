@@ -13,7 +13,8 @@ difetti, link = [], {}
 def su():
     try: urllib.request.urlopen(f"http://localhost:{PORTA}/", timeout=3); return None
     except Exception: return subprocess.Popen([sys.executable, "-m", "http.server", str(PORTA)], cwd=RADICE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-BRUTTO = re.compile(r"\bundefined\b|\bNaN\b|\[object Object\]|\bnull\b")
+# 29/12/2026: anche i numeri lunghi non arrotondati (3.846032703496157′ in «Da vedere qui vicino» dal 3/12 al 29/12, foto di Stefano)
+BRUTTO = re.compile(r"\bundefined\b|\bNaN\b|\[object Object\]|\bnull\b|(?<![\d.])\d{1,3}\.\d{6,}(?!\d)")
 def testo(pg, dove):
     t = pg.evaluate("[...document.querySelectorAll('body *:not(script):not(style)')].filter(e=>e.offsetParent&&e.childNodes.length&&[...e.childNodes].some(n=>n.nodeType==3&&n.textContent.trim())).map(e=>[...e.childNodes].filter(n=>n.nodeType==3).map(n=>n.textContent).join(' ')).join('\\n')")
     m = BRUTTO.search(t)

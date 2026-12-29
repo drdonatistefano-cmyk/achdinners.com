@@ -41,6 +41,10 @@ def controlla(pg, dove):
         if m:
             i = m.start()
             difetti.append(f"{dove}: scritta «{brutto}»: …{t[max(0, i - 40):i + 20]!r}")
+    # 29/12/2026 (Stefano, foto di Erbavoglio): un numero non arrotondato (3.846032703496157′) in qualunque testo è un difetto
+    m = re.search(r"(?<![\d.])\d{1,3}\.\d{6,}(?!\d)", t)
+    if m:
+        difetti.append(f"{dove}: numero non arrotondato «{m.group(0)}»: …{t[max(0, m.start() - 40):m.start() + 30]!r}")
     for href in pg.evaluate("[...document.querySelectorAll('a:not([hidden])')].map(a=>a.href)"):
         if not href:
             difetti.append(f"{dove}: link vuoto")
