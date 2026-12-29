@@ -49,3 +49,4 @@ claude/dinners-segnalati-ach | unito in main il 27/12
 claude/dinners-sigillo-tutti | unito in main il 27/12
 claude/dinners-riga-sezioni | unito in main il 27/12
 claude/dinners-minuti-vicino | unito in main il 29/12
+claude/dinners-chiedi-ach | unito in main il 29/12
