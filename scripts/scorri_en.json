@@ -345,6 +345,9 @@
   "Scorri": "Browse",
   "▶ Scorri": "▶ Browse",
   "Sfoglia": "Browse",
+  "Sfoglia il locale": "Browse the place",
+  "Partner": "Partners",
+  "storici": "historic",
   "▶ Sfoglia": "▶ Browse",
   "▶ Sfoglia il comune": "▶ Browse the town",
   "Scorri in su ↑": "Swipe up ↑",
@@ -829,6 +832,10 @@
   [
    "^Altri 1 locale segnalato a (.+)$",
    "1 other recommended place in $1"
+  ],
+  [
+   "^Sfoglia (?:i|le) (\\d[\\d.]*) (ristoranti|pizzerie|segnalati|storici)$",
+   "Browse the #1 §2"
   ],
   [
    "^Altri locali a (.+)$",

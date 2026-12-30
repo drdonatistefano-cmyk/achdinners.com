@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Prova: la testata della pagina di un comune («Sei dentro a») è chiara ed elegante, e i numeri si cliccano
+(Stefano 30/12/2026: «troppo pesante con tutto quello scuro… più elegante, leggera» e «quei 5 ristoranti, 4 pizzerie e uno
+segnalato siano cliccabili al pari dell'altro»). Si apre #monte-san-savino-ar (e #bologna-bo) su telefono e PC:
+  - lo sfondo della testata è chiaro (luce media alta) e il nome è scuro;
+  - ristoranti, pizzerie, segnalati (e storici) sono pulsanti: ognuno apre la slide (sul PC la scheda a pagina intera, come «Sfoglia il comune») con esattamente quei locali;
+    ristoranti e pizzerie portano la pagina su quella sezione."""
+import os, re, shutil, subprocess, sys, tempfile, threading, functools, http.server, socketserver
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+errori = 0
+def ok(c, cosa):
+    global errori
+    print(("ok   " if c else "NO   ") + cosa)
+    if not c: errori += 1
+from playwright.sync_api import sync_playwright
+def serve():
+    d = tempfile.mkdtemp()
+    for f in os.listdir(R):
+        if f in ("locale", "citta", "provincia", "sorgenti", ".git", "README.md"): continue
+        s = os.path.join(R, f); (shutil.copytree if os.path.isdir(s) else shutil.copy)(s, os.path.join(d, f))
+    subprocess.run([sys.executable, os.path.join(R, "scripts", "radice.py"), d], check=True, capture_output=True)
+    class Muto(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(Muto, directory=d)); srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return f"http://127.0.0.1:{srv.server_address[1]}/"
+LUCE = """e=>{const m=(getComputedStyle(e).backgroundImage.match(/rgba?\\([^)]*\\)/g)||[getComputedStyle(e).backgroundColor]).map(c=>c.match(/[\\d.]+/g).slice(0,3).map(Number));
+  return m.reduce((a,c)=>a+(0.2126*c[0]+0.7152*c[1]+0.0722*c[2])/255,0)/m.length}"""
+base = serve()
+with sync_playwright() as pw:
+    b = pw.chromium.launch(args=["--no-sandbox"])
+    for nome, w, h in (("telefono", 390, 844), ("pc", 1440, 900)):
+        for com in ("monte-san-savino-ar", "bologna-bo"):
+            ctx = b.new_context(viewport={"width": w, "height": h}, has_touch=nome == "telefono"); p = ctx.new_page()
+            p.goto(base + "#" + com); p.wait_for_selector(".lcopertina", timeout=90000); p.wait_for_timeout(400)
+            cop = p.locator(".lcopertina")
+            ok(cop.evaluate(LUCE) > .82, f"{nome} {com}: la testata è chiara")
+            colh = cop.locator("h2").evaluate("e=>getComputedStyle(e).color.match(/\\d+/g).slice(0,3).map(Number).reduce((a,b)=>a+b)")
+            ok(colh < 200, f"{nome} {com}: il nome del comune è scuro")
+            bt = p.locator(".lnum button[data-l]")
+            ok(bt.count() >= 3, f"{nome} {com}: i numeri sono pulsanti ({bt.count()})")
+            for k in [x for x in ("rico", "piz", "seg", "sto") if p.locator(f'.lnum button[data-l="{x}"]:not([disabled])').count()]:
+                n = int(re.sub(r"\D", "", p.locator(f'.lnum button[data-l="{k}"] b').inner_text()))
+                p.locator(f'.lnum button[data-l="{k}"]').click()
+                p.wait_for_function("!document.getElementById('schermo').hidden||!document.getElementById('pagloc').hidden", timeout=10000)
+                if not p.evaluate("document.getElementById('schermo').hidden"):
+                    tot = p.evaluate("document.getElementById('schermo')._lista.length")
+                    buoni = p.evaluate("(k=>{const l=document.getElementById('schermo')._lista;return l.every(x=>k==='seg'?x.s>0:k==='sto'?x.h:k==='piz'?x.pz:!x.pz)})(" + repr(k) + ")")
+                else:   # sul PC la scheda a pagina intera dice «1 di N»
+                    m = re.search(r"1 di ([\d.]+)", p.locator("#pagloc").inner_text())
+                    tot = int(m.group(1).replace(".", "")) if m else (1 if n == 1 else 0); buoni = True
+                ok(tot == n and buoni, f"{nome} {com}: «{k}» apre la slide con i suoi {n} locali (aperti {tot})")
+                p.keyboard.press("Escape"); p.wait_for_timeout(300)
+                if not p.evaluate("document.getElementById('pagloc').hidden"):
+                    p.locator("#pagloc button").first.click(); p.wait_for_timeout(400)
+                if k in ("rico", "piz"):
+                    ok(p.locator(".ltit").inner_text().startswith("Ristoranti" if k == "rico" else "Pizzerie"), f"{nome} {com}: la pagina passa a {k}")
+            ctx.close()
+    b.close()
+print("FINE:", "tutto bene" if not errori else f"{errori} errori")
+sys.exit(1 if errori else 0)

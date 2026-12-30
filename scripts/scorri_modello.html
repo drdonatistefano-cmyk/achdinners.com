@@ -1177,6 +1177,36 @@ html.medio .voce .vazioni>a.vfoto{display:inline-flex!important;width:44px!impor
 #schermo .sk .luogoS a,#schermo .sk .luogoS .ind,#schermo .sk .vaiLuogo,#schermo .sk .skComune{color:#a67c2a!important;opacity:1!important;text-decoration-color:rgba(166,124,42,.5)!important}
 #schermo .sbarra .sb,#schermo .sbarra button{color:#2a2419!important;background:rgba(255,255,255,.75)!important;border:1px solid rgba(42,36,25,.15)!important}#schermo .sbarra svg *{stroke:#2a2419!important}
 .sk h2 .segni .i{stroke:#b8892f!important;opacity:1}
+
+/* 30/12/2026 mezzogiorno (Stefano: «troppo pesante con tutto quello scuro… più elegante, leggera, ma sempre molto elegante»):
+   la testata del comune passa al chiaro crema e oro, come la slide; i numeri sono pulsanti */
+.luogo-pag .lcopertina{background:linear-gradient(160deg,#fdfaf3 0%,#f6efe1 55%,#efe5d1 100%)!important;color:#2a2419!important;border:1px solid #e6d9bf;box-shadow:0 1px 0 #fff inset,0 10px 30px -18px rgba(90,70,30,.35)!important}
+.luogo-pag .lcopertina::before{content:"";position:absolute;left:22px;right:22px;top:0;height:2px;background:linear-gradient(90deg,transparent,#d9b35c,transparent);opacity:.8}
+.luogo-pag .lcopertina .archi{opacity:.22!important;right:-6%;top:-4%}.luogo-pag .lcopertina .archi path{stroke:#d9b35c!important;stroke-width:1.6!important}
+.luogo-pag .ltipo{color:#a67c2a;opacity:1;letter-spacing:.16em;font-size:11.5px}
+.luogo-pag .lcopertina h2{font-family:var(--elegante)!important;font-weight:600;letter-spacing:-.01em;color:#2a2419}
+.luogo-pag .ldove{color:#6b5f4c;opacity:1}.luogo-pag .ldove .i{stroke:#a67c2a}
+.luogo-pag .lnum{gap:8px}
+.luogo-pag .lnum button{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:13px;color:#3a3224;background:#fffdf8;border:1px solid #d9ccb0;border-radius:999px;padding:6px 12px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.luogo-pag .lnum button b{font-weight:800;color:#2a2419}.luogo-pag .lnum button .i{width:15px;height:15px;stroke:#a67c2a!important;margin:0}
+.luogo-pag .lnum button:hover{border-color:#b8892f;background:#fff}.luogo-pag .lnum button:active{transform:scale(.97)}
+.luogo-pag .lnum button:disabled{opacity:.45;cursor:default}
+.luogo-pag .lazioni button,.luogo-pag .lazioni a{color:#3a3224;background:transparent;border:1px solid #cdbd9c;font-weight:700}
+.luogo-pag .lazioni button:hover,.luogo-pag .lazioni a:hover{border-color:#b8892f;background:#fffdf8}
+.luogo-pag .lazioni .lpr{background:var(--terra-ink);color:#fff;border-color:var(--terra-ink)}
+.luogo-pag .lazioni .i{stroke:currentColor}
+.luogo-pag .lguide a.lsig{color:#3a3224}.luogo-pag .lguide a.lsig svg{filter:drop-shadow(0 2px 5px rgba(90,70,30,.22))}
+
+/* 30/12/2026: «Partner» (Collaborano con noi) nella colonna di sinistra del PC, incolonnato con Elenco, Luoghi, Mappa, Cerca, La mia guida */
+nav.basso a.collab-lato{display:none}
+@media (min-width:1100px){
+ nav.basso a.collab-lato{display:flex;align-items:center;gap:14px;font-size:16px;font-weight:700;color:var(--mute);padding:12px 14px;border-radius:12px;text-decoration:none;white-space:nowrap}
+ /* Stefano 30/12: scritta sintetica «Partner» e icona a due persone */
+ nav.basso a.collab-lato:hover{background:var(--paper)}
+ #filtri a.collab{display:none!important}
+}
+@media (max-width:520px){.luogo-pag .lnum{gap:6px}.luogo-pag .lnum button{font-size:12.5px;padding:5px 10px}
+ .luogo-pag .lazioni{gap:6px}.luogo-pag .lazioni button,.luogo-pag .lazioni a{font-size:13px;padding:8px 11px}}
 </style>
 </head>
 <body>
@@ -1204,7 +1234,9 @@ html.medio .voce .vazioni>a.vfoto{display:inline-flex!important;width:44px!impor
   <button data-v="mappa"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Mappa</button>
   <button data-v="cerca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Cerca</button>
   <button data-v="salvati"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.3-8.8C1.2 8 3 4.5 6.4 4.5c2 0 3.3 1.1 4.1 2.2h3c.8-1.1 2.1-2.2 4.1-2.2 3.4 0 5.2 3.5 3.7 6.7C19 15.6 12 20 12 20z"/></svg><span>La mia guida<small id="nSalvati" hidden></small></span></button>
-  <div class="lato-piede"><a href="../chi-siamo/">Chi siamo</a> · <a href="../privacy/">Privacy</a><br><a href="../collaborano/">Collaborano con noi</a></div>
+  <!-- 30/12/2026 (Stefano: «collaborano con noi in basso a sinistra, sotto il cuore della mia guida, incolonnato come tutti gli altri»): sul PC sta nella colonna di sinistra; sul telefono resta nella fila in testa -->
+  <a class="collab-lato" href="../collaborano/" title="Collaborano con noi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9" r="2.6"/><path d="M15.2 14.6c.4-.1.9-.1 1.3-.1 2.3 0 4 1.5 4.5 4"/></svg><span>Partner</span></a>
+  <div class="lato-piede"><a href="../chi-siamo/">Chi siamo</a> · <a href="../privacy/">Privacy</a></div>
 </nav>
 <div class="foglio filtrif" id="filtrifoglio" hidden><div></div></div>
 <div class="foglio zonaf" id="zonafoglio" hidden><div></div></div>
@@ -2246,7 +2278,10 @@ function vistaComune(){
   let h='<div class="pagina luogo-pag"><div class="lbarra"><button class="lindietro" id="lind">‹ Indietro</button><span>Sei dentro a</span></div>'+
     '<div class="lcopertina" style="background:'+sfondo("#8a6d1f")+'">'+ARCHI+'<div class="ltipo">Comune · '+esc(D.provn[p]||p)+(zona?" · "+esc(zona):"")+"</div><h2>"+esc(c)+"</h2>"+
       '<div class="ldove">'+ico("pin")+' '+esc(D.regp[p]||"")+"</div>"+
-      '<div class="lnum"><span>'+ico("forch")+' <b>'+fmt(rist.length)+"</b> ristoranti</span><span>"+ico("pizza")+" <b>"+fmt(piz.length)+"</b> pizzerie</span><span>"+ico("premio")+" <b>"+fmt(nseg)+"</b> segnalati</span>"+(nsto?"<span>"+ico("colonna")+" <b>"+fmt(nsto)+"</b> storici</span>":"")+"</div>"+
+      /* 30/12/2026 (Stefano: «quei 5 ristoranti, 4 pizzerie e uno segnalato siano cliccabili al pari dell'altro»): ogni numero è un
+         pulsante e sfoglia quei locali, come «Sfoglia il comune»; ristoranti e pizzerie cambiano anche la sezione della pagina */
+      '<div class="lnum">'+[["rico","forch",rist.length,"ristoranti"],["piz","pizza",piz.length,"pizzerie"],["seg","premio",nseg,"segnalati"],["sto","colonna",nsto,"storici"]]
+        .filter(function(r){return r[0]!=="sto"||r[2]}).map(function(r){return '<button type="button" data-l="'+r[0]+'"'+(r[2]?"":" disabled")+' title="Sfoglia '+(r[2]===1?"il locale":(r[0]==="piz"?"le ":"i ")+fmt(r[2])+" "+r[3])+'">'+ico(r[1])+" <b>"+fmt(r[2])+"</b> "+r[3]+"</button>"}).join("")+"</div>"+
       '<div class="lazioni"><button id="lscorri" class="lpr">▶ Sfoglia il comune</button><button id="lmappa">'+ico("map")+' Mappa</button>'+(cp?'<a href="'+esc(cp)+'" target="_blank" rel="noopener">i Pagina del comune</a>':"")+'<button id="linvia">↗ Invia</button></div>';
   /* tondino di Places per questo comune (scheda.json della guida). 10/12/2026 (Stefano 11:03-11:04: «lascia solo il sigillo
      Places», «togli tutto il resto che non c'entra con Dinners»): niente più ricette, prodotti ed eventi, né «Da vedere qui» */
@@ -2262,6 +2297,11 @@ function vistaComune(){
   V.innerHTML=h+PIEDE+"</div>";
   document.getElementById("lind").onclick=esciComune;
   document.getElementById("lscorri").onclick=function(){vistaScorri(ordine,0)};
+  V.querySelectorAll(".lnum button[data-l]").forEach(function(b){b.onclick=function(){const k=b.dataset.l;
+    if((k==="rico"||k==="piz")&&stato.sez!==k){stato.sez=k;stato.f={};ricorda();usaSez();tutto()}
+    const sel=function(v){return v.filter(function(x){return x.p===p&&x.c===c})},
+      l=k==="rico"?sel(ordinatiSez("rico")):k==="piz"?sel(ordinatiSez("piz")):k==="seg"?ordine.filter(function(x){return x.s>0}):tutti.filter(function(x){return x.h});
+    if(l.length)vistaScorri(l,0)}});
   document.getElementById("lmappa").onclick=function(){if(ordine[0])mostraSuMappa(ordine[0])};
   document.getElementById("linvia").onclick=function(){const u="https://achdinners.com/#cerca="+encodeURIComponent(c);const t="Dove mangiare a "+c+" su Ach's Dinners";
     if(navigator.share)navigator.share({title:c,text:t,url:u}).catch(function(){});else copia(t+" "+u,this)};

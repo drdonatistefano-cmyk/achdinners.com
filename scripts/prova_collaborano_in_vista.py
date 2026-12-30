@@ -2,7 +2,9 @@
 """«Collaborano con noi» in vista all'inizio della guida (Stefano 9/12/2026 17:36: «i sostenitori lavorano con noi, mettiamolo
 un po' più in vista all'inizio»). Sulla copia come si pubblica (radice.py), su telefono e PC: nella fila in testa c'è il bottone
 «Collaborano con noi», subito dopo «Come funziona», visibile nella prima schermata senza scorrere; porta a /collaborano/, che
-risponde; in inglese si legge «Our partners». Uso: python3 scripts/prova_collaborano_in_vista.py"""
+risponde; in inglese si legge «Our partners».
+30/12/2026 (Stefano: «in basso a sinistra, sotto il cuore della mia guida, incolonnato come tutti gli altri»): sul PC il
+bottone sta nella colonna di sinistra, sotto «La mia guida», allineato a sinistra con le altre voci; la fila in testa non lo ripete. Uso: python3 scripts/prova_collaborano_in_vista.py"""
 import os, shutil, subprocess, sys, tempfile, time, urllib.request
 from playwright.sync_api import sync_playwright
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -29,12 +31,25 @@ try:
             for lingua, atteso in (("it", "Collaborano con noi"), ("en", "Our partners")):
                 pg = b.new_page(viewport={"width": w, "height": h}, has_touch=tocco)
                 pg.goto(U + f"?lang={lingua}"); pg.wait_for_selector("#carica", state="detached", timeout=120000); pg.wait_for_timeout(1500)
-                c = pg.locator("#filtri a.collab")
-                if not c.count(): difetti.append(f"{nome} {lingua}: manca il bottone"); pg.close(); continue
-                ordine = pg.evaluate("[...document.querySelectorAll('#filtri > *')].slice(0,3).map(e=>e.classList.contains('collab'))")
-                if True not in ordine: difetti.append(f"{nome} {lingua}: il bottone non è fra i primi tre della fila")
+                if nome == "pc":
+                    c = pg.locator("nav.basso a.collab-lato")
+                    if not c.count() or not c.is_visible(): difetti.append(f"{nome} {lingua}: manca il bottone nella colonna di sinistra"); pg.close(); continue
+                    g = pg.evaluate("""()=>{const a=document.querySelector('nav.basso a.collab-lato').getBoundingClientRect(),
+                      s=document.querySelector('nav.basso button[data-v=salvati]').getBoundingClientRect(),
+                      sv=[document.querySelector('nav.basso a.collab-lato svg'),document.querySelector('nav.basso button[data-v=salvati] svg')].map(e=>e.getBoundingClientRect().left);
+                      const f=document.querySelector('#filtri a.collab');return {riga:a.height<=s.height+2,sotto:a.top>=s.bottom-1&&a.top-s.bottom<20,x:Math.abs(a.left-s.left),ic:Math.abs(sv[0]-sv[1]),testa:!!(f&&f.offsetParent)}}""")
+                    if not g["sotto"]: difetti.append(f"{nome} {lingua}: il bottone non è subito sotto «La mia guida»")
+                    if g["x"] > 1 or g["ic"] > 1: difetti.append(f"{nome} {lingua}: il bottone non è incolonnato con le altre voci ({g})")
+                    if not g["riga"]: difetti.append(f"{nome} {lingua}: la voce va a capo, non sta su una riga come le altre")
+                    if g["testa"]: difetti.append(f"{nome} {lingua}: la fila in testa ripete il bottone")
+                else:
+                    c = pg.locator("#filtri a.collab")
+                    if not c.count(): difetti.append(f"{nome} {lingua}: manca il bottone"); pg.close(); continue
+                    ordine = pg.evaluate("[...document.querySelectorAll('#filtri > *')].slice(0,3).map(e=>e.classList.contains('collab'))")
+                    if True not in ordine: difetti.append(f"{nome} {lingua}: il bottone non è fra i primi tre della fila")
                 box = c.bounding_box()
                 if not box or box["y"] + box["height"] > h or box["x"] + box["width"] > w: difetti.append(f"{nome} {lingua}: il bottone non si vede nella prima schermata ({box})")
+                if nome == "pc": atteso = "Partners" if lingua == "en" else "Partner"   # 30/12/2026 (Stefano): «una scritta più sintetica»
                 if atteso not in c.inner_text(): difetti.append(f"{nome} {lingua}: scritta «{c.inner_text()}» invece di «{atteso}»")
                 href = c.get_attribute("href")
                 if href != "./collaborano/": difetti.append(f"{nome} {lingua}: porta a {href}")
