@@ -1082,6 +1082,17 @@ html.medio .voce .vazioni>a.vfoto{display:inline-flex!important;width:44px!impor
 .sk .pres{display:block!important;text-align:left;font-size:15.5px;line-height:1.55;color:rgba(255,255,255,.94);border-left:2px solid rgba(243,217,139,.8);padding:2px 0 2px 12px;margin:4px 0 14px}
 .carta h2 .segni .i{stroke:#f3d98b!important}
 @media (min-width:1000px){.pgfatti{grid-template-columns:repeat(3,1fr)}.pgpres{font-size:17.5px}}
+/* 30/12/2026 (Stefano: «lenta ovunque»): guida più leggera sui telefoni.
+   - la testata si ritira senza animare altezze (ogni fotogramma dell'animazione ridisegnava tutto l'elenco);
+   - l'elenco non cambia misura con un'animazione quando la barra in basso scende;
+   - niente ombre «filtro» sui sigilli delle schede (su Safari costano a ogni scorrimento) e un'ombra sola per scheda;
+   - niente sfocatura dietro i fogli. Nessun cambiamento di contenuto. */
+.riga1,#tempo,#filtri{transition:opacity .15s ease!important}
+#vista{transition:none!important}
+.sigmini .sig,.sigach .sig,.cop .cosig .sig,.tondo svg,.marchio .sig,.avvia.achb .sig,.ic-colore .marchio .sig{filter:none!important}
+.voce{box-shadow:0 1px 3px rgba(60,40,20,.08)!important}
+.foglio{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(30,24,18,.5)!important}
+.cop{will-change:auto}
 </style>
 </head>
 <body>
@@ -1780,12 +1791,17 @@ function vistaElenco(lista,salvatiPag){
   let corr="";const fino=Math.min(lista.length,stato.mostra);
   const pezzo=function(da,a){let t="";for(let i=da;i<a;i++){const x=lista[i],g=salvatiPag?"":x.s>0?"Segnalati":"Altri locali in elenco";   /* 29/12/2026 sera (Stefano): un solo titolo per chi non è citato dalle guide */if(g!==corr){corr=g;t+='<h3 class="giorno">'+g+"</h3>"}t+=voce(x,i)}return t};
   const scrittaAltri=function(f){return "Mostra altri "+fmt(Math.min(60,lista.length-f))+" (ne restano "+fmt(lista.length-f)+")"};
-  h+=pezzo(0,fino);
+  /* 30/12/2026 (Stefano «lenta ovunque»): subito solo le prime 16 carte (lo schermo e poco più), le altre fino a 60 appena il
+     telefono è libero: il primo disegno non blocca più la pagina */
+  const subito=Math.min(fino,16);let resto=fino>subito;
+  h+=pezzo(0,subito)+(resto?'<i id="restoV" hidden></i>':"");
   if(lista.length>fino)h+='<button class="altri" id="altri">'+scrittaAltri(fino)+"</button>";
   h+=PIEDE+"</div>";
   V.innerHTML=h+ACH_BOTT;
   const P=V.querySelector(".pagina");
-  P.addEventListener("click",function(ev){if(ev.target.id==="altri"){const b=ev.target,da=stato.mostra;stato.mostra+=60;const a=Math.min(lista.length,stato.mostra);
+  const finisci=function(){if(!resto)return;resto=false;const m=document.getElementById("restoV");if(m){m.insertAdjacentHTML("beforebegin",pezzo(subito,fino));m.remove()}};
+  if(resto)(window.requestIdleCallback||function(f){return setTimeout(f,60)})(finisci,{timeout:400});
+  P.addEventListener("click",function(ev){if(ev.target.id==="altri"){finisci();const b=ev.target,da=stato.mostra;stato.mostra+=60;const a=Math.min(lista.length,stato.mostra);
       b.insertAdjacentHTML("beforebegin",pezzo(da,a));if(lista.length>a){b.textContent=scrittaAltri(a);b._v=0}else b.remove();return}
     const a=ev.target.closest(".voce");if(!a)return;const x=lista[+a.dataset.i];
     if(ev.target.closest(".salva")){ev.target.closest(".salva").classList.toggle("salvato",alternaSalvato(x));return}
