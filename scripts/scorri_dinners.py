@@ -11,7 +11,7 @@ uguali anche quando la guida cambia (MODELLO-SCORRI 2.7). Basta rilanciare quest
 
 uso: python3 scripts/scorri_dinners.py            (dalla cartella di achdinners.com)
 """
-import json
+import html, urllib.parse, json
 import os
 import re
 import sys
@@ -163,6 +163,21 @@ def main():
         blocchi.append(f"/* ===== dalla guida (index.html), parola per parola: {nome} ===== */\n{codice}")
     blocchi.append("const INL=" + json.dumps(inl(g), ensure_ascii=False, separators=(",", ":")) + ";\nlet LEG=INL.legenda;")
     blocchi.append("const SCHF=" + json.dumps(schf.group(1) if schf else "") + ";")
+    # 30/12/2026 (Stefano: «togli quel sigillo, tranne quelli che hanno deciso di mettere il nostro sigillo»): il sigillo
+    # Ach's Dinners va solo sui locali di «Collaborano con noi» (quelli a cui l'abbiamo mandato); si leggono dalla pagina
+    col = os.path.join(RADICE, "collaborano", "index.html")
+    tc = open(col, encoding="utf-8").read() if os.path.exists(col) else ""
+    slug = sorted(set(re.findall(r'href="/locale/([a-z0-9-]+)/"', tc)))
+    # chi non ha la pagina /locale/ è nella pagina col nome e con «#cerca=Nome Comune» o con l'indirizzo: nome e comune per riconoscerlo
+    altri = []
+    for b in re.findall(r"<li>(.*?)</li>", tc, re.S):
+        if "/locale/" in b: continue
+        n = re.search(r'class="nome"[^>]*>([^<]+)<', b)
+        if not n: continue
+        d = " ".join(filter(None, [urllib.parse.unquote((re.search(r'#cerca=([^"]+)"', b) or [None, ""])[1]),
+                                   (re.search(r'class="ind">([^<]*)<', b) or [None, ""])[1]]))
+        altri.append([html.unescape(n.group(1)), html.unescape(d)])
+    blocchi.append("const COLLAB=new Set(" + json.dumps(slug) + "),COLLABN=" + json.dumps(altri, ensure_ascii=False) + ";")
     m = open(MODELLO, encoding="utf-8").read()
     if "/*@@GUIDA@@*/" not in m:
         sys.exit("Nel modello manca il segnaposto /*@@GUIDA@@*/.")
