@@ -2281,7 +2281,7 @@ function vistaComune(){
       /* 30/12/2026 (Stefano: «quei 5 ristoranti, 4 pizzerie e uno segnalato siano cliccabili al pari dell'altro»): ogni numero è un
          pulsante e sfoglia quei locali, come «Sfoglia il comune»; ristoranti e pizzerie cambiano anche la sezione della pagina */
       '<div class="lnum">'+[["rico","forch",rist.length,"ristoranti"],["piz","pizza",piz.length,"pizzerie"],["seg","premio",nseg,"segnalati"],["sto","colonna",nsto,"storici"]]
-        .filter(function(r){return r[0]!=="sto"||r[2]}).map(function(r){return '<button type="button" data-l="'+r[0]+'"'+(r[2]?"":" disabled")+' title="Sfoglia '+(r[2]===1?"il locale":"i "+fmt(r[2])+" "+r[3])+'">'+ico(r[1])+" <b>"+fmt(r[2])+"</b> "+r[3]+"</button>"}).join("")+"</div>"+
+        .filter(function(r){return r[0]!=="sto"||r[2]}).map(function(r){return '<button type="button" data-l="'+r[0]+'"'+(r[2]?"":" disabled")+' title="Sfoglia '+(r[2]===1?"il locale":(r[0]==="piz"?"le ":"i ")+fmt(r[2])+" "+r[3])+'">'+ico(r[1])+" <b>"+fmt(r[2])+"</b> "+r[3]+"</button>"}).join("")+"</div>"+
       '<div class="lazioni"><button id="lscorri" class="lpr">▶ Sfoglia il comune</button><button id="lmappa">'+ico("map")+' Mappa</button>'+(cp?'<a href="'+esc(cp)+'" target="_blank" rel="noopener">i Pagina del comune</a>':"")+'<button id="linvia">↗ Invia</button></div>';
   /* tondino di Places per questo comune (scheda.json della guida). 10/12/2026 (Stefano 11:03-11:04: «lascia solo il sigillo
      Places», «togli tutto il resto che non c'entra con Dinners»): niente più ricette, prodotti ed eventi, né «Da vedere qui» */

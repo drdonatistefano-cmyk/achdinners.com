@@ -138,8 +138,9 @@ def giro(b, w, h, nome):
         if campo != "com":
             pg.locator("#dove .menu.on .x").first.click()
             pg.wait_for_timeout(300)
-    # testata: etichette regolari, tutte della stessa altezza per riga (v19)
-    hs = pg.evaluate("['#tempo .chip','#dove .chip','#filtri .chip'].map(q=>[...new Set([...document.querySelectorAll(q)].map(e=>Math.round(e.getBoundingClientRect().height)))].length)")
+    # testata: etichette regolari, tutte della stessa altezza per riga (v19); contano solo quelle che si vedono (30/12/2026:
+    # sul PC «Collaborano con noi» è nella colonna di sinistra e nella fila in testa è nascosto)
+    hs = pg.evaluate("['#tempo .chip','#dove .chip','#filtri .chip'].map(q=>[...new Set([...document.querySelectorAll(q)].filter(e=>e.offsetParent).map(e=>Math.round(e.getBoundingClientRect().height)))].length)")
     if any(n > 1 for n in hs):
         difetti.append(f"{nome}: nella testata ci sono etichette di altezze diverse {hs}")
     # pannello Filtri a riquadri con icona (v16, Stefano 3/12 16:06: «più moderno, iconcine stile TikTok, bello ordinato»)
