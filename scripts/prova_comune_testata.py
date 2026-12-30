@@ -4,7 +4,8 @@
 segnalato siano cliccabili al pari dell'altro»). Si apre #monte-san-savino-ar (e #bologna-bo) su telefono e PC:
   - lo sfondo della testata è chiaro (luce media alta) e il nome è scuro;
   - ristoranti, pizzerie, segnalati (e storici) sono pulsanti: ognuno apre la slide (sul PC la scheda a pagina intera, come «Sfoglia il comune») con esattamente quei locali;
-    ristoranti e pizzerie portano la pagina su quella sezione."""
+    ristoranti e pizzerie portano la pagina su quella sezione;
+  - ogni locale della pagina ha il suo nome (prima, aperta da un link, le schede dei non segnalati restavano senza)."""
 import os, re, shutil, subprocess, sys, tempfile, threading, functools, http.server, socketserver
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 errori = 0
@@ -33,6 +34,10 @@ with sync_playwright() as pw:
         for com in ("monte-san-savino-ar", "bologna-bo"):
             ctx = b.new_context(viewport={"width": w, "height": h}, has_touch=nome == "telefono"); p = ctx.new_page()
             p.goto(base + "#" + com); p.wait_for_selector(".lcopertina", timeout=90000); p.wait_for_timeout(400)
+            # 30/12/2026: aperta da un link, la pagina del comune deve mostrare il nome di ogni locale (i nomi arrivano dopo)
+            try: p.wait_for_function("[...document.querySelectorAll('#vista .voce h4')].every(h=>h.textContent.trim())", timeout=15000); nomi = True
+            except Exception: nomi = False
+            ok(nomi, f"{nome} {com}: ogni locale della pagina ha il suo nome")
             cop = p.locator(".lcopertina")
             ok(cop.evaluate(LUCE) > .82, f"{nome} {com}: la testata è chiara")
             colh = cop.locator("h2").evaluate("e=>getComputedStyle(e).color.match(/\\d+/g).slice(0,3).map(Number).reduce((a,b)=>a+b)")
