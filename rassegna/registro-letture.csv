@@ -882,3 +882,44 @@ articolo,https://www.dissapore.com/notizie/dopo-laddio-di-scabin-tutto-quello-ch
 articolo,https://www.scattidigusto.it/osteria-fernanda-roma,testo,ok,2026-12-26
 articolo,https://www.scattidigusto.it/ristorante-caporivo-seiano-vico-equense-gennaro-esposito,testo,ok,2026-12-26
 articolo,https://www.lucianopignataro.it/a/barolo-2020-docg-giovanni-rosso/307433/,testo,ok,2026-12-26
+gamberorosso,https://www.gamberorosso.it/feed/,feed,ok,2026-12-30
+gamberorosso-int,https://www.gamberorossointernational.com/feed/,feed,HTTP 429,2026-12-30
+dissapore,https://www.dissapore.com/feed/,feed,ok,2026-12-30
+scattidigusto,https://www.scattidigusto.it/feed/,feed,ok,2026-12-30
+agrodolce,https://www.agrodolce.it/feed/,feed,ok,2026-12-30
+puntarellarossa,https://www.puntarellarossa.it/feed/,feed,ok,2026-12-30
+slowfood,https://www.slowfood.it/feed/,feed,RemoteDisconnected: Remote end closed connection without response,2026-12-30
+ilforchettiere,https://www.ilforchettiere.it/feed/,feed,ok,2026-12-30
+lucianopignataro,https://www.lucianopignataro.it/feed/,feed,ok,2026-12-30
+carlozucchetti,https://www.carlozucchetti.it/feed/,feed,ok,2026-12-30
+siciliafan,https://www.siciliafan.it/feed/,feed,ok,2026-12-30
+greenme,https://www.greenme.it/feed/,feed,ok,2026-12-30
+quibrescia,https://www.quibrescia.it/feed/,feed,ok,2026-12-30
+avolanews,https://www.avolanews.it/feed/,feed,ok,2026-12-30
+emiliaromagnaatavola,https://www.emiliaromagnaatavola.it/feed/,feed,ok,2026-12-30
+ristorazioneitaliana,https://www.ristorazioneitalianamagazine.it/feed/,feed,ok,2026-12-30
+pizzaontheroad,https://www.pizzaontheroad.eu/feed/,feed,ok,2026-12-30
+girlinflorence,https://girlinflorence.com/feed/,feed,ok,2026-12-30
+emikodavies,https://emikodavies.com/feed/,feed,ok,2026-12-30
+michelin-cerimonia,https://guide.michelin.com/it/it/notizia/michelin-guide-ceremony,sentinella,ok,2026-12-30
+guida-michelin-it,https://guide.michelin.com/it/it/selection/italy/restaurants,sentinella,ok,2026-12-30
+slowfood-chiocciole,https://www.slowfood.it/tutte-le-chiocciole-di-osterie-ditalia-2027-regione-per-regione/,sentinella,RemoteDisconnected: Remote end closed connection without response,2026-12-30
+slowfood-osterie,https://www.slowfoodeditore.it/osterie-ditalia,sentinella,RemoteDisconnected: Remote end closed connection without response,2026-12-30
+identitagolose-guide,https://www.identitagolose.it/sito/it/207/guida-alla-guida.html,sentinella,ok,2026-12-30
+identitagolose-italia,https://www.identitagolose.it/sito/it/44/dallitalia.html,sentinella,ok,2026-12-30
+lespresso-attualita,https://lespresso.it/c/attualita/,sentinella,ok,2026-12-30
+50toppizza,https://www.50toppizza.it/,sentinella,ok,2026-12-30
+50topitaly,https://www.50topitaly.it/,sentinella,ok,2026-12-30
+carlino-cosafare,https://www.ilrestodelcarlino.it/emilia-romagna/cosa-fare,sentinella,ok,2026-12-30
+ilnordest-sapori,https://www.ilnordest.it/vivere-il-nord-est/sapori-e-territorio/,sentinella,ok,2026-12-30
+giornaledibrescia-cucina,https://www.giornaledibrescia.it/cucina/,sentinella,ok,2026-12-30
+arezzo24-winefood,https://www.arezzo24.net/notizie/wine-food/,sentinella,ok,2026-12-30
+siviaggia-notizie,https://siviaggia.it/notizie/,sentinella,ok,2026-12-30
+mentelocale-milano,https://www.mentelocale.it/milano/,sentinella,ok,2026-12-30
+ladige-cronaca,https://www.ladige.it/cronaca,sentinella,ok,2026-12-30
+articolo,https://www.gamberorosso.it/notizie/rubriche/nuove-aperture/accasa-pizza-fritti-colleferro-luca-mastracci-marco-boni/,testo,HTTP 403,2026-12-30
+articolo,https://www.gamberorosso.it/notizie/rubriche/nuove-aperture/poldo-gianna-bistrot-roma-retrobottega/,testo,HTTP 403,2026-12-30
+articolo,https://www.scattidigusto.it/ristorante-giapponese-milano-fingers-garden,testo,ok,2026-12-30
+articolo,https://www.scattidigusto.it/pizzeria-la-notizia-94-napoli,testo,ok,2026-12-30
+articolo,https://www.lucianopignataro.it/a/marco-ambrosino-unforgettable-torino-menu/307081/,testo,ok,2026-12-30
+articolo,https://www.avolanews.it/capodanno-a-pachino-festa-in-piazza-vittorio-emanuele-con-radio-105/,testo,ok,2026-12-30
