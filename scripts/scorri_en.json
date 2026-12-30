@@ -346,6 +346,9 @@
   "▶ Scorri": "▶ Browse",
   "Sfoglia": "Browse",
   "Sfoglia il locale": "Browse the place",
+  "Mostra il locale": "Show the place",
+  "✕ Tutti i locali": "✕ All places",
+  "Segnalati": "Recommended",
   "Partner": "Partners",
   "storici": "historic",
   "▶ Sfoglia": "▶ Browse",
@@ -834,8 +837,8 @@
    "1 other recommended place in $1"
   ],
   [
-   "^Sfoglia (?:i|le) (\\d[\\d.]*) (ristoranti|pizzerie|segnalati|storici)$",
-   "Browse the #1 §2"
+   "^(Sfoglia|Mostra) (?:i|le) (\\d[\\d.]*) (ristoranti|pizzerie|segnalati|storici)$",
+   "=>(m[1]==='Mostra'?'Show the ':'Browse the ')+m[2]+' '+T(m[3])"
   ],
   [
    "^Altri locali a (.+)$",
