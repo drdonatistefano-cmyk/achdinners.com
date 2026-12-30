@@ -1036,7 +1036,7 @@ button.pb{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .ic-colore{--oro:#8a6d1f;--oro-ch:#c9a54a;--oro-lt:#ead7a0;--oro-vivo:#d9ad45;--ic-foto:#7a6a9a;--ic-stella:#b08a3c;--ic-premio:#7b6aa3;--ic-vino:#9a5163;--ic-forch:#5d6b7c;--ic-pizza:#bc6d43;--ic-pesce:#3f7f8b;--ic-foglia:#5f8a4e;--ic-colonna:#8a6f55;
  --ic-scintilla:#b38a30;--ic-giornale:#4f6d8f;--ic-penna:#6c6090;--ic-link:#3b6aa0;--ic-mondo:#3f7f8b;--ic-bacchette:#a3573f;--ic-carne:#9a503f;--ic-onda:#3a7d9e;
  --ic-monte:#677a58;--ic-casa:#7d6b5a;--ic-map:#56708c;--ic-city:#5d6b7c;--ic-bussola:#3b6aa0;--ic-pin:#b5573f;--ic-vicino:#1a73e8;--ic-cuore:#bf5670;--ic-euro:#3f8a6c;--ic-libro:#7d623f}
-.ic-colore :is(header .chip:not(.on),.ftile:not(.on) .fti,.fgi,.mrow:not(.on) .mic,.tile .tic,.ltab button:not(.on),.pgsez,.pghero .pgtipo,.gfc,#sezioni button:not(.on)) svg.i[data-ic]{stroke:var(--c)}
+.ic-colore :is(header .chip:not(.on),.ftile:not(.on) .fti,.fgi,.mrow:not(.on) .mic,.tile .tic,.ltab button:not(.on),.pgsez,.pghero .pgtipo,.gfc,#sezioni button:not(.on)) svg.i[data-ic]{stroke:var(--c,var(--ic-forch))}
 .ic-colore svg.i[data-ic="stella"]{--c:var(--ic-stella)}.ic-colore svg.i[data-ic="premio"]{--c:var(--ic-premio)}.ic-colore svg.i[data-ic="vino"]{--c:var(--ic-vino)}
 .ic-colore svg.i[data-ic="forch"]{--c:var(--ic-forch)}.ic-colore svg.i[data-ic="pizza"]{--c:var(--ic-pizza)}.ic-colore svg.i[data-ic="pesce"]{--c:var(--ic-pesce)}
 .ic-colore svg.i[data-ic="foglia"]{--c:var(--ic-foglia)}.ic-colore svg.i[data-ic="colonna"]{--c:var(--ic-colonna)}.ic-colore svg.i[data-ic="scintilla"]{--c:var(--ic-scintilla)}
@@ -1046,6 +1046,23 @@ button.pb{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .ic-colore svg.i[data-ic="map"]{--c:var(--ic-map)}.ic-colore svg.i[data-ic="city"]{--c:var(--ic-city)}.ic-colore svg.i[data-ic="bussola"]{--c:var(--ic-bussola)}
 .ic-colore svg.i[data-ic="pin"]{--c:var(--ic-pin)}.ic-colore svg.i[data-ic="vicino"]{--c:var(--ic-vicino)}.ic-colore svg.i[data-ic="cuore"]{--c:var(--ic-cuore)}
 .ic-colore svg.i[data-ic="euro"]{--c:var(--ic-euro)}.ic-colore svg.i[data-ic="libro"]{--c:var(--ic-libro)}
+/* 30/12/2026 (Stefano: «le iconcine qui non funzionano»): le icone delle guide nei filtri non avevano colore e restavano trasparenti */
+.ic-colore{--ic-cloche:#a3573f;--ic-bib:#b5573f;--ic-forchetta:#8a4a3a;--ic-gambero:#c25a45;--ic-spicchio:#bc6d43;--ic-chiocciola:#b8603a;--ic-cappello:#4f6d8f;--ic-coppa:#3f8a6c;--ic-fiamma:#c4583a;--ic-spiga:#7a7d3f;--ic-medaglia:#3b6aa0;--ic-globo:#3f7f8b;--ic-trattoria:#7d6b5a;--ic-tutte:#5d6b7c;}
+.ic-colore svg.i[data-ic="cloche"]{--c:var(--ic-cloche)}.ic-colore svg.i[data-ic="bib"]{--c:var(--ic-bib)}.ic-colore svg.i[data-ic="forchetta"]{--c:var(--ic-forchetta)}.ic-colore svg.i[data-ic="gambero"]{--c:var(--ic-gambero)}.ic-colore svg.i[data-ic="spicchio"]{--c:var(--ic-spicchio)}.ic-colore svg.i[data-ic="chiocciola"]{--c:var(--ic-chiocciola)}.ic-colore svg.i[data-ic="cappello"]{--c:var(--ic-cappello)}.ic-colore svg.i[data-ic="coppa"]{--c:var(--ic-coppa)}.ic-colore svg.i[data-ic="fiamma"]{--c:var(--ic-fiamma)}.ic-colore svg.i[data-ic="spiga"]{--c:var(--ic-spiga)}.ic-colore svg.i[data-ic="medaglia"]{--c:var(--ic-medaglia)}.ic-colore svg.i[data-ic="globo"]{--c:var(--ic-globo)}.ic-colore svg.i[data-ic="trattoria"]{--c:var(--ic-trattoria)}.ic-colore svg.i[data-ic="tutte"]{--c:var(--ic-tutte)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="cloche"]){background:color-mix(in srgb,var(--ic-cloche) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="bib"]){background:color-mix(in srgb,var(--ic-bib) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="forchetta"]){background:color-mix(in srgb,var(--ic-forchetta) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="gambero"]){background:color-mix(in srgb,var(--ic-gambero) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="spicchio"]){background:color-mix(in srgb,var(--ic-spicchio) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="chiocciola"]){background:color-mix(in srgb,var(--ic-chiocciola) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="cappello"]){background:color-mix(in srgb,var(--ic-cappello) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="coppa"]){background:color-mix(in srgb,var(--ic-coppa) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="fiamma"]){background:color-mix(in srgb,var(--ic-fiamma) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="spiga"]){background:color-mix(in srgb,var(--ic-spiga) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="medaglia"]){background:color-mix(in srgb,var(--ic-medaglia) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="globo"]){background:color-mix(in srgb,var(--ic-globo) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="trattoria"]){background:color-mix(in srgb,var(--ic-trattoria) 13%,#fff)}
+.ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="tutte"]){background:color-mix(in srgb,var(--ic-tutte) 13%,#fff)}
 /* tondi delle icone (temi, filtri): un velo dello stesso colore invece del grigio */
 .ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="stella"]){background:color-mix(in srgb,var(--ic-stella) 13%,#fff)}
 .ic-colore :is(header .tempo .chip:not(.on) .tic,.ftile:not(.on) .fti,.fgi):has(svg[data-ic="premio"]){background:color-mix(in srgb,var(--ic-premio) 13%,#fff)}
