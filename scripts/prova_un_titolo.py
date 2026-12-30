@@ -72,8 +72,9 @@ if sync_playwright:
                 d = p.evaluate("P.ULT.filter(x=>!(x.s>0)).map(x=>x._d)")
                 ok(len(d) > 10 and all(d[i] <= d[i + 1] + 1e-9 for i in range(len(d) - 1)) and any(t2 in ALTRI for t2 in t),
                    f"{lang} Vicino a Bologna, {sez}: sotto «Altri locali in elenco» {len(d)} locali in ordine di distanza")
-                n_ach = p.evaluate("P.ULT.filter(x=>!(x.s>0)&&x.ach).length")
-                ok(n_ach > 0, f"{lang} Vicino a Bologna, {sez}: i locali di Ach's Dinners ({n_ach}) stanno fra gli altri")
+                # 30/12/2026 (Stefano): i «Segnalati da Ach» non ci sono più, nessun locale li porta
+                n_ach = p.evaluate("P.ULT.filter(x=>x.ach).length")
+                ok(n_ach == 0, f"{lang} Vicino a Bologna, {sez}: nessun «Segnalato da Ach» ({n_ach})")
             # pagina del comune
             p.close(); p = b.new_page(viewport={"width": 390, "height": 844})
             p.goto(base + "?lang=" + lang + "#bologna-bo", wait_until="load"); p.wait_for_timeout(10000)

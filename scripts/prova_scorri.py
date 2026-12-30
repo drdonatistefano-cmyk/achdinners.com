@@ -120,12 +120,11 @@ def main():
                 s.evaluate("P.stato.f={};P.stato.q='';" + js.replace("stato.", "P.stato.") + ";P.tutto()")
                 ng, np_ = g.evaluate("ULT.length"), s.evaluate("P.ULT.length")
                 if nome == "solo segnalati":
-                    # 27/12/2026 (Stefano 19:08): «Solo segnalati» comprende anche i Segnalati da Ach's Dinners, che la
-                    # guida classica non conosce: si confrontano i segnalati dalle guide e si controlla che gli altri ci siano
-                    nach = s.evaluate("P.ULT.filter(x=>x.ach&&!(x.s>0)).length")
-                    if not nach:
-                        difetti.append("filtro solo segnalati: mancano i Segnalati da Ach's Dinners")
-                    np_ = np_ - nach
+                    # 30/12/2026 (Stefano: «quando mai abbiamo scelto dei locali?»): i Segnalati da Ach non ci sono più,
+                    # «Solo segnalati» sono solo quelli citati dalle guide, come nella guida classica
+                    nach = s.evaluate("P.ULT.filter(x=>x.ach||!(x.s>0)).length")
+                    if nach:
+                        difetti.append(f"filtro solo segnalati: ci sono {nach} locali senza guide")
                 if ng != np_:
                     difetti.append(f"filtro {nome}: guida {ng}, prototipo {np_}")
                 else:
