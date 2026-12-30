@@ -19,6 +19,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read      # per sapere se il cancello è già passato sullo stesso contenuto
   pages: write
   id-token: write
 concurrency:
@@ -34,14 +35,31 @@ jobs:
         with: { fetch-depth: 1, ref: main }
       # 29/12/2026 (Cobra; Stefano: «fai sì che non si verifichino più»): le prove delle pagine PRIMA di pubblicare, non la notte dopo.
       # Se una cade due volte la modifica non esce e il sito resta com'era. Non nei giri a orario, che portano solo i dati del giorno.
+      # 30/12/2026 (Cobra; Stefano: «ogni cosa che chiedo impiega non meno di un'ora»): lo stesso contenuto non si riprova. Il cancello
+      # gira già sul ramo (cancello-ramo.yml) mentre Stefano guarda l'anteprima; se è passato lì, o in un giro uguale, qui si salta.
+      - name: Il cancello è già passato su questo contenuto?
+        id: gia_passato
+        run: |
+          i=$(git ls-tree HEAD | grep -v -P '\t(\.github|README\.md)$' | sha256sum | cut -c1-24)
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=cancello-$i&per_page=1" --jq '[.artifacts[]|select(.expired|not)]|length' 2>/dev/null || echo 0)
+          echo "impronta=$i" >> "$GITHUB_OUTPUT"; echo "si=${n:-0}" >> "$GITHUB_OUTPUT"
+          echo "contenuto $i: cancello già passato: ${n:-0}"
+        env: { GH_TOKEN: "${{ github.token }}" }
       - name: Cancello, prove delle pagine
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        id: cancello
+        if: steps.gia_passato.outputs.si != '1' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         run: |
           pip install -q playwright pillow pymupdf shapely requests >/dev/null 2>&1 || true
           (sudo apt-get update -qq; sudo apt-get install -y -qq fonts-inter) >/dev/null 2>&1 || true
           python3 -m playwright install --with-deps chromium >/dev/null 2>&1
           PROVE_INSIEME=4 python3 scripts/cancello.py
           git status --short | head -5
+      - name: Segna che il cancello è passato
+        if: steps.cancello.outcome == 'success'
+        run: echo ok > /tmp/cancello.txt
+      - if: steps.cancello.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with: { name: "cancello-${{ steps.gia_passato.outputs.impronta }}", path: /tmp/cancello.txt, retention-days: 7, overwrite: true }
       - name: Solo i file del sito
         run: |
           mkdir _site
