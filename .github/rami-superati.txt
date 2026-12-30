@@ -58,3 +58,4 @@ claude/dinners-icone-filtri | unito in main il 30/12
 claude/dinners-comune-chiaro | unito in main il 30/12
 claude/dinners-nomi-comune | unito in main il 30/12
 claude/dinners-numeri-selezione | unito in main il 30/12
+claude/dinners-sigillo-collaboratori | unito in main il 30/12
