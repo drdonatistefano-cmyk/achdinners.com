@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Prova: il sigillo Ach's Dinners sta solo sui locali che hanno scelto di metterlo, quelli di «Collaborano con noi»
+"""Prova del sigillo nelle schede. 30/12/2026 15:18 (Stefano: «togli i sigilli Ach da tutti, toglili in questo momento»):
+nessuna scheda ha più il sigillo, collaboratori compresi. Prima (14:24) il sigillo stava solo sui locali di «Collaborano con noi»
 (Stefano 30/12/2026: «quando mai abbiamo scelto dei locali? Togli quel sigillo, tranne quelli che hanno deciso di mettere il
 nostro sigillo»). Controlla:
   - nessun locale è «Segnalato» senza guide (i vecchi «Segnalati da Ach» tornano «In elenco»), nessuna scritta «da Ach's Dinners»
@@ -46,17 +47,17 @@ with sync_playwright() as pw:
     t = next((x for x in v if "S. Antonio" in x["n"]), None)
     ok(t and not t["sig"] and "Segnalato" not in t["q"], f"Trattoria S. Antonio (Valsamoggia): niente sigillo, niente «Segnalato» ({t})")
     t = next((x for x in v if x["n"].lower().startswith("trattoria del borgo")), None)
-    ok(t and t["sig"], f"Trattoria del Borgo (Valsamoggia, collaboratore): col sigillo ({t})")
-    ok(sum(x["sig"] for x in v) == 1, f"a Valsamoggia il sigillo ce l'ha un solo locale ({[x['n'] for x in v if x['sig']]})")
+    ok(t and not t["sig"], f"Trattoria del Borgo (Valsamoggia, collaboratore): senza sigillo anche lei ({t})")
+    ok(sum(x["sig"] for x in v) == 0, f"a Valsamoggia nessun locale ha il sigillo ({[x['n'] for x in v if x['sig']]})")
     v = comune("ravenna-ra"); t = next((x for x in v if x["n"].startswith("Valentino")), None)
-    ok(t and t["sig"], f"Valentino (Ravenna, collaboratore con pagina): col sigillo ({t})")
+    ok(t and not t["sig"], f"Valentino (Ravenna, collaboratore): senza sigillo ({t})")
     v = comune("sirmione-bs"); t = next((x for x in v if "Dolce Vita" in x["n"]), None)
-    ok(t and t["sig"], f"La Dolce Vita (Sirmione, collaboratore senza pagina): col sigillo ({t})")
+    ok(t and not t["sig"], f"La Dolce Vita (Sirmione, collaboratore): senza sigillo ({t})")
     p.goto(base + "scorri/"); p.wait_for_function("document.querySelectorAll('#vista .voce').length>3", timeout=90000); p.wait_for_timeout(1500)
     testo = p.evaluate("document.getElementById('vista').innerText")
     ok("da Ach's Dinners" not in testo, "nessuna scheda dice «da Ach's Dinners»")
     sig = p.evaluate("[...document.querySelectorAll('#vista .voce')].filter(v=>v.querySelector('.sigach')).length")
-    ok(sig <= ncol, f"nella prima pagina le schede col sigillo sono al massimo quante i collaboratori ({sig})")
+    ok(sig == 0, f"nella prima pagina nessuna scheda ha il sigillo ({sig})")
     b.close()
 print("FINE:", "tutto bene" if not errori else f"{errori} errori")
 sys.exit(1 if errori else 0)
