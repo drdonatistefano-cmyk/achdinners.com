@@ -49,6 +49,7 @@ try:
                     if True not in ordine: difetti.append(f"{nome} {lingua}: il bottone non è fra i primi tre della fila")
                 box = c.bounding_box()
                 if not box or box["y"] + box["height"] > h or box["x"] + box["width"] > w: difetti.append(f"{nome} {lingua}: il bottone non si vede nella prima schermata ({box})")
+                if nome == "pc": atteso = "Partners" if lingua == "en" else "Partner"   # 30/12/2026 (Stefano): «una scritta più sintetica»
                 if atteso not in c.inner_text(): difetti.append(f"{nome} {lingua}: scritta «{c.inner_text()}» invece di «{atteso}»")
                 href = c.get_attribute("href")
                 if href != "./collaborano/": difetti.append(f"{nome} {lingua}: porta a {href}")
