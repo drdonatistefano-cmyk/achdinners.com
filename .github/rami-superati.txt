@@ -57,3 +57,4 @@ claude/dinners-box-medi-foto | solo foto delle prove Safari (1 commit, soli .png
 claude/dinners-icone-filtri | unito in main il 30/12
 claude/dinners-comune-chiaro | unito in main il 30/12
 claude/dinners-nomi-comune | unito in main il 30/12
+claude/dinners-numeri-selezione | unito in main il 30/12
