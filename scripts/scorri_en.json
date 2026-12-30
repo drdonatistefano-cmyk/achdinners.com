@@ -24,6 +24,12 @@
   "Viste": "Views",
   "Elenco": "List",
   "Griglia": "Grid",
+  "Dove": "Where",
+  "Tipo": "Type",
+  "Cucina": "Cuisine",
+  "Prezzi": "Prices",
+  "Riconoscimenti": "Awards",
+  "Storia": "History",
   "Schede grandi": "Large cards",
   "Schede medie": "Medium cards",
   "Torna alla griglia": "Back to the grid",
@@ -757,8 +763,12 @@
    "1 is recommended by guides, press or blogs"
   ],
   [
-   "^([A-ZÀ-Ý][^.]*?) a ([^.]+? \\([A-Z]{2}\\))(?:, cucina ([^.]+))?\\.$",
-   "=>T(m[1])+' in '+m[2]+(m[3]?', '+(function(r){return /^(Italian|Japanese|Chinese|Indian|Mexican|Thai|French|Spanish|Greek|Korean|Peruvian|Mediterranean|Asian|American|Middle)/.test(r)?r:r.charAt(0).toLowerCase()+r.slice(1)})(T(m[3].charAt(0).toUpperCase()+m[3].slice(1)))+' cuisine':'')+'.'"
+   "^([A-ZÀ-Ý][^.]*?) a ([^.]+? \\([A-Z]{2}\\))(?:, (?!cucina )([^.,]+?))?(?:, cucina ([^.]+))?\\.$",
+   "=>T(m[1])+' in '+m[2]+(m[3]?', '+m[3]:'')+(m[4]?', '+(function(r){return /^(Italian|Japanese|Chinese|Indian|Mexican|Thai|French|Spanish|Greek|Korean|Peruvian|Mediterranean|Asian|American|Middle)/.test(r)?r:r.charAt(0).toLowerCase()+r.slice(1)})(T(m[4].charAt(0).toUpperCase()+m[4].slice(1)))+' cuisine':'')+'.'"
+  ],
+  [
+   "^Prezzi (contenuti|medi|alti) \\((€+)\\), secondo il menu sul sito del locale\\.$",
+   "=>'Prices '+({contenuti:'low',medi:'mid-range',alti:'high'})[m[1]]+' ('+m[2]+'), according to the menu on the restaurant\\'s website.'"
   ],
   [
    "^(Segnalat[oa]|Citat[oa]) da (.+?)(?:, fra cui (.+))?\\.$",

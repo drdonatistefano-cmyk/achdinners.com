@@ -332,8 +332,9 @@ def giro(b, w, h, nome):
                 difetti.append(f"{nome}: Joia non ha «Prenota» verso joia.it: {pr}")
         pg.evaluate("document.querySelectorAll('#pagloc .pgx').forEach(b=>b.click())"); pg.wait_for_timeout(200)
         pg.evaluate("document.querySelectorAll('#schermo .carta .skScheda.apag')[1].click()"); pg.wait_for_timeout(500)
-        # pulsanti della pagina grandi (v21, Stefano 3/12 17:36): almeno 70 px sul telefono
-        lato = pg.evaluate("Math.round(document.querySelector('#pagloc .pgaz .pb span').getBoundingClientRect().width)")
+        # pulsanti della pagina grandi (v21, Stefano 3/12 17:36): almeno 70 px sul telefono. Dal 29/12 sera (Stefano: «più
+        # elegante») sono pillole con icona e scritta: si misura tutto il pulsante, largo almeno 70 px e alto almeno 48
+        lato = pg.evaluate("(()=>{const r=document.querySelector('#pagloc .pgaz .pb').getBoundingClientRect();return Math.round(r.height>=48?r.width:r.height)})()")
         if lato < 70:
             difetti.append(f"{nome}: i pulsanti della pagina del locale sono piccoli ({lato} px)")
         nomeP = pg.inner_text("#pagloc .pghero h1")
