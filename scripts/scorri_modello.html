@@ -1207,6 +1207,11 @@ nav.basso a.collab-lato{display:none}
 }
 @media (max-width:520px){.luogo-pag .lnum{gap:6px}.luogo-pag .lnum button{font-size:12.5px;padding:5px 10px}
  .luogo-pag .lazioni{gap:6px}.luogo-pag .lazioni button,.luogo-pag .lazioni a{font-size:13px;padding:8px 11px}}
+
+/* 30/12/2026: il numero scelto resta acceso; «Tutti i locali» torna all'elenco intero */
+.luogo-pag .lnum button.on{border-color:#b8892f;background:#fff6e0;box-shadow:0 0 0 1px #b8892f inset}
+.luogo-pag #lsel{scroll-margin-top:calc(var(--alto,120px) + 12px)}
+.lsvuota{margin-left:10px;font:inherit;font-size:12.5px;font-weight:700;color:var(--terra-ink);background:#fffdf8;border:1px solid #d9ccb0;border-radius:999px;padding:3px 10px;vertical-align:middle;cursor:pointer}
 </style>
 </head>
 <body>
@@ -2248,7 +2253,7 @@ function mostraLink(testo){const f=document.getElementById("foglio"),d=f.firstEl
   f.hidden=false;const a=d.querySelector("textarea");a.focus();a.select();f.onclick=function(e){if(e.target===f)f.hidden=true}}
 /* ---------- «Sei dentro a» un comune ---------- */
 let prima=null;
-function apriComune(p,c){if(stato.vista!=="luogo")prima={vista:stato.vista};stato.comune={p:p,c:c};stato.vista="luogo";tutto()}
+function apriComune(p,c){if(stato.vista!=="luogo")prima={vista:stato.vista};stato.comune={p:p,c:c};stato.cSel=null;stato.vista="luogo";tutto()}
 function esciComune(){const p=prima||{vista:"elenco"};stato.vista=p.vista;prima=null;tutto()}
 function slugC(c,p){return slugT(c)+"-"+p.toLowerCase()}
 /* 14/12/2026 (Stefano: «è determinante l'interscambiabilità tra le guide»): con un comune aperto i tondi in alto portano
@@ -2277,6 +2282,11 @@ function vistaComune(){
   const gruppo=function(x){return x.pz?"Pizzerie segnalate":tipoGruppo(x)},insieme=function(v){const ord=new Map();v.forEach(function(x){const g=gruppo(x);if(!ord.has(g))ord.set(g,ord.size)});
     return v.map(function(x,i){return [ord.get(gruppo(x)),i,x]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).map(function(r){return r[2]})};
   const ordine=insieme(seg.concat(seg2)).concat(altri);   /* 29/12/2026 sera (Stefano): niente gruppo a parte per i locali di Ach's Dinners */
+  /* 30/12/2026 (Stefano 13:44: «se clicco su 11 ristoranti mi va sulla scheda di un unico ristorante, invece mi dovrebbe andare
+     sulla selezione, che poi è poco più in basso»): i numeri della testata scelgono quali locali mostra l'elenco qui sotto */
+  const cs=stato.cSel||"",sto=tutti.filter(function(x){return x.h});
+  const mostra=cs==="rico"||cs==="piz"?insieme(seg).concat(altri):cs==="seg"?insieme(seg.concat(seg2)):cs==="sto"?insieme(sto.filter(function(x){return x.s>0})).concat(sto.filter(function(x){return !(x.s>0)})):ordine;
+  const nSeg=cs==="seg"?mostra.length:cs==="sto"?sto.filter(function(x){return x.s>0}).length:cs?seg.length:seg.length+seg2.length;
   const V=document.getElementById("vista");
   let h='<div class="pagina luogo-pag"><div class="lbarra"><button class="lindietro" id="lind">‹ Indietro</button><span>Sei dentro a</span></div>'+
     '<div class="lcopertina" style="background:'+sfondo("#8a6d1f")+'">'+ARCHI+'<div class="ltipo">Comune · '+esc(D.provn[p]||p)+(zona?" · "+esc(zona):"")+"</div><h2>"+esc(c)+"</h2>"+
@@ -2284,37 +2294,37 @@ function vistaComune(){
       /* 30/12/2026 (Stefano: «quei 5 ristoranti, 4 pizzerie e uno segnalato siano cliccabili al pari dell'altro»): ogni numero è un
          pulsante e sfoglia quei locali, come «Sfoglia il comune»; ristoranti e pizzerie cambiano anche la sezione della pagina */
       '<div class="lnum">'+[["rico","forch",rist.length,"ristoranti"],["piz","pizza",piz.length,"pizzerie"],["seg","premio",nseg,"segnalati"],["sto","colonna",nsto,"storici"]]
-        .filter(function(r){return r[0]!=="sto"||r[2]}).map(function(r){return '<button type="button" data-l="'+r[0]+'"'+(r[2]?"":" disabled")+' title="Sfoglia '+(r[2]===1?"il locale":(r[0]==="piz"?"le ":"i ")+fmt(r[2])+" "+r[3])+'">'+ico(r[1])+" <b>"+fmt(r[2])+"</b> "+r[3]+"</button>"}).join("")+"</div>"+
+        .filter(function(r){return r[0]!=="sto"||r[2]}).map(function(r){return '<button type="button" data-l="'+r[0]+'"'+(cs===r[0]?' class="on" aria-pressed="true"':'')+(r[2]?"":" disabled")+' title="Mostra '+(r[2]===1?"il locale":(r[0]==="piz"?"le ":"i ")+fmt(r[2])+" "+r[3])+'">'+ico(r[1])+" <b>"+fmt(r[2])+"</b> "+r[3]+"</button>"}).join("")+"</div>"+
       '<div class="lazioni"><button id="lscorri" class="lpr">▶ Sfoglia il comune</button><button id="lmappa">'+ico("map")+' Mappa</button>'+(cp?'<a href="'+esc(cp)+'" target="_blank" rel="noopener">i Pagina del comune</a>':"")+'<button id="linvia">↗ Invia</button></div>';
   /* tondino di Places per questo comune (scheda.json della guida). 10/12/2026 (Stefano 11:03-11:04: «lascia solo il sigillo
      Places», «togli tutto il resto che non c'entra con Dinners»): niente più ricette, prodotti ed eventi, né «Da vedere qui» */
   const gl=[];if(ln.p&&num[0])gl.push(["p",num[0]]);
   if(gl.length)h+='<div class="lguide">'+gl.map(function(g){const t=GUIDE_T[g[0]];const sv=document.querySelector('.tondo[href*="ach'+t[0].toLowerCase()+'"] svg');return '<a class="lsig" href="'+esc(ln[g[0]])+'" target="_blank" rel="noopener" title="'+fmt(g[1])+" "+t[1]+" su "+t[0]+'">'+(sv?sv.outerHTML:"")+"<span>"+fmt(g[1])+" "+t[1]+"<br>su "+t[0]+"</span></a>"}).join("")+"</div>";
   h+="</div>";
-  let corr="",i=0;h+='<h3 class="ltit">'+(stato.sez==="piz"?"Pizzerie":"Ristoranti")+" · "+esc(temaCorto())+"</h3>";
+  let corr="",i=0;h+='<h3 class="ltit" id="lsel">'+(cs==="seg"?"Segnalati":cs==="sto"?"Storici":stato.sez==="piz"?"Pizzerie":"Ristoranti")+" · "+esc(temaCorto())+(cs?' <button type="button" class="lsvuota" id="lsvuota">✕ Tutti i locali</button>':"")+"</h3>";
   numera(sec);numera(prim);
-  if(!ordine.length)h+='<p class="vuoto chiaro">Nessun locale in questo comune.</p>';
-  const fino=Math.min(ordine.length,seg.length+seg2.length+Math.max(30,stato.mostraC||30));
-  for(;i<fino;i++){const x=ordine[i],g=x.s>0?(x.pz?"Pizzerie segnalate":tipoGruppo(x)):"Altri locali in elenco";if(g!==corr){corr=g;h+='<h3 class="giorno">'+esc(g)+"</h3>"}h+=voce(x,i)}
-  if(ordine.length>fino)h+='<button class="altri" id="laltri">Mostra gli altri '+fmt(ordine.length-fino)+"</button>";
+  if(!mostra.length)h+='<p class="vuoto chiaro">Nessun locale in questo comune.</p>';
+  const fino=Math.min(mostra.length,nSeg+Math.max(30,stato.mostraC||30));
+  for(;i<fino;i++){const x=mostra[i],g=x.s>0?(x.pz?"Pizzerie segnalate":tipoGruppo(x)):"Altri locali in elenco";if(g!==corr){corr=g;h+='<h3 class="giorno">'+esc(g)+"</h3>"}h+=voce(x,i)}
+  if(mostra.length>fino)h+='<button class="altri" id="laltri">Mostra gli altri '+fmt(mostra.length-fino)+"</button>";
   V.innerHTML=h+PIEDE+"</div>";
   document.getElementById("lind").onclick=esciComune;
-  document.getElementById("lscorri").onclick=function(){vistaScorri(ordine,0)};
+  document.getElementById("lscorri").onclick=function(){vistaScorri(mostra,0)};
   V.querySelectorAll(".lnum button[data-l]").forEach(function(b){b.onclick=function(){const k=b.dataset.l;
-    if((k==="rico"||k==="piz")&&stato.sez!==k){stato.sez=k;stato.f={};ricorda();usaSez();tutto()}
-    const sel=function(v){return v.filter(function(x){return x.p===p&&x.c===c})},
-      l=k==="rico"?sel(ordinatiSez("rico")):k==="piz"?sel(ordinatiSez("piz")):k==="seg"?ordine.filter(function(x){return x.s>0}):tutti.filter(function(x){return x.h});
-    if(l.length)vistaScorri(l,0)}});
-  document.getElementById("lmappa").onclick=function(){if(ordine[0])mostraSuMappa(ordine[0])};
+    if(stato.cSel===k){stato.cSel=null}else{stato.cSel=k;if((k==="rico"||k==="piz")&&stato.sez!==k){stato.sez=k;stato.f={};ricorda();usaSez()}}
+    stato.mostraC=30;if(k==="rico"||k==="piz")tutto();else vistaComune();
+    const t=document.getElementById("lsel");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}});
+  const lsv=document.getElementById("lsvuota");if(lsv)lsv.onclick=function(){stato.cSel=null;vistaComune();const t=document.getElementById("lsel");if(t)t.scrollIntoView({block:"start"})};
+  document.getElementById("lmappa").onclick=function(){if(mostra[0])mostraSuMappa(mostra[0])};
   document.getElementById("linvia").onclick=function(){const u="https://achdinners.com/#cerca="+encodeURIComponent(c);const t="Dove mangiare a "+c+" su Ach's Dinners";
     if(navigator.share)navigator.share({title:c,text:t,url:u}).catch(function(){});else copia(t+" "+u,this)};
   const la=document.getElementById("laltri");if(la)la.onclick=function(){stato.mostraC=(stato.mostraC||30)+200;vistaComune()};
-  V.querySelector(".pagina").addEventListener("click",function(ev){const a=ev.target.closest(".voce");if(!a)return;const x=ordine[+a.dataset.i];
+  V.querySelector(".pagina").addEventListener("click",function(ev){const a=ev.target.closest(".voce");if(!a)return;const x=mostra[+a.dataset.i];
     if(ev.target.closest(".salva")){ev.target.closest(".salva").classList.toggle("salvato",alternaSalvato(x));return}
     if(ev.target.closest(".invia")){condividi(x,ev.target.closest(".invia"));return}
     if(ev.target.closest(".suMappa")){mostraSuMappa(x);return}
     if(ev.target.closest("a")||ev.target.closest(".vl"))return;
-    vistaScorri(ordine,+a.dataset.i)});
+    vistaScorri(mostra,+a.dataset.i)});
 }
 /* i segnalati del comune divisi per «come si mangia»: tipo di locale della guida */
 function tipoGruppo(x){return x.st==="Osteria e trattoria"?"Osterie e trattorie":x.st==="Alta cucina"?"Alta cucina":x.st==="Locanda"?"Locande":x.st==="Rifugio"?"Rifugi":x.st==="Sul mare"?"Sul mare":"Ristoranti"}

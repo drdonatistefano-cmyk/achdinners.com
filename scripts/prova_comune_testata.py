@@ -3,8 +3,8 @@
 (Stefano 30/12/2026: «troppo pesante con tutto quello scuro… più elegante, leggera» e «quei 5 ristoranti, 4 pizzerie e uno
 segnalato siano cliccabili al pari dell'altro»). Si apre #monte-san-savino-ar (e #bologna-bo) su telefono e PC:
   - lo sfondo della testata è chiaro (luce media alta) e il nome è scuro;
-  - ristoranti, pizzerie, segnalati (e storici) sono pulsanti: ognuno apre la slide (sul PC la scheda a pagina intera, come «Sfoglia il comune») con esattamente quei locali;
-    ristoranti e pizzerie portano la pagina su quella sezione;
+  - ristoranti, pizzerie, segnalati (e storici) sono pulsanti: ognuno mostra nell'elenco qui sotto esattamente quei locali e
+    porta la pagina giù fino all'elenco, senza aprire la scheda di un solo locale (Stefano 30/12 13:44); un secondo clic toglie la scelta;
   - ogni locale della pagina ha il suo nome (prima, aperta da un link, le schede dei non segnalati restavano senza)."""
 import os, re, shutil, subprocess, sys, tempfile, threading, functools, http.server, socketserver
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -46,20 +46,19 @@ with sync_playwright() as pw:
             ok(bt.count() >= 3, f"{nome} {com}: i numeri sono pulsanti ({bt.count()})")
             for k in [x for x in ("rico", "piz", "seg", "sto") if p.locator(f'.lnum button[data-l="{x}"]:not([disabled])').count()]:
                 n = int(re.sub(r"\D", "", p.locator(f'.lnum button[data-l="{k}"] b').inner_text()))
-                p.locator(f'.lnum button[data-l="{k}"]').click()
-                p.wait_for_function("!document.getElementById('schermo').hidden||!document.getElementById('pagloc').hidden", timeout=10000)
-                if not p.evaluate("document.getElementById('schermo').hidden"):
-                    tot = p.evaluate("document.getElementById('schermo')._lista.length")
-                    buoni = p.evaluate("(k=>{const l=document.getElementById('schermo')._lista;return l.every(x=>k==='seg'?x.s>0:k==='sto'?x.h:k==='piz'?x.pz:!x.pz)})(" + repr(k) + ")")
-                else:   # sul PC la scheda a pagina intera dice «1 di N»
-                    m = re.search(r"1 di ([\d.]+)", p.locator("#pagloc").inner_text())
-                    tot = int(m.group(1).replace(".", "")) if m else (1 if n == 1 else 0); buoni = True
-                ok(tot == n and buoni, f"{nome} {com}: «{k}» apre la slide con i suoi {n} locali (aperti {tot})")
-                p.keyboard.press("Escape"); p.wait_for_timeout(300)
-                if not p.evaluate("document.getElementById('pagloc').hidden"):
-                    p.locator("#pagloc button").first.click(); p.wait_for_timeout(400)
-                if k in ("rico", "piz"):
-                    ok(p.locator(".ltit").inner_text().startswith("Ristoranti" if k == "rico" else "Pizzerie"), f"{nome} {com}: la pagina passa a {k}")
+                p.locator(f'.lnum button[data-l="{k}"]').click(); p.wait_for_timeout(900)
+                ok(p.evaluate("document.getElementById('schermo').hidden&&document.getElementById('pagloc').hidden"), f"{nome} {com}: «{k}» non apre la scheda di un solo locale")
+                g = p.evaluate("""k=>{const v=[...document.querySelectorAll('#vista .luogo-pag .voce')];const al=document.getElementById('laltri');
+                  const resto=al?+al.textContent.replace(/\\D/g,''):0;const t=document.getElementById('lsel').getBoundingClientRect();
+                  const b=document.querySelector('.lnum button[data-l="'+k+'"]');
+                  return {n:v.length+resto,su:t.top>=0&&t.top<innerHeight*0.45,on:b&&b.classList.contains('on'),tit:document.getElementById('lsel').textContent}}""", k)
+                ok(g["n"] == n, f"{nome} {com}: «{k}» mostra qui sotto la selezione dei suoi {n} locali (mostrati {g['n']})")
+                ok(g["su"], f"{nome} {com}: «{k}» porta la pagina giù all'elenco")
+                ok(g["on"], f"{nome} {com}: il pulsante «{k}» resta acceso")
+                if k in ("seg", "sto"):
+                    ok("Tutti i locali" in g["tit"], f"{nome} {com}: c'è «Tutti i locali» per tornare all'elenco intero")
+            p.locator(".lnum button.on").first.click(); p.wait_for_timeout(500)
+            ok(not p.locator(".lnum button.on").count(), f"{nome} {com}: un secondo clic toglie la selezione")
             ctx.close()
     b.close()
 print("FINE:", "tutto bene" if not errori else f"{errori} errori")
