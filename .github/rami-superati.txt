@@ -54,3 +54,4 @@ claude/dinners-pulsanti-diretti | unito in main il 29/12
 claude/dinners-link-diretti-pagine | unito in main il 30/12 (40816269aa); Stefano «Sì» 30/12 alla pulizia
 claude/dinners-elenco-foto | solo foto delle prove Safari (1 commit, soli .png); Stefano «Sì» 30/12 alla pulizia
 claude/dinners-box-medi-foto | solo foto delle prove Safari (1 commit, soli .png); Stefano «Sì» 30/12 alla pulizia
+claude/dinners-icone-filtri | unito in main il 30/12
