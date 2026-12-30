@@ -1291,9 +1291,12 @@ html.medio .voce .vazioni>a.vfoto{display:inline-flex!important;width:44px!impor
 .luogo-pag .lguide a.lsig{color:#272726}.luogo-pag .lguide a.lsig svg{filter:drop-shadow(0 2px 5px rgba(43,58,77,.22))}
 
 /* 30/12/2026: «Partner» (Collaborano con noi) nella colonna di sinistra del PC, incolonnato con Elenco, Luoghi, Mappa, Cerca, La mia guida */
-nav.basso a.collab-lato{display:none}
+/* 30/12/2026 15:18 (Stefano: «collaborano con noi, traducilo in partner e mettilo in basso a destra accanto al cuoricino della
+   mia guida con una bella grafica similare»): sul telefono è l'ultima voce della barra in basso, come le altre */
+nav.basso a.collab-lato{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;color:var(--mute);text-decoration:none}
+#filtri a.collab{display:none!important}
 @media (min-width:1100px){
- nav.basso a.collab-lato{display:flex;align-items:center;gap:14px;font-size:16px;font-weight:700;color:var(--mute);padding:12px 14px;border-radius:12px;text-decoration:none;white-space:nowrap}
+ nav.basso a.collab-lato{display:flex;flex:none;flex-direction:row;justify-content:flex-start;align-items:center;gap:14px;font-size:16px;font-weight:700;color:var(--mute);padding:12px 14px;border-radius:12px;text-decoration:none;white-space:nowrap}
  /* Stefano 30/12: scritta sintetica «Partner» e icona a due persone */
  nav.basso a.collab-lato:hover{background:var(--paper)}
  #filtri a.collab{display:none!important}
@@ -1305,6 +1308,7 @@ nav.basso a.collab-lato{display:none}
 .luogo-pag .lnum button.on{border-color:#b8892f;background:#f1f0ee;box-shadow:0 0 0 1px #b8892f inset}
 .luogo-pag #lsel{scroll-margin-top:calc(var(--alto,120px) + 12px)}
 .lsvuota{margin-left:10px;font:inherit;font-size:12.5px;font-weight:700;color:var(--terra-ink);background:#fcfcfb;border:1px solid #c6c5c3;border-radius:999px;padding:3px 10px;vertical-align:middle;cursor:pointer}
+@media (max-width:1099px){nav.basso button,nav.basso a.collab-lato{white-space:nowrap;font-size:10.5px;letter-spacing:-.01em;padding:0 1px;min-width:0}}
 </style>
 </head>
 <body class="ic-colore">
@@ -2171,7 +2175,10 @@ function gettoniVecchi(x,max){const v=x.g2.slice(0,max||99).map(function(c){cons
 function seg(x){return x.s>0}   /* 30/12/2026 (Stefano): segnalati sono solo quelli citati dalle guide */
 /* 30/12/2026 (Stefano: «togli quel sigillo, tranne quelli che hanno deciso di mettere il nostro sigillo»): il sigillo solo ai collaboratori */
 let COLN=null;
-function collab(x){if(typeof COLLAB==="undefined"||!x.n)return false;if(COLLAB.has(slugL(x)))return true;
+/* 30/12/2026 15:18 (Stefano: «togli i sigilli Ach da tutti, toglili in questo momento»): nessuna scheda ha più il sigillo;
+   l'elenco dei collaboratori resta per «Partner» */
+const SIGILLO_SCHEDE=false;
+function collab(x){if(!SIGILLO_SCHEDE)return false;if(typeof COLLAB==="undefined"||!x.n)return false;if(COLLAB.has(slugL(x)))return true;
   if(!COLN){COLN=new Map();COLLABN.forEach(function(r){const k=norm(r[0]);if(!COLN.has(k))COLN.set(k,[]);COLN.get(k).push(norm(r[1]))})}
   const v=COLN.get(norm(x.n));return !!v&&v.some(function(d){return d.indexOf(norm(x.c))>=0})}
 function citato(x){const n=x.g2.length,p=[];if(n)p.push(n+(n>1?" guide":" guida"));if(x.ns)p.push(x.ns+(x.ns>1?" articoli":" articolo"));if(x.nb)p.push(x.nb+" blog");return p.join(" · ")}

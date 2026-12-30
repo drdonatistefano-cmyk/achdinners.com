@@ -42,14 +42,19 @@ try:
                     if g["x"] > 1 or g["ic"] > 1: difetti.append(f"{nome} {lingua}: il bottone non è incolonnato con le altre voci ({g})")
                     if not g["riga"]: difetti.append(f"{nome} {lingua}: la voce va a capo, non sta su una riga come le altre")
                     if g["testa"]: difetti.append(f"{nome} {lingua}: la fila in testa ripete il bottone")
-                else:
-                    c = pg.locator("#filtri a.collab")
-                    if not c.count(): difetti.append(f"{nome} {lingua}: manca il bottone"); pg.close(); continue
-                    ordine = pg.evaluate("[...document.querySelectorAll('#filtri > *')].slice(0,3).map(e=>e.classList.contains('collab'))")
-                    if True not in ordine: difetti.append(f"{nome} {lingua}: il bottone non è fra i primi tre della fila")
+                else:   # 30/12/2026 15:18 (Stefano): sul telefono «Partner» è in basso a destra, accanto al cuoricino di La mia guida
+                    c = pg.locator("nav.basso a.collab-lato")
+                    if not c.count() or not c.is_visible(): difetti.append(f"{nome} {lingua}: manca «Partner» nella barra in basso"); pg.close(); continue
+                    g = pg.evaluate("""()=>{const a=document.querySelector('nav.basso a.collab-lato').getBoundingClientRect(),
+                      s=document.querySelector('nav.basso button[data-v=salvati]').getBoundingClientRect(),f=document.querySelector('#filtri a.collab');
+                      return {dx:a.left>=s.right-1&&a.right<=innerWidth+1,riga:Math.abs(a.top-s.top)<3&&Math.abs(a.height-s.height)<3,testa:!!(f&&f.offsetParent)}}""")
+                    if not g["dx"]: difetti.append(f"{nome} {lingua}: «Partner» non è a destra di La mia guida")
+                    if not g["riga"]: difetti.append(f"{nome} {lingua}: «Partner» non è nella stessa riga e misura delle altre voci")
+                    if g["testa"]: difetti.append(f"{nome} {lingua}: la fila in testa ripete il bottone")
+                    atteso = "Partners" if lingua == "en" else "Partner"
                 box = c.bounding_box()
                 if not box or box["y"] + box["height"] > h or box["x"] + box["width"] > w: difetti.append(f"{nome} {lingua}: il bottone non si vede nella prima schermata ({box})")
-                if nome == "pc": atteso = "Partners" if lingua == "en" else "Partner"   # 30/12/2026 (Stefano): «una scritta più sintetica»
+                atteso = "Partners" if lingua == "en" else "Partner"   # 30/12/2026 (Stefano): «una scritta più sintetica», anche sul telefono
                 if atteso not in c.inner_text(): difetti.append(f"{nome} {lingua}: scritta «{c.inner_text()}» invece di «{atteso}»")
                 href = c.get_attribute("href")
                 if href != "./collaborano/": difetti.append(f"{nome} {lingua}: porta a {href}")
