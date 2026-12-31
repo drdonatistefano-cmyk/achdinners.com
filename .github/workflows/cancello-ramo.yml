@@ -4,7 +4,7 @@ name: Cancello sul ramo
 # La chat non lancia il cancello intero e non aspetta questo giro. Un push nuovo annulla il giro di prima. Circa 10 minuti, gratis.
 on:
   push:
-    branches: ['claude/**']
+    branches: ['claude/**', '!claude/**prototip*']   # i prototipi si guardano e basta, non si pubblicano da lì (Cobra 31/12: 4 giri a vuoto su 4 in un giorno)
     paths-ignore: ['.github/**', 'README.md']
   workflow_dispatch:
 permissions:
