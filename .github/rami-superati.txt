@@ -60,3 +60,7 @@ claude/dinners-nomi-comune | unito in main il 30/12
 claude/dinners-numeri-selezione | unito in main il 30/12
 claude/dinners-sigillo-collaboratori | unito in main il 30/12
 claude/dinners-via-sigilli-partner | unito in main il 30/12
+claude/dinners-link-diretti-2 | superato (contenuto già su main); salvato alla chiusura della chat Dinners, Stefano «Sì» 31/12 al cestino
+claude/dinners-chiedi-ach | superato (contenuto già su main); salvato alla chiusura della chat Dinners, Stefano «Sì» 31/12 al cestino
+claude/dinners-accessibilita | superato (contenuto già su main); salvato alla chiusura della chat Dinners, Stefano «Sì» 31/12 al cestino
+claude/dinners-siti-26 | superato (contenuto già su main); salvato alla chiusura della chat Dinners, Stefano «Sì» 31/12 al cestino
