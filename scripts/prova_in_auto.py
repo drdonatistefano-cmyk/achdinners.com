@@ -5,6 +5,8 @@ Sulla pagina montata come si pubblica (radice.py), con la posizione finta di Bol
   - i locali sono segnalati, entro 50 km, dal più vicino; ristoranti e pizzerie si separano; «Altri locali» ne aggiunge;
   - su iPhone ci sono Mappe e Google Maps, su Android solo Google Maps; i link portano al locale, in auto, con la via quando c'è;
   - pulsanti alti almeno 48 px, niente esce di lato (320, 390, 430, orizzontale); i filtri della guida non cambiano;
+  - ogni locale dice tipo e chi lo segnala; «Leggi la scheda» apre descrizione, fatti e fonti con l'anno, e torna all'elenco allo stesso punto;
+  - «Mappa»: un sigillo per locale e la lista accanto; una riga o un sigillo toccati mostrano quel locale;
   - posizione negata: si scrive il comune; lontano dall'Italia lo dice; inglese in inglese; nessun errore nella pagina.
 Uso: python3 scripts/prova_in_auto.py [cartella per le foto]"""
 import functools, http.server, os, shutil, socketserver, subprocess, sys, tempfile, threading, urllib.parse
@@ -29,8 +31,8 @@ base = f"http://127.0.0.1:{srv.server_address[1]}/"
 IPH = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1"
 AND = "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36"
 BO = {"latitude": 44.4949, "longitude": 11.3426}
-FUORI = """()=>[...document.querySelectorAll('#inauto *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>innerWidth+1||r.left<-1)}).length"""
-BASSI = """()=>[...document.querySelectorAll('#inauto button,#inauto .auB a')].filter(e=>e.getBoundingClientRect().height<48).length"""
+FUORI = """()=>[...document.querySelectorAll('#inauto *')].filter(e=>{const r=e.getBoundingClientRect();return !e.closest('#auM')&&r.width&&(r.right>innerWidth+1||r.left<-1)}).length"""
+BASSI = """()=>[...document.querySelectorAll('#inauto button,#inauto .auB a')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.height<48&&!e.closest('.leaflet-control')}).length"""
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
     def apri(w, h, ua=IPH, geo=BO, coda="?lang=it", scuro=False):
@@ -47,32 +49,59 @@ with sync_playwright() as pw:
     v.click(); p.wait_for_selector("#inauto .auL", timeout=60000); p.wait_for_timeout(2500); foto(p, "iphone")
     r = p.evaluate("""()=>{const R=x=>x*Math.PI/180,km=x=>{const a=Math.sin(R(x.la-44.4949)/2)**2+Math.cos(R(44.4949))*Math.cos(R(x.la))*Math.sin(R(x.lo-11.3426)/2)**2;return 12742*Math.asin(Math.sqrt(a))};
       const att=P.L().filter(x=>x.s>0&&x.n&&x.la!=null).map(km).sort((a,b)=>a-b).slice(0,6);
-      return {att,kk:[...document.querySelectorAll('#inauto .auL p b')].map(e=>parseFloat(e.textContent.replace(',','.')))}}""")
+      return {att,kk:[...document.querySelectorAll('#inauto .auL .km')].map(e=>parseFloat(e.textContent.replace(',','.')))}}""")
     ok(len(r["kk"]) == 6 and all(abs(a - k) < .12 for a, k in zip(r["att"], r["kk"])), f"i sei segnalati più vicini, in ordine: {r['kk']}")
-    lk = p.evaluate("[...document.querySelectorAll('#inauto .auL')].map(e=>[e.querySelector('h3').textContent,(e.querySelector('[data-m=apple]')||{}).href,e.querySelector('[data-m=google]').href])")
+    lk = p.evaluate("[...document.querySelectorAll('#inauto .auL')].map(e=>[e.querySelector('.nom').textContent,(e.querySelector('[data-m=apple]')||{}).href,e.querySelector('[data-m=google]').href])")
     for n, a, go in lk:
         qa, qg = urllib.parse.parse_qs(urllib.parse.urlsplit(a or "").query), urllib.parse.parse_qs(urllib.parse.urlsplit(go).query)
         ok((a or "").startswith("https://maps.apple.com/?") and qa.get("daddr", [""])[0] and qa.get("dirflg") == ["d"], f"Mappe: {n} → {qa.get('daddr')}")
         ok(qg.get("destination", [""])[0].startswith(n) and qg.get("travelmode") == ["driving"], f"Google Maps: {n}")
+    q = p.locator("#inauto .auL .auQ").all_inner_texts(); ok(len(q) == 6 and all("guid" in x or "articol" in x or "blog" in x for x in q), f"chi li segnala: {q[0]}")
+    p.evaluate("document.getElementById('auC').scrollTop=500"); p.locator("#inauto .auH").nth(2).click(); p.wait_for_function("[...document.querySelectorAll('.auK li span')].some(e=>/20\\d\\d/.test(e.textContent))", timeout=30000); p.wait_for_timeout(300); foto(p, "scheda")
+    k = p.inner_text(".auK"); ok(lk[2][0] in k and "Segnalat" in k and "Chi lo segnala" in k and "classifica" not in k and p.locator(".auK .pgfatti div").count() >= 3, "la scheda ha descrizione, fatti e fonti con l'anno")
+    bb = p.locator(".auK .auB a").first.bounding_box(); ok(bb["y"] + bb["height"] <= 844, "nella scheda i pulsanti della strada restano in vista")
+    ok(p.evaluate(FUORI) == 0 and p.evaluate(BASSI) == 0, "scheda: niente fuori, pulsanti grandi")
+    p.evaluate("document.getElementById('auC').scrollTop=99999"); p.wait_for_timeout(200); foto(p, "scheda_fondo"); p.evaluate("document.getElementById('auC').scrollTop=0")
+    p.click(".auK .auI"); ok(p.locator("#inauto .auL").count() == 6 and abs(p.evaluate("document.getElementById('auC').scrollTop") - 500) < 200, "si torna all'elenco allo stesso punto")
     p.click("#inauto [data-piu]"); ok(p.locator("#inauto .auL").count() == 12, "«Altri locali» ne aggiunge sei")
     for z, pz in (("piz", True), ("rico", False)):
         p.click(f"#inauto [data-z={z}]"); p.wait_for_timeout(300)
-        t = p.locator("#inauto .auL p").all_inner_texts()
-        ok(t and all(("Pizzeria" in x) == pz for x in t), f"solo {'pizzerie' if pz else 'ristoranti'}")
+        t = p.locator("#inauto .auL .auP").all_inner_texts()
+        ok(t and all(x.startswith("Pizzeria") == pz for x in t), f"solo {'pizzerie' if pz else 'ristoranti'}")
     ok(p.evaluate("JSON.stringify([P.stato.f,P.stato.vic,P.stato.sez,P.ULT.length])") == prima, "i filtri della guida non cambiano")
+    # la mappa: un sigillo per riga, tocco sulla riga e sul sigillo
+    p.click("#inauto [data-z=tutti]"); p.click("#inauto .auO"); p.wait_for_selector("#auM .auSg", timeout=30000); p.wait_for_timeout(900); foto(p, "mappa")
+    ok(p.locator("#auM .auSg").count() == 12 == p.locator("#inauto .auL").count() and p.locator("#auM .auTu").count() == 1, "mappa: 12 sigilli, 12 righe, il punto di chi guarda")
+    DENTRO = """i=>{const m=document.querySelectorAll('#auM .auSg')[i].getBoundingClientRect(),q=document.getElementById('auM').getBoundingClientRect();return m.left>=q.left&&m.right<=q.right&&m.top>=q.top&&m.bottom<=q.bottom}"""
+    ok(all(p.evaluate(DENTRO, i) for i in range(12)), "mappa: tutti i sigilli in vista")
+    for i in (1, 4, 9):
+        p.locator("#inauto .auH").nth(i).click(); p.wait_for_timeout(900)
+        ok(p.evaluate("[...document.querySelectorAll('#auM .auSg')].findIndex(e=>e.classList.contains('on'))") == i and p.evaluate(DENTRO, i) and p.locator("#inauto .auL.on .auB a").first.is_visible() and p.locator("#inauto .auL .auB:visible").count() == 1, f"riga {i + 1}: il suo sigillo in evidenza, solo lei aperta")
+    foto(p, "mappa_scelta")
+    p.evaluate("document.querySelectorAll('#auM .auSg')[2].click()"); p.wait_for_timeout(900)
+    g = p.evaluate("(()=>{const e=document.querySelector('.auL.on'),c=document.getElementById('auC').getBoundingClientRect(),r=e.getBoundingClientRect();return [e.dataset.i,r.top>=c.top-1&&r.top<c.bottom]})()")
+    ok(g == ["2", True], f"sigillo 3: la sua riga si apre ed è in vista {g}")
+    p.locator("#inauto .auH").nth(2).click(); p.wait_for_selector(".auK"); p.click(".auK .auI"); p.wait_for_timeout(500)
+    ok(p.locator("#auM .auSg.on").count() == 1 and p.locator(".auL.on").get_attribute("data-i") == "2", "dalla scheda si torna alla mappa col locale ancora scelto")
+    p.click("#inauto .auO"); ok(p.locator("#auM .auSg").count() == 0 and p.locator("#inauto .auL").count() == 6, "si torna all'elenco")
     p.click("#inauto .auX"); ok(not p.is_visible("#inauto") and not p.evaluate("document.body.classList.contains('autoOn')"), "si chiude")
     ok(not p.err, f"nessun errore nella pagina {p.err}"); p.context.close()
-    for w, h in ((320, 568), (430, 932), (844, 390)):
+    for w, h in ((320, 568), (430, 932), (844, 390), (1366, 800)):
         p = apri(w, h, coda="?lang=it#auto"); p.wait_for_selector("#inauto .auL", timeout=60000); p.wait_for_timeout(1500); foto(p, f"{w}x{h}")
-        ok(p.evaluate(FUORI) == 0 and p.evaluate(BASSI) == 0, f"{w}×{h}: «#auto» apre, niente fuori, pulsanti grandi"); p.context.close()
+        ok(p.evaluate(FUORI) == 0 and p.evaluate(BASSI) == 0, f"{w}×{h}: «#auto» apre, niente fuori, pulsanti grandi")
+        p.locator("#inauto .auH").first.click(); p.wait_for_timeout(1200); foto(p, f"scheda_{w}"); ok(p.evaluate(FUORI) == 0 and p.evaluate(BASSI) == 0, f"{w}×{h}: scheda")
+        p.click(".auK .auI"); p.click("#inauto .auO"); p.wait_for_selector("#auM .auSg"); p.wait_for_timeout(700); p.locator("#inauto .auH").nth(1).click(); p.wait_for_timeout(900); foto(p, f"mappa_{w}")
+        ok(p.evaluate(FUORI) == 0 and p.evaluate(BASSI) == 0 and p.evaluate("document.getElementById('auM').getBoundingClientRect().height>100&&document.getElementById('auC').getBoundingClientRect().height>100"), f"{w}×{h}: mappa e lista"); p.context.close()
     p = apri(390, 844, ua=AND, coda="?lang=en#auto", scuro=True); p.wait_for_selector("#inauto .auL", timeout=60000); p.wait_for_timeout(1500); foto(p, "android_en_scuro")
     t = p.inner_text("#inauto")
     ok(p.locator("#inauto [data-m=apple]").count() == 0 and p.locator("#inauto [data-m=google]").count() == 6, "Android: solo Google Maps")
-    ok("In the car" in t and "More places" in t and "Scegli" not in t and "Altri" not in t, "inglese"); p.context.close()
+    ok("In the car" in t and "More places" in t and "Scegli" not in t and "Altri" not in t, "inglese")
+    p.locator("#inauto .auH").first.click(); p.wait_for_timeout(2500); foto(p, "scheda_en"); k = p.inner_text(".auK")
+    ok("Who recommends it" in k and "Recommended by" in k and not any(w in k for w in ("Segnalat", "Cucina", "Dove", "fra cui", "guide,")), "la scheda in inglese"); p.context.close()
     p = apri(390, 844, geo=None, coda="?lang=it#auto"); p.wait_for_selector("#inauto form", timeout=60000)
     p.fill("#inauto input", "xyzq"); p.click("#inauto form button"); p.wait_for_function("document.getElementById('auE').textContent.length>5", timeout=30000)
     p.fill("#inauto input", "Cesenatico"); foto(p, "senza_posizione"); p.click("#inauto form button"); p.wait_for_selector("#inauto .auL", timeout=60000)
-    ok("Cesenatico" in p.inner_text("#auC .auN") and "Cesenatico" in p.locator("#inauto .auL p").first.inner_text(), "posizione negata: si parte dal comune scritto")
+    ok("Cesenatico" in p.inner_text("#auC .auN") and "Cesenatico" in p.locator("#inauto .auL .auP").first.inner_text(), "posizione negata: si parte dal comune scritto")
     ok(not p.err, f"nessun errore {p.err}"); p.context.close()
     p = apri(390, 844, geo={"latitude": 51.5, "longitude": -.12}, coda="?lang=it#auto"); p.wait_for_function("(document.getElementById('auC')||{}).textContent?.includes('Nessun locale')", timeout=60000)
     ok(p.locator("#inauto .auL").count() == 0, "fuori dall'Italia lo dice"); p.context.close()
