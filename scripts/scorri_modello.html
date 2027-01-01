@@ -239,7 +239,8 @@ html.en-wait body{opacity:0}
 .avvia svg{width:20px;height:20px;fill:#fff}
 /* 1/1/2027 «In auto» (Stefano: «una versione per CarPlay»): CarPlay non mostra i siti; questa vista si usa dal telefono, da fermi,
    e la strada aperta con Mappe o Google Maps compare sullo schermo dell'auto. 17:45: «una versione mappa coi sigilli dei locali e una
-   lista accanto» e «molto più elegante»: fondo avorio, righe sottili al posto dei riquadri, un solo pulsante pieno per locale. */
+   lista accanto» e «molto più elegante»: fondo avorio, righe sottili al posto dei riquadri, iconcine tonde per la strada (18:00: «fai delle iconcine tonde, stilizzate»).
+   Le icone di Mappe e Google Maps sono disegni nostri (freccia e segnaposto) col nome sotto: niente marchi di Apple o Google. */
 .inauto{--au-riga:#e9e3d8;--au-testo:#2b2620;--au-piano:#665f54;position:fixed;inset:0;z-index:62;display:flex;flex-direction:column;background:#fdfbf7;color:var(--au-testo)}
 .inauto[hidden],.inauto [hidden]{display:none!important}body.autoOn{overflow:hidden}body.autoOn .avvia{visibility:hidden}
 .auT{flex:none;display:flex;align-items:center;gap:13px;padding:calc(14px + env(safe-area-inset-top)) 20px 10px}
@@ -253,43 +254,63 @@ html.en-wait body{opacity:0}
 .auO svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 .auD{flex:1;min-height:0;display:flex;flex-direction:column}
 .auM{display:none;position:relative;isolation:isolate;background:#efebe3}
-.conmappa .auM{display:block;flex:0 0 46%}.conmappa.auUna .auM{display:none}
+.conmappa .auM{display:block;flex:0 0 55%}.conmappa.auUna .auM{display:none}
 .auC{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 20px calc(24px + env(safe-area-inset-bottom))}
 .auN{font-size:14.5px;line-height:1.45;color:var(--au-piano);margin:14px 0 4px}
-.auL{padding:18px 0;border-bottom:1px solid var(--au-riga)}
-.auH{display:grid;grid-template-columns:34px 1fr auto;column-gap:14px;width:100%;min-height:50px;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit}
-.auH .num{width:34px;height:34px;border-radius:50%;border:1.5px solid #b8892f;color:var(--au-testo);font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center}
-.auH .nom{display:block;font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere;padding-top:5px}
-.auH .km{font-size:15.5px;font-weight:700;white-space:nowrap;text-align:right;padding-top:7px}.auH .km small{display:block;font-size:13px;font-weight:400;color:var(--au-piano);margin-top:2px}
-.auP,.auQ{display:block;font-size:15px;line-height:1.4;color:var(--au-piano);margin-top:4px}.auQ b{font-weight:600;color:var(--au-testo)}
-.auH .leg{display:inline-block;margin-top:8px;font-size:15px;font-weight:700;color:var(--terra-ink)}
-.auB{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.auL .auB{padding-left:48px}
-.auB a,.auG{flex:1 1 112px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1px solid #cfc6b6;background:#fff;color:var(--au-testo);font-size:16px;font-weight:700;text-decoration:none;text-align:center;padding:4px 14px}
-.auB a.pr{background:#2c4a6e;border-color:#2c4a6e;color:#fff}.auB svg{width:22px;height:22px;flex:none}
+.auL{display:flex;align-items:center;gap:12px;padding:17px 0;border-bottom:1px solid var(--au-riga)}
+.auH{flex:1;min-width:0;display:block;min-height:50px;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit}
+.auH .num{display:none}
+.auH .nom{display:block;font-family:var(--serif);font-weight:600;font-size:19.5px;line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere}
+.auH .km{display:block;font-size:14px;font-weight:600;color:#8a6a24;margin-top:5px}
+.auP,.auQ{display:block;font-size:14.5px;line-height:1.4;color:var(--au-piano);margin-top:3px}.auQ b{font-weight:600;color:var(--au-testo)}
+/* iconcine tonde */
+.auB{display:flex;gap:12px;flex:none}
+.auR{width:54px;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--au-piano)!important;font-size:12px;font-weight:600;line-height:1.1;text-decoration:none;text-align:center;background:none;border:0;padding:0}
+.auR .c{width:50px;height:50px;border-radius:50%;background:#fff;border:1px solid #e3dccd;box-shadow:0 2px 8px rgba(70,55,25,.09);display:flex;align-items:center;justify-content:center}
+.auR svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.auR.ma .c{color:#2b66a8}.auR.go .c{color:#2f7d5b}.auR.te .c{color:#8a6a24}.auR.mp .c{color:#8a6a24}
+.auR:active .c{transform:scale(.94)}
+.auG{min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid #d9d0bf;background:#fff;color:var(--au-testo);font-size:15.5px;font-weight:600;padding:4px 14px}
 .auG{width:100%;margin:16px 0 0}
 .auF{display:flex;gap:10px;margin-top:14px}.auF input{flex:1;min-width:0;min-height:54px;border-radius:999px;border:1px solid #cfc6b6;background:#fff;color:var(--au-testo);font-size:17px;padding:0 20px}
 .auF button{min-width:72px;min-height:54px;border-radius:999px;border:1px solid #cfc6b6;background:#fff;color:var(--au-testo);font-size:16px;font-weight:700}
-/* con la mappa la lista è breve: si tocca una riga (o un sigillo) e solo quella si apre */
-.conmappa .auL{padding:10px 0}.conmappa .auL:not(.on) :is(.auQ,.leg,.auB){display:none}.conmappa .auL:not(.on) .nom{font-size:17.5px}
-.conmappa .auL.on{padding:16px 0}.conmappa .auL.on .num{background:#b8892f;color:#fff}
-.auSg{border:0!important;background:none!important}.auSg svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 4px rgba(50,38,15,.35));transition:transform .18s ease;transform-origin:50% 50%}
+/* con la mappa: lista breve e numerata; si tocca una riga o un sigillo e il locale si apre sulla mappa */
+.conmappa .auL{padding:9px 0}.conmappa .auL .auB{display:none}
+.conmappa .auH{display:grid;grid-template-columns:30px 1fr;column-gap:13px;align-items:center}.conmappa .auH>.tx{grid-column:2}
+.conmappa .auH .num{width:30px;height:30px;border-radius:50%;border:1.5px solid #b8892f;font-size:13.5px;font-weight:600;display:flex;align-items:center;justify-content:center;grid-row:1}
+.conmappa .auH .nom{font-size:17px}.conmappa .auL:not(.on) .auQ{display:none}.conmappa .auL.on .num{background:#b8892f;color:#fff}
+.auSg,.auCar{border:0!important;background:none!important}.auSg{cursor:pointer}.auSg svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 4px rgba(50,38,15,.35));transition:transform .18s ease;transform-origin:50% 50%}
 .auSg i{position:absolute;right:-5px;top:-6px;min-width:19px;height:19px;padding:0 4px;border-radius:10px;background:#fff;border:1px solid #b8892f;color:#2b2620;font:600 11.5px/17px var(--sans);text-align:center}
-.auSg.on svg{transform:scale(1.45)}.auSg.on i{right:-13px;top:-15px;background:#b8892f;color:#fff}
-.auM .auTu{width:16px;height:16px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35)}
+.auSg.on svg{transform:scale(1.3)}.auSg.on i{right:-10px;top:-12px;background:#b8892f;color:#fff}
+.auTu{width:16px;height:16px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35)}
+/* l'auto: si muove e gira con la posizione del telefono */
+.auCar{transition:transform .9s linear;pointer-events:none!important}.leaflet-zoom-anim .auCar,.auM.fermo .auCar{transition:none}
+.auCar::before{content:"";position:absolute;inset:-9px;border-radius:50%;background:rgba(26,115,232,.16);border:1px solid rgba(26,115,232,.35)}
+.auCar svg{position:relative;width:100%;height:100%;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));transition:transform .5s ease}
+.auM .auCe{position:absolute;right:12px;bottom:28px;z-index:900;width:50px;height:50px;border-radius:50%;background:#fff;border:1px solid #e3dccd;box-shadow:0 2px 10px rgba(50,40,15,.2);color:#665f54;display:flex;align-items:center;justify-content:center}
+.auM .auCe svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.auM .auCe[aria-pressed=true]{color:#1a73e8}
+.auM .leaflet-bar{border:1px solid #e3dccd;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(50,40,15,.14)}.auM .leaflet-bar a{width:40px;height:40px;line-height:39px;color:#2b2620}
+.auM .leaflet-popup-content-wrapper{border-radius:20px;background:#fdfbf7;color:var(--au-testo);box-shadow:0 8px 28px rgba(50,40,15,.24)}.auM .leaflet-popup-tip{background:#fdfbf7}
+.auM .leaflet-popup-content{margin:13px 16px 12px;width:216px!important}
+.auPo .nom{display:block;font-family:var(--serif);font-weight:600;font-size:17.5px;line-height:1.2;overflow-wrap:anywhere}.auPo .km{display:block;font-size:13px;color:var(--au-piano);margin-top:3px}
+.auM .auPo button.auR{background:none;padding:0;margin:0;border-radius:0;font-size:12px;font-weight:600}
+.auPo .auB{margin-top:10px;justify-content:space-between;gap:4px}
 /* la scheda da leggere */
 .auK .auI{min-height:50px;background:none;border:0;padding:0;font-size:15.5px;font-weight:700;color:var(--terra-ink)}
 .auK h3{font-family:var(--serif);font-weight:600;font-size:29px;line-height:1.14;letter-spacing:-.015em;margin:4px 0 0;overflow-wrap:anywhere;outline:0}
 .auK .auKm{font-size:16px;color:var(--au-piano);margin:8px 0 0}.auK .auKm b{color:var(--au-testo)}
-.auK .auDe{font-size:18px;line-height:1.55;margin:18px 0 0}.auK .pgfatti{margin-top:20px}.auK .pgfatti dt{font-size:12.5px}.auK .pgfatti dd{font-size:16.5px}
-.auK h4{font-family:var(--serif);font-weight:600;font-size:20px;margin:26px 0 2px}
-.auK ul{list-style:none;margin:0;padding:0}.auK li{display:flex;gap:16px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--au-riga);font-size:16.5px;line-height:1.35}
-.auK li span{flex:none;width:44px;font-weight:600;color:var(--au-piano)}.auK li b{font-weight:600;overflow-wrap:anywhere}
-.auK .auB{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom));margin:20px -20px calc(-24px - env(safe-area-inset-bottom));padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:#fdfbf7;border-top:1px solid var(--au-riga)}
+.auK .auTi{font-size:16px;color:var(--au-piano);margin:6px 0 0}
+.auK .auB{justify-content:flex-start;gap:22px;margin:20px 0 0;padding:18px 0;border-top:1px solid var(--au-riga);border-bottom:1px solid var(--au-riga)}
+.auK .auR{width:60px;font-size:13px}.auK .auR .c{width:58px;height:58px}.auK .auR svg{width:26px;height:26px}
+.auK .auDe{font-size:17.5px;line-height:1.6;margin:20px 0 0}
+.auK h4{font-family:var(--serif);font-weight:600;font-size:18px;margin:26px 0 2px}
+.auK ul{list-style:none;margin:0;padding:0}.auK li{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--au-riga);font-size:16px;line-height:1.35}
+.auK li span{flex:none;width:42px;color:#8a6a24;font-weight:600;font-size:14.5px}.auK li b{font-weight:400;overflow-wrap:anywhere}
 .inauto.auUna .auS{display:none}
 .inauto :focus-visible{outline:2px solid #1a73e8;outline-offset:2px}
 .ic-colore svg.i[data-ic="auto"]{--c:var(--ic-bussola)}
 @media (min-width:900px){#filtri .chip.inautob{display:none!important}}
-@media (max-width:359px){.auS{gap:14px;padding:0 14px}.auT,.auC{padding-left:14px;padding-right:14px}.auL .auB{padding-left:0}.auK .auB{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}.auS [data-z],.auS .auO{font-size:14.5px}}
+@media (max-width:359px){.auM .leaflet-control-zoom{display:none}.auS{gap:14px;padding:0 14px}.auT,.auC{padding-left:14px;padding-right:14px}.auS [data-z],.auS .auO{font-size:14.5px}.auL{gap:8px}.auL .auB{gap:6px}.auH .nom{font-size:18px}}
 @media (min-width:700px),(orientation:landscape){.conmappa .auD{flex-direction:row}.conmappa .auM,.conmappa.auUna .auM{display:block;flex:1 1 55%;order:0}.conmappa .auC{flex:1 1 45%;max-width:520px;border-left:1px solid var(--au-riga)}
  .inauto:not(.conmappa) .auC>*{max-width:720px;margin-left:auto;margin-right:auto}}
 @media (orientation:landscape) and (max-height:520px){.auT{padding-top:8px;padding-bottom:4px}.auT small{display:none}.auT>.sig{width:36px;height:36px}}
@@ -2708,35 +2729,47 @@ function achRisultato(){const S=ACHS;document.getElementById("achRiga").innerHTM
    CarPlay accetta solo le app dei tipi scelti da Apple, non i siti: qui si sceglie il locale dal telefono, da fermi, e la strada si apre
    in Mappe di Apple o in Google Maps, che la mostrano sullo schermo dell'auto. Solo i locali segnalati, dal più vicino: in elenco o
    sulla mappa coi sigilli e la lista accanto (17:45). La posizione resta sul telefono; non tocca i filtri della guida. ---------- */
-const AUT={dove:null,sez:"tutti",n:6,giro:0,mappa:false,sel:-1,l:[],carta:null,segni:[]};
+const AUT={dove:null,sez:"tutti",n:6,giro:0,mappa:false,sel:null,l:[],carta:null,segni:[],auto:null,gradi:0,veglia:null,segui:true,zona:null,ordine:null};
 const AUT_KM=50;
 function autoIphone(){return /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)}
 function autoGoogle(x,ind){return strada(x,ind)+"&travelmode=driving&dir_action=navigate"}
 /* Mappe vuole un indirizzo: con la via si usa quella, altrimenti nome e comune */
 function autoApple(x,ind){return "https://maps.apple.com/?daddr="+(ind?encodeURIComponent(ind.indexOf(x.c)>=0?ind:ind+", "+x.c+" "+x.p):qMaps(x))+"&dirflg=d"}
-function autoLista(){const d=AUT.dove,l=[];for(const x of L){if(!(x.s>0)||!x.n||x.la==null||(AUT.sez==="piz"&&!x.pz)||(AUT.sez==="rico"&&x.pz))continue;
-    const k=kmd(d.la,d.lo,x.la,x.lo);if(k<=AUT_KM)l.push([k,x])}
+function autoLista(){const d=AUT.dove,z=AUT.zona;let l=[];for(const x of L){if(!(x.s>0)||!x.n||x.la==null||(AUT.sez==="piz"&&!x.pz)||(AUT.sez==="rico"&&x.pz))continue;
+    if(z){if(z.contains([x.la,x.lo]))l.push([kmd(d.la,d.lo,x.la,x.lo),x])}else{const k=kmd(d.la,d.lo,x.la,x.lo);if(k<=AUT_KM)l.push([k,x])}}
+  if(z){l.sort(function(a,b){return b[1].s-a[1].s});AUT.tot=l.length;l=l.slice(0,AUT.n)}
   return l.sort(function(a,b){return a[0]-b[0]||b[1].s-a[1].s})}
 function autoApri(){let A=document.getElementById("inauto");
   if(!A){A=document.createElement("div");A.id="inauto";A.setAttribute("role","dialog");A.setAttribute("aria-modal","true");document.body.appendChild(A);
     A.addEventListener("keydown",function(e){if(e.key==="Escape")autoChiudi()})}
-  autoViaMappa();A.className="inauto"+(AUT.mappa?" conmappa":"");A.setAttribute("aria-label",ACHT("In auto","In the car"));AUT.da=document.activeElement;AUT.n=AUT.mappa?12:6;AUT.sel=-1;
+  AUT.zona=null;AUT.segui=true;autoViaMappa();A.className="inauto"+(AUT.mappa?" conmappa":"");A.setAttribute("aria-label",ACHT("In auto","In the car"));AUT.da=document.activeElement;AUT.n=AUT.mappa?12:6;AUT.sel=null;
   const sz=[["tutti",ACHT("Tutti","All")],["rico",ACHT("Ristoranti","Restaurants")],["piz",ACHT("Pizzerie","Pizzerias")]];
   A.innerHTML='<div class="auT" data-noen>'+SIG+'<div><h2>'+ACHT("In auto","In the car")+'</h2><small>'+ACHT("Scegli da fermo: la strada va sullo schermo dell'auto","Choose while parked: the route goes to the car screen")+'</small></div><button class="auX" aria-label="'+ACHT("Chiudi","Close")+'">✕</button></div>'+
     '<div class="auS" role="group" data-noen>'+sz.map(function(z){return '<button data-z="'+z[0]+'" aria-pressed="'+(AUT.sez===z[0])+'">'+z[1]+"</button>"}).join("")+'<button class="auO"></button></div><div class="auD"><div class="auM" id="auM"></div><div class="auC" id="auC" aria-live="polite"></div></div>';
   A.querySelector(".auX").onclick=autoChiudi;autoTasto();
-  A.querySelector(".auO").onclick=function(){AUT.mappa=!AUT.mappa;AUT.sel=-1;AUT.n=AUT.mappa?12:6;A.classList.toggle("conmappa",AUT.mappa);autoTasto();if(!AUT.mappa)autoViaMappa();if(AUT.dove){autoDisegna();document.getElementById("auC").scrollTop=0}};
-  A.querySelectorAll("[data-z]").forEach(function(b){b.onclick=function(){AUT.sez=b.dataset.z;AUT.n=AUT.mappa?12:6;AUT.sel=-1;A.querySelectorAll("[data-z]").forEach(function(c){c.setAttribute("aria-pressed",c===b)});if(AUT.dove){autoDisegna();document.getElementById("auC").scrollTop=0}}});
+  A.querySelector(".auO").onclick=function(){AUT.mappa=!AUT.mappa;AUT.zona=null;AUT.segui=true;AUT.sel=null;AUT.n=AUT.mappa?12:6;A.classList.toggle("conmappa",AUT.mappa);autoTasto();if(!AUT.mappa)autoViaMappa();if(AUT.dove){autoDisegna();document.getElementById("auC").scrollTop=0}};
+  A.querySelectorAll("[data-z]").forEach(function(b){b.onclick=function(){AUT.sez=b.dataset.z;AUT.n=AUT.mappa?12:6;AUT.sel=null;A.querySelectorAll("[data-z]").forEach(function(c){c.setAttribute("aria-pressed",c===b)});if(AUT.dove){autoDisegna();document.getElementById("auC").scrollTop=0}}});
   A.hidden=false;document.body.classList.add("autoOn");A.querySelector(".auX").focus({preventScroll:true});autoPosizione()}
 function autoTasto(){const b=document.querySelector("#inauto .auO");b.innerHTML=AUT.mappa?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>'+ACHT("Elenco","List"):'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>'+ACHT("Mappa","Map")}
-function autoChiudi(){const A=document.getElementById("inauto");if(A)A.hidden=true;AUT.giro++;autoViaMappa();document.body.classList.remove("autoOn");
+function autoChiudi(){const A=document.getElementById("inauto");if(A)A.hidden=true;AUT.giro++;autoFerma();autoViaMappa();document.body.classList.remove("autoOn");
   if(AUT.da&&AUT.da.isConnected&&AUT.da.focus)AUT.da.focus();
   if(location.hash==="#auto")try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}   /* muto: senza cronologia resta solo l'indirizzo */}
 function autoPosizione(){const g=++AUT.giro,C=document.getElementById("auC");
   if(!navigator.geolocation)return autoChiediComune(ACHT("Questo telefono non dà la posizione.","This phone doesn't share its position."));
   autoViaMappa();C.innerHTML='<p class="auN" data-noen>'+ACHT("Leggo la posizione (resta su questo telefono)…","Reading your position (it stays on this phone)…")+"</p>";
-  navigator.geolocation.getCurrentPosition(function(p){if(g!==AUT.giro)return;AUT.dove={la:p.coords.latitude,lo:p.coords.longitude,nome:""};autoDisegna()},
+  navigator.geolocation.getCurrentPosition(function(p){if(g!==AUT.giro)return;AUT.zona=null;AUT.segui=true;AUT.sel=null;AUT.dove={la:p.coords.latitude,lo:p.coords.longitude,nome:"",viva:true};AUT.ordine=AUT.dove;autoDisegna();autoVeglia()},
     function(){if(g===AUT.giro)autoChiediComune(ACHT("Posizione non disponibile.","Position not available."))},{timeout:10000,maximumAge:60000})}
+/* dal vivo: finché la vista è aperta l'auto si muove sulla mappa e le distanze si aggiornano; dopo 300 metri si rifà l'ordine */
+function autoFerma(){if(AUT.veglia!=null)navigator.geolocation.clearWatch(AUT.veglia);AUT.veglia=null}
+function autoVeglia(){autoFerma();AUT.veglia=navigator.geolocation.watchPosition(function(p){const d=AUT.dove;if(!d||!d.viva)return;
+    const n={la:p.coords.latitude,lo:p.coords.longitude,nome:"",viva:true},m=kmd(d.la,d.lo,n.la,n.lo),h=p.coords.heading;
+    if(m<.004)return;   /* il tremolio del GPS da fermi */
+    if(h!=null&&!isNaN(h))AUT.gradi=h;else if(m>.012)AUT.gradi=(Math.atan2((n.lo-d.lo)*Math.cos(n.la*Math.PI/180),n.la-d.la)*180/Math.PI+360)%360;
+    AUT.dove=n;autoMuovi();
+    if(document.getElementById("inauto").classList.contains("auUna"))return;
+    if(!AUT.zona&&kmd(AUT.ordine.la,AUT.ordine.lo,n.la,n.lo)>.3){AUT.ordine=n;const C=document.getElementById("auC"),t=C.scrollTop;autoDisegna(true);C.scrollTop=t}
+    else AUT.l.forEach(function(r,i){r[0]=kmd(n.la,n.lo,r[1].la,r[1].lo);document.querySelectorAll('#inauto [data-km="'+i+'"]').forEach(function(e){e.textContent=autoKm(r)+" · "+autoMin(r)})})},
+  function(){/* muto: un segnale perso in galleria; l'auto resta all'ultimo punto */},{enableHighAccuracy:true,maximumAge:2000,timeout:30000})}
 function autoChiediComune(t){const C=document.getElementById("auC");
   document.getElementById("inauto").classList.remove("auUna");C.innerHTML='<p class="auN" data-noen>'+esc(t)+" "+ACHT("Scrivi il comune da cui parti.","Type the town you start from.")+'</p><form class="auF" data-noen><input list="auCom" autocomplete="off" aria-label="'+ACHT("Comune","Town")+'" placeholder="'+ACHT("Comune…","Town…")+'"><datalist id="auCom"></datalist><button type="submit">OK</button></form><p class="auN" id="auE" data-noen></p><button class="auG" data-noen>'+ACHT("Riprova con la posizione","Try my position again")+"</button>";
   const F=C.querySelector("form"),i=F.querySelector("input"),dl=F.querySelector("datalist");
@@ -2745,65 +2778,92 @@ function autoChiediComune(t){const C=document.getElementById("auC");
   C.querySelector(".auG").onclick=autoPosizione;
   F.onsubmit=function(e){e.preventDefault();const no=function(){document.getElementById("auE").textContent=ACHT("Non trovo questo comune: sceglilo dall'elenco mentre scrivi.","I can't find this town: pick it from the list as you type.")};
     prendi("extra").then(function(){const m=/^(.*) \((\w\w)\)$/.exec(i.value.trim()),q=pul(m?m[1]:i.value),c=EX&&EX.comuni.find(function(c){return pul(c[0])===q&&(!m||c[1]===m[2])});
-      if(!c)return no();AUT.giro++;AUT.dove={la:c[2],lo:c[3],nome:c[0]};autoDisegna()},no)}}
-function autoDisegna(){const C=document.getElementById("auC"),g=AUT.giro;
+      if(!c)return no();AUT.giro++;autoFerma();AUT.zona=null;AUT.sel=null;AUT.dove={la:c[2],lo:c[3],nome:c[0]};autoDisegna()},no)}}
+function autoDisegna(fermo){const C=document.getElementById("auC"),g=AUT.giro;
   if(!AUXOK){C.innerHTML='<p class="auN" data-noen>'+ACHT("Cerco i locali più vicini…","Looking for the nearest places…")+"</p>";setTimeout(function(){if(g===AUT.giro)autoDisegna()},250);return}
-  const l=autoLista(),v=AUT.l=l.slice(0,AUT.n),no=AUT.dove.nome;
-  let h='<p class="auN" data-noen>'+(l.length?ACHT("I più vicini"+(no?" a "+esc(no):"")+", segnalati da guide e stampa. Prima di partire controlla che sia aperto.","The nearest"+(no?" to "+esc(no):"")+", recommended by guides and press. Check it's open before you go."):
+  const l=autoLista(),v=AUT.l=l.slice(0,AUT.n),no=AUT.dove.nome,tot=AUT.zona?AUT.tot:l.length;
+  let h='<p class="auN" data-noen>'+(AUT.zona?(l.length?ACHT("I più segnalati in questa zona della mappa.","The most recommended in this area of the map."):ACHT("Nessun locale segnalato in questa zona: sposta o allarga la mappa.","No recommended place in this area: move or zoom out the map.")):l.length?ACHT("I più vicini"+(no?" a "+esc(no):"")+", segnalati da guide e stampa. Prima di partire controlla che sia aperto.","The nearest"+(no?" to "+esc(no):"")+", recommended by guides and press. Check it's open before you go."):
     ACHT("Nessun locale segnalato entro "+AUT_KM+" km.","No recommended place within "+AUT_KM+" km."))+"</p>";
-  h+=v.map(function(r,i){return '<article class="auL'+(i===AUT.sel?" on":"")+'" data-i="'+i+'"><button class="auH">'+autoRighe(r,i)+"</button>"+autoBott(r[1])+"</article>"}).join("");
-  if(l.length>v.length)h+='<button class="auG" data-piu data-noen>'+ACHT("Altri locali","More places")+"</button>";
+  h+=v.map(function(r,i){return '<article class="auL'+(r[1]===AUT.sel?" on":"")+'" data-i="'+i+'"><button class="auH">'+autoRighe(r,i)+"</button>"+autoBott(r[1])+"</article>"}).join("");
+  if(tot>v.length)h+='<button class="auG" data-piu data-noen>'+ACHT("Altri locali","More places")+"</button>";
   h+='<button class="auG" data-da data-noen>'+ACHT("Parti da un altro comune","Start from another town")+"</button>";
   C.innerHTML=h;
   const piu=C.querySelector("[data-piu]");if(piu)piu.onclick=function(){const t=C.scrollTop;AUT.n+=AUT.mappa?12:6;autoDisegna();C.scrollTop=t};
   C.querySelector("[data-da]").onclick=function(){AUT.giro++;autoChiediComune("")};
   /* in elenco la riga apre la scheda; con la mappa il primo tocco la mostra sulla mappa, il secondo apre la scheda */
-  v.forEach(function(r,i){const el=C.querySelector('[data-i="'+i+'"]');el.querySelector(".auH").onclick=function(){if(AUT.mappa&&AUT.sel!==i)autoScegli(i);else autoScheda(r,i)};autoCompleta(r[1],el)});
-  if(AUT.mappa)autoMappa()}
+  v.forEach(function(r,i){const el=C.querySelector('[data-i="'+i+'"]');el.querySelector(".auH").onclick=function(){if(AUT.mappa&&AUT.sel!==r[1])autoScegli(i);else autoScheda(r,i)};autoCompleta(r[1],el)});
+  if(AUT.mappa)autoMappa(fermo||!!AUT.zona)}
 function autoKm(r){const en=window.ACH_LANG==="en";return (r[0]<10?r[0].toLocaleString(en?"en":"it-IT",{maximumFractionDigits:1}):Math.round(r[0]))+" km"}
 function autoMin(r){return "~"+Math.max(5,Math.round(minu(r[0])/5)*5)+" min"}
 function autoRighe(r,i){const x=r[1],t=tipoDi(x),ci=citato(x),
     nomi=x.g2.slice().sort(function(a,b){return ((LEG[b]||[])[1]||0)-((LEG[a]||[])[1]||0)}).map(corto).filter(function(n,k,a){return a.indexOf(n)===k});
-  return '<span class="num" data-noen>'+(i+1)+'</span><span><span class="nom" data-noen>'+esc(x.n)+'</span><span class="auP"><span>'+esc(t)+"</span>"+(x.cu&&x.cu!==t?" · <span>"+esc(x.cu)+"</span>":"")+(x.h?" · <span>Locale storico</span>":"")+" · <span data-noen>"+esc(x.c)+"</span></span>"+
-    '<span class="auQ">'+(ci?"<b>"+esc(ci)+"</b>":"")+(nomi.length?": "+nomi.slice(0,3).map(function(n){return "<span>"+esc(n)+"</span>"}).join(" · ")+(nomi.length>3?" +"+(nomi.length-3):""):"")+'</span><span class="leg" data-noen>'+ACHT("Leggi la scheda","Read more")+' ›</span></span><span class="km" data-noen>'+autoKm(r)+"<small>"+autoMin(r)+"</small></span>"}
-function autoBott(x){const ip=autoIphone();return '<div class="auB" data-noen>'+
-    (ip?'<a class="pr" data-m="apple" href="'+esc(autoApple(x))+'" target="_blank" rel="noopener noreferrer">'+IC_AUTO+ACHT("Mappe","Apple Maps")+"</a>":"")+
-    '<a'+(ip?"":' class="pr"')+' data-m="google" href="'+esc(autoGoogle(x))+'" target="_blank" rel="noopener noreferrer">'+(ip?"":IC_AUTO)+"Google Maps</a></div>"}
+  return '<span class="num" data-noen>'+(i+1)+'</span><span class="tx"><span class="nom" data-noen>'+esc(x.n)+'</span><span class="km" data-noen data-km="'+i+'">'+autoKm(r)+" · "+autoMin(r)+'</span><span class="auP"><span>'+esc(t)+"</span>"+(x.cu&&x.cu!==t?" · <span>"+esc(x.cu)+"</span>":"")+" · <span data-noen>"+esc(x.c)+"</span></span>"+
+    '<span class="auQ">'+(ci?"<b>"+esc(ci)+"</b>":"")+(nomi.length?": "+nomi.slice(0,2).map(function(n){return "<span>"+esc(n)+"</span>"}).join(" · ")+(nomi.length>2?" +"+(nomi.length-2):""):"")+"</span></span>"}
+/* iconcine nostre: freccia di navigazione per Mappe, segnaposto sulla strada per Google Maps (niente marchi) */
+const AU_IC={ma:'<path d="M20 4 4 10.6l7 2.4 2.4 7z"/>',go:'<path d="M12 13.5s4.6-4.2 4.6-7.4a4.6 4.6 0 0 0-9.2 0c0 3.2 4.6 7.4 4.6 7.4z"/><circle cx="12" cy="6.1" r="1.5"/><path d="M7.5 13.8 4 20.5h16l-3.5-6.7"/>',
+  te:'<path d="M6.5 3.5h3l1.5 4-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/>',sc:'<path d="M6.5 3.5h8l4 4v13h-12zM14 3.5v4.5h4.5M9.5 12.5h6M9.5 16h6"/>'};
+function autoTondo(k,t){return '<span class="c"><svg viewBox="0 0 24 24" aria-hidden="true">'+AU_IC[k]+"</svg></span>"+t}
+function autoBott(x,prima){return '<div class="auB" data-noen>'+(prima||"")+
+    (autoIphone()?'<a class="auR ma" data-m="apple" href="'+esc(autoApple(x))+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(ACHT("Strada con Mappe di Apple: ","Directions in Apple Maps: ")+x.n)+'">'+autoTondo("ma",ACHT("Mappe","Maps"))+"</a>":"")+
+    '<a class="auR go" data-m="google" href="'+esc(autoGoogle(x))+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(ACHT("Strada con Google Maps: ","Directions in Google Maps: ")+x.n)+'">'+autoTondo("go","Google")+"</a></div>"}
 /* la via e il telefono del locale arrivano con la scheda della provincia */
 function autoCompleta(x,el){return caricaRiga(x).then(function(d){if(!d||!el.isConnected)return null;const ind=d[4],tel=(d[5]||[])[3]||"";
     if(ind){const a=el.querySelector("[data-m=apple]");if(a)a.href=autoApple(x,ind);el.querySelector("[data-m=google]").href=autoGoogle(x,ind)}
-    if(/^tel:/i.test(tel)){const t=document.createElement("a");t.href=tel;t.textContent=ACHT("Chiama","Call");el.querySelector(".auB").appendChild(t)}
+    if(/^tel:/i.test(tel)){if(el.classList.contains("auK")){const t=document.createElement("a");t.className="auR te";t.href=tel;t.innerHTML=autoTondo("te",ACHT("Chiama","Call"));el.querySelector(".auB").appendChild(t)}}
     return d}).catch(function(){return null   /* muto: senza scheda restano nome e comune */})}
-/* ---- la mappa: un sigillo di Ach's Dinners per locale, col numero della lista; tu sei il punto blu ---- */
-function autoViaMappa(){if(AUT.carta){try{AUT.carta.remove()}catch(e){/* muto: era già tolta */}}AUT.carta=null;AUT.segni=[]}
-function autoMappa(){const M=document.getElementById("auM"),g=AUT.giro;
+/* ---- la mappa viva: un sigillo di Ach's Dinners per locale col numero della lista, l'auto che si muove e gira (Stefano 18:00:
+   «deve essere dinamica, far vedere dove è l'auto e consentire di cliccare»). Spostata o allargata a mano, la lista diventa quella
+   della zona in vista; il mirino riporta sull'auto e la segue ---- */
+const AU_AUTO='<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="4" width="16" height="32" rx="6.5" fill="#1a73e8" stroke="#fff" stroke-width="2.2"/><path d="M14.8 14.5c3.2-2 7.2-2 10.4 0l-1.1 4h-8.2zM15.8 28.5h8.4l.9 3c-3 1.3-7.2 1.3-10.2 0z" fill="#dcebff"/><path d="M14.5 7.500h2.200M23.3 7.500h2.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>';
+function autoViaMappa(){if(AUT.carta){try{AUT.carta.remove()}catch(e){/* muto: era già tolta */}}AUT.carta=null;AUT.segni=[];AUT.auto=null}
+function autoVista(f){AUT.prog=true;f();clearTimeout(AUT.progT);AUT.progT=setTimeout(function(){AUT.prog=false},450)}   /* un movimento nostro, non della mano */
+function autoGira(){const e=AUT.auto&&AUT.auto.getElement(),v=e&&e.querySelector("svg");if(v)v.style.transform="rotate("+AUT.gradi+"deg)"}
+function autoMuovi(){if(!AUT.auto||!AUT.carta)return;AUT.auto.setLatLng([AUT.dove.la,AUT.dove.lo]);autoGira();
+  if(AUT.segui){const z=AUT.carta.getSize(),q=AUT.carta.latLngToContainerPoint([AUT.dove.la,AUT.dove.lo]);
+    if(q.x<z.x*.25||q.x>z.x*.75||q.y<z.y*.25||q.y>z.y*.75)autoVista(function(){AUT.carta.panTo([AUT.dove.la,AUT.dove.lo])})}}
+function autoMirino(){const b=document.querySelector("#auM .auCe");if(b)b.setAttribute("aria-pressed",!!AUT.segui)}
+function autoMano(){if(!AUT.carta)return;AUT.segui=false;AUT.zona=AUT.carta.getBounds();AUT.n=12;if(AUT.sel&&!AUT.zona.contains([AUT.sel.la,AUT.sel.lo]))AUT.sel=null;
+  if(!document.getElementById("inauto").classList.contains("auUna")){autoDisegna(true);if(!AUT.sel)document.getElementById("auC").scrollTop=0}autoMirino()}
+function autoMappa(fermo){const M=document.getElementById("auM"),g=AUT.giro;
   if(!(window.L&&window.L.map)){M.innerHTML='<p class="auN" style="padding:0 20px" data-noen>'+ACHT("Carico la mappa…","Loading the map…")+"</p>";
     caricaMappa().then(function(){if(g===AUT.giro&&AUT.mappa)autoMappa()},function(){if(g===AUT.giro)M.firstElementChild.textContent=ACHT("La mappa non si è caricata: la lista funziona lo stesso.","The map didn't load: the list still works.")});return}
-  const Lf=window.L;
-  if(!AUT.carta){M.innerHTML="";const c=AUT.carta=Lf.map(M,{zoomControl:false}).setView([AUT.dove.la,AUT.dove.lo],13);Lf.control.zoom({position:"topright"}).addTo(c);
-    Lf.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(c)}
+  const Lf=window.L,qui=[AUT.dove.la,AUT.dove.lo];
+  if(!AUT.carta){M.innerHTML="";const c=AUT.carta=Lf.map(M,{zoomControl:false}).setView(qui,13);Lf.control.zoom({position:"topright",zoomInTitle:ACHT("Avvicina","Zoom in"),zoomOutTitle:ACHT("Allontana","Zoom out")}).addTo(c);
+    Lf.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(c);
+    c.on("dragend",autoMano);c.on("zoomend",function(){if(!AUT.prog)setTimeout(autoMano,0)});
+    const b=document.createElement("button");b.className="auCe";b.setAttribute("data-noen","");b.setAttribute("aria-label",AUT.dove.viva?ACHT("Torna sull'auto e seguila","Back to the car and follow it"):ACHT("Torna al punto di partenza","Back to the starting point"));
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 2v3.500M12 18.500V22M2 12h3.500M18.5 12H22"/></svg>';
+    b.onclick=function(){AUT.zona=null;AUT.segui=true;AUT.sel=null;AUT.n=12;AUT.ordine=AUT.dove;autoDisegna();document.getElementById("auC").scrollTop=0;autoMirino()};M.appendChild(b);Lf.DomEvent.disableClickPropagation(b)}
   const c=AUT.carta;AUT.segni.forEach(function(m){m.remove()});
-  const io=Lf.marker([AUT.dove.la,AUT.dove.lo],{interactive:false,keyboard:false,icon:Lf.divIcon({className:"auTu",iconSize:[16,16]})}).addTo(c);
-  AUT.segni=AUT.l.map(function(r,i){const x=r[1],m=Lf.marker([x.la,x.lo],{title:x.n,alt:x.n,zIndexOffset:(99-i)*10,icon:Lf.divIcon({className:"auSg",html:SIG+"<i>"+(i+1)+"</i>",iconSize:[38,38]})}).addTo(c);
+  if(!AUT.auto)AUT.auto=Lf.marker(qui,{interactive:false,keyboard:false,zIndexOffset:4000,icon:AUT.dove.viva?Lf.divIcon({className:"auCar",html:AU_AUTO,iconSize:[42,42]}):Lf.divIcon({className:"auTu",iconSize:[16,16]})}).addTo(c);
+  else AUT.auto.setLatLng(qui);
+  autoGira();
+  AUT.segni=AUT.l.map(function(r,i){const x=r[1],m=Lf.marker([x.la,x.lo],{title:x.n,alt:x.n,riseOnHover:true,zIndexOffset:(99-i)*10,icon:Lf.divIcon({className:"auSg",html:SIG+"<i>"+(i+1)+"</i>",iconSize:[40,40]})}).addTo(c);
     m.on("click",function(){autoScegli(i)});return m});
-  AUT.segni.push(io);c.invalidateSize({pan:false});
-  const pp=AUT.l.map(function(r){return [r[1].la,r[1].lo]}).concat([[AUT.dove.la,AUT.dove.lo]]);
-  if(AUT.sel>=0)autoScegli(AUT.sel,true);else c.fitBounds(pp,{padding:[38,38],maxZoom:16,animate:false})}
-function autoScegli(i,fermo){AUT.sel=i;const A=document.getElementById("inauto"),C=document.getElementById("auC"),r=AUT.l[i];if(!r)return;
-  A.classList.contains("auUna")&&autoIndietro();
+  c.invalidateSize({pan:false});const k=AUT.l.findIndex(function(r){return r[1]===AUT.sel});
+  if(k>=0)autoScegli(k,true,fermo);
+  else if(!fermo)autoVista(function(){c.fitBounds(AUT.l.map(function(r){return [r[1].la,r[1].lo]}).concat([qui]),{padding:[40,40],maxZoom:16,animate:false})});
+  autoMirino()}
+/* un locale scelto: sigillo più grande, nuvoletta sulla mappa con scheda e strada, riga in evidenza */
+function autoScegli(i,fermo,senzaMossa){const A=document.getElementById("inauto"),C=document.getElementById("auC"),r=AUT.l[i],c=AUT.carta;if(!r)return;const x=r[1];AUT.sel=x;AUT.segui=false;autoMirino();
+  if(A.classList.contains("auUna"))return autoIndietro();
   C.querySelectorAll(".auL").forEach(function(e,k){e.classList.toggle("on",k===i);e.querySelector(".auH").setAttribute("aria-expanded",k===i)});
-  AUT.segni.forEach(function(m,k){const e=m.getElement();if(k<AUT.l.length&&e){e.classList.toggle("on",k===i);m.setZIndexOffset(k===i?5000:(99-k)*10)}});
+  AUT.segni.forEach(function(m,k){const e=m.getElement();if(e){e.classList.toggle("on",k===i);m.setZIndexOffset(k===i?5000:(99-k)*10)}});
   const quieto=fermo||matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(AUT.carta)AUT.carta.setView([r[1].la,r[1].lo],Math.max(AUT.carta.getZoom(),15),{animate:!quieto});
-  const el=C.querySelector('[data-i="'+i+'"]');C.scrollTo({top:C.scrollTop+el.getBoundingClientRect().top-C.getBoundingClientRect().top-8,behavior:quieto?"auto":"smooth"})}
+  if(c&&AUT.segni[i]){const P=document.createElement("div");P.className="auPo";
+    P.innerHTML='<span class="nom" data-noen>'+esc(x.n)+'</span><span class="km"><span data-noen data-km="'+i+'">'+autoKm(r)+" · "+autoMin(r)+"</span> · <span>"+esc(tipoDi(x))+"</span></span>"+autoBott(x,'<button class="auR mp">'+autoTondo("sc",ACHT("Scheda","Details"))+"</button>");
+    P.querySelector(".mp").onclick=function(){autoScheda(r,i)};
+    window.L.popup({autoPan:false,closeButton:false,offset:[0,-20],minWidth:216,maxWidth:216}).setLatLng([x.la,x.lo]).setContent(P).openOn(c);autoCompleta(x,P);
+    if(!senzaMossa){const z=Math.max(c.getZoom(),14),h=c.getSize().y,q=c.project([x.la,x.lo],z).subtract([0,Math.min(h-32,Math.max(h/2,180))-h/2]);autoVista(function(){c.setView(c.unproject(q,z),z,{animate:!quieto})})}}
+  const el=C.querySelector('[data-i="'+i+'"]');if(!senzaMossa)C.scrollTo({top:C.scrollTop+el.getBoundingClientRect().top-C.getBoundingClientRect().top-8,behavior:quieto?"auto":"smooth"})}
 /* la scheda da leggere (Stefano 1/1/2027: «una scheda con le indicazioni delle segnalazioni, del tipo di locale, un minimo di
    descrizione»): gli stessi testi e fatti della scheda della guida, scritti in grande; le fonti con l'anno, senza altri link */
 function autoIndietro(){document.getElementById("inauto").classList.remove("auUna");autoDisegna()}
 function autoScheda(r,i){const x=r[1],A=document.getElementById("inauto"),C=document.getElementById("auC"),pos=C.scrollTop;
   A.classList.add("auUna");
-  C.innerHTML='<div class="auK"><button class="auI" data-noen>‹ '+ACHT("Torna all'elenco","Back to the list")+'</button><h3 data-noen tabindex="-1">'+esc(x.n)+'</h3><p class="auKm" data-noen><b>'+autoKm(r)+"</b> · "+autoMin(r)+'<span class="auW"> · '+esc(x.c)+"</span></p>"+
-    '<p class="auDe">'+esc(window.ACH_LANG==="en"?presentazione(x,true):presentazione(x,true).replace(" da 1 guida, fra cui "," da 1 guida: "))+"</p>"+fattiScheda(x)+
-    "<h4 data-noen>"+ACHT("Chi lo segnala","Who recommends it")+"</h4><ul>"+x.g2.slice().sort(function(a,b){return ((LEG[b]||[])[1]||0)-((LEG[a]||[])[1]||0)}).map(function(g){return "<li><span></span><b>"+esc(corto(g))+"</b></li>"}).join("")+"</ul>"+autoBott(x)+"</div>";
+  C.innerHTML='<div class="auK"><button class="auI" data-noen>‹ '+ACHT("Torna all'elenco","Back to the list")+'</button><h3 data-noen tabindex="-1">'+esc(x.n)+'</h3><p class="auTi"><span>'+esc(tipoDi(x))+"</span>"+(x.cu&&x.cu!==tipoDi(x)?" · <span>"+esc(x.cu)+"</span>":"")+'</p><p class="auKm" data-noen><b>'+autoKm(r)+"</b> · "+autoMin(r)+'<span class="auW"> · '+esc(x.c)+"</span></p>"+autoBott(x)+
+    '<p class="auDe">'+esc(window.ACH_LANG==="en"?presentazione(x,true):presentazione(x,true).replace(" da 1 guida, fra cui "," da 1 guida: "))+"</p>"+
+    "<h4 data-noen>"+ACHT("Chi lo segnala","Who recommends it")+"</h4><ul>"+x.g2.slice().sort(function(a,b){return ((LEG[b]||[])[1]||0)-((LEG[a]||[])[1]||0)}).map(function(g){return "<li><span></span><b>"+esc(corto(g))+"</b></li>"}).join("")+"</ul></div>";
   C.scrollTop=0;const K=C.querySelector(".auK");K.querySelector("h3").focus({preventScroll:true});if(AUT.carta)AUT.carta.invalidateSize({pan:false});
   K.querySelector(".auI").onclick=function(){autoIndietro();C.scrollTop=pos;const e=C.querySelector('[data-i="'+i+'"] .auH');if(e)e.focus({preventScroll:true})};
   autoCompleta(x,K).then(function(d){if(!d||!K.isConnected)return;
