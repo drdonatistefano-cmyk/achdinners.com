@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>/* 29/12/2026 modalità «Elenco» come Places: la scelta resta (chiave ach-forma) e vale prima del disegno */try{var f=localStorage.getItem("ach-forma");if(f==="fitto"||f==="medio")document.documentElement.classList.add(f)}catch(e){}</script>
 <script>/* 9/12/2026: la lingua della guida è il programma di tutto il sito (lingua.js, copiato qui da scorri_dinners.py) */
-window.ACH_LINGUA_FILE={js:"../en.4858415a10.js",note:"../en.note.6feb4b1643.json",guida:"../en.guida.46e48448bf.json"};</script>
+window.ACH_LINGUA_FILE={js:"../en.4858415a10.js",note:"../en.note.6feb4b1643.json",guida:"../en.guida.ba624ee175.json"};</script>
 <script id="en-boot">/* La lingua di achdinners.com (9/12/2026, Stefano: «deve esserci il tasto in inglese … dappertutto»; 15:50 «sì inglese» anche
    in Chi siamo, Privacy, Collaborano e nelle pagine per Google).
 
@@ -330,6 +330,31 @@ html.en-wait body{opacity:0}
 .ppodio{font-size:12.5px;color:var(--ink);padding:8px 16px;border-bottom:1px solid var(--line);background:var(--terra-soft)}
 .avvia{position:absolute;right:14px;bottom:14px;z-index:5;display:flex;align-items:center;gap:6px;background:var(--terra);color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:12px 18px 12px 14px;box-shadow:0 6px 20px rgba(23,52,87,.45)}
 .avvia svg{width:20px;height:20px;fill:#fff}
+/* 1/1/2027 «In auto» (Stefano: «una versione per CarPlay»): CarPlay non mostra i siti; questa vista si usa dal telefono, da fermi,
+   e la strada aperta con Mappe o Google Maps compare sullo schermo dell'auto. Chiara, righe e pulsanti grandi. */
+.inauto{position:fixed;inset:0;z-index:62;display:flex;flex-direction:column;background:#f7f7f6;color:#1f1f1e}
+.inauto[hidden]{display:none}body.autoOn{overflow:hidden}body.autoOn .avvia{visibility:hidden}
+.auT{flex:none;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 8px}
+.auT>div{flex:1;min-width:0}.auT h2{font-family:var(--serif);font-size:27px;line-height:1.1;margin:0}
+.auT small{display:block;font-size:14.5px;color:#454544;margin-top:3px}
+.auX{flex:none;width:52px;height:52px;border-radius:50%;background:#e9e8e7;color:#1f1f1e;font-size:21px}
+.auS{flex:none;display:flex;gap:8px;padding:6px 16px 10px;border-bottom:1px solid #dedddc}
+.auS button{flex:1;min-height:50px;border-radius:14px;border:1px solid #d0d0cf;background:#fff;color:#1f1f1e;font-size:16px;font-weight:700}
+.auS button[aria-pressed=true]{border:2px solid #1f1f1e}
+.auC{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px calc(24px + env(safe-area-inset-bottom))}
+.auL{background:#fff;border:1px solid #dedddc;border-radius:20px;padding:16px;margin:0 0 12px}
+.auL h3{font-size:22px;line-height:1.2;margin:0;overflow-wrap:anywhere}
+.auL p{font-size:16px;line-height:1.35;color:#454544;margin:5px 0 0}.auL p b{color:#1f1f1e}
+.auB{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.auB a,.auG{flex:1 1 130px;min-height:60px;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:16px;border:1.5px solid #c1c0be;background:#fff;color:#1f1f1e;font-size:18px;font-weight:800;text-decoration:none;text-align:center;padding:6px 12px}
+.auB a.pr{background:linear-gradient(180deg,#4f7099,#395577);border-color:transparent;color:#fff}
+.auB svg{width:25px;height:25px;flex:none}
+.auG{width:100%;margin:12px 0}.auN{font-size:16.5px;line-height:1.45;color:#454544;margin:6px 2px 14px}
+.auF{display:flex;gap:10px}.auF input{flex:1;min-width:0;min-height:60px;border-radius:16px;border:1.5px solid #c1c0be;background:#fff;color:#1f1f1e;font-size:18px;padding:0 14px}
+.auF button{min-width:72px;border-radius:16px;border:1.5px solid #c1c0be;background:#fff;color:#1f1f1e;font-size:18px;font-weight:800}
+.ic-colore svg.i[data-ic="auto"]{--c:var(--ic-bussola)}
+@media (min-width:900px){#filtri .chip.inautob{display:none!important}}
+@media (orientation:landscape) and (max-height:520px){.auT{padding-top:8px}.auT small{display:none}.auC{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}.auC>:not(.auL){grid-column:1/-1}.auL{margin:0}}
 /* 29/12/2026 «Chiedi ad Ach» (Stefano): il pulsante in basso a destra al posto di Sfoglia e la finestra di Ach */
 .avvia.achb{padding:8px 18px 8px 8px;gap:8px}
 .avvia.achb .sig{width:34px;height:34px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
@@ -1557,7 +1582,7 @@ const GF=[
 const INL={"legenda":{"MICH_3":["Michelin ★★★",100,"⭐⭐⭐"],"MICH_2":["Michelin ★★",97,"⭐⭐"],"MICH_1":["Michelin ★",85,"⭐"],"MICH_BIB":["Michelin Bib Gourmand",70,"😋"],"MICH_SEL":["Michelin selezionato",40,"🍽️"],"GR_3F":["Gambero Rosso Tre Forchette",95,"🍴🍴🍴"],"GR_3G":["Gambero Rosso Tre Gamberi",90,"🦐🦐🦐"],"GR_3S":["Gambero Rosso Tre Spicchi",90,"🍕🍕🍕"],"GR_3B":["Gambero Rosso Tre Bottiglie",75,"🍷🍷🍷"],"GR_PREMIO":["Gambero Rosso premio speciale",70,"🏆"],"GR_PIZZA_ANNO":["Gambero Rosso Pizza dell'anno",80,"🏆🍕"],"GR_GUIDA":["Gambero Rosso – presente in guida",50,"🦐"],"SF_CH":["Slow Food Osterie d'Italia – Chiocciola",80,"🐌"],"TOP50PIZZA":["50 Top Pizza Italia",90,"🏅50"],"IDG":["Identità Golose",60,"✳️"],"GR_2F":["Gambero Rosso Due Forchette",75,"🍴🍴"],"GR_1F":["Gambero Rosso Una Forchetta",60,"🍴"],"GR_2G":["Gambero Rosso Due Gamberi",70,"🦐🦐"],"GR_1G":["Gambero Rosso Un Gambero",55,"🦐"],"GR_2S":["Gambero Rosso Due Spicchi",70,"🍕🍕"],"GR_1S":["Gambero Rosso Uno Spicchio",55,"🍕"],"GR_2B":["Gambero Rosso Due Bottiglie",60,"🍷🍷"],"GR_1B":["Gambero Rosso Una Bottiglia",50,"🍷"],"SF_SEG":["Slow Food Osterie d'Italia – segnalata",60,"📗"],"ESP":["Guide de L'Espresso",55,"🎩"],"ERT":["Emilia-Romagna a Tavola",50,"📘"],"TOP50TR":["50 Top Italy – Trattorie",85,"🏅50"],"CRIT":["Critica e stampa",40,"✍️"],"BLOG":["Blog e food writer",30,"📝"],"SOCIAL":["Social di critici e food writer",25,"📱"],"ESP_5":["Guide de L'Espresso – 5 cappelli",95,"🎩"],"TOP50GR":["50 Top Italy – Grandi ristoranti",90,"🏅50"],"W50":["World's 50 Best – Best of the Best",100,"🌍"],"ESP_4":["Guide de L'Espresso – 4 cappelli",85,"🎩"],"ESP_3":["Guide de L'Espresso – 3 cappelli",75,"🎩"],"ESP_PZ":["L'Espresso Pizzerie – Tre Tranci",85,"🍕🎩"],"TCI_3":["Touring Club – Olimpo (Tre Medaglie)",90,"🎖️"],"FAL":["Falstaff Restaurant Guide Italia",85,"🍴"],"GOL_R":["il Golosario Ristoranti",0,"😊"],"GOL_CR":["il Golosario Ristoranti 2027 – Corona radiosa",70,"👑"],"STORIA":["Charme e storia",0,"✨"]},"solo":["ERT","ESP","GR_1G","GR_2G","SF_SEG"],"pzt":[],"n_rico":3000,"n_piz":298,"n_tot":49298,"n_rt":32345,"n_pt":16953,"n_cit":3298};
 let LEG=INL.legenda;
 const SCHF="scheda.f47b66df47.json";
-const COLLAB=new Set(["5-e-cinque-firenze", "bacaro-la-baia-dei-porci-chioggia", "bistrot-de-venise-venezia", "branci-brunch-and-specialty-coffee-lecce", "chimera-di-bacco-trieste", "etra-genova", "gennaro-di-pace-monforte-d-alba", "gina-casa-con-cucina-aosta", "hostaria-da-franz-venezia", "hosteria-la-cave-casteggio", "i-banchi-ragusa", "joia-milano", "l-acciuga-osteria-ravenna", "l-aforisma-torino", "la-brinca-ne", "le-logge-del-vignola-montepulciano", "locanda-de-banchieri-fosdinovo", "locanda-nelli-pietra-ligure", "marotta-ristorante-castel-campagnano", "masseria-monte-pizzi-carovilli", "nugolo-firenze", "osteria-degli-spiriti-lecce", "osteria-della-brughiera-villa-d-alme", "osteria-di-fornio-fidenza", "passaparola-bottega-contemporanea-vinovo", "pizzeria-i-fontana-somma-vesuviana", "ristorante-buriani-pieve-di-cento", "ristorante-castello-santa-vittoria-d-alba", "ristorante-da-nicolo-carloforte", "ristorante-da-pode-san-gimignano", "ristorante-il-principe-pompei", "ristorante-la-corte-del-noce-villa-d-adda", "ristorante-olona-da-venanzio-induno-olona", "ristorante-orso-grigio-cavalese", "ristorante-pagnanelli-castel-gandolfo", "ristorante-salamureci-trapani", "serra-sole-castel-maggiore", "sintesi-ariccia", "sori-cuneo", "suscettibile-salerno", "terrazza-costantino-sclafani-bagni", "tinello-bistrot-castel-gandolfo", "trattoria-coco-lezzone-firenze", "trattoria-da-massimo-rubiera", "trattoria-del-borgo-valsamoggia", "trattoria-le-nuvole-ferrara", "trattoria-trebbi-bologna", "valentino-ravenna"]),COLLABN=[["Ristoro degli Angeli", "Ristoro degli Angeli Roma Via Luigi Orlando, 2, 00154 Roma"], ["Albergo Ristorante Piacentino", "Piazza San Francesco 19, 29022 Bobbio"], ["Ristorante Babette", "Via M. Buonarroti, 17, 17031 Albenga"], ["Locanda 22", "Locanda 22 Ferrara"], ["La Cappelletta", "La Cappelletta Milano Via Carlo Bertolazzi, 26, 20134 Milano"], ["Ristorante Milano da Pierino", "Ristorante Milano da Pierino Comacchio"], ["Locanda La Comacina", "Locanda La Comacina Comacchio"], ["ÀLEA Ristorante", "ÀLEA Ristorante Castell'Alfero"], ["La Cianò", "La Cianò Badia Strada Boscdaplan 25, 39036 Badia"], ["La Dolce Vita", "La Dolce Vita Sirmione Piazza Unità d'Italia 3, 25019 Sirmione"], ["Locanda Reloup", "Locanda Reloup Isasca Piazza San Massimo 13, 12020 Isasca"], ["Ristorante La Trave", "La Trave Stazzona"]];
+const COLLAB=new Set(["5-e-cinque-firenze", "bacaro-la-baia-dei-porci-chioggia", "bistrot-de-venise-venezia", "branci-brunch-and-specialty-coffee-lecce", "chimera-di-bacco-trieste", "etra-genova", "gennaro-di-pace-monforte-d-alba", "gina-casa-con-cucina-aosta", "hostaria-da-franz-venezia", "hosteria-la-cave-casteggio", "i-banchi-ragusa", "joia-milano", "l-acciuga-osteria-ravenna", "l-aforisma-torino", "la-brinca-ne", "le-logge-del-vignola-montepulciano", "locanda-de-banchieri-fosdinovo", "locanda-nelli-pietra-ligure", "marotta-ristorante-castel-campagnano", "masseria-monte-pizzi-carovilli", "nugolo-firenze", "osteria-degli-spiriti-lecce", "osteria-della-brughiera-villa-d-alme", "osteria-di-fornio-fidenza", "passaparola-bottega-contemporanea-vinovo", "pizzeria-i-fontana-somma-vesuviana", "ristorante-buriani-pieve-di-cento", "ristorante-castello-santa-vittoria-d-alba", "ristorante-da-nicolo-carloforte", "ristorante-da-pode-san-gimignano", "ristorante-il-principe-pompei", "ristorante-la-corte-del-noce-villa-d-adda", "ristorante-olona-da-venanzio-induno-olona", "ristorante-orso-grigio-cavalese", "ristorante-pagnanelli-castel-gandolfo", "ristorante-salamureci-trapani", "serra-sole-castel-maggiore", "sintesi-ariccia", "sori-cuneo", "suscettibile-salerno", "terrazza-costantino-sclafani-bagni", "tinello-bistrot-castel-gandolfo", "trattoria-coco-lezzone-firenze", "trattoria-da-massimo-rubiera", "trattoria-del-borgo-valsamoggia", "trattoria-le-nuvole-ferrara", "trattoria-trebbi-bologna", "valentino-ravenna"]),COLLABN=[["Ristoro degli Angeli", "Ristoro degli Angeli Roma Via Luigi Orlando, 2, 00154 Roma"], ["Albergo Ristorante Piacentino", "Piazza San Francesco 19, 29022 Bobbio"], ["Ristorante Babette", "Via M. Buonarroti, 17, 17031 Albenga"], ["Locanda 22", "Locanda 22 Ferrara"], ["La Cappelletta", "La Cappelletta Milano Via Carlo Bertolazzi, 26, 20134 Milano"], ["Ristorante Milano da Pierino", "Ristorante Milano da Pierino Comacchio"], ["Locanda La Comacina", "Locanda La Comacina Comacchio"], ["ÀLEA Ristorante", "ÀLEA Ristorante Castell'Alfero"], ["La Cianò", "La Cianò Badia Strada Boscdaplan 25, 39036 Badia"], ["La Dolce Vita", "La Dolce Vita Sirmione Piazza Unità d'Italia 3, 25019 Sirmione"], ["Locanda Reloup", "Locanda Reloup Isasca Piazza San Massimo 13, 12020 Isasca"], ["Ristorante La Trave", "La Trave Stazzona"], ["Trattoria La Ruota", "Trattoria La Ruota Piazza Armerina SP90, 94015 Piazza Armerina"], ["Osteria della Rosa Rossa", "Osteria della Rosa Rossa Cherasco Via San Pietro 31, 12062 Cherasco"]];
 
 /* ===================== da qui il prototipo (MODELLO-SCORRI.md) ===================== */
 /* Stefano 3/12 11:13: «uso dappertutto le icone a modello TikTok, guarda Events, icone sobrie»: icone a linea di un colore solo */
@@ -1600,6 +1625,7 @@ Object.assign(ICP,{/* v37: il set di icone del prototipo Airbnb */
  spiga:'<path d="M12 21V8M12 8c-3-1-4-3-4-5 3 0 4 2 4 5Zm0 0c3-1 4-3 4-5-3 0-4 2-4 5ZM12 13c-3-1-4-3-4-5 3 0 4 2 4 5Zm0 0c3-1 4-3 4-5-3 0-4 2-4 5Z"/>',
  fiamma:'<path d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-3-2 2-3 4-3 7a6 6 0 0 0 6 6Z"/>',
  tutte:'<path d="M4 6h16M4 12h16M4 18h16"/>'});
+ICP.auto='<path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><path d="M5 12h14M8 15h.01M16 15h.01M6 17v2M18 17v2"/>';   /* 1/1/2027: «In auto» */
 function ico(n,cl){return '<svg class="i'+(cl?" "+cl:"")+'" data-ic="'+(ICP[n]?n:"forch")+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICP[n]||ICP.forch)+"</svg>"}
 const SEZ=[{k:"rico",nome:"Ristoranti",em:ico("forch")},{k:"piz",nome:"Pizzerie",em:ico("pizza")}];
 /* 10/12/2026 (Stefano 15:16 «fai la 2»): con il filtro «Vicino a» c'è una terza scheda, «Tutti»: ristoranti e pizzerie insieme,
@@ -1841,6 +1867,7 @@ let CFAM={};
 function disegnaFiltri(){const el=document.getElementById("filtri");const sx=el.scrollLeft;el.innerHTML="";
   chip(el,IC_INFO+"Le guide",false,function(){apriGuide()},"info");
   chip(el,ico("coppa")+"Come funziona",false,apriClassifica,"clas");
+  chip(el,ico("auto")+"In auto",false,function(){autoApri()},"inautob");   /* 1/1/2027: solo sul telefono */
   /* 9/12/2026 (Stefano 17:36: «i sostenitori lavorano con noi, mettiamolo un po' più in vista all'inizio»): i ristoranti che
      collaborano con la guida, subito dopo «Come funziona», in testa a ogni vista */
   {const a=document.createElement("a");a.className="chip collab";a.href="../collaborano/";a.innerHTML=ico("stretta")+"Collaborano con noi";
@@ -2768,6 +2795,7 @@ function daIndirizzo(){const h=decodeURIComponent((location.hash||"").slice(1));
   else if(h==="ristoranti")stato.sez="rico";
   else if(h==="mappa")stato.vista="mappa";
   else if(h==="metodo")dopo=apriClassifica;
+  else if(h==="auto")dopo=function(){autoApri()};   /* 1/1/2027: indirizzo da mettere nella schermata Home del telefono */
   else if(h==="guide"||h==="fonti")dopo=function(){apriGuide()};
   else if(/^mia=/.test(h)){dopo=function(){miaDaLink(h.slice(4))};try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
   /* 10/12/2026 (Stefano 10:38 «I filtri dei ristoranti non è per comune»): «#<comune>-<pv>» (per esempio #bologna-bo, lo
@@ -2943,7 +2971,65 @@ function achRisultato(){const S=ACHS;document.getElementById("achRiga").innerHTM
     achScelte([[ACHT("Vedi tutti i "+fmt(ULT.length)+" nell'elenco","See all "+fmt(ULT.length)+" in the list"),"e"],[ACHT("▶ Sfogliali uno per uno","▶ Browse them one by one"),"s"],[ACHT("Ricomincia","Start again"),"r"]],
       function(o){if(o[1]==="e")achChiudi();else if(o[1]==="s"){achChiudi();vistaScorri(lista,0,"elenco")}else achApri()})};
   let t=0;const aspetta=function(){if(!(S.dove&&S.dove.la!=null)||AUXOK||t++>40)return fine();setTimeout(aspetta,250)};aspetta()}
-window.P={achApri:achApri,achCapisci:achCapisci,get ACHS(){return ACHS},apriPagina:apriPagina,gruppiLv:gruppiLv,valori:valori,L:function(){return L},stato:stato,gruppi:gruppi,ordinatiSez:ordinatiSez,usaSez:usaSez,scegliTema:scegliTema,tutto:tutto,mg:mg,get ULT(){return ULT},get PP_PROF(){return PP_PROF},get carta(){return carta_},RN:function(){return RN},get AUXOK(){return AUXOK},colonne:function(){return D&&D.col&&D.col.s?D.col.s.constructor.name:""}};
+/* ---------- «In auto» (1/1/2027, Stefano: «saresti in grado di farmi una versione per CarPlay?» e «Sì» alla vista per il telefono).
+   CarPlay accetta solo le app dei tipi scelti da Apple, non i siti: qui si sceglie il locale dal telefono, da fermi, e la strada si apre
+   in Mappe di Apple o in Google Maps, che la mostrano sullo schermo dell'auto. Solo i locali segnalati, dal più vicino.
+   La posizione resta sul telefono; è una vista a parte, non tocca i filtri della guida. ---------- */
+const AUT={dove:null,sez:"tutti",n:6,giro:0};
+const AUT_KM=50;
+function autoIphone(){return /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)}
+function autoGoogle(x,ind){return strada(x,ind)+"&travelmode=driving&dir_action=navigate"}
+/* Mappe vuole un indirizzo: con la via si usa quella, altrimenti nome e comune */
+function autoApple(x,ind){return "https://maps.apple.com/?daddr="+(ind?encodeURIComponent(ind.indexOf(x.c)>=0?ind:ind+", "+x.c+" "+x.p):qMaps(x))+"&dirflg=d"}
+function autoLista(){const d=AUT.dove,l=[];for(const x of L){if(!(x.s>0)||!x.n||x.la==null||(AUT.sez==="piz"&&!x.pz)||(AUT.sez==="rico"&&x.pz))continue;
+    const k=kmd(d.la,d.lo,x.la,x.lo);if(k<=AUT_KM)l.push([k,x])}
+  return l.sort(function(a,b){return a[0]-b[0]||b[1].s-a[1].s})}
+function autoApri(){let A=document.getElementById("inauto");
+  if(!A){A=document.createElement("div");A.id="inauto";A.className="inauto";A.setAttribute("data-noen","");A.setAttribute("role","dialog");A.setAttribute("aria-modal","true");document.body.appendChild(A);
+    A.addEventListener("keydown",function(e){if(e.key==="Escape")autoChiudi()})}
+  A.setAttribute("aria-label",ACHT("In auto","In the car"));AUT.da=document.activeElement;AUT.n=6;
+  const sz=[["tutti",ACHT("Tutti","All")],["rico",ACHT("Ristoranti","Restaurants")],["piz",ACHT("Pizzerie","Pizzerias")]];
+  A.innerHTML='<div class="auT"><div><h2>'+ACHT("In auto","In the car")+'</h2><small>'+ACHT("Scegli da fermo: la strada va sullo schermo dell'auto","Choose while parked: the route goes to the car screen")+'</small></div><button class="auX" aria-label="'+ACHT("Chiudi","Close")+'">✕</button></div>'+
+    '<div class="auS" role="group">'+sz.map(function(z){return '<button data-z="'+z[0]+'" aria-pressed="'+(AUT.sez===z[0])+'">'+z[1]+"</button>"}).join("")+'</div><div class="auC" id="auC" aria-live="polite"></div>';
+  A.querySelector(".auX").onclick=autoChiudi;
+  A.querySelectorAll("[data-z]").forEach(function(b){b.onclick=function(){AUT.sez=b.dataset.z;AUT.n=6;A.querySelectorAll("[data-z]").forEach(function(c){c.setAttribute("aria-pressed",c===b)});if(AUT.dove){autoDisegna();document.getElementById("auC").scrollTop=0}}});
+  A.hidden=false;document.body.classList.add("autoOn");A.querySelector(".auX").focus();autoPosizione()}
+function autoChiudi(){const A=document.getElementById("inauto");if(A)A.hidden=true;AUT.giro++;document.body.classList.remove("autoOn");
+  if(AUT.da&&AUT.da.isConnected&&AUT.da.focus)AUT.da.focus();
+  if(location.hash==="#auto")try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}   /* muto: senza cronologia resta solo l'indirizzo */}
+function autoPosizione(){const g=++AUT.giro,C=document.getElementById("auC");
+  if(!navigator.geolocation)return autoChiediComune(ACHT("Questo telefono non dà la posizione.","This phone doesn't share its position."));
+  C.innerHTML='<p class="auN">'+ACHT("Leggo la posizione (resta su questo telefono)…","Reading your position (it stays on this phone)…")+"</p>";
+  navigator.geolocation.getCurrentPosition(function(p){if(g!==AUT.giro)return;AUT.dove={la:p.coords.latitude,lo:p.coords.longitude,nome:""};autoDisegna()},
+    function(){if(g===AUT.giro)autoChiediComune(ACHT("Posizione non disponibile.","Position not available."))},{timeout:10000,maximumAge:60000})}
+function autoChiediComune(t){const C=document.getElementById("auC");
+  C.innerHTML='<p class="auN">'+esc(t)+" "+ACHT("Scrivi il comune da cui parti.","Type the town you start from.")+'</p><form class="auF"><input list="auCom" autocomplete="off" aria-label="'+ACHT("Comune","Town")+'" placeholder="'+ACHT("Comune…","Town…")+'"><datalist id="auCom"></datalist><button type="submit">OK</button></form><p class="auN" id="auE"></p><button class="auG">'+ACHT("Riprova con la posizione","Try my position again")+"</button>";
+  const F=C.querySelector("form"),i=F.querySelector("input"),dl=F.querySelector("datalist");
+  const lista=function(){const q=pul(i.value);dl.innerHTML=!EX||q.length<2?"":EX.comuni.filter(function(c){return pul(c[0]).indexOf(q)===0}).slice(0,12).map(function(c){return '<option value="'+esc(c[0]+" ("+c[1]+")")+'">'}).join("")};
+  i.oninput=function(){prendi("extra").then(lista,function(){})};
+  C.querySelector(".auG").onclick=autoPosizione;
+  F.onsubmit=function(e){e.preventDefault();const no=function(){document.getElementById("auE").textContent=ACHT("Non trovo questo comune: sceglilo dall'elenco mentre scrivi.","I can't find this town: pick it from the list as you type.")};
+    prendi("extra").then(function(){const m=/^(.*) \((\w\w)\)$/.exec(i.value.trim()),q=pul(m?m[1]:i.value),c=EX&&EX.comuni.find(function(c){return pul(c[0])===q&&(!m||c[1]===m[2])});
+      if(!c)return no();AUT.giro++;AUT.dove={la:c[2],lo:c[3],nome:c[0]};autoDisegna()},no)}}
+function autoDisegna(){const C=document.getElementById("auC"),g=AUT.giro;
+  if(!AUXOK){C.innerHTML='<p class="auN">'+ACHT("Cerco i locali più vicini…","Looking for the nearest places…")+"</p>";setTimeout(function(){if(g===AUT.giro)autoDisegna()},250);return}
+  const l=autoLista(),v=l.slice(0,AUT.n),en=window.ACH_LANG==="en",ip=autoIphone();
+  let h='<p class="auN">'+(l.length?ACHT("I più vicini"+(AUT.dove.nome?" a "+esc(AUT.dove.nome):"")+" fra quelli segnalati da guide e stampa. Prima di partire controlla che sia aperto.","The nearest"+(AUT.dove.nome?" to "+esc(AUT.dove.nome):"")+" among those recommended by guides and press. Check it's open before you go."):
+    ACHT("Nessun locale segnalato entro "+AUT_KM+" km.","No recommended place within "+AUT_KM+" km."))+"</p>";
+  h+=v.map(function(r,i){const x=r[1],km=r[0]<10?r[0].toLocaleString(en?"en":"it-IT",{maximumFractionDigits:1}):Math.round(r[0]);
+    return '<article class="auL" data-i="'+i+'"><h3>'+esc(x.n)+"</h3><p><b>"+km+" km · ~"+Math.max(5,Math.round(minu(r[0])/5)*5)+" min</b> · "+esc(x.c)+" · "+(x.pz?ACHT("Pizzeria","Pizzeria"):ACHT("Ristorante","Restaurant"))+'</p><div class="auB">'+
+      (ip?'<a class="pr" data-m="apple" href="'+esc(autoApple(x))+'" target="_blank" rel="noopener noreferrer">'+IC_AUTO+ACHT("Mappe","Apple Maps")+"</a>":"")+
+      '<a'+(ip?"":' class="pr"')+' data-m="google" href="'+esc(autoGoogle(x))+'" target="_blank" rel="noopener noreferrer">'+(ip?"":IC_AUTO)+"Google Maps</a></div></article>"}).join("");
+  if(l.length>v.length)h+='<button class="auG" data-piu>'+ACHT("Altri locali","More places")+"</button>";
+  h+='<button class="auG" data-da>'+ACHT("Parti da un altro comune","Start from another town")+"</button>";
+  C.innerHTML=h;
+  const piu=C.querySelector("[data-piu]");if(piu)piu.onclick=function(){const t=C.scrollTop;AUT.n+=6;autoDisegna();C.scrollTop=t};
+  C.querySelector("[data-da]").onclick=function(){AUT.giro++;autoChiediComune("")};
+  /* la via e il telefono del locale arrivano con la scheda della provincia */
+  v.forEach(function(r,i){const x=r[1],el=C.querySelector('[data-i="'+i+'"]');caricaRiga(x).then(function(d){if(!d||!el.isConnected)return;const ind=d[4],tel=(d[5]||[])[3]||"";
+    if(ind){const a=el.querySelector("[data-m=apple]");if(a)a.href=autoApple(x,ind);el.querySelector("[data-m=google]").href=autoGoogle(x,ind)}
+    if(/^tel:/i.test(tel)){const t=document.createElement("a");t.href=tel;t.textContent=ACHT("Chiama","Call");el.querySelector(".auB").appendChild(t)}}).catch(function(){/* muto: senza scheda restano nome e comune */})})}
+window.P={autoApri:autoApri,AUT:AUT,achApri:achApri,achCapisci:achCapisci,get ACHS(){return ACHS},apriPagina:apriPagina,gruppiLv:gruppiLv,valori:valori,L:function(){return L},stato:stato,gruppi:gruppi,ordinatiSez:ordinatiSez,usaSez:usaSez,scegliTema:scegliTema,tutto:tutto,mg:mg,get ULT(){return ULT},get PP_PROF(){return PP_PROF},get carta(){return carta_},RN:function(){return RN},get AUXOK(){return AUXOK},colonne:function(){return D&&D.col&&D.col.s?D.col.s.constructor.name:""}};
 })();
 </script>
 </body>
