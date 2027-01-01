@@ -3152,7 +3152,7 @@ function autoScegli(i,fermo,senzaMossa){const A=document.getElementById("inauto"
     P.innerHTML='<span class="nom" data-noen>'+esc(x.n)+'</span><span class="km"><span data-noen data-km="'+i+'">'+autoKm(r)+" · "+autoMin(r)+"</span> · <span>"+esc(tipoDi(x))+"</span></span>"+autoBott(x,'<button class="auR mp">'+autoTondo("sc",ACHT("Scheda","Details"))+"</button>");
     P.querySelector(".mp").onclick=function(){autoScheda(r,i)};
     window.L.popup({autoPan:false,closeButton:false,offset:[0,-20],minWidth:216,maxWidth:216}).setLatLng([x.la,x.lo]).setContent(P).openOn(c);autoCompleta(x,P);
-    if(!senzaMossa){const z=Math.max(c.getZoom(),14),h=c.getSize().y,q=c.project([x.la,x.lo],z).subtract([0,Math.min(h-32,Math.max(h/2,180))-h/2]);autoVista(function(){c.setView(c.unproject(q,z),z,{animate:!quieto})})}}
+    if(!senzaMossa){const z=Math.max(c.getZoom(),14),h=c.getSize().y,q=c.project([x.la,x.lo],z).subtract([0,Math.min(h-20,Math.max(h/2,208))-h/2]);autoVista(function(){c.setView(c.unproject(q,z),z,{animate:!quieto})})}}
   const el=C.querySelector('[data-i="'+i+'"]');if(!senzaMossa)C.scrollTo({top:C.scrollTop+el.getBoundingClientRect().top-C.getBoundingClientRect().top-8,behavior:quieto?"auto":"smooth"})}
 /* la scheda da leggere (Stefano 1/1/2027: «una scheda con le indicazioni delle segnalazioni, del tipo di locale, un minimo di
    descrizione»): gli stessi testi e fatti della scheda della guida, scritti in grande; le fonti con l'anno, senza altri link */
