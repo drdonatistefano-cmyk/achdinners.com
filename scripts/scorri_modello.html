@@ -1357,6 +1357,17 @@ html.st.st #schermo .sbarra{background:linear-gradient(180deg,rgba(255,255,255,0
 html.st.st #schermo .chiudi{background:#fff!important;border:1px solid var(--e-riga)!important}
 html.st.st .chip .nb{background:var(--e-acc)!important;color:#fff!important}
 html.st.st #pagloc .ginfo,html.st.st #schermo .ginfo{font-family:var(--sans)!important;background:none!important;border:1px solid var(--e-riga)!important;box-shadow:none!important;color:var(--e-acc)!important}
+/* 2/1/2027 (Stefano): i titoletti degli elenchi scorrono con le righe; figure intere nei riquadri */
+html.st.st .mreg{position:static!important}
+html.st.st .zonaf .mcerca{margin:14px 24px 6px!important}
+html.st.st header .filtri .chip.on svg,html.st.st header .filtri .chip.on svg *,html.st.st header .dove .chip.on svg,html.st.st header .dove .chip.on svg *{stroke:var(--e-acc)!important}
+html.st.st .cop .nn{font-family:Inter,system-ui,sans-serif!important;letter-spacing:-.02em}
+html.st.st .cop .em svg,html.st.st .cop .em svg *,html.st.st .cop .grosso svg,html.st.st .cop .grosso svg *{fill:none!important;stroke-width:1.35!important}
+html.st.st .cop .grosso:not(.cosig){display:flex;align-items:center;justify-content:center;line-height:1}
+html.st.st .cop:has(.grosso:not(.cosig)) :is(.em,.mm){display:none!important}
+html.st.st:not(.fitto):not(.medio) .voce .cop{aspect-ratio:auto!important;height:132px!important;border-radius:18px!important}
+html.st.st:not(.fitto):not(.medio) .voce .cop .grosso:not(.cosig) .i{width:46px!important;height:46px!important}
+html.st.st:not(.fitto):not(.medio) .voce .cop .em{top:9px;left:10px}
 /*@@FINE-ELEGANZA*/
 </style>
 </head>
@@ -1413,7 +1424,7 @@ const ICP={stretta:'<path d="M3 11.5 7 7.5l3.5 1.5L13 7.5l4 1 4 3.5"/><path d="M
  vicino:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
  premio:'<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7 21l5-2.8 5 2.8-1.6-7.6"/>',
  stella:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
- forch:'<path d="M7 3v7a2 2 0 0 0 4 0V3M9 3v18M17 3c-2 1.8-3 4.2-3 8h3v10"/>',
+ forch:'<path d="M4.5 3v5.5a3.25 3.25 0 0 0 6.5 0V3M7.75 3v18M19 3v18M19 3c-2.7 1.6-4.2 4.9-4.2 8.6V14H19"/>',
  pizza:'<path d="M12 3 3.5 18.5c5.5 2.8 11.5 2.8 17 0z"/><circle cx="11" cy="12" r="1.2"/><circle cx="13.5" cy="15.5" r="1.2"/>',
  pesce:'<path d="M3 12c3-5 9-6 13-2l5-3v10l-5-3c-4 4-10 3-13-2z"/><circle cx="8" cy="11" r=".8"/>',
  foglia:'<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l7-7"/>',
@@ -1929,7 +1940,7 @@ function apriMenu(campo){
       if(campo==="prov"||campo==="zona"){const gr={};resto.forEach(function(v){const r=campo==="prov"?regioneProv(v):(regioneZona(v)[0]||"Altre");(gr[r]=gr[r]||[]).push(v)});
         Object.keys(gr).sort(COL.compare).forEach(function(r){h+='<div class="mreg">'+esc(r)+"</div>"+gr[r].sort(COL.compare).map(function(v){return riga(v,conta,sel)}).join("")})}
       else if(campo==="com"){resto.sort(function(a,b){return (conta[b]||0)-(conta[a]||0)||COL.compare(a,b)});const max=qq?150:40;
-        h+='<div class="mreg">'+(qq?"Comuni trovati":"I comuni con più locali")+"</div>"+resto.slice(0,max).map(function(v){return riga(v,conta,sel)}).join("")+
+        h+=(resto.length?'<div class="mreg">'+(qq?"Comuni trovati":"I comuni con più locali")+"</div>":"")+resto.slice(0,max).map(function(v){return riga(v,conta,sel)}).join("")+
           (resto.length>max?'<p class="fpiu">Altri '+fmt(resto.length-max)+" comuni: scrivi qualche lettera in più.</p>":"")}
       else{resto.sort(COL.compare);const ar={};resto.forEach(function(v){const a=AGAREA[v]||"";(ar[a]=ar[a]||[]).push(v)});
         ["Nord-Ovest","Nord-Est","Centro","Sud","Isole"].forEach(function(a){if(ar[a])h+='<div class="mreg">'+a+"</div>"+ar[a].map(function(v){return riga(v,conta,sel)}).join("")})}
