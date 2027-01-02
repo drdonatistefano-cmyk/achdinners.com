@@ -1,0 +1,17 @@
+/* 2/1/2027 (Stefano: «maggiore eleganza», prototipo 1): Chi siamo, Partner e Privacy nello stile della guida. Solo aspetto; il foglio lo mette
+   scripts/radice.py sulle tre pagine che si pubblicano, così resta anche quando un programma le riscrive. */
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(font/inter-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(font/inter-600.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url(font/space-grotesk-600.woff2) format("woff2")}
+:root:root{--bg:#fff;--ink:#1e1c18;--mute:#66615a;--line:#ece8df;--acc:#755610;--crema:#faf4e4;--oro:#cdb06d}
+html body{font:16.5px/1.7 Inter,system-ui,-apple-system,sans-serif}
+html h1,html h2,html .marchio,html .nome,html .griglia .nome,html .sost .nome{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.015em}
+html h1{font-size:clamp(32px,6vw,46px);line-height:1.08;margin:6px 0 16px}html h2{font-size:23px;line-height:1.25;margin:42px 0 8px}
+html .lede{font-size:18.5px;line-height:1.6;color:var(--mute);max-width:64ch}html b{font-weight:600}
+html header.top{padding:18px 0;margin-bottom:34px}html .marchio{font-size:20px}html nav.guide a:hover{color:var(--acc)}
+html main a{text-decoration-color:var(--oro);text-underline-offset:4px}
+html h2.ct{text-transform:none;letter-spacing:-.01em;font-size:20px;color:var(--ink);padding-bottom:10px;border-bottom:1px solid var(--line);margin:38px 0 14px}
+html .griglia{gap:12px}html .griglia li{border:0;border-radius:20px;background:var(--crema);padding:16px 17px;font-size:13.5px}html .griglia .nome{font-size:16.5px;line-height:1.25}html .griglia .primo{text-transform:none;letter-spacing:0;font-size:12.5px}
+html .sost li{border:0;border-radius:22px;background:var(--crema);padding:20px 22px}
+html .chiudiP{width:46px;height:46px;border:1px solid var(--line);box-shadow:0 4px 18px rgba(50,40,15,.1);font:400 17px/1 Inter,sans-serif}html .indietroP a{color:var(--acc)}
+html .seguici .seg-i a{width:44px;height:44px}html footer{margin-top:60px;padding:26px 0}

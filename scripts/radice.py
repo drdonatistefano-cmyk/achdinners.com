@@ -153,6 +153,15 @@ def scambia(site):
                 t2 = re.sub(r"(<head[^>]*>)", r'\1<script src="/lingua.js"></script>', t, count=1, flags=re.I)
             f.write_text(t2, encoding="utf-8")
 
+    # 2/1/2027 (Stefano: «maggiore eleganza»): Chi siamo, Partner e Privacy prendono lo stile della guida
+    if (site / "pagine-dinners.css").exists():
+        for nome in ("chi-siamo", "collaborano", "privacy"):
+            f = site / nome / "index.html"
+            if f.exists():
+                t = f.read_text(encoding="utf-8")
+                if "pagine-dinners.css" not in t:
+                    f.write_text(t.replace("</head>", '<link rel="stylesheet" href="../pagine-dinners.css"></head>', 1), encoding="utf-8")
+
     # 3. /scorri/ rimanda alla pagina principale
     scorri.write_text(AVANTI, encoding="utf-8")
     return n

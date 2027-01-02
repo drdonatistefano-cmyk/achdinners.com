@@ -164,7 +164,7 @@ def giro(b, w, h, nome, tocco):
         pg.locator("#avvia").click(); pg.wait_for_timeout(600); ok("Chiedi ad Ach")
         pg.locator("#achAss .achX").click(); pg.wait_for_timeout(300)
     if tocco and pg.locator("#vista .voce").count():
-        pg.locator("#vista .voce").first.click(); pg.wait_for_timeout(900)
+        pg.locator("#vista .voce h4").first.click(); pg.wait_for_timeout(900)
         for i in range(6):
             ok(f"scorrimento {i+1}"); pg.keyboard.press("ArrowDown"); pg.wait_for_timeout(350)
         pg.locator("#chiudi").click()

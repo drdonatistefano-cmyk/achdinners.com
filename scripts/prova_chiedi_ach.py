@@ -4,7 +4,7 @@ Sulla pagina montata come si pubblica (radice.py in una cartella temporanea), ne
   - in basso a destra c'è «Chiedi ad Ach» e non più «Sfoglia»;
   - percorso a pulsanti: ristorante → comune Bologna → tradizione → qualsiasi cucina → fatto: tre consigli col «Perché»,
     la guida resta impostata (ristoranti, Bologna, tema Tradizione) e «Apri» apre la scheda;
-  - una frase scritta («pesce a Cesenatico per una serata speciale») è capita: ristorante, Cesenatico, Pesce, Alta cucina;
+  - una frase scritta («pesce a Cesenatico per una serata speciale») è capita: ristorante, Cesenatico, Pesce, Storici e con charme (la voce «Alta cucina» è tolta dal 2/1/2027);
   - pizzeria in tutta Italia: consiglia solo pizzerie;
   - in inglese Ach parla inglese.
 Senza Playwright controlla solo il modello."""
@@ -61,7 +61,7 @@ if sync_playwright:
         p.click("#avvia"); p.wait_for_timeout(500)
         p.fill("#achRiga input", "pesce a Cesenatico per una serata speciale"); p.click("#achRiga button[type=submit]"); p.wait_for_timeout(2500)
         S = p.evaluate("()=>P.ACHS")
-        ok(S["sez"] == "rico" and "Cesenatico" in ((S.get("dove") or {}).get("nome") or "") and S["cu"] == "Pesce" and S["tema"] == "Alta cucina",
+        ok(S["sez"] == "rico" and "Cesenatico" in ((S.get("dove") or {}).get("nome") or "") and S["cu"] == "Pesce" and S["tema"] == "Storici e con charme",
            f"capita la frase: {S.get('sez')}, {(S.get('dove') or {}).get('nome')}, {S.get('cu')}, {S.get('tema')}")
         frasi = p.evaluate("""()=>[P.achCapisci('una pizzeria bella e economica'),P.achCapisci('sushi a Milano'),P.achCapisci('osteria storica a Firenze')]""")
         ok(not frasi[0].get("dove") and frasi[0].get("sez") == "piz" and frasi[1].get("cu") == "Giapponese" and "Milano" in frasi[1]["dove"]["nome"]

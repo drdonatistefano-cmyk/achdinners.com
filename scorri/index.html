@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" class="st st1">
 <head>
 <meta charset="utf-8">
 <script>/* 29/12/2026 modalità «Elenco» come Places: la scelta resta (chiave ach-forma) e vale prima del disegno */try{var f=localStorage.getItem("ach-forma");if(f==="fitto"||f==="medio")document.documentElement.classList.add(f)}catch(e){}</script>
 <script>/* 9/12/2026: la lingua della guida è il programma di tutto il sito (lingua.js, copiato qui da scorri_dinners.py) */
-window.ACH_LINGUA_FILE={js:"../en.4858415a10.js",note:"../en.note.6feb4b1643.json",guida:"../en.guida.46e48448bf.json"};</script>
+window.ACH_LINGUA_FILE={js:"../en.4858415a10.js",note:"../en.note.6feb4b1643.json",guida:"../en.guida.18c6f4032b.json"};</script>
 <script id="en-boot">/* La lingua di achdinners.com (9/12/2026, Stefano: «deve esserci il tasto in inglese … dappertutto»; 15:50 «sì inglese» anche
    in Chi siamo, Privacy, Collaborano e nelle pagine per Google).
 
@@ -99,7 +99,6 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 if(L==="en")carica();
 })();
 </script>
-<script>/* 2/1/2027 prototipi dell'aspetto: ?stile=1|2|3, resta finché la finestra è aperta; ?stile=0 torna a quello di oggi */try{var s=(/[?&]stile=(\d)/.exec(location.search)||[])[1];if(s)sessionStorage.setItem("ach-stile",s);else s=sessionStorage.getItem("ach-stile");if(/^[123]$/.test(s||""))document.documentElement.classList.add("st","st"+s)}catch(e){/* muto: senza memoria resta l'aspetto di oggi */}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f1f1f1">
@@ -1311,12 +1310,9 @@ nav.basso a.collab-lato{flex:1;display:flex;flex-direction:column;align-items:ce
 .lsvuota{margin-left:10px;font:inherit;font-size:12.5px;font-weight:700;color:var(--terra-ink);background:#fcfcfb;border:1px solid #c6c5c3;border-radius:999px;padding:3px 10px;vertical-align:middle;cursor:pointer}
 @media (max-width:1099px){nav.basso button,nav.basso a.collab-lato{white-space:nowrap;font-size:10.5px;letter-spacing:-.01em;padding:0 1px;min-width:0}}
 /*@@ELEGANZA*/
-/* ===== 2/1/2027 PROTOTIPI «più eleganza» (Stefano: «un restyling all'insegna della maggiore eleganza, come Places… semplicemente un'estetica»).
-   Solo colori, caratteri, bordi e ombre: nessun tasto, testo o passaggio cambia. Si accendono con ?stile=1|2|3; senza, la guida è quella di oggi. */
-@font-face{font-family:"Cormorant Garamond";font-weight:600;font-display:swap;src:url(../font/cormorant-600.woff2) format("woff2")}
+/* ===== 2/1/2027 ELEGANZA (Stefano: «un restyling all'insegna della maggiore eleganza, come Places»; scelto il prototipo 1, 11:58).
+   Solo aspetto: bianco, crema e oro, righe sottili, la voce scelta con cornicetta e lieve colore. Colori protetti da scorri_dinners.py (tema). */
 html.st1{--e-bg:#fff;--e-carta:#fff;--e-riga:#ece8df;--e-ink:#1e1c18;--e-mute:#66615a;--e-acc:#755610;--e-tinta:#faf4e4;--e-cornice:#cdb06d;--e-pieno:#6f5417;--e-vel:#f7f5f0;--e-tit:"Space Grotesk",Inter,sans-serif;--e-cop:#f8f1de;--e-num:#8a6a1f}
-html.st2{--e-bg:#fcfaf5;--e-carta:#fcfaf5;--e-riga:#e6dfd0;--e-ink:#26221b;--e-mute:#6c6456;--e-acc:#7a5a1c;--e-tinta:#f5eedd;--e-cornice:#c9ad6e;--e-pieno:#3a3226;--e-vel:#f4efe4;--e-tit:"Cormorant Garamond","Iowan Old Style",Palatino,Georgia,serif;--e-cop:transparent;--e-num:#a17c2c}
-html.st3{--e-bg:#fbfcfd;--e-carta:#fff;--e-riga:#e4e9ee;--e-ink:#1b2530;--e-mute:#5d6873;--e-acc:#2a5078;--e-tinta:#edf3f9;--e-cornice:#9db7d1;--e-pieno:#2a5078;--e-vel:#f0f4f7;--e-tit:"Space Grotesk",Inter,sans-serif;--e-cop:linear-gradient(165deg,#f4f8fb,#e3ecf4);--e-num:#2a5078}
 html.st,html.st.st body.ic-colore{--bg:var(--e-bg);--paper:var(--e-carta);--ink:var(--e-ink);--mute:var(--e-mute);--line:var(--e-riga);--terra:var(--e-acc);--terra-soft:var(--e-tinta);--terra-ink:var(--e-acc);--serif:var(--e-tit)}
 html.st.st,html.st.st body,html.st.st header,html.st.st .pagina,html.st.st #vista,html.st.st .giorno{background:var(--e-bg)!important;color:var(--e-ink)}
 /* testata */
@@ -1392,26 +1388,68 @@ html.st.st .piede,html.st.st .lato-piede{color:var(--e-mute)}
 /* 1 · sorella di Places: bianco, riquadri tenui, scelta con cornicetta e lieve colore */
 html.st1.st:not(.fitto) .voce .cop{border-radius:20px!important}
 html.st1.st:not(.fitto):not(.medio) .voce{padding:10px 4px 18px!important;border-bottom:1px solid var(--e-riga)!important;border-radius:0!important}
-/* 2 · il menù: avorio, caratteri da carta dei vini, righe sottili al posto dei riquadri */
-html.st2.st .marchio{font-size:25px!important}
-html.st2.st :is(.giorno,.ltit,.pagina h3){font-size:27px!important}
-html.st2.st:not(.fitto):not(.medio) .voce{padding:16px 2px!important;border-bottom:1px solid var(--e-riga)!important;border-radius:0!important}
-html.st2.st:not(.fitto) .voce .cop{border-radius:0!important;border-right:1px solid var(--e-riga)!important}
-html.st2.st:not(.fitto):not(.medio) .voce .cop .nn{font-size:54px!important}html.st2.st:not(.fitto):not(.medio) .voce .cop .nn.lungo{font-size:36px!important}html.st2.st .cop .play{background:none!important;box-shadow:none!important}
-html.st2.st:not(.fitto):not(.medio) .voce h4{font-size:24px!important;line-height:1.1!important}html.st2.st.medio .voce h4{font-size:20px!important}
-html.st2.st .lcopertina{background:none!important;border:0!important;border-top:1px solid var(--e-cornice)!important;border-bottom:1px solid var(--e-cornice)!important;border-radius:0!important}html.st2.st .lcopertina h2{font-size:42px!important}
-html.st2.st #pagloc h1{font-size:clamp(34px,9vw,46px)!important}html.st2.st #pagloc h2{font-size:27px!important}html.st2.st .tile .tnome{font-size:20px!important}html.st2.st .ftesta h4{font-size:26px!important}
-/* 3 · aria: bianco e blu notte, schede sospese con un'ombra leggera */
-html.st3.st:not(.fitto) .voce{border-radius:22px!important;box-shadow:0 1px 2px rgba(25,45,65,.04),0 8px 26px rgba(25,45,65,.07)!important}
-html.st3.st .voce .cop{border-radius:16px!important}html.st3.st .tile{border:0!important;box-shadow:0 1px 2px rgba(25,45,65,.04),0 6px 20px rgba(25,45,65,.06)!important}
-html.st3.st #dove .chip{border:0!important;background:var(--e-vel)!important}html.st3.st #dove .chip.on{background:var(--e-tinta)!important;box-shadow:inset 0 0 0 1px var(--e-cornice)!important}
-html.st2.st :is(.nn,.tseg b,h1,h2,h3,h4,.giorno,.pgmd b){font-variant-numeric:lining-nums!important}html.st2.st:not(.fitto):not(.medio) .voce .cop .nn{line-height:1.05!important}
-html.st2.st:not(.fitto):not(.medio) .voce h4{font-size:23px!important}html.st2.st .voce h4 .segni{margin-left:0!important;font-size:15px}html.st2.st .voce h4 .segni svg{width:16px!important;height:16px!important}
 html.st.st :is(#filtri,#tempo) .chip:not(.on),html.st.st :is(#filtri,#tempo) .chip:not(.on) *{font-weight:400!important;color:var(--e-mute)!important}
 html.st.st nav.basso>:is(button,a).on{background:var(--e-tinta)}@media(max-width:1099px){html.st.st nav.basso>:is(button,a).on{background:none!important}}
 html.st.st .voce .va.suMappa svg,html.st.st .voce .va.suMappa svg *{fill:none!important;stroke:var(--e-ink)!important}html.st.st .voce .va.invia svg{fill:var(--e-ink)!important}
 html.st.st .marker-cluster,html.st.st .gruppom{background:var(--e-tinta)!important}html.st.st .marker-cluster div,html.st.st .gruppom div{background:var(--e-pieno)!important;color:#fff!important}
-html.st2.st.fitto .voce h4{font-size:19px!important}
+
+/* ---- le schede dei filtri, rifatte nello stesso stile (Stefano 2/1 11:58: «rivedi un po' le schede filtri… sempre in modo elegantissimo»):
+   voci in righe ariose su due colonne, senza riquadri; nome intero, numero in fondo, scelta con cornicetta e crema ---- */
+html.st.st .foglio>div{border-radius:28px 28px 0 0!important;box-shadow:0 -12px 50px rgba(50,40,15,.16)!important}html.st.st .foglio>div::before{background:#e2dccf!important}
+html.st.st .foglio{background:rgba(40,34,22,.38)!important}
+html.st.st .ftesta{padding:24px 24px 14px!important;border-bottom:0!important}html.st.st .ftesta h4{font-size:23px!important;letter-spacing:-.015em}html.st.st .ftesta h4>svg{width:22px!important;height:22px!important;margin-right:5px}html.st.st .ftesta h4>svg,html.st.st .ftesta h4>svg *{stroke:var(--e-num)!important}
+html.st.st .foglio .fx{width:44px!important;height:44px!important;border-radius:50%!important;color:var(--e-ink)!important;font-size:15px!important}
+html.st.st .fcorpo{padding:0 24px 20px!important}
+html.st.st .fdove{width:100%;min-height:54px;border-radius:999px!important;border:1px solid var(--e-riga)!important;background:#fff!important;box-shadow:0 2px 12px rgba(50,40,15,.06)!important;padding:0 20px!important;font-size:15.5px!important;margin:0 0 6px!important}html.st.st .fdove span{margin-left:auto;font-weight:600}
+html.st.st .filtrif .fgr{border:0!important;padding:22px 0 0!important;margin:0!important}
+html.st.st .filtrif .fgr h5{font-family:var(--e-tit)!important;font-size:18.5px!important;letter-spacing:-.01em!important;text-transform:none!important;margin:0 0 8px!important;padding:0 0 10px!important;border-bottom:1px solid var(--e-riga)!important;cursor:default!important;background:none!important}
+html.st.st .filtrif .fgr h5 .fgi,html.st.st .filtrif .fgr h5 .fcaret{display:none!important}html.st.st .filtrif .fgr h5 .fsel{font-family:var(--sans)!important;font-weight:600!important;font-size:13.5px!important;color:var(--e-acc)!important;margin-right:0!important}html.st.st .filtrif .fgr h5 .fsel.niente{display:none!important}
+html.st.st .filtrif .ftiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2px 10px!important;margin:0 -10px!important}
+html.st.st .filtrif .chip.ftile{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;min-height:54px!important;height:auto!important;padding:7px 11px!important;border:1px solid transparent!important;border-radius:16px!important;background:none!important;box-shadow:none!important;text-align:left!important}
+html.st.st .filtrif .ftile .fti{flex:none;width:24px!important;height:24px!important;background:none!important;border-radius:0!important;box-shadow:none!important}html.st.st .filtrif .ftile .fti svg{width:22px!important;height:22px!important}
+html.st.st .filtrif .ftile .ftn{flex:1;min-width:0;display:block!important;overflow:visible!important;-webkit-line-clamp:none!important;font-size:14.5px!important;line-height:1.25!important;font-weight:400!important;text-align:left!important;white-space:normal!important;overflow-wrap:break-word;color:var(--e-ink)!important;min-height:0!important}
+html.st.st .filtrif .ftile small{flex:none;font-size:12.5px!important;font-weight:400!important;color:var(--e-mute)!important;margin:0!important}
+html.st.st .filtrif .chip.ftile.on{background:var(--e-tinta)!important;border-color:var(--e-cornice)!important}html.st.st .filtrif .chip.ftile.on .ftn{font-weight:600!important;color:var(--e-acc)!important}html.st.st .filtrif .chip.ftile.on small{color:var(--e-acc)!important}html.st.st .filtrif .chip.ftile.on::after{display:none!important}html.st.st .filtrif .ftile.on .fti{background:none!important}
+html.st.st .filtrif .fz{grid-column:1/-1;justify-self:start;margin:4px 0 0 11px!important;min-height:40px;color:var(--e-acc)!important;font-weight:600!important;text-decoration:underline;text-decoration-color:var(--e-cornice);text-underline-offset:4px}
+@media (hover:hover){html.st.st .filtrif .chip.ftile:not(.on):hover,html.st.st .mrow:not(.on):hover{background:var(--e-vel)!important}}
+html.st.st .fpiede{padding:14px 24px calc(16px + env(safe-area-inset-bottom))!important;border-top:1px solid var(--e-riga)!important;box-shadow:none!important;gap:12px!important}html.st.st .fpiede button{min-height:54px;border-radius:999px!important;font-size:16px!important}html.st.st .fpiede button:not(.fvedi){flex:0 1 38%}
+/* dove: regioni, province, zone, comuni, vicino a */
+html.st.st .mtab{padding:0 18px!important;gap:2px!important;border-bottom:1px solid var(--e-riga)!important;background:none!important}html.st.st .mtab button{color:var(--e-mute)!important;font-weight:400!important;background:none!important;border-bottom:2px solid transparent!important;box-shadow:none!important}html.st.st .mtab button svg,html.st.st .mtab button svg *{stroke:currentColor!important}html.st.st .mtab button.on{color:var(--e-acc)!important;font-weight:600!important;border-bottom-color:var(--e-cornice)!important}html.st.st .mtab button::after{background:var(--e-cornice)!important}
+html.st.st .mcorpo{padding-top:8px!important}html.st.st .mreg{font-family:var(--e-tit)!important;font-weight:600!important;font-size:17px!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--e-ink)!important;padding:20px 0 6px!important;background:var(--e-bg)!important}
+html.st.st .mrow{margin:0 -10px!important;width:calc(100% + 20px)!important;padding:7px 11px!important;min-height:56px;border:1px solid transparent!important;border-radius:16px!important;background:none!important}html.st.st .mrow .mtx b{font-weight:400!important;font-size:16px!important;color:var(--e-ink)!important}html.st.st .mrow .mtx small,html.st.st .mrow .mnum{font-weight:400!important;font-size:13px!important;color:var(--e-mute)!important}
+html.st.st .mrow .mic{background:var(--e-tinta)!important;color:var(--e-acc)!important;font-weight:600!important;box-shadow:none!important}html.st.st .mrow .mck{border:1px solid #d9d3c6!important;background-color:transparent}
+html.st.st .mrow.on{background:var(--e-tinta)!important;border-color:var(--e-cornice)!important}html.st.st .mrow.on .mtx b{font-weight:600!important;color:var(--e-acc)!important}html.st.st .mrow.on .mic{background:#fff!important;color:var(--e-acc)!important}html.st.st .mrow.on .mck{background-color:var(--e-num)!important;border-color:var(--e-num)!important}
+html.st.st .foglio :is(.mcerca,.fcerca,.vic input){background:#fff!important;border:1px solid var(--e-riga)!important;border-radius:999px!important;min-height:50px;box-shadow:0 2px 12px rgba(50,40,15,.05)!important;color:var(--e-ink)!important}html.st.st .foglio .mcerca input{background:none!important;border:0!important;box-shadow:none!important}html.st.st .foglio :is(.fcerca,.vic input){padding:0 18px!important}
+html.st.st .fsotto{font-family:var(--e-tit)!important;font-weight:600!important;font-size:17px!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--e-ink)!important;margin:22px 0 10px!important}
+html.st.st .zonaf .fchips .chip,html.st.st .vic>.chip{min-height:50px;border-radius:999px!important;border:1px solid var(--e-riga)!important;background:#fff!important;box-shadow:none!important;font-weight:400!important;font-size:15px!important;color:var(--e-ink)!important}html.st.st .vic>.chip{font-weight:600!important;padding:0 18px!important}html.st.st .zonaf .fchips .chip.on,html.st.st .vic>.chip.on{background:var(--e-tinta)!important;border-color:var(--e-cornice)!important;color:var(--e-acc)!important;font-weight:600!important}
+/* come ti piace mangiare: i pesi */
+html.st.st .ppodio{margin:0 24px 4px!important;padding:12px 16px!important;border:0!important;border-radius:16px!important;background:var(--e-tinta)!important;color:var(--e-ink)!important;font-size:14px!important;line-height:1.45}html.st.st .ppodio b{font-weight:600!important}
+html.st.st .pdesc{font-size:14.5px!important;line-height:1.55!important;padding:10px 0 0!important}html.st.st .psez{font-family:var(--e-tit)!important;font-weight:600!important;font-size:17px!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--e-ink)!important;margin:26px 0 0!important}
+html.st.st .pesif .pg{background:none!important;border:0!important;border-bottom:1px solid var(--e-riga)!important;border-radius:0!important;box-shadow:none!important;padding:16px 0!important;margin:0!important}html.st.st .pgi{background:var(--e-tinta)!important;box-shadow:none!important}html.st.st .pgi svg,html.st.st .pgi svg *{stroke:var(--e-num)!important}html.st.st .pgt label{font-weight:600!important;font-size:15.5px!important}html.st.st .pg .pgv{background:none!important;border:1px solid var(--e-riga)!important;border-radius:999px;padding:4px 11px!important;color:var(--e-acc)!important;font-weight:600!important}html.st.st .pg.mod .pgv{background:var(--e-tinta)!important;border-color:var(--e-cornice)!important}
+html.st.st .pg input[type=range]{-webkit-appearance:none;appearance:none;height:28px!important;background:none;accent-color:var(--e-num)!important}html.st.st .pg input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--e-cornice),#ebe5d8);border:0}html.st.st .pg input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10.5px;border-radius:50%;background:#fff;border:1.5px solid var(--e-num);box-shadow:0 2px 7px rgba(50,40,15,.18)}html.st.st .pg input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:#ebe5d8}html.st.st .pg input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:1.5px solid var(--e-num)}
+html.st.st .foglio .ginfo{background:none!important;border:1px solid var(--e-riga)!important;box-shadow:none!important;color:var(--e-acc)!important}
+/* come funziona e le guide */
+html.st.st .guidef .ftesta{padding-left:24px!important;padding-right:24px!important}html.st.st .guidef>div{padding:0!important}
+html.st.st .clas-air .eroe{background:var(--e-tinta)!important;color:var(--e-ink)!important;border:0!important;border-radius:22px!important;box-shadow:none!important;padding:24px!important}html.st.st .clas-air .eroe h3{color:var(--e-ink)!important;font-family:var(--e-tit)!important;font-weight:600!important;font-size:23px!important;line-height:1.2!important}html.st.st .clas-air .eroe p{color:var(--e-mute)!important;font-size:15.5px!important}
+html.st.st .clas-air .passo>span{background:none!important;border:1px solid var(--e-cornice)!important;box-shadow:none!important}html.st.st .clas-air .passo>span svg,html.st.st .clas-air .passo>span svg *{stroke:var(--e-num)!important}html.st.st .clas-air .passo b{font-weight:600!important;font-size:16px!important}html.st.st .clas-air .passo p{font-size:15px!important;line-height:1.5!important}
+html.st.st .clas-air h5{font-family:var(--e-tit)!important;font-weight:600!important;font-size:17px!important;text-transform:none!important;letter-spacing:-.01em!important;color:var(--e-ink)!important}html.st.st .clas-air .bar{height:4px!important;background:#efeadf!important}html.st.st .clas-air .bar i{background:var(--e-num)!important}html.st.st .clas-air .pr svg,html.st.st .clas-air .pr svg *{stroke:var(--e-num)!important}
+html.st.st .gfc{background:none!important;border:0!important;border-bottom:1px solid var(--e-riga)!important;border-radius:0!important;box-shadow:none!important;padding:20px 0!important;margin:0!important}html.st.st .gfc h3{font-family:var(--e-tit)!important;font-weight:600!important;color:var(--e-ink)!important;font-size:19px!important}html.st.st .gfc p{font-size:15.5px!important;line-height:1.55!important}html.st.st .gfc blockquote{background:none!important;border:0!important;border-left:2px solid var(--e-cornice)!important;border-radius:0!important;padding:2px 0 2px 16px!important;font-size:16px!important;color:var(--e-ink)!important}html.st.st .gfc cite{font-size:13.5px!important}
+@media (min-width:700px){html.st.st .foglio>div{max-width:640px!important;border-radius:28px!important;overflow:hidden;box-shadow:0 24px 70px rgba(50,40,15,.22)!important}html.st.st .foglio>div::before{display:none!important}html.st.st .filtrif .ftile .ftn{font-size:15px!important}}
+@media (max-width:359px){html.st.st .fcorpo{padding-left:16px!important;padding-right:16px!important}html.st.st .filtrif .chip.ftile{gap:8px!important;padding:7px 8px!important}html.st.st .filtrif .ftile .ftn{font-size:13.5px!important}html.st.st .ftesta,html.st.st .fpiede{padding-left:16px!important;padding-right:16px!important}}
+@media (max-width:699px){html.st.st .filtrif .chip.ftile{display:grid!important;grid-template-columns:24px minmax(0,1fr);column-gap:12px!important;row-gap:1px!important;align-content:center!important;min-height:60px!important}html.st.st .filtrif .ftile .fti{grid-row:1/3;align-self:center}html.st.st .filtrif .ftile .ftn{align-self:end;font-size:15px!important;line-height:1.2!important}html.st.st .filtrif .ftile small{align-self:start}}
+html.st.st .zonaf .mcorpo>:is(.vic,.fchips,.vstato){margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}html.st.st .zonaf .mcerca{margin-left:0!important;margin-right:0!important}html.st.st .vic input{min-width:0!important}
+html.st.st .fpiede button{white-space:nowrap}html.st.st .fpiede button:not(.fvedi){flex:0 1 auto;padding:0 20px!important}
+/* Sfoglia, a tutto schermo */
+html.st.st #schermo,html.st.st #schermo #flusso{background:#fff!important}html.st.st #schermo .carta.sk .sfondo{background:#fff!important}html.st.st #schermo .carta.sk .sfondo::after{display:none!important}html.st.st #schermo .carta.sk .archi{opacity:.16!important}
+html.st.st #schermo .carta.sk h2,html.st.st #schermo .carta.sk h2 *{font-family:var(--e-tit)!important}html.st.st #schermo .carta.sk h2{font-weight:600!important;letter-spacing:-.015em!important;color:var(--e-ink)!important;text-shadow:none!important}
+html.st.st #schermo .carta.sk .pres{font-family:var(--sans)!important;font-size:16.5px!important;line-height:1.6!important;color:var(--e-ink)!important}html.st.st #schermo .carta.sk .ga{font-family:var(--sans)!important;font-weight:600!important}
+html.st.st #schermo .timbro .sig{filter:none!important}html.st.st #schermo .timbro span,html.st.st #schermo .timbro i{color:var(--e-ink)!important;font-weight:600!important;text-shadow:none!important}
+html.st.st #schermo .skScheda{background:var(--e-tinta)!important;border:1px solid var(--e-cornice)!important;box-shadow:none!important;color:var(--e-acc)!important}html.st.st #schermo .skScheda b{font-weight:600!important;color:var(--e-acc)!important}
+html.st.st #schermo .medaglia{box-shadow:none!important}html.st.st #schermo .mtx2 b,html.st.st #schermo .gn b{font-weight:600!important}
+html.st.st #schermo .sbarra{background:linear-gradient(180deg,rgba(255,255,255,0),#fff 38%)!important}html.st.st #schermo .sbarra :is(.sb,button){background:#fff!important;border:1px solid var(--e-riga)!important;color:var(--e-ink)!important;font-weight:600!important;box-shadow:none!important}html.st.st #schermo .sbarra .sb.on{background:var(--e-tinta)!important;border-color:var(--e-cornice)!important;color:var(--e-acc)!important}
+html.st.st #schermo .chiudi{background:#fff!important;border:1px solid var(--e-riga)!important}
+html.st.st .chip .nb{background:var(--e-acc)!important;color:#fff!important}
+html.st.st #pagloc .ginfo,html.st.st #schermo .ginfo{font-family:var(--sans)!important;background:none!important;border:1px solid var(--e-riga)!important;box-shadow:none!important;color:var(--e-acc)!important}
 /*@@FINE-ELEGANZA*/
 </style>
 </head>
@@ -1929,11 +1967,14 @@ function chip(dove,t,on,fn,cls){const b=document.createElement("button");b.class
 /* v19 (Stefano 3/12 16:57: «etichette grandi uguali, stile TikTok ma più regolari, più moderne»): ogni tema ha la sua icona */
 const IC_CUORE='<svg class="i" data-ic="cuore" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.3-8.8C1.2 8 3 4.5 6.4 4.5c2 0 3.3 1.1 4.1 2.2h3c.8-1.1 2.1-2.2 4.1-2.2 3.4 0 5.2 3.5 3.7 6.7C19 15.6 12 20 12 20z"/></svg>';
 const IC_EURO='<svg class="i" data-ic="euro" viewBox="0 0 24 24"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10.5h9M4 13.5h9"/></svg>';
+/* 2/1/2027 (Stefano: «senza la voce alta cucina»): il tema resta fra i pesi, così quelli salvati non si spostano, ma non si mostra
+   e chi l'aveva scelto torna a «La mia guida». Lo stesso per la voce fra i tipi di locale nei filtri. */
+function temaVia(p){return p[0]==="Alta cucina"}
 function icTema(l){return /mia/i.test(l)?IC_CUORE:/Prezz|conto|econom/i.test(l)?IC_EURO:ico(/Tradiz|Osteri/i.test(l)?"trattoria":/Alta|Stell|Michelin/i.test(l)?"cloche":/Stori/i.test(l)?"colonna":/Stampa|Critic/i.test(l)?"giornale":/Blog/i.test(l)?"penna":/Pizz|Napol|Spicch/i.test(l)?"pizza":/Mare|Pesce/i.test(l)?"pesce":/Charme/i.test(l)?"scintilla":"forch")}
-function disegnaTemi(){const T=document.getElementById("tempo");const sx=T.scrollLeft;T.innerHTML="";usaSez();
+function disegnaTemi(){const T=document.getElementById("tempo");const sx=T.scrollLeft;T.innerHTML="";usaSez();if(PP.prof>0&&temaVia(PP_PROF[PP.prof]))scegliTema(0);
   /* come la guida (26/11 16:13, Stefano: «La mia guida con il cuore al posto della scelta di Ach»): il primo tema è «♥ La mia
      guida», parte con i pesi della Scelta di Ach; toccato quando non è scelto torna ai propri pesi, quando è scelto apre i pesi */
-  PP_PROF.forEach(function(p,i){const mia=i===0,on=mia?(PP.prof===0||PP.prof<0):PP.prof===i;
+  PP_PROF.forEach(function(p,i){if(temaVia(p))return;const mia=i===0,on=mia?(PP.prof===0||PP.prof<0):PP.prof===i;
     const lab=mia?"La mia guida":(PP_BREVE[p[0]]||p[0]);
     chip(T,'<span class="tic">'+icTema(lab)+"</span>"+esc(lab),on,function(){
       if(mia&&on)return apriPesi();
@@ -2050,7 +2091,7 @@ function sfondoArea(k){let h=7;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i
 function cartaArea(o){caricaContorni(o.lv);
   const el=document.createElement("section");el.className="carta area sk";el._o=o;el.dataset.lv=o.lv;const L4=LIVI[o.lv];
   const top=o.top.slice(0,7),gl=altreGuide(o),sub=sottoG(o),c=contaArea(o),nome=o.lv===1?o.t.replace(/ \(\w\w\)$/,""):o.t;
-  const st=[[c.ost,"vino","osterie e trattorie","st|Osteria e trattoria"],[c.alta,"stella","alta cucina","st|Alta cucina"],[c.sto,"colonna","storici","segni|🏛️ Storici"],[c.cha,"scintilla","con charme","segni|✨ Con charme"],[c.mare,"onda","sul mare","st|Sul mare"]].filter(function(v){return v[0]>0});
+  const st=[[c.ost,"vino","osterie e trattorie","st|Osteria e trattoria"],[c.sto,"colonna","storici","segni|🏛️ Storici"],[c.cha,"scintilla","con charme","segni|✨ Con charme"],[c.mare,"onda","sul mare","st|Sul mare"]].filter(function(v){return v[0]>0});
   el.innerHTML='<div class="sfondo" style="background:'+sfondoArea(o.k)+'"></div>'+sagoma(o,1500,"#e9e7e5").replace('class="sag"','class="sag grande"')+TIMBRO+
     '<div class="testo"><span class="genere">'+L4[2]+" "+L4[3]+"</span><h2>"+esc(nome)+"</h2>"+(sub?'<div class="sotto">'+esc(sub)+"</div>":"")+
     '<div class="med"><div class="medaglia"><b>'+fmt(o.s)+'</b><span>segnalati</span></div><div class="mtx2"><b>su '+fmt(o.n)+" "+cosaSez()+"</b><span>"+
@@ -2099,16 +2140,16 @@ function apriFiltri(){
   function disegna(){
     const B=ordinatiSez(stato.sez),sez=sezOra();
     let h='<div class="ftesta"><h4>'+sez.em+" Filtri · "+esc(sez.nome)+'</h4><button class="fx" data-chiudi>✕</button></div><div class="fcorpo">';
-    h+='<button class="fdove" data-dove>'+ico("pin")+' '+esc(etichettaArea())+' <span>· cambia dove ›</span></button>';
+    h+='<button class="fdove" data-dove>'+ico("pin")+' '+esc(etichettaArea())+' <span>cambia dove ›</span></button>';
     GRUPPI.forEach(function(g,gi){const c=g[0],conta={};
-      B.forEach(function(x){if(passa(x,c))valori(x,c).forEach(function(v){conta[v]=(conta[v]||0)+1})});
+      B.forEach(function(x){if(passa(x,c))valori(x,c).forEach(function(v){if(c==="st"&&v==="Alta cucina")return;conta[v]=(conta[v]||0)+1})});
       const sel=stato.f[c]||[];sel.forEach(function(v){if(!(v in conta))conta[v]=0});
       let ks=Object.keys(conta).filter(Boolean).sort(function(a,b){return (a==="Altre guide")-(b==="Altre guide")||conta[b]-conta[a]||COL.compare(a,b)});
       if(!ks.length)return;
       const aperto=gi<1||sel.length||apertiF[c],lungo=ks.length>40,q=cercaF[c]||"",tot=ks.length;
       if(q){const qq=pul(q);ks=ks.filter(function(v){return (" "+pul(v)).indexOf(" "+qq)>=0})}
       const mostra=lungo?sel.concat(ks.filter(function(v){return sel.indexOf(v)<0})).slice(0,60):ks;
-      h+='<section class="fgr'+(aperto?" aperto":"")+'" data-g="'+c+'"><h5 class="fapri" data-g="'+c+'"><span class="fgi">'+ico(GR_IC[c]||"premio")+"</span>"+esc(g[1])+'<span class="fsel">'+(sel.length?esc(sel.map(etiV).join(", ")):fmt(tot)+" scelte")+'</span><span class="fcaret">▾</span></h5>'+
+      h+='<section class="fgr'+(aperto?" aperto":"")+'" data-g="'+c+'"><h5 class="fapri" data-g="'+c+'"><span class="fgi">'+ico(GR_IC[c]||"premio")+"</span>"+esc(g[1])+'<span class="fsel'+(sel.length?"":" niente")+'">'+(sel.length?esc(sel.map(etiV).join(", ")):fmt(tot)+" scelte")+'</span><span class="fcaret">▾</span></h5>'+
         (lungo?'<input class="fcerca" data-c="'+c+'" type="search" placeholder="Scrivi per cercare fra '+fmt(tot)+'…" value="'+esc(q)+'" autocomplete="off">':"")+
         '<div class="fchips ftiles">'+mostra.map(function(v){const ic=icVal(c,v);return '<button class="chip ftile'+(sel.indexOf(v)>=0?" on":"")+'" data-c="'+c+'" data-v="'+esc(v)+'"><span class="fti">'+ic+'</span><span class="ftn">'+esc(etiV(v))+'</span><small>'+fmt(conta[v])+"</small></button>"}).join("")+
         (sel.length?'<button class="fz" data-c="'+c+'">azzera</button>':"")+"</div>"+(lungo&&ks.length>60?'<div class="fpiu">Altre '+fmt(ks.length-60)+" voci: scrivi nella casella.</div>":"")+"</section>"});
@@ -2444,7 +2485,7 @@ function apriClassifica(){usaSez();const F=document.getElementById("guidefoglio"
     '<div class="passi">'+
     '<div class="passo"><span>'+ico("libro")+'</span><div><b>1. Raccogliamo i riconoscimenti</b><p>Michelin, Gambero Rosso, Espresso, Slow Food, 50 Top, Touring e le altre guide, più articoli e blog.</p></div></div>'+
     '<div class="passo"><span>'+ico("premio")+'</span><div><b>2. Ogni premio vale di più se è più alto</b><p>Tre stelle valgono più di una, i Tre Gamberi più di due. Chi è premiato da più guide sale.</p></div></div>'+
-    '<div class="passo"><span>'+IC_CUORE+'</span><div><b>3. Il tema decide quanto conta ogni guida</b><p>Ora: «'+esc(temaCorto())+'». Tradizione, Prezzo, Alta cucina e gli altri temi danno più peso a guide diverse.</p></div></div></div>';
+    '<div class="passo"><span>'+IC_CUORE+'</span><div><b>3. Il tema decide quanto conta ogni guida</b><p>Ora: «'+esc(temaCorto())+'». Tradizione, Prezzo, Storici e gli altri temi danno più peso a guide diverse.</p></div></div></div>';
   PP_GUIDE.forEach(function(sz){h+='<h5>'+esc(sz[0])+'</h5>';sz[1].forEach(function(r){const v=PP.W[r[0]]||0;
     h+='<div class="pr">'+ico(icGuida(r[1]))+'<span>'+esc(r[1])+'</span><span class="bar" title="'+esc(ppParola(v))+'"><i style="width:'+Math.round(v/mx*100)+'%"></i></span></div>'})});
   h+='<p style="font-size:12.5px;color:var(--mute);margin-top:12px">Le barre mostrano quanto pesa ogni guida nel tema «'+esc(temaCorto())+'». Con «Regola i pesi» puoi farti la tua classifica.</p>'+
@@ -2641,7 +2682,7 @@ function barraScorri(V){if(V._da!=="elenco")return;const n=nFiltri()+(stato.q?1:
   b.innerHTML='<button class="sb sbtog" data-s="tog" aria-label="'+(chiusa?"Mostra i filtri":"Nascondi i filtri")+'">'+(chiusa?IC_FILTRI+"Filtri"+(n?" · "+n:""):"⌄")+"</button>"+
     '<div class="sbriga"><button class="sb'+(n?" on":"")+'" data-s="f">'+IC_FILTRI+"Filtri"+(n?" · "+n:"")+"</button>"+(n?'<button class="sb azz" data-s="az">✕ Azzera</button>':"")+
     '<button class="sb" data-s="dove">'+ico("pin")+' '+esc(etichettaArea())+" ▾</button>"+
-    PP_PROF.map(function(p,i){const on=i===0?(PP.prof===0||PP.prof<0):PP.prof===i;return '<button class="sb'+(on?" on":"")+'" data-s="t'+i+'">'+(i===0?"♥ La mia guida":esc(PP_BREVE[p[0]]||p[0]))+"</button>"}).join("")+
+    PP_PROF.map(function(p,i){if(temaVia(p))return "";const on=i===0?(PP.prof===0||PP.prof<0):PP.prof===i;return '<button class="sb'+(on?" on":"")+'" data-s="t'+i+'">'+(i===0?"♥ La mia guida":esc(PP_BREVE[p[0]]||p[0]))+"</button>"}).join("")+
     sezVisibili().map(function(z){return '<button class="sb'+(z.k===stato.sez?" on":"")+'" data-s="z'+z.k+'">'+z.em+" "+z.nome+"</button>"}).join("")+"</div>";
   b.querySelector(".sbriga").appendChild(aggCtl(true));
   b.onclick=function(e){const t=e.target.closest("[data-s]");if(!t)return;const k=t.dataset.s;
@@ -2910,7 +2951,7 @@ carica().then(pausa0).then(function(){const dopo=daIndirizzo();try{sezOra();usaS
 const ACHT=function(it,en){return window.ACH_LANG==="en"?en:it};
 const ACH_BOTT='<button class="avvia achb" id="avvia" aria-label="Chiedi ad Ach">'+SIG+'<span>Chiedi ad Ach</span></button>';
 const ACH_TEMI={rico:[["Mangiare bene spendendo il giusto","Good food at a fair price","Prezzo-qualità"],["La cucina della tradizione","Traditional cooking","Tradizione"],
-    ["Una serata speciale","A special evening","Alta cucina"],["Un locale con storia e charme","A place with history and charm","Storici e con charme"],["Scegli tu, Ach","You choose, Ach","La scelta di Ach"]],
+    ["Un locale con storia e charme","A place with history and charm","Storici e con charme"],["Scegli tu, Ach","You choose, Ach","La scelta di Ach"]],
   piz:[["La pizza migliore, per l'impasto","The best pizza, for the dough","L'impasto"],["Una serata in pizzeria","An evening at a pizzeria","La serata"],
     ["Pizza d'autore","Signature pizza","D'autore"],["La pizzeria della tradizione","A traditional pizzeria","Tradizione"],["Scegli tu, Ach","You choose, Ach","La scelta di Ach"]]};
 const ACH_SEGNI=[["🏛️ Storici","Locale storico","Historic place"],["✨ Con charme","Con charme","Charming"],["🔗 Con sito","Con sito, per prenotare","With a website, to book"],["🏅 Solo segnalati","Solo segnalati","Recommended only"]];
@@ -2935,7 +2976,7 @@ function achCapisci(t){const s=achNorm(t),r={};
       else if(n.length-2>6&&(!best||n.length>best[1].length))best=[c,n]}
     const b=bestP||best;if(b)r.dove={la:b[0][2],lo:b[0][3],nome:b[0][0]+" ("+b[0][1]+")"}}
   return r}
-function achTemaNome(sez,k){const m={alta:["Alta cucina","D'autore"],prezzo:["Prezzo-qualità","La scelta di Ach"],storia:["Storici e con charme","Tradizione"],trad:["Tradizione","Tradizione"],impasto:["La scelta di Ach","L'impasto"],autore:["Alta cucina","D'autore"]}[k];
+function achTemaNome(sez,k){const m={alta:["Storici e con charme","D'autore"],prezzo:["Prezzo-qualità","La scelta di Ach"],storia:["Storici e con charme","Tradizione"],trad:["Tradizione","Tradizione"],impasto:["La scelta di Ach","L'impasto"],autore:["Storici e con charme","D'autore"]}[k];
   return m?(sez==="piz"?m[1]:m[0]):null}
 function achApri(){
   let A=document.getElementById("achAss");
