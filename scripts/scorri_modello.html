@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="it" class="st st1">
+<html lang="it" class="st st1 c1">
 <head>
 <meta charset="utf-8">
 <script>/* 29/12/2026 modalità «Elenco» come Places: la scelta resta (chiave ach-forma) e vale prima del disegno */try{var f=localStorage.getItem("ach-forma");if(f==="fitto"||f==="medio")document.documentElement.classList.add(f)}catch(e){}</script>
 <script>/* 9/12/2026: la lingua della guida è il programma di tutto il sito (lingua.js, copiato qui da scorri_dinners.py) */
 window.ACH_LINGUA_FILE={js:"../@@EN_JS@@",note:"../@@EN_NOTE@@",guida:"../@@EN_PIU@@"};</script>
 <script id="en-boot">/*@@LINGUA@@*/</script>
+<script>/* 2/1/2027 prototipi del colore: ?colore=1|2|3 (si toglie quando Stefano sceglie) */try{var s=(/[?&]colore=([123])/.exec(location.search)||[])[1];if(s)sessionStorage.setItem("ach-colore",s);else s=sessionStorage.getItem("ach-colore");if(/^[123]$/.test(s||""))document.documentElement.classList.replace("c1","c"+s)}catch(e){/* muto: senza memoria resta la prima */}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f8f3ea">
@@ -1219,7 +1220,7 @@ nav.basso a.collab-lato{flex:1;display:flex;flex-direction:column;align-items:ce
 /*@@ELEGANZA*/
 /* ===== 2/1/2027 ELEGANZA (Stefano: «un restyling all'insegna della maggiore eleganza, come Places»; scelto il prototipo 1, 11:58).
    Solo aspetto: bianco, crema e oro, righe sottili, la voce scelta con cornicetta e lieve colore. Colori protetti da scorri_dinners.py (tema). */
-html.st1{--e-bg:#fff;--e-carta:#fff;--e-riga:#ece8df;--e-ink:#1e1c18;--e-mute:#66615a;--e-acc:#755610;--e-tinta:#faf4e4;--e-cornice:#cdb06d;--e-pieno:#6f5417;--e-vel:#f7f5f0;--e-tit:"Space Grotesk",Inter,sans-serif;--e-cop:#f8f1de;--e-num:#8a6a1f}
+html.st1{--e-bg:#fdfaf3;--e-carta:#fff;--e-riga:#e6dcc5;--e-ink:#1b1813;--e-mute:#575047;--e-acc:#6a4c0b;--e-tinta:#f1e0b3;--e-cornice:#b98f38;--e-pieno:#664b10;--e-vel:#f6edd8;--e-tit:"Space Grotesk",Inter,sans-serif;--e-cop:#f0deb0;--e-num:#7d5b12;--e-cas:#f8f0dd;--e-casb:#dfcda2}
 html.st,html.st.st body.ic-colore{--bg:var(--e-bg);--paper:var(--e-carta);--ink:var(--e-ink);--mute:var(--e-mute);--line:var(--e-riga);--terra:var(--e-acc);--terra-soft:var(--e-tinta);--terra-ink:var(--e-acc);--serif:var(--e-tit)}
 html.st.st,html.st.st body,html.st.st header,html.st.st .pagina,html.st.st #vista,html.st.st .giorno{background:var(--e-bg)!important;color:var(--e-ink)}
 /* testata */
@@ -1377,6 +1378,39 @@ html.st.st .marker-cluster-large div,html.st.st .marker-cluster-medium div{backg
 @media(min-width:1100px){.mlista{bottom:26px}}body.mappagrande .mlista{bottom:calc(46px + env(safe-area-inset-bottom))}@media(max-width:1099px){body.mappagrande.menuvisti .mlista{bottom:calc(var(--basso) + 46px + env(safe-area-inset-bottom))}}
 html.st.st .tmappa{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.tornam{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--e-cornice);background:var(--e-tinta);color:var(--e-acc);font:600 14.5px/1 Inter,system-ui,sans-serif}
 html.st.st .mtorna{background:#fff!important;color:var(--e-acc)!important;border:1px solid var(--e-cornice)!important;box-shadow:0 8px 26px rgba(40,34,20,.2)!important;font:600 14.5px/1 Inter,system-ui,sans-serif!important;min-height:46px}
+/* 2/1/2027 15:04 (Stefano: «un pelino più di carattere, è troppo bianco… scritte in grassetto… alle caselle un pelo più di colore, sempre elegantissimo»):
+   pagina avorio, caselle color champagne col filo d'oro, la scelta più piena, scritte più marcate */
+html.st.st #dove .chip:not(.on),html.st.st #dove .chip.formab,html.st.st .agg,html.st.st .ftile:not(.on),html.st.st .altri,html.st.st .tornam{background:var(--e-cas)!important;border-color:var(--e-casb)!important}
+html.st.st #sezioni button[data-k]:not(.on){background:var(--e-cas)!important;border-color:var(--e-casb)!important;color:var(--e-ink)!important}
+html.st.st #sezioni button[data-k] b,html.st.st #dove .chip,html.st.st .cittab,html.st.st .voce h4,html.st.st .voce .vq,html.st.st .marchio,html.st.st :is(.giorno,.ltit,.pagina h3),html.st.st .ftile .ftn,html.st.st .cop :is(.gg,.mm,.nn),html.st.st .avvia.achb,html.st.st .ftesta h4,html.st.st .mreg,html.st.st .fpiede button,html.st.st .mlista,html.st.st .mtorna{font-weight:700!important}
+html.st.st :is(#tempo,#filtri) .chip:not(.on),html.st.st :is(#tempo,#filtri) .chip:not(.on) *{font-weight:600!important;color:#3d372d!important}html.st.st :is(#tempo,#filtri) .chip.on,html.st.st :is(#tempo,#filtri) .chip.on *{font-weight:700!important}html.st.st :is(#tempo,#filtri) .chip.on{border-bottom-width:3px!important}
+html.st.st header .chip svg,html.st.st header .chip .tic svg{opacity:1}
+html.st.st .tondo,html.st.st .tondo span{font-weight:600!important;color:#3d372d!important}
+html.st.st nav.basso>:is(button,a){font-weight:600!important;color:#3d372d!important}html.st.st nav.basso>:is(button,a).on{font-weight:700!important;color:var(--e-acc)!important}
+html.st.st .voce .vm,html.st.st .voce .gtx,html.st.st .voce .gtx span{font-weight:500!important}html.st.st .voce .vl,html.st.st .voce .vl b,html.st.st .voce .vl .entra{font-weight:600!important}
+html.st.st:not(.fitto):not(.medio) .voce{background:#fff!important;border:1px solid var(--e-riga)!important;border-radius:22px!important;padding:14px!important;margin-bottom:12px;box-shadow:0 2px 10px rgba(90,65,10,.05)!important}
+html.st.st .foglio>div{background:#fffdf8!important}html.st.st .fpiede{background:#fffdf8!important}
+html.st.st .mreg{background:none!important}
+@media(max-width:699px){html.st.st:not(.fitto):not(.medio) .voce{padding:12px 10px!important;gap:10px!important}html.st.st:not(.fitto):not(.medio) .voce .cop{flex-basis:90px!important}}
+/* opzione 2 · cornici d'oro: fondo chiarissimo, doppia cornice sottile come un piatto */
+html.c2.c2{--e-bg:#fffdf8;--e-riga:#d9bd80;--e-cas:#fffaf0;--e-casb:#c29a48;--e-tinta:#f6e9c8;--e-cop:#fdf6e6;--e-vel:#faf2df}
+html.c2.st.st :is(#dove .chip,#sezioni button[data-k],.agg,.ftile,.altri,.tornam,.tondo.lingua .lc){border-width:1.5px!important}
+html.c2.st.st :is(#dove .chip.on,#sezioni button[data-k].on){box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px #c29a48!important}
+html.c2.st.st:not(.fitto):not(.medio) .voce{border:1.5px solid #c9a354!important;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #ecdcb4!important}
+html.c2.st.st:not(.fitto) .voce .cop{box-shadow:inset 0 0 0 1.5px #b98f38,inset 0 0 0 5px #fffdf8,inset 0 0 0 6px #d3b16b!important}
+html.c2.st.st:not(.fitto):not(.medio) .voce .va{background:#fffaf0!important;box-shadow:inset 0 0 0 1px #d9bd80!important}
+html.c2.st.st nav.basso>:is(button,a).on{box-shadow:inset 0 0 0 1.5px #c29a48!important}@media(max-width:1099px){html.c2.st.st nav.basso>:is(button,a).on{box-shadow:none!important}}
+/* opzione 3 · più deciso: testata champagne, la scelta e i numeri in oro antico pieno */
+html.c3.c3{--e-bg:#fbf6ea;--e-riga:#e0d0a8;--e-cas:#fffaf0;--e-casb:#d3b873;--e-vel:#f4e8cb}
+html.c3.st.st header{background:#f3e5c3!important;border-bottom:1px solid #cfae68!important}
+html.c3.st.st :is(#dove .chip.on,#sezioni button[data-k].on){background:#73540f!important;border-color:#73540f!important;color:#fffaf0!important}
+html.c3.st.st :is(#dove .chip.on,#sezioni button[data-k].on) :is(b,small,span,svg,svg *){color:#fffaf0!important}html.c3.st.st :is(#dove .chip.on,#sezioni button[data-k].on) :is(svg,svg *){stroke:#fffaf0!important}
+html.c3.st.st #dove .chip.on :is(i,.nb,.x){background:#fffaf0!important;color:#73540f!important}
+html.c3.st.st .voce .cop{background:linear-gradient(160deg,#96722a,#6b4d0e)!important}html.c3.st.st .voce .cop :is(.gg,.mm,.nn){color:#fff6df!important}html.c3.st.st .voce .cop :is(.em,.grosso):not(.cosig) :is(svg,svg *){stroke:#fff6df!important}html.c3.st.st .voce .cop .em{opacity:.9}
+html.c3.st.st:not(.fitto):not(.medio) .voce{border-color:#dcc48c!important}
+@media(min-width:1100px){html.c3.st.st nav.basso>:is(button,a).on{background:#73540f!important;color:#fffaf0!important}}
+html.c2.st.st:not(.fitto):not(.medio) .voce .cop .em{top:12px;left:13px}html.c2.st.st:not(.fitto):not(.medio) .voce .cop .play{bottom:10px;right:10px;box-shadow:0 0 0 1px #d3b16b!important}
+@media(max-width:699px){html.st.st:not(.fitto):not(.medio) .voce .cop .mm{font-size:9px!important;letter-spacing:.02em}}
 /*@@FINE-ELEGANZA*/
 </style>
 </head>
