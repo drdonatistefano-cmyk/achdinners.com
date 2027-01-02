@@ -2863,21 +2863,21 @@ function vistaMappa(){
     if(r.s)vistaScorri(r.s.l,r.s.i,r.s.o,r.s.f);if(r.t==="p")apriPagina(r.x,r.l)};
   document.getElementById("mpiu").onclick=function(){carta_.zoomIn()};document.getElementById("mmeno").onclick=function(){carta_.zoomOut()};
   document.getElementById("mmenu").onclick=function(){const on=document.body.classList.toggle("menuvisti");this.setAttribute("aria-label",on?"Nascondi i menu":"Mostra i menu")};
-  document.getElementById("mgrande").onclick=function(){const c=carta_.getCenter(),z=carta_.getZoom(),on=document.body.classList.toggle("mappagrande");document.body.classList.remove("menuvisti");this.innerHTML=on?IC_PICCOLA:IC_GRANDE;setTimeout(function(){carta_.invalidateSize({pan:false});carta_.setView(c,z,{animate:false})},60)};
+  document.getElementById("mgrande").onclick=function(){const c=carta_.getCenter(),z=carta_.getZoom(),on=document.body.classList.toggle("mappagrande");document.body.classList.remove("menuvisti");this.innerHTML=on?IC_PICCOLA:IC_GRANDE;setTimeout(function(){carta_.invalidateSize({pan:false});carta_.setView(c,z,{animate:false,reset:true})},60)};
   document.getElementById("vicino").onclick=function(){
     if(!navigator.geolocation)return avvisoM("Questo dispositivo non dà la posizione.");
     navigator.geolocation.getCurrentPosition(function(p){const q=[p.coords.latitude,p.coords.longitude];
       window.L.circleMarker(q,{radius:8,color:"#fff",weight:3,fillColor:"#1a73e8",fillOpacity:1}).addTo(carta_);carta_.setView(q,14)},
       function(){avvisoM("Posizione non disponibile.")},{enableHighAccuracy:true,timeout:8000})};
   document.getElementById("mlista").onclick=apriInMappa;carta_.on("moveend",contaInMappa);
-  if(window.ResizeObserver){const C=carta_,t0=Date.now();new ResizeObserver(function(_,o){if(C!==carta_||!C.getContainer().isConnected){o.disconnect();return}C.invalidateSize({pan:false});if(Date.now()-t0<1500&&INQUADRA)INQUADRA();contaInMappa()}).observe(C.getContainer())}
+  if(window.ResizeObserver){const C=carta_,t0=Date.now();CENTRO_M=null;C.on("moveend",function(){CENTRO_M=C.getCenter()});new ResizeObserver(function(_,o){if(C!==carta_||!C.getContainer().isConnected){o.disconnect();return}const q=CENTRO_M||C.getCenter(),z=C.getZoom();C.invalidateSize({pan:false});if(Date.now()-t0<1500&&INQUADRA)INQUADRA();else C.setView(q,z,{animate:false,reset:true});contaInMappa()}).observe(C.getContainer())}
   disegnaPunti(true)}
 /* Stefano 3/12 07:37: «quando scegli una provincia o un comune con i filtri, la mappa deve zoomare sull'area di interesse».
    Cambiando area (regione, provincia, zona, comune, vicino a) la mappa va sull'area; cambiando tema, guide o segni resta ferma. */
 let AREA_M=null;
 function areaChiave(){const f=stato.f,v=stato.vic&&(stato.vic.km||stato.vic.min)?[stato.vic.la,stato.vic.lo,stato.vic.km,stato.vic.min]:null;
   return JSON.stringify([f.reg||[],f.prov||[],f.zona||[],f.com||[],v])}
-let GIRO_PUNTI=0,EVID_L=null,INQUADRA=null;
+let GIRO_PUNTI=0,EVID_L=null,INQUADRA=null,CENTRO_M=null;
 /* 2/1/2027 (Stefano: «usa i sigilli, quelli color oro, un po' più brillante»): un solo disegno condiviso da tutti i segnaposto */
 const SIG_ORO='<svg class="sig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d774"/><stop offset=".5" stop-color="#dda922"/><stop offset="1" stop-color="#b67f0c"/></linearGradient></defs><circle cx="50" cy="50" r="49" fill="#5f430a"/><circle cx="50" cy="50" r="45.5" fill="url(#g)"/><circle cx="50" cy="50" r="31" fill="#fffaf0"/><g transform="translate(26.5 26.5) scale(1.96)" stroke="#8a5f08" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5.5 4v4.2a2.75 2.75 0 0 0 5.5 0V4M8.25 4v16M18 4v16M18 4c-2.3 1.5-3.6 4.3-3.6 7.6V13.5H18"/></g></svg>';
 const SIG_I={};
