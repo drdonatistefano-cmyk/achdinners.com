@@ -70,6 +70,7 @@ def tema(out):
     sigilli = []
     def tieni(mo): sigilli.append(mo.group(0)); return f"\x00SIG{len(sigilli) - 1}\x00"
     out = re.sub(r'<svg class="sig".*?</svg>', tieni, out, flags=re.S)
+    out = re.sub(r"/\*@@ELEGANZA\*/.*?/\*@@FINE-ELEGANZA\*/", tieni, out, flags=re.S)   # 2/1/2027: i prototipi dell'aspetto hanno già i loro colori
     out = re.sub(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-fA-F])", esa, out)
     out = re.sub(r"(rgba?)\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*([,)])", rgba, out)
     out = re.sub(r"\x00SIG(\d+)\x00", lambda mo: sigilli[int(mo.group(1))], out)

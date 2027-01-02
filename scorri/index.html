@@ -99,6 +99,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 if(L==="en")carica();
 })();
 </script>
+<script>/* 2/1/2027 prototipi dell'aspetto: ?stile=1|2|3, resta finché la finestra è aperta; ?stile=0 torna a quello di oggi */try{var s=(/[?&]stile=(\d)/.exec(location.search)||[])[1];if(s)sessionStorage.setItem("ach-stile",s);else s=sessionStorage.getItem("ach-stile");if(/^[123]$/.test(s||""))document.documentElement.classList.add("st","st"+s)}catch(e){/* muto: senza memoria resta l'aspetto di oggi */}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f1f1f1">
@@ -1309,6 +1310,109 @@ nav.basso a.collab-lato{flex:1;display:flex;flex-direction:column;align-items:ce
 .luogo-pag #lsel{scroll-margin-top:calc(var(--alto,120px) + 12px)}
 .lsvuota{margin-left:10px;font:inherit;font-size:12.5px;font-weight:700;color:var(--terra-ink);background:#fcfcfb;border:1px solid #c6c5c3;border-radius:999px;padding:3px 10px;vertical-align:middle;cursor:pointer}
 @media (max-width:1099px){nav.basso button,nav.basso a.collab-lato{white-space:nowrap;font-size:10.5px;letter-spacing:-.01em;padding:0 1px;min-width:0}}
+/*@@ELEGANZA*/
+/* ===== 2/1/2027 PROTOTIPI «più eleganza» (Stefano: «un restyling all'insegna della maggiore eleganza, come Places… semplicemente un'estetica»).
+   Solo colori, caratteri, bordi e ombre: nessun tasto, testo o passaggio cambia. Si accendono con ?stile=1|2|3; senza, la guida è quella di oggi. */
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-display:swap;src:url(../font/cormorant-600.woff2) format("woff2")}
+html.st1{--e-bg:#fff;--e-carta:#fff;--e-riga:#ece8df;--e-ink:#1e1c18;--e-mute:#66615a;--e-acc:#755610;--e-tinta:#faf4e4;--e-cornice:#cdb06d;--e-pieno:#6f5417;--e-vel:#f7f5f0;--e-tit:"Space Grotesk",Inter,sans-serif;--e-cop:#f8f1de;--e-num:#8a6a1f}
+html.st2{--e-bg:#fcfaf5;--e-carta:#fcfaf5;--e-riga:#e6dfd0;--e-ink:#26221b;--e-mute:#6c6456;--e-acc:#7a5a1c;--e-tinta:#f5eedd;--e-cornice:#c9ad6e;--e-pieno:#3a3226;--e-vel:#f4efe4;--e-tit:"Cormorant Garamond","Iowan Old Style",Palatino,Georgia,serif;--e-cop:transparent;--e-num:#a17c2c}
+html.st3{--e-bg:#fbfcfd;--e-carta:#fff;--e-riga:#e4e9ee;--e-ink:#1b2530;--e-mute:#5d6873;--e-acc:#2a5078;--e-tinta:#edf3f9;--e-cornice:#9db7d1;--e-pieno:#2a5078;--e-vel:#f0f4f7;--e-tit:"Space Grotesk",Inter,sans-serif;--e-cop:linear-gradient(165deg,#f4f8fb,#e3ecf4);--e-num:#2a5078}
+html.st,html.st.st body.ic-colore{--bg:var(--e-bg);--paper:var(--e-carta);--ink:var(--e-ink);--mute:var(--e-mute);--line:var(--e-riga);--terra:var(--e-acc);--terra-soft:var(--e-tinta);--terra-ink:var(--e-acc);--serif:var(--e-tit)}
+html.st.st,html.st.st body,html.st.st header,html.st.st .pagina,html.st.st #vista,html.st.st .giorno{background:var(--e-bg)!important;color:var(--e-ink)}
+/* testata */
+html.st.st header{border-bottom:1px solid var(--e-riga)!important;box-shadow:none!important}
+html.st.st header::after,html.st.st header::before{display:none!important}
+html.st.st .filtri,html.st.st .sezioni{border:0!important;box-shadow:none!important;background:none!important}
+html.st.st .marchio,html.st.st .marchio i{color:var(--e-ink)!important;font-family:var(--e-tit)!important;font-weight:600!important}
+html.st.st .marchio .sig,html.st.st .tondo svg{filter:none!important}
+html.st.st .tondo,html.st.st .tondo span{color:var(--e-mute)!important;font-weight:400!important}
+html.st.st .tondo.lingua .lc{border:1px solid var(--e-riga)!important;background:none!important;box-shadow:none!important;color:var(--e-ink)!important;font-weight:600!important}
+html.st.st .cittab{background:var(--e-tinta)!important;color:var(--e-acc)!important;font-weight:600!important;box-shadow:inset 0 0 0 1px var(--e-cornice)!important}
+html.st.st #sezioni button[data-k]{background:none!important;border:1px solid transparent!important;box-shadow:none!important;color:var(--e-mute)!important}
+html.st.st #sezioni button[data-k] b{font-weight:600!important;color:inherit!important}html.st.st #sezioni button[data-k] small{font-weight:400!important;color:var(--e-mute)!important}
+html.st.st #sezioni button[data-k] svg,html.st.st #sezioni button[data-k] svg *{stroke:var(--e-acc)!important}
+html.st.st #sezioni button[data-k].on{background:var(--e-tinta)!important;border-color:var(--e-cornice)!important;color:var(--e-acc)!important}
+html.st.st .agg{background:none!important;border:1px solid var(--e-riga)!important;box-shadow:none!important}
+html.st.st header .chip{font-weight:400!important;color:var(--e-mute)!important;box-shadow:none!important}
+html.st.st header .chip svg,html.st.st header .chip .tic svg{opacity:.85}
+html.st.st #dove .chip{background:none!important;border:1px solid var(--e-riga)!important;color:var(--e-ink)!important;font-weight:600!important}
+html.st.st #dove .chip.on,html.st.st #dove .chip.formab{background:none!important;border-color:var(--e-riga)!important}html.st.st #dove .chip.on{background:var(--e-tinta)!important;border-color:var(--e-cornice)!important;color:var(--e-acc)!important}
+html.st.st :is(#tempo,#filtri) .chip.on{color:var(--e-acc)!important;font-weight:600!important}
+html.st.st :is(#tempo,#filtri) .chip.on::after{background:var(--e-cornice)!important}
+html.st.st :is(#tempo,#filtri) .chip.on{border-bottom-color:var(--e-cornice)!important}
+/* elenco */
+html.st.st .testa,html.st.st .testa b{color:var(--e-mute)!important;font-weight:400!important}html.st.st .testa b{color:var(--e-ink)!important;font-weight:600!important}
+html.st.st :is(.giorno,.ltit,.pagina h3){color:var(--e-ink)!important;font-family:var(--e-tit)!important;font-weight:600!important;letter-spacing:-.01em}
+html.st.st .voce{background:var(--e-carta)!important;border:0!important;box-shadow:none!important}
+html.st.st .cop{background:var(--e-cop)!important;box-shadow:none!important;border:0!important}html.st.st .cop::after,html.st.st .cop::before{display:none!important}
+html.st.st .cop :is(.gg,.mm){color:var(--e-mute)!important;text-shadow:none!important;font-weight:600!important;opacity:1!important}
+html.st.st .cop .nn{color:var(--e-num)!important;text-shadow:none!important;font-family:var(--e-tit)!important;font-weight:600!important}
+html.st.st .cop .em svg,html.st.st .cop .em svg *,html.st.st .cop .grosso svg,html.st.st .cop .grosso svg *{stroke:var(--e-num)!important}html.st.st .cop .em{opacity:.75}
+html.st.st .cop .play{background:#fff!important;box-shadow:0 1px 4px rgba(40,35,20,.14)!important}html.st.st .cop .play svg,html.st.st .cop .play svg *{fill:var(--e-num)!important}
+html.st.st .voce h4{font-family:var(--e-tit)!important;font-weight:600!important;color:var(--e-ink)!important;letter-spacing:-.01em}
+html.st.st .voce h4 .segni svg,html.st.st .voce h4 .segni svg *{stroke:var(--e-num)!important}
+html.st.st .voce .vq{color:var(--e-acc)!important;font-weight:600!important}
+html.st.st .voce .vm{color:var(--e-mute)!important;font-weight:400!important}
+html.st.st .voce .vl,html.st.st .voce .vl b{color:var(--e-ink)!important;font-weight:400!important}html.st.st .voce .vl .entra{color:var(--e-acc)!important;font-weight:400!important}
+html.st.st .voce .gtx,html.st.st .voce .gtx span{color:var(--e-mute)!important;font-weight:400!important}
+html.st.st .voce :is(.vl,.gtx)>svg,html.st.st .voce :is(.vl,.gtx)>svg *{stroke:var(--e-num)!important}
+html.st.st:not(.fitto):not(.medio) .voce .va{background:var(--e-vel)!important;border:0!important;box-shadow:none!important}
+html.st.st .voce .va svg,html.st.st .voce .va svg *{stroke:var(--e-ink)}html.st.st .voce .va.salvato svg{stroke:#c2405a}
+html.st.st .altri{background:none!important;border:1px solid var(--e-cornice)!important;color:var(--e-acc)!important;font-weight:600!important;box-shadow:none!important}
+/* basso e colonna, Chiedi ad Ach */
+html.st.st nav.basso{background:var(--e-bg)!important;border-color:var(--e-riga)!important;box-shadow:none!important}
+html.st.st nav.basso>:is(button,a){color:var(--e-mute)!important;font-weight:400!important}html.st.st nav.basso>button.on{color:var(--e-acc)!important;font-weight:600!important}
+html.st.st nav.basso>:is(button,a) svg,html.st.st nav.basso>:is(button,a) svg *{stroke:currentColor!important}
+html.st.st .avvia.achb{background:#fff!important;color:var(--e-ink)!important;border:1px solid var(--e-riga)!important;box-shadow:0 6px 22px rgba(40,34,20,.14)!important;font-weight:600!important}html.st.st .avvia.achb *{color:var(--e-ink)}html.st.st .avvia.achb .sig{filter:none!important}
+/* fogli e filtri */
+html.st.st .foglio>div{background:var(--e-bg)!important}html.st.st .ftesta h4{font-family:var(--e-tit)!important;font-weight:600!important;color:var(--e-ink)!important}html.st.st .foglio .fx{background:var(--e-vel)!important;box-shadow:none!important;border:0!important}
+html.st.st .ftile{background:var(--e-carta)!important;border:1px solid var(--e-riga)!important;box-shadow:none!important}html.st.st .ftile .ftn{font-weight:600!important;color:var(--e-ink)!important}html.st.st .ftile small{font-weight:400!important}
+html.st.st .ftile .fti{background:var(--e-vel)!important}html.st.st .foglio .chip.on{background:var(--e-tinta)!important;border-color:var(--e-cornice)!important;color:var(--e-acc)!important}html.st.st .ftile.on .fti{background:#fff!important}html.st.st .ftile.on .fti svg,html.st.st .ftile.on .fti svg *{stroke:var(--e-acc)!important}
+html.st.st .fdove{background:var(--e-vel)!important;border:0!important;box-shadow:none!important;color:var(--e-ink)!important;font-weight:600!important}html.st.st .fdove span{color:var(--e-acc)!important}
+html.st.st .fgr h5{color:var(--e-ink)!important;font-weight:600!important}html.st.st .fgi{background:var(--e-vel)!important}
+html.st.st .fpiede{background:var(--e-bg)!important}html.st.st .fpiede button{background:none!important;border:1px solid var(--e-riga)!important;box-shadow:none!important;font-weight:600!important;color:var(--e-ink)!important}html.st.st .fpiede .fvedi{background:var(--e-pieno)!important;border-color:var(--e-pieno)!important;color:#fff!important}
+/* pagina del comune e luoghi */
+html.st.st .lcopertina{background:var(--e-tinta)!important;box-shadow:none!important;border:0!important}html.st.st .lcopertina::before,html.st.st .lcopertina::after{display:none!important}html.st.st .lcopertina .archi{opacity:.22!important}
+html.st.st .lcopertina h2{font-family:var(--e-tit)!important;font-weight:600!important;color:var(--e-ink)!important}html.st.st .ltipo{color:var(--e-acc)!important;font-weight:600!important}html.st.st .ldove{color:var(--e-mute)!important}
+html.st.st .lnum button{background:none!important;border:0!important;box-shadow:none!important;color:var(--e-ink)!important;font-weight:400!important;padding-left:0!important;padding-right:10px!important}
+html.st.st .lazioni :is(button,a){background:#fff!important;border:1px solid var(--e-riga)!important;box-shadow:none!important;color:var(--e-ink)!important;font-weight:600!important}html.st.st .lazioni .lpr{background:var(--e-pieno)!important;border-color:var(--e-pieno)!important;color:#fff!important}
+html.st.st .lindietro{color:var(--e-acc)!important;font-weight:600!important}html.st.st .lbarra span{font-weight:400!important}
+html.st.st .ltab{background:none!important;box-shadow:none!important;border:0!important}html.st.st .ltab button{background:none!important;color:var(--e-mute)!important;font-weight:600!important;box-shadow:none!important;border:1px solid transparent!important}html.st.st .ltab button.on{background:var(--e-tinta)!important;border-color:var(--e-cornice)!important;color:var(--e-acc)!important}html.st.st .ltab button.on :is(small,svg,svg *){color:inherit!important;stroke:currentColor!important}
+html.st.st .tile{background:var(--e-carta)!important;border:1px solid var(--e-riga)!important;box-shadow:none!important}html.st.st .tile :is(.tnome){font-family:var(--e-tit)!important;font-weight:600!important;color:var(--e-ink)!important}html.st.st .tile .tseg,html.st.st .tile .tseg b{color:var(--e-acc)!important}html.st.st .tile .tseg{font-weight:400!important}html.st.st .tile .tvis{color:var(--e-mute)!important;font-weight:400!important}
+/* la scheda del locale */
+html.st.st #pagloc,html.st.st .pgtesta{background:var(--e-bg)!important}html.st.st .pgtesta :is(.pgx,.pgnav button){background:none!important;box-shadow:none!important;border:1px solid var(--e-riga)!important}html.st.st .pgtesta>b{font-weight:600!important}
+html.st.st #pagloc :is(h1,h2){font-family:var(--e-tit)!important;font-weight:600!important;color:var(--e-ink)!important}html.st.st #pagloc .pgdove{font-family:var(--sans)!important;font-style:normal!important;font-weight:400!important;color:var(--e-ink)!important}
+html.st.st #pagloc .pgpres{font-family:var(--sans)!important;font-size:17px!important;line-height:1.65!important;color:var(--e-ink)!important}
+html.st.st #pagloc .pgfatti dt{color:var(--e-acc)!important;font-weight:600!important}html.st.st #pagloc .pgfatti dd{font-weight:400!important}
+html.st.st #pagloc .pgaz .pb{background:var(--e-carta)!important;border:1px solid var(--e-riga)!important;box-shadow:none!important;font-weight:600!important}html.st.st #pagloc .pgaz .pb svg,html.st.st #pagloc .pgaz .pb svg *{stroke:var(--e-num)!important}
+html.st.st #pagloc .pgpill i{background:none!important;border-color:var(--e-riga)!important;color:var(--e-acc)!important;font-weight:600!important}
+html.st.st #pagloc .pgmd{box-shadow:none!important}html.st.st #pagloc .pgmed b{font-weight:600!important}
+html.st.st .cerca{background:#fff!important;border:1px solid var(--e-riga)!important;box-shadow:0 2px 10px rgba(40,34,20,.05)!important}
+html.st.st .piede,html.st.st .lato-piede{color:var(--e-mute)}
+/* 1 · sorella di Places: bianco, riquadri tenui, scelta con cornicetta e lieve colore */
+html.st1.st:not(.fitto) .voce .cop{border-radius:20px!important}
+html.st1.st:not(.fitto):not(.medio) .voce{padding:10px 4px 18px!important;border-bottom:1px solid var(--e-riga)!important;border-radius:0!important}
+/* 2 · il menù: avorio, caratteri da carta dei vini, righe sottili al posto dei riquadri */
+html.st2.st .marchio{font-size:25px!important}
+html.st2.st :is(.giorno,.ltit,.pagina h3){font-size:27px!important}
+html.st2.st:not(.fitto):not(.medio) .voce{padding:16px 2px!important;border-bottom:1px solid var(--e-riga)!important;border-radius:0!important}
+html.st2.st:not(.fitto) .voce .cop{border-radius:0!important;border-right:1px solid var(--e-riga)!important}
+html.st2.st:not(.fitto):not(.medio) .voce .cop .nn{font-size:54px!important}html.st2.st:not(.fitto):not(.medio) .voce .cop .nn.lungo{font-size:36px!important}html.st2.st .cop .play{background:none!important;box-shadow:none!important}
+html.st2.st:not(.fitto):not(.medio) .voce h4{font-size:24px!important;line-height:1.1!important}html.st2.st.medio .voce h4{font-size:20px!important}
+html.st2.st .lcopertina{background:none!important;border:0!important;border-top:1px solid var(--e-cornice)!important;border-bottom:1px solid var(--e-cornice)!important;border-radius:0!important}html.st2.st .lcopertina h2{font-size:42px!important}
+html.st2.st #pagloc h1{font-size:clamp(34px,9vw,46px)!important}html.st2.st #pagloc h2{font-size:27px!important}html.st2.st .tile .tnome{font-size:20px!important}html.st2.st .ftesta h4{font-size:26px!important}
+/* 3 · aria: bianco e blu notte, schede sospese con un'ombra leggera */
+html.st3.st:not(.fitto) .voce{border-radius:22px!important;box-shadow:0 1px 2px rgba(25,45,65,.04),0 8px 26px rgba(25,45,65,.07)!important}
+html.st3.st .voce .cop{border-radius:16px!important}html.st3.st .tile{border:0!important;box-shadow:0 1px 2px rgba(25,45,65,.04),0 6px 20px rgba(25,45,65,.06)!important}
+html.st3.st #dove .chip{border:0!important;background:var(--e-vel)!important}html.st3.st #dove .chip.on{background:var(--e-tinta)!important;box-shadow:inset 0 0 0 1px var(--e-cornice)!important}
+html.st2.st :is(.nn,.tseg b,h1,h2,h3,h4,.giorno,.pgmd b){font-variant-numeric:lining-nums!important}html.st2.st:not(.fitto):not(.medio) .voce .cop .nn{line-height:1.05!important}
+html.st2.st:not(.fitto):not(.medio) .voce h4{font-size:23px!important}html.st2.st .voce h4 .segni{margin-left:0!important;font-size:15px}html.st2.st .voce h4 .segni svg{width:16px!important;height:16px!important}
+html.st.st :is(#filtri,#tempo) .chip:not(.on),html.st.st :is(#filtri,#tempo) .chip:not(.on) *{font-weight:400!important;color:var(--e-mute)!important}
+html.st.st nav.basso>:is(button,a).on{background:var(--e-tinta)}@media(max-width:1099px){html.st.st nav.basso>:is(button,a).on{background:none!important}}
+html.st.st .voce .va.suMappa svg,html.st.st .voce .va.suMappa svg *{fill:none!important;stroke:var(--e-ink)!important}html.st.st .voce .va.invia svg{fill:var(--e-ink)!important}
+html.st.st .marker-cluster,html.st.st .gruppom{background:var(--e-tinta)!important}html.st.st .marker-cluster div,html.st.st .gruppom div{background:var(--e-pieno)!important;color:#fff!important}
+html.st2.st.fitto .voce h4{font-size:19px!important}
+/*@@FINE-ELEGANZA*/
 </style>
 </head>
 <body class="ic-colore">
