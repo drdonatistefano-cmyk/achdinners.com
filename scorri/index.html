@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>/* 29/12/2026 modalità «Elenco» come Places: la scelta resta (chiave ach-forma) e vale prima del disegno */try{var f=localStorage.getItem("ach-forma");if(f==="fitto"||f==="medio")document.documentElement.classList.add(f)}catch(e){}</script>
 <script>/* 9/12/2026: la lingua della guida è il programma di tutto il sito (lingua.js, copiato qui da scorri_dinners.py) */
-window.ACH_LINGUA_FILE={js:"../en.4858415a10.js",note:"../en.note.6feb4b1643.json",guida:"../en.guida.18c6f4032b.json"};</script>
+window.ACH_LINGUA_FILE={js:"../en.4858415a10.js",note:"../en.note.6feb4b1643.json",guida:"../en.guida.4750fc766e.json"};</script>
 <script id="en-boot">/* La lingua di achdinners.com (9/12/2026, Stefano: «deve esserci il tasto in inglese … dappertutto»; 15:50 «sì inglese» anche
    in Chi siamo, Privacy, Collaborano e nelle pagine per Google).
 
@@ -1461,6 +1461,15 @@ html.st.st .cop:has(.grosso:not(.cosig)) :is(.em,.mm){display:none!important}
 html.st.st:not(.fitto):not(.medio) .voce .cop{aspect-ratio:auto!important;height:132px!important;border-radius:18px!important}
 html.st.st:not(.fitto):not(.medio) .voce .cop .grosso:not(.cosig) .i{width:46px!important;height:46px!important}
 html.st.st:not(.fitto):not(.medio) .voce .cop .em{top:9px;left:10px}
+/* 2/1/2027 (Stefano): mappa coi sigilli d'oro e pulsante della lista */
+.sigm-oro{border-radius:50%;box-shadow:0 2px 6px rgba(50,35,0,.38)}
+html.st.st .marker-cluster{background:none!important}html.st.st .marker-cluster div{width:40px!important;height:40px!important;margin:0!important;background:radial-gradient(circle,#fffaf0 0 13.5px,transparent 14px),linear-gradient(135deg,#f7d774,#dda922 50%,#b67f0c)!important;color:#5a3f06!important;font-weight:700!important;font-size:12.5px!important;box-shadow:0 0 0 1.2px #5f430a,0 2px 7px rgba(50,35,0,.4)!important}
+html.st.st .marker-cluster-large div,html.st.st .marker-cluster-medium div{background:radial-gradient(circle,#fffaf0 0 16px,transparent 16.5px),linear-gradient(135deg,#f7d774,#dda922 50%,#b67f0c)!important;font-size:11.5px!important}
+.mlista{position:absolute;z-index:600;left:50%;transform:translateX(-50%);bottom:calc(var(--basso) + 16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;height:50px;padding:0 20px 0 18px;border-radius:999px;background:#fff;border:1px solid var(--e-cornice);box-shadow:0 8px 26px rgba(40,34,20,.22);color:var(--e-ink);font:600 15px/1 Inter,system-ui,sans-serif;white-space:nowrap}
+.mlista[hidden]{display:none}.mlista svg{width:20px;height:20px;fill:none;stroke:var(--e-acc);stroke-width:2;stroke-linecap:round}.mlista b{font-weight:700;color:var(--e-acc);background:var(--e-tinta);border-radius:999px;padding:6px 10px;font-size:13.5px}
+@media(min-width:1100px){.mlista{bottom:26px}}body.mappagrande .mlista{bottom:calc(46px + env(safe-area-inset-bottom))}@media(max-width:1099px){body.mappagrande.menuvisti .mlista{bottom:calc(var(--basso) + 46px + env(safe-area-inset-bottom))}}
+html.st.st .tmappa{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.tornam{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--e-cornice);background:var(--e-tinta);color:var(--e-acc);font:600 14.5px/1 Inter,system-ui,sans-serif}
+html.st.st .mtorna{background:#fff!important;color:var(--e-acc)!important;border:1px solid var(--e-cornice)!important;box-shadow:0 8px 26px rgba(40,34,20,.2)!important;font:600 14.5px/1 Inter,system-ui,sans-serif!important;min-height:46px}
 /*@@FINE-ELEGANZA*/
 </style>
 </head>
@@ -2366,7 +2375,7 @@ function voce(x,i){
     "</div></article>"}
 const SEGUICI='<div class="seguici"><span class="seg-t">Seguici</span><span class="seg-i"><a href="https://www.facebook.com/leguidediach" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M15 8h-1.5a2 2 0 0 0-2 2v11M9 13h5"/></svg></a><a href="https://www.facebook.com/achsguide" target="_blank" rel="noopener" aria-label="Facebook · Ach\'s Guide (English)" title="Facebook · Ach\'s Guide (English)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M15 8h-1.5a2 2 0 0 0-2 2v11M9 13h5"/></svg></a><a href="https://www.instagram.com/achguides" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a><a href="https://www.tiktok.com/@achevents.com" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.4 2.4 2 4 4.5 4.3"/></svg></a><a href="https://www.youtube.com/@leguidediach" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg></a><a href="https://it.pinterest.com/leguidediach" target="_blank" rel="noopener" aria-label="Pinterest" title="Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M11 8.5c2.5-1 5 .3 5 2.8 0 2.3-1.6 3.7-3.4 3.7-1 0-1.6-.6-1.6-.6L9.5 20"/></svg></a><a href="https://whatsapp.com/channel/0029VbE484r1SWt85VE2Jm0c" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></a><a href="https://leguidediach.substack.com" target="_blank" rel="noopener" aria-label="Newsletter" title="Newsletter"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></a></span><span class="seg-f">L&#39;Italia che non ti aspetti: un posto, un piatto, un evento al giorno</span></div>';
 const PIEDE='<footer class="piede">'+SEGUICI+'Ach\'s Dinners riporta solo ciò che si trova online: guide, stampa e blog. Confini di regioni, province e comuni: ISTAT, elaborazione openpolis (CC BY 4.0). Nessuno può pagare per entrare nella guida o per avere una visibilità privilegiata. Prima di andare verifica aperture e orari sul sito del locale.<span class="legale"><a href="../chi-siamo/">Chi siamo</a> · <a href="../privacy/">Privacy</a> · <a href="../collaborano/">Collaborano con noi</a></span></footer>';
-function vistaElenco(lista,salvatiPag){
+function vistaElenco(lista,salvatiPag,daMappa){
   const V=document.getElementById("vista");
   if(!lista.length){V.innerHTML='<div class="pagina"><div class="vuoto chiaro">'+(salvatiPag?"La tua guida è vuota.<br>Tocca il cuore su un locale per ritrovarlo qui.":"Nessun locale con questi filtri.")+
     (salvatiPag?"":'<button id="vuotoTutto">Azzera i filtri</button>')+"</div>"+PIEDE+"</div>";
@@ -2374,7 +2383,8 @@ function vistaElenco(lista,salvatiPag){
   numera(lista);
   const sez=sezOra(),tot=ordinatiSez(stato.sez).length;let nc=0;lista.forEach(function(x){if(seg(x))nc++});
   let h='<div class="pagina elenco-pag">';
-  if(!salvatiPag)h+='<div class="testa"><b>'+fmt(lista.length)+"</b> "+(lista.length===1?cosaSez(1):cosaSez())+(lista.length<tot?" su "+fmt(tot):"")+" · "+fmt(nc)+" segnalati · "+esc(temaCorto())+(stato.vic&&(stato.vic.km||stato.vic.min)?" · per distanza":"")+(stato.q?" · «"+esc(stato.q)+"»":"")+"</div>";
+  if(daMappa)h+='<div class="testa tmappa"><button class="tornam" id="tornam">‹ Torna alla mappa</button><span><b>'+fmt(lista.length)+"</b> <span>"+(lista.length===1?"locale":"locali")+" nella zona della mappa</span></span></div>";
+  else if(!salvatiPag)h+='<div class="testa"><b>'+fmt(lista.length)+"</b> "+(lista.length===1?cosaSez(1):cosaSez())+(lista.length<tot?" su "+fmt(tot):"")+" · "+fmt(nc)+" segnalati · "+esc(temaCorto())+(stato.vic&&(stato.vic.km||stato.vic.min)?" · per distanza":"")+(stato.q?" · «"+esc(stato.q)+"»":"")+"</div>";
   else h+='<div class="testa"><b>'+fmt(lista.length)+"</b> nella tua guida"+(mg().nome?" «"+esc(mg().nome)+"»":"")+"</div>";
   /* 9/12/2026 (Stefano 19:12: «va a scatti»): arrivati in fondo si AGGIUNGONO le 60 carte nuove; prima si ridisegnava tutto
      l'elenco (60, poi 120, poi 180 carte…) e lo scorrimento si fermava ogni volta per 0,2-0,3 secondi */
@@ -2388,7 +2398,7 @@ function vistaElenco(lista,salvatiPag){
   if(lista.length>fino)h+='<button class="altri" id="altri">'+scrittaAltri(fino)+"</button>";
   h+=PIEDE+"</div>";
   V.innerHTML=h+ACH_BOTT;
-  const P=V.querySelector(".pagina");
+  const P=V.querySelector(".pagina");const tm=document.getElementById("tornam");if(tm)tm.onclick=tornaInMappa;
   const finisci=function(){if(!resto)return;resto=false;const m=document.getElementById("restoV");if(m){m.insertAdjacentHTML("beforebegin",pezzo(subito,fino));m.remove()}};
   if(resto)(window.requestIdleCallback||function(f){return setTimeout(f,60)})(finisci,{timeout:400});
   P.addEventListener("click",function(ev){if(ev.target.id==="altri"){finisci();const b=ev.target,da=stato.mostra;stato.mostra+=60;const a=Math.min(lista.length,stato.mostra);
@@ -2781,7 +2791,7 @@ function vistaComune(){
     stato.mostraC=30;if(k==="rico"||k==="piz")tutto();else vistaComune();
     const t=document.getElementById("lsel");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}});
   const lsv=document.getElementById("lsvuota");if(lsv)lsv.onclick=function(){stato.cSel=null;vistaComune();const t=document.getElementById("lsel");if(t)t.scrollIntoView({block:"start"})};
-  document.getElementById("lmappa").onclick=function(){if(mostra[0])mostraSuMappa(mostra[0])};
+  document.getElementById("lmappa").onclick=function(){if(mostra[0])mostraInsieme(mostra)};
   document.getElementById("linvia").onclick=function(){const u="https://achdinners.com/#cerca="+encodeURIComponent(c);const t="Dove mangiare a "+c+" su Ach's Dinners";
     if(navigator.share)navigator.share({title:c,text:t,url:u}).catch(function(){});else copia(t+" "+u,this)};
   const la=document.getElementById("laltri");if(la)la.onclick=function(){stato.mostraC=(stato.mostraC||30)+200;vistaComune()};
@@ -2799,11 +2809,31 @@ let carta_=null,strato=null,fuoco=null;
 /* v24 (Stefano 3/12 18:44: «se clicco la mappa sulla scheda del ristorante non riesco a tornare indietro, mettere torna indietro
    in modo visibile»): chi apre la mappa da una scheda la ritrova con «‹ Torna alla scheda», allo stesso locale */
 let RIT=null;
+/* 2/1/2027 (Stefano: «quando clicco con la mappa mi deve andare sulla visione d'insieme dei locali scelti, deve zoomare sul perimetro»):
+   la mappa aperta da un locale o da un comune mostra il gruppo in cui si era (comune, filtri scelti, la mia guida), inquadrato per
+   intero; il locale di partenza ha il sigillo più grande. INSIEME vale finché non cambiano i filtri. */
+let INSIEME=null,RIFAI=false,MPOS=null,EVID=null,INMAPPA=null;
+function chiaveFiltri(){return JSON.stringify([stato.sez,stato.f,stato.vic||null,stato.q||"",stato.tema||""])}
+function conFiltri(){return !!(stato.q||(stato.vic&&(stato.vic.km||stato.vic.min))||Object.keys(stato.f).some(function(k){const v=stato.f[k];return Array.isArray(v)?v.length:!!v}))}
+function delComune(p,c,x){const q=function(k){return ordinatiSez(k).filter(function(y){return y.p===p&&y.c===c})};return x?q(x.pz?"piz":"rico"):q("rico").concat(q("piz"))}
+function gruppoDi(x){let l=null;
+  if(stato.vista==="luogo"&&stato.comune.p===x.p&&stato.comune.c===x.c)l=delComune(x.p,x.c);
+  else if(stato.vista==="salvati")l=salvatiLista();
+  else if(stato.vista==="inmappa"&&INMAPPA)l=listaInMappa();
+  else if(stato.vista!=="cerca"&&conFiltri())l=ULT;
+  return l&&l.indexOf(x)>=0?l:delComune(x.p,x.c,x)}
+function mostraInsieme(l){RIT=stato.vista==="luogo"?{t:"c",v:"luogo"}:null;INSIEME={k:chiaveFiltri(),l:l};RIFAI=true;stato.vista="mappa";segnaBasso();document.body.classList.remove("inluogo");disegnaTesta();vistaMappa()}
+function baseMappa(){return INSIEME&&INSIEME.k===chiaveFiltri()?INSIEME.l:ULT}
+function listaInMappa(){const b=INMAPPA.b;return baseMappa().filter(function(x){return x.la!=null&&b.contains([x.la,x.lo])})}
+function contaInMappa(){const B=document.getElementById("mlista");if(!B||!carta_)return;const b=carta_.getBounds();let n=0;baseMappa().forEach(function(x){if(x.la!=null&&b.contains([x.la,x.lo]))n++});B.hidden=!n;B.querySelector("b").textContent=fmt(n)}
+function apriInMappa(){INMAPPA={b:carta_.getBounds(),c:carta_.getCenter(),z:carta_.getZoom(),r:RIT,e:EVID};stato.vista="inmappa";stato.mostra=60;tutto()}
+function tornaInMappa(){MPOS=INMAPPA;RIFAI=true;stato.vista="mappa";tutto()}
 function mostraSuMappa(x){const S=document.getElementById("schermo");
   const sc=!S.hidden&&S._lista?{l:S._lista,i:Math.max(0,S._lista.indexOf(x)),o:S._da,f:S._fab}:null;
-  RIT=PAGL?{t:"p",x:PAGL.x,l:PAGL.l,s:sc,v:stato.vista}:sc?{t:"s",s:sc,v:stato.vista}:null;
+  RIT=PAGL?{t:"p",x:PAGL.x,l:PAGL.l,s:sc,v:stato.vista}:sc?{t:"s",s:sc,v:stato.vista}:stato.vista==="luogo"?{t:"c",v:"luogo"}:null;
+  INSIEME={k:chiaveFiltri(),l:gruppoDi(x)};
   if(PAGL)chiudiPagina();chiudiScorri();fuoco=x;stato.vista="mappa";segnaBasso();document.body.classList.remove("inluogo");disegnaTesta();vistaMappa()}
-function perMappa(){const l=fuoco?[fuoco]:ULT,n={"":l.length,s:0,h:0};l.forEach(function(x){if(x.s>0)n.s++;if(x.h||x.nst)n.h++});
+function perMappa(){const l=baseMappa(),n={"":l.length,s:0,h:0};l.forEach(function(x){if(x.s>0)n.s++;if(x.h||x.nst)n.h++});
   return {l:l.filter(function(x){return x.la!=null&&(!stato.mt||(stato.mt==="s"?x.s>0:(x.h||x.nst)))}),n:n}}
 const IC_GRANDE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
  IC_PICCOLA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
@@ -2816,11 +2846,14 @@ function vistaMappa(){
   const V=document.getElementById("vista");
   if(!(window.L&&window.L.map)){V.innerHTML='<div class="pagina"><p>Carico la mappa…</p></div>';
     caricaMappa().then(function(){if(stato.vista==="mappa")vistaMappa()},function(){if(stato.vista==="mappa")V.innerHTML='<div class="pagina"><p>La mappa non si è caricata.</p></div>'});return}
-  if(carta_&&document.getElementById("carta")&&!fuoco)return disegnaPunti(false);
+  if(carta_&&document.getElementById("carta")&&!fuoco&&!RIFAI)return disegnaPunti(false);
+  RIFAI=false;if(MPOS){RIT=MPOS.r;fuoco=MPOS.e}
   if(carta_){try{carta_.remove()}catch(e){}carta_=null}
   stato.mt="";
-  V.innerHTML='<div id="carta"></div><button class="mmenu" id="mmenu" aria-label="Mostra i menu" title="Mostra o nascondi i menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>menu</button><div class="mtondi"><button id="mgrande" aria-label="Mappa a tutto schermo" title="Mappa a tutto schermo">'+IC_GRANDE+'</button><button id="mpiu" aria-label="Avvicina">+</button><button id="mmeno" aria-label="Allontana">−</button><button class="vicino" id="vicino" aria-label="Dove sono" title="Dove sono">'+ico("vicino")+"</button></div>"+(RIT?'<button class="mtorna" id="mtorna">‹ Torna alla scheda</button>':"");
+  V.innerHTML='<div id="carta"></div><button class="mmenu" id="mmenu" aria-label="Mostra i menu" title="Mostra o nascondi i menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>menu</button><div class="mtondi"><button id="mgrande" aria-label="Mappa a tutto schermo" title="Mappa a tutto schermo">'+IC_GRANDE+'</button><button id="mpiu" aria-label="Avvicina">+</button><button id="mmeno" aria-label="Allontana">−</button><button class="vicino" id="vicino" aria-label="Dove sono" title="Dove sono">'+ico("vicino")+"</button></div>"+(RIT?'<button class="mtorna" id="mtorna">'+(RIT.t==="c"?"‹ Torna al comune":"‹ Torna alla scheda")+"</button>":"")+
+    '<button class="mlista" id="mlista" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>Lista dei locali</span><b></b></button>';
   if(!window.L){V.innerHTML='<div class="pagina"><p>La mappa non si è caricata.</p></div>';return}
+  compatta(false);altezzaTestata();   /* la mappa si misura a testata già aperta: l'inquadratura resta tutta in vista */
   carta_=window.L.map("carta",{zoomControl:false,preferCanvas:true}).setView([42.5,12.5],6);
   window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(carta_);
   strato=window.L.markerClusterGroup?window.L.markerClusterGroup({chunkedLoading:true,chunkInterval:40,chunkDelay:16,showCoverageOnHover:false,maxClusterRadius:50}):window.L.layerGroup();strato.addTo(carta_);
@@ -2836,38 +2869,49 @@ function vistaMappa(){
     navigator.geolocation.getCurrentPosition(function(p){const q=[p.coords.latitude,p.coords.longitude];
       window.L.circleMarker(q,{radius:8,color:"#fff",weight:3,fillColor:"#1a73e8",fillOpacity:1}).addTo(carta_);carta_.setView(q,14)},
       function(){avvisoM("Posizione non disponibile.")},{enableHighAccuracy:true,timeout:8000})};
+  document.getElementById("mlista").onclick=apriInMappa;carta_.on("moveend",contaInMappa);
+  if(window.ResizeObserver){const C=carta_,t0=Date.now();new ResizeObserver(function(_,o){if(C!==carta_||!C.getContainer().isConnected){o.disconnect();return}C.invalidateSize({pan:false});if(Date.now()-t0<1500&&INQUADRA)INQUADRA();contaInMappa()}).observe(C.getContainer())}
   disegnaPunti(true)}
 /* Stefano 3/12 07:37: «quando scegli una provincia o un comune con i filtri, la mappa deve zoomare sull'area di interesse».
    Cambiando area (regione, provincia, zona, comune, vicino a) la mappa va sull'area; cambiando tema, guide o segni resta ferma. */
 let AREA_M=null;
 function areaChiave(){const f=stato.f,v=stato.vic&&(stato.vic.km||stato.vic.min)?[stato.vic.la,stato.vic.lo,stato.vic.km,stato.vic.min]:null;
   return JSON.stringify([f.reg||[],f.prov||[],f.zona||[],f.com||[],v])}
-let GIRO_PUNTI=0;
+let GIRO_PUNTI=0,EVID_L=null,INQUADRA=null;
+/* 2/1/2027 (Stefano: «usa i sigilli, quelli color oro, un po' più brillante»): un solo disegno condiviso da tutti i segnaposto */
+const SIG_ORO='<svg class="sig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d774"/><stop offset=".5" stop-color="#dda922"/><stop offset="1" stop-color="#b67f0c"/></linearGradient></defs><circle cx="50" cy="50" r="49" fill="#5f430a"/><circle cx="50" cy="50" r="45.5" fill="url(#g)"/><circle cx="50" cy="50" r="31" fill="#fffaf0"/><g transform="translate(26.5 26.5) scale(1.96)" stroke="#8a5f08" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5.5 4v4.2a2.75 2.75 0 0 0 5.5 0V4M8.25 4v16M18 4v16M18 4c-2.3 1.5-3.6 4.3-3.6 7.6V13.5H18"/></g></svg>';
+const SIG_I={};
+function sigilloM(n){return SIG_I[n]||(SIG_I[n]=window.L.icon({iconUrl:"data:image/svg+xml,"+encodeURIComponent(SIG_ORO),iconSize:[n,n],iconAnchor:[n/2,n/2],popupAnchor:[0,-n/2+2],className:"sigm-oro"}))}
 function disegnaPunti(centra){
   if(!carta_||!strato)return;const PM=perMappa(),f=fuoco;fuoco=null;
   const ak=areaChiave(),nuovaArea=AREA_M!==null&&ak!==AREA_M;AREA_M=ak;
   const S=document.getElementById("mseg");
   if(S){S.innerHTML=[["","Tutti"],["s",ico("premio")+" Segnalati"],["h",ico("colonna")+" Storici e charme"]].map(function(b){return '<button class="mtm'+(stato.mt===b[0]?" on":"")+'" data-mt="'+b[0]+'">'+b[1]+" <small>"+fmt(PM.n[b[0]])+"</small></button>"}).join("");
     S.querySelectorAll("button").forEach(function(b){b.onclick=function(){stato.mt=b.dataset.mt;disegnaPunti(false)}})}
-  strato.clearLayers();
+  strato.clearLayers();if(EVID_L){EVID_L.remove();EVID_L=null}EVID=f;
   /* 9/12/2026 (coordinamento, misura della velocità: «apri la mappa» 528 ms, blocco 494 ms su telefono lento): i segnaposto
      di tutti i ristoranti si creavano in un colpo solo prima di disegnare. Ora i primi 100 subito, gli altri a blocchi di
      1.500 fra un disegno e l'altro; un nuovo disegno (filtro cambiato) ferma i blocchi del disegno di prima. */
-  const fa=function(x){const mk=window.L.circleMarker([x.la,x.lo],{radius:x.s>0?8:5,weight:x.s>0?2:1,color:"#fff",fillColor:colore(x),fillOpacity:.95});
+  const fa=function(x){const mk=window.L.marker([x.la,x.lo],{icon:sigilloM(x===f?48:x.s>0?34:27),alt:x.n,title:x.n,zIndexOffset:x===f?2000:x.s>0?200:0});
     mk.bindPopup(function(){return "<b>"+esc(x.n)+"</b><br>"+esc(x.c)+" ("+esc(x.p)+")"+(citato(x)?"<br>Citato da "+esc(citato(x)):"")+'<br><button data-i="'+x.i+'">▶ Sfoglia</button><button data-com="'+esc(x.p+"|"+x.c)+'">Entra nel comune ›</button>'});return mk};
-  const m=[],giro=++GIRO_PUNTI;let k0=0;
+  const giro=++GIRO_PUNTI;let k0=0;
+  if(f&&f.la!=null){EVID_L=fa(f).addTo(carta_);PM.l=PM.l.filter(function(x){return x!==f})}
   (function blocco(){if(giro!==GIRO_PUNTI)return;const fine=Math.min(PM.l.length,k0+(k0?1500:100)),nuovi=[];
-    for(;k0<fine;k0++){const mk=fa(PM.l[k0]);m.push(mk);nuovi.push(mk)}
+    for(;k0<fine;k0++){nuovi.push(fa(PM.l[k0]))}
     if(strato.addLayers)strato.addLayers(nuovi);else nuovi.forEach(function(k){k.addTo(strato)});
     if(k0<PM.l.length)setTimeout(blocco,16)})();
   /* 9/12/2026 (Stefano 19:12: «va a scatti»): i raggruppamenti della mappa lavorano a pezzi di 40 ms (erano 200 ms, il
      valore di serie di Leaflet.markercluster), e uscendo dalla mappa i blocchi che restano si fermano (vedi tutto()) */
   const tutta=ak===JSON.stringify([[],[],[],[],null]);
-  if(f)carta_.setView([f.la,f.lo],16);
-  else if((centra||nuovaArea)&&tutta)carta_.setView([42.3,12.6],matchMedia("(min-width:700px)").matches?6:5);
-  else if((centra||nuovaArea)&&PM.l.length)carta_.fitBounds(PM.l.map(function(x){return [x.la,x.lo]}),{padding:[50,50],maxZoom:(stato.f.com||[]).length?15:13,animate:!centra});
-  if(f&&m[0])setTimeout(function(){if(strato.zoomToShowLayer)strato.zoomToShowLayer(m[0],function(){m[0].openPopup()});else m[0].openPopup()},350);
-  if(!PM.l.length)avvisoM("Nessun locale sulla mappa con questi filtri.")}
+  const punti=PM.l.concat(f&&f.la!=null?[f]:[]),gr=baseMappa()!==ULT;
+  if(centra)INQUADRA=null;
+  if(MPOS){const q=MPOS;MPOS=null;(INQUADRA=function(){carta_.setView(q.c,q.z,{animate:false})})()}
+  else if((centra||nuovaArea)&&tutta&&!gr&&!conFiltri())carta_.setView([42.3,12.6],matchMedia("(min-width:700px)").matches?6:5);
+  else if((centra||nuovaArea)&&punti.length){const soloC=punti.every(function(x){return x.c===punti[0].c&&x.p===punti[0].p});
+    const B=window.L.latLngBounds(punti.map(function(x){return [x.la,x.lo]})),va=function(an){carta_.fitBounds(B,{paddingTopLeft:[46,60],paddingBottomRight:[70,84],maxZoom:soloC?16:13,animate:an})};
+    INQUADRA=function(){va(false)};va(!centra)}
+  contaInMappa();
+  if(!punti.length)avvisoM("Nessun locale sulla mappa con questi filtri.")}
 function avvisoM(t){const V=document.getElementById("vista"),a=document.createElement("div");a.className="avviso";a.textContent=t;V.appendChild(a);setTimeout(function(){a.remove()},3500)}
 /* ---------- Cerca: come la ricerca della guida (inizio di parola in nome, comune, provincia) ---------- */
 function vistaCerca(){
@@ -2880,7 +2924,7 @@ function vistaCerca(){
     R.querySelectorAll(".risultato").forEach(function(b){b.onclick=function(){vistaScorri([r[+b.dataset.i]],0)}})}
   I.oninput=cerca;I.onkeydown=function(e){if(e.key==="Enter"&&pul(I.value).length>=2){stato.q=I.value;stato.vista="elenco";stato.mostra=60;tutto()}};cerca()}
 /* ---------- tutto insieme ---------- */
-function segnaBasso(){document.querySelectorAll("nav.basso button").forEach(function(b){b.classList.toggle("on",b.dataset.v===stato.vista||(stato.vista==="luogo"&&b.dataset.v==="luoghi"))})}
+function segnaBasso(){document.querySelectorAll("nav.basso button").forEach(function(b){b.classList.toggle("on",b.dataset.v===stato.vista||(stato.vista==="luogo"&&b.dataset.v==="luoghi")||(stato.vista==="inmappa"&&b.dataset.v==="mappa"))})}
 function disegnaTesta(){sezOra();usaSez();ULT=elenco();document.getElementById("cittab").textContent=etichettaArea()+" ▾";disegnaSezioni();disegnaTemi();disegnaDove();disegnaFiltri();segnaBasso()}
 function tutto(){try{tondiContesto()}catch(e){}if(stato.vista==="luoghi"||stato.ag||stato.vista==="luogo"){prendi("sch").then(function(){try{tondiContesto()}catch(e){}}).catch(function(){});prendi("pagine").catch(function(){})}
   if(stato.vista==="cerca"||stato.q)prendi("nomi").catch(function(){});
@@ -2891,11 +2935,14 @@ function tutto(){try{tondiContesto()}catch(e){}if(stato.vista==="luoghi"||stato.
   if(stato.vista==="luogo")return vistaComune();
   if(stato.vista==="luoghi")return vistaLuoghi();
   if(stato.vista==="mappa")return vistaMappa();
+  if(stato.vista==="inmappa"){if(INMAPPA)return vistaElenco(listaInMappa(),false,true);stato.vista="elenco"}
   if(stato.vista==="cerca")return vistaCerca();
   if(stato.vista==="salvati")return vistaElenco(salvatiLista(),true);
   if(stato.ag)return vistaGruppi();
   vistaElenco(ULT)}
-document.querySelectorAll("nav.basso button").forEach(function(b){b.onclick=function(){chiudiScorri();stato.vista=b.dataset.v;if(b.dataset.v!=="cerca"&&b.dataset.v!=="elenco")stato.q="";stato.mostra=60;tutto()}});
+document.querySelectorAll("nav.basso button").forEach(function(b){b.onclick=function(){chiudiScorri();
+  if(b.dataset.v==="mappa"){if(stato.vista==="luogo")return document.getElementById("lmappa").click();INSIEME=null;RIFAI=true}
+  stato.vista=b.dataset.v;if(b.dataset.v!=="cerca"&&b.dataset.v!=="elenco")stato.q="";stato.mostra=60;tutto()}});
 document.getElementById("cittab").onclick=function(){apriMenu("zona")};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){const gf=document.getElementById("guidefoglio");if(!gf.hidden){gf.hidden=true;return}if(PAGL)return chiudiPagina();chiudiScorri()}});
 document.addEventListener("keydown",function(e){const F=document.getElementById("flusso");if(!F)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();F.scrollBy({top:(e.key==="ArrowDown"?1:-1)*F.clientHeight,behavior:"smooth"})}});
