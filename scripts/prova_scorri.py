@@ -44,6 +44,11 @@ def main():
     # il sigillo è dell'oro delle lettere (#8a6d1f su #f6efe3) con ogni tema; con grafite e blu, tocchi d'oro protetti (Stefano 4/12 15:44)
     import re as _re
     sig = _re.findall(r'<svg class="sig".*?</svg>', dopo, flags=_re.S)
+    # quello della mappa è più brillante apposta (Stefano 2/1/2027): si riconosce dal suo disegno a sé e si controlla che ci sia
+    mappa = [x for x in sig if 'class="sig" xmlns' in x]
+    sig = [x for x in sig if x not in mappa]
+    if len(mappa) != 1 or "#dda922" not in mappa[0]:
+        difetti.append("il sigillo d'oro brillante della mappa manca o ha cambiato colore")
     if not sig or any('fill="#8a6d1f"' not in x or '#f6efe3' not in x for x in sig):
         difetti.append("il sigillo non è più dell'oro delle lettere (#8a6d1f su #f6efe3)")
     if 'class="ic-colore"' in dopo and "--oro:#8a6d1f;--oro-ch:#c9a54a;--oro-lt:#ead7a0;--oro-vivo:#d9ad45" not in dopo:
