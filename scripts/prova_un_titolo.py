@@ -37,6 +37,15 @@ def serve():
 TITOLI = "[...document.querySelectorAll('#vista h3.giorno')].map(h=>h.textContent.trim())"
 VIETATI = ("Segnalati da Ach's Dinners", "Recommended by Ach's Dinners")
 ALTRI = ("Altri locali in elenco", "Other places listed")
+def calma(p, massimo=9000):
+    """Aspetta che la pagina sia ferma (schede presenti e niente che cambia per 1,2 secondi), al massimo quanto si aspettava prima (Cobra 2/1/2027: erano 8-10 secondi fissi)."""
+    prima, fermo, t = None, 0, 0
+    while t < massimo:
+        p.wait_for_timeout(300); t += 300
+        ora = p.evaluate("()=>[document.readyState,document.querySelectorAll('#vista .voce,#vista .tile,#vista h3').length,document.documentElement.outerHTML.length,performance.getEntriesByType('resource').length,typeof P!=='undefined'&&!!P.ULT].join()")
+        fermo = fermo + 300 if ora == prima and ora.startswith("complete") and ora.endswith("true") and ",0," not in ora[:12] else 0
+        prima = ora
+        if fermo >= 1200: return
 def carica_altri(p, volte=4):
     for _ in range(volte):
         b = p.locator("#vista #altri")
@@ -57,14 +66,14 @@ if sync_playwright:
         for lang in ("it", "en"):
             p = b.new_page(viewport={"width": 390, "height": 844})
             # elenco normale
-            p.goto(base + "?lang=" + lang, wait_until="load"); p.wait_for_timeout(9000)
+            p.goto(base + "?lang=" + lang, wait_until="load"); calma(p, 9000)
             for sez in ("rico", "piz"):
                 p.evaluate(f"P.stato.sez='{sez}';P.stato.mostra=60;P.tutto()"); p.wait_for_timeout(1200)
                 carica_altri(p, 6)
                 controlla(p, f"{lang} elenco {sez}")
             # Vicino a (Bologna, 10 km): pagina nuova, perché cambiare solo il «#» non ricarica la guida
             p.close(); p = b.new_page(viewport={"width": 390, "height": 844})
-            p.goto(base + "?lang=" + lang + "#vicino=44.4939,11.3428,10,Bologna", wait_until="load"); p.wait_for_timeout(9000)
+            p.goto(base + "?lang=" + lang + "#vicino=44.4939,11.3428,10,Bologna", wait_until="load"); calma(p, 9000)
             for sez in ("tutti", "rico", "piz"):
                 p.evaluate(f"P.stato.sez='{sez}';P.stato.mostra=60;P.tutto()"); p.wait_for_timeout(1500)
                 carica_altri(p, 8)
@@ -77,9 +86,9 @@ if sync_playwright:
                 ok(n_ach == 0, f"{lang} Vicino a Bologna, {sez}: nessun «Segnalato da Ach» ({n_ach})")
             # pagina del comune
             p.close(); p = b.new_page(viewport={"width": 390, "height": 844})
-            p.goto(base + "?lang=" + lang + "#bologna-bo", wait_until="load"); p.wait_for_timeout(10000)
+            p.goto(base + "?lang=" + lang + "#bologna-bo", wait_until="load"); calma(p, 10000)
             if p.evaluate("document.querySelectorAll('#vista h3.giorno').length") == 0:
-                p.goto(base + "?lang=" + lang, wait_until="load"); p.wait_for_timeout(9000)
+                p.goto(base + "?lang=" + lang, wait_until="load"); calma(p, 9000)
                 p.locator("#vista .voce .corpo>.vl").first.click(); p.wait_for_timeout(2500)
             for _ in range(6):
                 b2 = p.locator("#vista button.altri")

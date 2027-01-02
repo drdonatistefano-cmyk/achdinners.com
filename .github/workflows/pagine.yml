@@ -4,7 +4,7 @@ name: Pagine per Google (ristoranti, città, province)
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'idx.*.json', 'd/**', 'extra.*.json', 'aux.*.json', 'scripts/pagine.py']
+    paths: ['index.html', 'idx.*.json', 'd/**', 'extra.*.json', 'aux.*.json', 'scripts/pagine.py', 'collaborano/index.html']   # 2/1/2027 (Cobra): chi entra in «Collaborano» ha il sigillo anche nella guida; prima la guida restava indietro
   workflow_dispatch:
 permissions:
   contents: write

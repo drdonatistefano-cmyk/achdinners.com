@@ -47,6 +47,15 @@ def serve():
     srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(Muto, directory=d)); srv.daemon_threads = True
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return f"http://127.0.0.1:{srv.server_address[1]}/"
+def calma(p, massimo=9000):
+    """Aspetta che la pagina sia ferma (schede presenti e niente che cambia per 1,2 secondi), al massimo quanto si aspettava prima (Cobra 2/1/2027: erano 8-10 secondi fissi)."""
+    prima, fermo, t = None, 0, 0
+    while t < massimo:
+        p.wait_for_timeout(300); t += 300
+        ora = p.evaluate("()=>[document.readyState,document.querySelectorAll('#vista .voce,#vista .tile,#vista h3').length,document.documentElement.outerHTML.length,performance.getEntriesByType('resource').length,typeof P!=='undefined'&&!!P.ULT].join()")
+        fermo = fermo + 300 if ora == prima and ora.startswith("complete") and ora.endswith("true") and ",0," not in ora[:12] else 0
+        prima = ora
+        if fermo >= 1200: return
 def foto(p, nome):
     if FOTO:
         os.makedirs(FOTO, exist_ok=True); p.screenshot(path=os.path.join(FOTO, f"{MOTORE}-{nome}.png"))
@@ -62,7 +71,7 @@ if sync_playwright:
                 ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=2, is_mobile=tel and MOTORE != "webkit", has_touch=tel)
                 p = ctx.new_page(); err = []
                 p.on("pageerror", lambda e: err.append(str(e)))
-                p.goto(base + "?lang=" + lang, wait_until="load"); p.wait_for_timeout(9000)
+                p.goto(base + "?lang=" + lang, wait_until="load"); calma(p, 9000)
                 g0 = p.evaluate(MISURA)
                 primo = p.evaluate("(()=>{const b=document.querySelector('#dove button');return b?b.id:''})()")
                 ok(primo == "formab" and not g0["fitto"], f"{lang} {w}px: il pulsante è il primo della riga dei filtri, si parte dalla griglia")
@@ -103,7 +112,7 @@ if sync_playwright:
                     p.evaluate("document.querySelector('#vista .pagina').scrollTop=0")
                 if w == 1470: foto(p, f"{lang}-macbook-elenco")
                 # la scelta resta dopo il ricaricamento
-                p.reload(wait_until="load"); p.wait_for_timeout(8000)
+                p.reload(wait_until="load"); calma(p, 8000)
                 ok(p.evaluate("document.documentElement.classList.contains('fitto')") and p.evaluate(MISURA)["al"][:1] and 50 <= p.evaluate(MISURA)["al"][0] <= 60,
                    f"{lang} {w}px: dopo il ricaricamento resta l'Elenco")
                 if w in (390, 1470):
@@ -113,7 +122,7 @@ if sync_playwright:
                     ok(C["n"] > 0 and all(50 <= a <= 60 for a in C["al"]), f"{lang} {w}px: pagina del comune in Elenco ({C['n']} righe, {C['al']})")
                     foto(p, f"{lang}-{w}-comune")
                     # Luoghi
-                    p.goto(base + "?lang=" + lang, wait_until="load"); p.wait_for_timeout(8000)
+                    p.goto(base + "?lang=" + lang, wait_until="load"); calma(p, 8000)
                     p.click("nav.basso [data-v=luoghi]"); p.wait_for_timeout(2500)
                     T = p.evaluate("[...document.querySelectorAll('#vista .tile')].slice(0,8).map(e=>Math.round(e.getBoundingClientRect().height))")
                     ok(T and all(50 <= a <= 60 for a in T), f"{lang} {w}px: Luoghi in Elenco {T[:4]}")
